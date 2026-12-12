@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr" class="kit-ipucu-js"><head><meta name="robots" content="noindex, nofollow">
+<html lang="tr" class="kit-ipucu-js"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <meta name="csrf-token" content="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM">
-    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="statik">
+    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;q9g3V6PBztHVc9ZztWUWAOZYez136qN7Zv4FRE0M&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
     <meta name="dada-panel-dilleri" content="[{&quot;kod&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Türkçe&quot;,&quot;varsayilan&quot;:true,&quot;yedek&quot;:true},{&quot;kod&quot;:&quot;en&quot;,&quot;ad&quot;:&quot;İngilizce&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;de&quot;,&quot;ad&quot;:&quot;Almanca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;es&quot;,&quot;ad&quot;:&quot;İspanyolca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;ru&quot;,&quot;ad&quot;:&quot;Rusça · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false}]">
     <title>Yeni paket · Reklam paketi · Dada Diet Yönetim</title>
     <meta name="description" content="Dada Diet yönetim paneli">
@@ -21,233 +21,6 @@
     <link rel="stylesheet" href="../../f5/yonetim-sayfa-form.css?v=0752ca8d0e1a">
 <link rel="stylesheet" href="../../f5/yonetim-tekrarli-grup.css?v=1997245c4cba">
 <script src="../../f5/yonetim-tekrarli-grup.js?v=9a800e70058c" defer=""></script>
-<script id="browser-logger-active">
-(function() {
-    const ENDPOINT = 'http://127.0.0.1:8812/_boost/browser-logs';
-    const logQueue = [];
-    let flushTimeout = null;
-    const captureTypes = ["error","warning","info","log","debug","table"];
-
-    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
-
-    // Store original console methods
-    const originalConsole = {
-        log: console.log,
-        debug: console.debug,
-        info: console.info,
-        error: console.error,
-        warn: console.warn,
-        table: console.table
-    };
-
-    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
-    function toSafeValue(value, seen) {
-        if (value === null || typeof value !== 'object') {
-            return value;
-        }
-        if (value instanceof Error) {
-            return { name: value.name, message: value.message, stack: value.stack };
-        }
-        // Date has no own enumerable keys, so the walk below would collapse it to {}.
-        if (value instanceof Date) {
-            return value.toISOString();
-        }
-        if (seen.has(value)) {
-            return '[Circular]';
-        }
-        seen.add(value);
-        if (Array.isArray(value)) {
-            return value.map((item) => toSafeValue(item, seen));
-        }
-        const plain = {};
-        for (const key of Object.keys(value)) {
-            if (key === 'toJSON') continue;
-            try {
-                plain[key] = toSafeValue(value[key], seen);
-            } catch (e) {
-                plain[key] = '[Unreadable]';
-            }
-        }
-        return plain;
-    }
-
-    // Helper to safely stringify values
-    function safeStringify(obj) {
-        return JSON.stringify(toSafeValue(obj, new WeakSet()));
-    }
-
-    // Normalize log type for consistency (e.g., 'warn' to 'warning')
-    function normalizeType(type) {
-        return type === 'warn' ? 'warning' : type;
-    }
-
-    // Determine if a log type should be captured based on configured levels
-    function shouldCapture(type) {
-        return captureTypes.includes(normalizeType(type));
-    }
-
-    // Batch and send logs
-    function flushLogs() {
-        if (logQueue.length === 0) return;
-
-        const batch = logQueue.splice(0, logQueue.length);
-
-        fetch(ENDPOINT, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-Requested-With': 'XMLHttpRequest'
-            },
-            body: JSON.stringify({ logs: batch })
-        }).catch(err => {
-            // Silently fail to avoid infinite loops
-            originalConsole.error('Failed to send logs:', err);
-        });
-    }
-
-    // Debounced flush (100ms)
-    function scheduleFlush() {
-        if (flushTimeout) clearTimeout(flushTimeout);
-        flushTimeout = setTimeout(flushLogs, 100);
-    }
-
-    // Intercept console methods
-    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
-        console[method] = function(...args) {
-            // Call original method
-            originalConsole[method].apply(console, args);
-
-            // Capture log data
-            try {
-                if (!shouldCapture(method)) {
-                    return;
-                }
-
-                logQueue.push({
-                    type: method,
-                    timestamp: new Date().toISOString(),
-                    data: args.map(arg => {
-                        try {
-                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
-                        } catch (e) {
-                            return String(arg);
-                        }
-                    }),
-                    url: window.location.href,
-                    userAgent: navigator.userAgent
-                });
-
-                scheduleFlush();
-            } catch (e) {
-                // Fail silently
-            }
-        };
-    });
-
-    // Global error handlers for uncaught errors
-    const originalOnError = window.onerror;
-    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
-        try {
-            if (shouldCapture('error')) {
-                logQueue.push({
-                    type: 'uncaught_error',
-                    timestamp: new Date().toISOString(),
-                    data: [{
-                        message: errorMsg,
-                        filename: url,
-                        lineno: lineNumber,
-                        colno: colNumber,
-                        error: error ? {
-                            name: error.name,
-                            message: error.message,
-                            stack: error.stack
-                        } : null
-                    }],
-                    url: window.location.href,
-                    userAgent: navigator.userAgent
-                });
-
-                scheduleFlush();
-            }
-
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Call original handler if it exists
-        if (originalOnError && typeof originalOnError === 'function') {
-            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
-        }
-
-        // Let the error continue to propagate
-        return false;
-    }
-    window.addEventListener('error', (event) => {
-        try {
-            if (!shouldCapture('error')) {
-                return false;
-            }
-
-            logQueue.push({
-                type: 'window_error',
-                timestamp: new Date().toISOString(),
-                data: [{
-                    message: event.message,
-                    filename: event.filename,
-                    lineno: event.lineno,
-                    colno: event.colno,
-                    error: event.error ? {
-                        name: event.error.name,
-                        message: event.error.message,
-                        stack: event.error.stack
-                    } : null
-                }],
-                url: window.location.href,
-                userAgent: navigator.userAgent
-            });
-
-            scheduleFlush();
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Let the error continue to propagate
-        return false;
-    });
-    window.addEventListener('unhandledrejection', (event) => {
-        try {
-            if (!shouldCapture('error')) {
-                return false;
-            }
-
-            logQueue.push({
-                type: 'error',
-                timestamp: new Date().toISOString(),
-                data: [{
-                    message: 'Unhandled Promise Rejection',
-                    reason: toSafeValue(event.reason, new WeakSet())
-                }],
-                url: window.location.href,
-                userAgent: navigator.userAgent
-            });
-
-            scheduleFlush();
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Let the rejection continue to propagate
-        return false;
-    });
-
-    // Flush on page unload
-    window.addEventListener('beforeunload', () => {
-        if (logQueue.length > 0) {
-            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
-        }
-    });
-})();
-</script>
 <style>#ana-icerik tr[data-canli-gizli]{display:none!important}</style></head>
 <body class="yetkili" data-marka="diet" data-panel="yonetim" style="--kit-cubuk-h: 69px;">
     <a class="atlama-baglantisi" href="#ana-icerik">Ana içeriğe geç</a>
@@ -337,6 +110,7 @@
     <a class="panel-menu-link" href="../siparisler/" data-ipucu="Git · Paket Alımları" data-ipucu-eylem="Git" data-ipucu-nesne="Paket Alımları"><i class="fa-solid fa-credit-card"></i>Paket Alımları</a>
     <a class="panel-menu-link" href="../odemeler/" data-ipucu="Git · Ödemeler" data-ipucu-eylem="Git" data-ipucu-nesne="Ödemeler"><i class="fa-solid fa-money-bill-wave"></i>Ödemeler</a>
     <a class="panel-menu-link" href="../faturalar/" data-ipucu="Git · Faturalar" data-ipucu-eylem="Git" data-ipucu-nesne="Faturalar"><i class="fa-solid fa-file-invoice"></i>Faturalar</a>
+    <a class="panel-menu-link" href="../hakedisler/" data-ipucu="Git · Hakediş Defteri" data-ipucu-eylem="Git" data-ipucu-nesne="Hakediş Defteri"><i class="fa-solid fa-wallet"></i>Hakediş Defteri</a>
       </div>
     </div>
     <div class="menu-grup" data-menu-grup="destek">
@@ -384,7 +158,7 @@
       <button type="button" class="menu-grup-bas" id="menu-grup-sistem" aria-expanded="false"><i class="fa-solid fa-server" aria-hidden="true"></i><span class="menu-grup-ad">Sistem</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
       <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-sistem" data-baslik="Sistem" hidden="">
     <a class="panel-menu-link" href="../entegrasyonlar/" data-ipucu="Git · Entegrasyonlar" data-ipucu-eylem="Git" data-ipucu-nesne="Entegrasyonlar"><i class="fa-solid fa-plug"></i>Entegrasyonlar</a>
-    <a class="panel-menu-link" href="../sistem-durumu/" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
+    <a class="panel-menu-link" href="#" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
     <a class="panel-menu-link" href="../ozellik-bayraklari/" data-ipucu="Git · Özellik Anahtarları" data-ipucu-eylem="Git" data-ipucu-nesne="Özellik Anahtarları"><i class="fa-solid fa-flag"></i>Özellik Anahtarları</a>
       </div>
     </div>
@@ -489,8 +263,8 @@
       </div>
     </div>
   </div>
-  <form id="panelCikis" method="POST" action="../giris/cikis/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
-  <form id="zilTumu" method="POST" action="../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+  <form id="panelCikis" method="POST" action="../giris/cikis/" hidden=""><input type="hidden" name="_token" value="statik" autocomplete="off"></form>
+  <form id="zilTumu" method="POST" action="../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="statik" autocomplete="off"></form>
 </header>
 
 
@@ -512,7 +286,7 @@
             
 
       <form class="form-duzen" novalidate="" method="POST" data-form-standart="" id="pkForm" action="./" data-bildirim="" data-bildirim-tur="basarili">
-        <input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="id" value="">
+        <input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="id" value="">
         
         <div class="kart panel">
                     <div role="tabpanel" aria-label="Paket" data-form-tek-pano="" data-dil-kuruldu="1" data-dil-aktif="tr"><div class="sekmeler dil-sekmeler" role="tablist" aria-label="İçerik dili"><button type="button" class="sekme aktif" role="tab" data-dil-sekme="tr" aria-selected="true" aria-label="Türkçe — 1 alan çevrilmedi">Türkçe<span class="dil-eksik">1</span></button><button type="button" class="sekme" role="tab" data-dil-sekme="en" aria-selected="false" aria-label="İngilizce — 1 alan çevrilmedi">İngilizce<span class="dil-eksik">1</span></button><button type="button" class="sekme" role="tab" data-dil-sekme="de" aria-selected="false" aria-label="Almanca · Taslak — 1 alan çevrilmedi">Almanca · Taslak<span class="dil-eksik">1</span></button><button type="button" class="sekme" role="tab" data-dil-sekme="es" aria-selected="false" aria-label="İspanyolca · Taslak — 1 alan çevrilmedi">İspanyolca · Taslak<span class="dil-eksik">1</span></button><button type="button" class="sekme" role="tab" data-dil-sekme="ru" aria-selected="false" aria-label="Rusça · Taslak — 1 alan çevrilmedi">Rusça · Taslak<span class="dil-eksik">1</span></button></div>
@@ -614,7 +388,7 @@
           </div>
           <div class="alan" data-pk-tur="alan">
             <label class="alan-etiket" for="pk-kalemler-__OGE__-alan">Reklam alanı</label>
-            <select class="alan-secim" id="pk-kalemler-__OGE__-alan" name="kalemler[__OGE__][alan_id]"><option value="">Seç</option><option value="50">alisveris.partner.1 · Alışveriş listesi · Partner 1</option><option value="51">alisveris.partner.2 · Alışveriş listesi · Partner 2</option><option value="52">alisveris.partner.3 · Alışveriş listesi · Partner 3</option><option value="54">alisveris.partner.4 · Alışveriş listesi · Partner 4</option><option value="29">ana-sayfa.gunun-tarifi-hapi · Ana sayfa · Günün özeti hapı</option><option value="25">ana-sayfa.kategori-rafi · Ana sayfa · Kategori rafı</option><option value="144">ana-sayfa.klinik-koridoru · Ana sayfa · Klinik koridoru şeridi</option><option value="141">ana-sayfa.marka-sef-karti · Ana sayfa · Marka diyetisyen kartı</option><option value="22">ana-sayfa.one-cikan-kart · Ana sayfa · Öne çıkan kart</option><option value="69">ana-sayfa.sef-karti.1 · Ana sayfa · Diyetisyen kartı 1</option><option value="70">ana-sayfa.sef-karti.2 · Ana sayfa · Diyetisyen kartı 2</option><option value="31">ana-sayfa.sef-karti.3 · Ana sayfa · Diyetisyen kartı 3</option><option value="24">ana-sayfa.serit.1 · Ana sayfa · Şerit 1</option><option value="23">ana-sayfa.serit.2 · Ana sayfa · Şerit 2</option><option value="26">ana-sayfa.serit.3 · Ana sayfa · Şerit 3</option><option value="36">ana-sayfa.serit.4 · Ana sayfa · Şerit 4</option><option value="27">ana-sayfa.serit.5 · Ana sayfa · Şerit 5</option><option value="35">ana-sayfa.serit.6 · Ana sayfa · Şerit 6</option><option value="30">ana-sayfa.serit.7 · Ana sayfa · Şerit 7</option><option value="32">ana-sayfa.serit.8 · Ana sayfa · Şerit 8</option><option value="20">ana-sayfa.serit.9 · Ana sayfa · Şerit 9</option><option value="28">ana-sayfa.video-karti · Ana sayfa · Video kartı</option><option value="21">ana-sayfa.vitrin · Ana sayfa · Vitrin</option><option value="114">ansiklopedi-detay.alt · Besin sayfası · Alt şerit</option><option value="115">ansiklopedi-detay.kenar · Besin sayfası · Kenar kutusu</option><option value="78">ansiklopedi-detay.ust · Besin sayfası · Üst şerit</option><option value="113">ansiklopedi-liste.alt · Besin Kütüphanesi · Alt şerit</option><option value="101">ansiklopedi-liste.kart · Besin Kütüphanesi · Liste kartı</option><option value="143">ansiklopedi-liste.kategori-rozeti · Besin Kütüphanesi · Kategori rozeti</option><option value="77">ansiklopedi-liste.ust · Besin Kütüphanesi · Üst şerit</option><option value="108">arama.alt · Arama · Alt şerit</option><option value="73">arama.ust · Arama · Üst şerit</option><option value="91">defter.ust · Kaydedilenler · Üst şerit</option><option value="57">dolap.gorsel-nokta · Klinik koridoru · Kapı noktası</option><option value="58">dolap.gorsel-nokta.2 · Klinik koridoru · Kapı noktası 2</option><option value="60">dolap.gorsel-nokta.3 · Klinik koridoru · Kapı noktası 3</option><option value="61">dolap.gorsel-nokta.4 · Klinik koridoru · Kapı noktası 4</option><option value="62">dolap.gorsel-nokta.5 · Klinik koridoru · Kapı noktası 5</option><option value="55">dolap.hero · Klinik koridoru · Koridor görseli</option><option value="56">dolap.malzeme-karti · Besin Kütüphanesi · Besin kartı</option><option value="95">genel.pencere · Tüm sayfalar · Açılır pencere</option><option value="97">genel.video · Tüm sayfalar · Videolu banner</option><option value="96">genel.yapiskan-alt · Tüm sayfalar · Alt yapışkan bar</option><option value="94">genel.yapiskan-sag · Tüm sayfalar · Sağ yapışkan</option><option value="132">genel.yapiskan-sol · Tüm sayfalar · Sol yapışkan</option><option value="118">giris-ders.alt · Rehber yazısı · Alt şerit</option><option value="119">giris-ders.kenar · Rehber yazısı · Kenar kutusu</option><option value="81">giris-ders.ust · Rehber yazısı · Üst şerit</option><option value="117">giris-detay.alt · Rehber sayfası · Alt şerit</option><option value="80">giris-detay.ust · Rehber sayfası · Üst şerit</option><option value="130">giris-konu.alt · Rehber konusu · Alt şerit</option><option value="93">giris-konu.ust · Rehber konusu · Üst şerit</option><option value="102">giris-liste.kart · Beslenme Rehberi · Liste kartı</option><option value="116">giris-liste.kenar · Beslenme Rehberi · Kenar kutusu</option><option value="79">giris-liste.ust · Beslenme Rehberi · Üst şerit</option><option value="129">giris-rota.alt · Rehber kategorisi · Alt şerit</option><option value="92">giris-rota.ust · Rehber kategorisi · Üst şerit</option><option value="44">kategori.alt · Tarif kategorisi sayfası · Alt şerit</option><option value="43">kategori.kart.1 · Tarif kategorisi sayfası · Liste kartı 1</option><option value="67">kategori.kart.2 · Tarif kategorisi sayfası · Liste kartı 2</option><option value="48">kategori.sponsor-paneli · Tarif kategorisi sayfası · Sponsor paneli</option><option value="41">kategori.sunar-hapi · Tarif kategorisi sayfası · "… sunar" hapı</option><option value="42">kategori.suzgec · Tarif kategorisi sayfası · Süzgeç kartı</option><option value="47">kategori.ust · Tarif kategorisi sayfası · Üst şerit</option><option value="137">marka-profil.sayfa · Marka profili · Sayfa sponsorluğu</option><option value="138">marka-profil.takip · Marka profili · Takip düğmesi</option><option value="131">menu.dolap-karti · Menü · Klinik koridoru kartı</option><option value="53">menu.haftanin-tarifi · Menü · Haftanın sponsoru</option><option value="49">menu.kategori-hucresi · Menü · Kategori hücresi</option><option value="140">menu.secki-hucresi · Menü · Seçki hücresi</option><option value="90">menulerim.ust · Haftalık menüm · Üst şerit</option><option value="109">ne-pisirsem.alt · Programını Bul · Alt şerit</option><option value="110">ne-pisirsem.kenar · Programını Bul · Kenar kutusu</option><option value="74">ne-pisirsem.ust · Programını Bul · Üst şerit</option><option value="122">olcu.alt · Hesaplayıcılar · Alt şerit</option><option value="135">olcu.donusturucu · Hesaplayıcı sayfası · Sonuç altı modülü</option><option value="134">olcu.firin · Kaç Kalori sayfası · Porsiyon tablosu modülü</option><option value="123">olcu.kenar · Hesaplayıcılar · Kenar kutusu</option><option value="84">olcu.ust · Hesaplayıcılar · Üst şerit</option><option value="65">pisirme.ust · Sağlıklı Tarif sayfası · Adımların üstü</option><option value="107">puf-detay.alt · Beslenme ipucu · Alt şerit</option><option value="99">puf-detay.alt-kutu · Beslenme ipucu · Alt kutu</option><option value="72">puf-detay.ust · Beslenme ipucu · Üst şerit</option><option value="106">puf-liste.alt · Beslenme İpuçları · Alt şerit</option><option value="98">puf-liste.kart · Beslenme İpuçları · Liste kartı</option><option value="71">puf-liste.ust · Beslenme İpuçları · Üst şerit</option><option value="139">secki.sayfa · Seçki · Sayfa sponsorluğu</option><option value="124">sef-liste.alt · Diyetisyenler · Alt şerit</option><option value="104">sef-liste.kart · Diyetisyenler · Liste kartı</option><option value="85">sef-liste.ust · Diyetisyenler · Üst şerit</option><option value="125">sef-profil.alt · Diyetisyen profili · Alt şerit</option><option value="86">sef-profil.ust · Diyetisyen profili · Üst şerit</option><option value="112">sofra-detay.alt · Program sayfası · Alt şerit</option><option value="145">sofra-detay.klinik-koridoru · Program sayfası · Klinik koridoru şeridi</option><option value="76">sofra-detay.ust · Program sayfası · Üst şerit</option><option value="100">sofra-liste.kart · Programlar · Liste kartı</option><option value="111">sofra-liste.kenar · Programlar · Kenar kutusu</option><option value="75">sofra-liste.ust · Programlar · Üst şerit</option><option value="121">sozluk-detay.alt · Makro Rehberi sayfası · Alt şerit</option><option value="83">sozluk-detay.ust · Makro Rehberi sayfası · Üst şerit</option><option value="120">sozluk-liste.alt · Makro Rehberi · Alt şerit</option><option value="103">sozluk-liste.kart · Makro Rehberi · Liste kartı</option><option value="82">sozluk-liste.ust · Makro Rehberi · Üst şerit</option><option value="146">tahlil-sonucu.klinik-koridoru · Tahlil sonucu · Klinik koridoru şeridi</option><option value="17">tarif-detay.adim · Sağlıklı Tarif sayfası · Adım başlığı</option><option value="16">tarif-detay.alt · Sağlıklı Tarif sayfası · Alt şerit</option><option value="13">tarif-detay.benzer-kart · Sağlıklı Tarif sayfası · Benzer tarif kartı</option><option value="6">tarif-detay.besin-degeri · Sağlıklı Tarif sayfası · Besin değerleri</option><option value="5">tarif-detay.ekipman · Sağlıklı Tarif sayfası · Ekipman</option><option value="14">tarif-detay.icerik-sonu · Sağlıklı Tarif sayfası · İçerik sonu</option><option value="4">tarif-detay.ipucu · Sağlıklı Tarif sayfası · İpucu kutusu</option><option value="59">tarif-detay.kapak-nokta · Sağlıklı Tarif sayfası · Kapak noktası</option><option value="64">tarif-detay.kapak-ustu · Sağlıklı Tarif sayfası · Kapak üstü</option><option value="11">tarif-detay.kenar.1 · Sağlıklı Tarif sayfası · Kenar kutusu 1</option><option value="34">tarif-detay.kenar.2 · Sağlıklı Tarif sayfası · Kenar kutusu 2</option><option value="1">tarif-detay.kunye · Sağlıklı Tarif sayfası · Künye kartı</option><option value="15">tarif-detay.kupon · Sağlıklı Tarif sayfası · Kupon</option><option value="63">tarif-detay.liste-partneri · Sağlıklı Tarif sayfası · Listeye ekleme partneri</option><option value="9">tarif-detay.malzeme · Sağlıklı Tarif sayfası · Malzeme satırı</option><option value="10">tarif-detay.malzeme-alti · Sağlıklı Tarif sayfası · Malzeme altı</option><option value="12">tarif-detay.market-panosu · Sağlıklı Tarif sayfası · Market panosu</option><option value="19">tarif-detay.mobil-yapiskan · Sağlıklı Tarif sayfası · Mobil yapışkan alt şerit</option><option value="8">tarif-detay.porsiyon · Sağlıklı Tarif sayfası · Porsiyon hesabı</option><option value="3">tarif-detay.ses · Sağlıklı Tarif sayfası · Kapak altı medya şeridi (ses)</option><option value="133">tarif-detay.siparis.1 · Sağlıklı Tarif sayfası · Sipariş et 1</option><option value="136">tarif-detay.siparis.2 · Sağlıklı Tarif sayfası · Sipariş et 2</option><option value="2">tarif-detay.ust · Sağlıklı Tarif sayfası · Üst şerit</option><option value="18">tarif-detay.video · Sağlıklı Tarif sayfası · Kapak altı medya şeridi (video)</option><option value="7">tarif-detay.yontem · Sağlıklı Tarif sayfası · Pişirme yöntemi notu</option><option value="68">tarif-detay.yorum-alti · Sağlıklı Tarif sayfası · Hesaplama notu altı</option><option value="40">tarif-liste.alt · Sağlıklı Tarifler listesi · Alt şerit</option><option value="142">tarif-liste.dolap-koprusu · Sağlıklı Tarifler listesi · Besin Kütüphanesi köprüsü</option><option value="39">tarif-liste.kart.1 · Sağlıklı Tarifler listesi · Liste kartı 1</option><option value="66">tarif-liste.kart.2 · Sağlıklı Tarifler listesi · Liste kartı 2</option><option value="46">tarif-liste.kopru-seridi · Sağlıklı Tarifler listesi · Köprü şeridi</option><option value="37">tarif-liste.sunar-hapi · Sağlıklı Tarifler listesi · "… sunar" hapı</option><option value="38">tarif-liste.suzgec · Sağlıklı Tarifler listesi · Süzgeç kartı</option><option value="45">tarif-liste.tema-karti · Sağlıklı Tarifler listesi · Tema kartı</option><option value="33">tarif-liste.ust · Sağlıklı Tarifler listesi · Üst şerit</option><option value="126">video-liste.alt · Testler · Alt şerit</option><option value="105">video-liste.kart · Testler · Liste kartı</option><option value="87">video-liste.ust · Testler · Üst şerit</option><option value="128">video-seri.alt · Test sonucu · Alt şerit</option><option value="89">video-seri.ust · Test sonucu · Üst şerit</option><option value="127">video-seriler.alt · Test kategorileri · Alt şerit</option><option value="88">video-seriler.ust · Test kategorileri · Üst şerit</option></select>
+            <select class="alan-secim" id="pk-kalemler-__OGE__-alan" name="kalemler[__OGE__][alan_id]"><option value="">Seç</option><option value="50">alisveris.partner.1 · Alışveriş listesi · Partner 1</option><option value="51">alisveris.partner.2 · Alışveriş listesi · Partner 2</option><option value="52">alisveris.partner.3 · Alışveriş listesi · Partner 3</option><option value="54">alisveris.partner.4 · Alışveriş listesi · Partner 4</option><option value="29">ana-sayfa.gunun-tarifi-hapi · Ana sayfa · Günün özeti hapı</option><option value="25">ana-sayfa.kategori-rafi · Ana sayfa · Kategori rafı</option><option value="144">ana-sayfa.klinik-koridoru · Ana sayfa · Klinik koridoru şeridi</option><option value="141">ana-sayfa.marka-sef-karti · Ana sayfa · Marka diyetisyen kartı</option><option value="22">ana-sayfa.one-cikan-kart · Ana sayfa · Öne çıkan kart</option><option value="69">ana-sayfa.sef-karti.1 · Ana sayfa · Diyetisyen kartı 1</option><option value="70">ana-sayfa.sef-karti.2 · Ana sayfa · Diyetisyen kartı 2</option><option value="31">ana-sayfa.sef-karti.3 · Ana sayfa · Diyetisyen kartı 3</option><option value="24">ana-sayfa.serit.1 · Ana sayfa · Şerit 1</option><option value="23">ana-sayfa.serit.2 · Ana sayfa · Şerit 2</option><option value="26">ana-sayfa.serit.3 · Ana sayfa · Şerit 3</option><option value="36">ana-sayfa.serit.4 · Ana sayfa · Şerit 4</option><option value="27">ana-sayfa.serit.5 · Ana sayfa · Şerit 5</option><option value="35">ana-sayfa.serit.6 · Ana sayfa · Şerit 6</option><option value="30">ana-sayfa.serit.7 · Ana sayfa · Şerit 7</option><option value="32">ana-sayfa.serit.8 · Ana sayfa · Şerit 8</option><option value="20">ana-sayfa.serit.9 · Ana sayfa · Şerit 9</option><option value="28">ana-sayfa.video-karti · Ana sayfa · Video kartı</option><option value="21">ana-sayfa.vitrin · Ana sayfa · Vitrin</option><option value="114">ansiklopedi-detay.alt · Besin sayfası · Alt şerit</option><option value="115">ansiklopedi-detay.kenar · Besin sayfası · Kenar kutusu</option><option value="78">ansiklopedi-detay.ust · Besin sayfası · Üst şerit</option><option value="113">ansiklopedi-liste.alt · Besin Kütüphanesi · Alt şerit</option><option value="101">ansiklopedi-liste.kart · Besin Kütüphanesi · Liste kartı</option><option value="143">ansiklopedi-liste.kategori-rozeti · Besin Kütüphanesi · Kategori rozeti</option><option value="77">ansiklopedi-liste.ust · Besin Kütüphanesi · Üst şerit</option><option value="108">arama.alt · Arama · Alt şerit</option><option value="73">arama.ust · Arama · Üst şerit</option><option value="91">defter.ust · Kaydedilenler · Üst şerit</option><option value="57">dolap.gorsel-nokta · Klinik koridoru · Kapı 1</option><option value="58">dolap.gorsel-nokta.2 · Klinik koridoru · Kapı 2</option><option value="60">dolap.gorsel-nokta.3 · Klinik koridoru · Kapı 3</option><option value="61">dolap.gorsel-nokta.4 · Klinik koridoru · Kapı 4</option><option value="62">dolap.gorsel-nokta.5 · Klinik koridoru · Kapı 5</option><option value="55">dolap.hero · Klinik koridoru · Hastane sponsoru</option><option value="56">dolap.malzeme-karti · Besin Kütüphanesi · Besin kartı</option><option value="95">genel.pencere · Tüm sayfalar · Açılır pencere</option><option value="97">genel.video · Tüm sayfalar · Videolu banner</option><option value="96">genel.yapiskan-alt · Tüm sayfalar · Alt yapışkan bar</option><option value="94">genel.yapiskan-sag · Tüm sayfalar · Sağ yapışkan</option><option value="132">genel.yapiskan-sol · Tüm sayfalar · Sol yapışkan</option><option value="118">giris-ders.alt · Rehber yazısı · Alt şerit</option><option value="119">giris-ders.kenar · Rehber yazısı · Kenar kutusu</option><option value="81">giris-ders.ust · Rehber yazısı · Üst şerit</option><option value="117">giris-detay.alt · Rehber sayfası · Alt şerit</option><option value="80">giris-detay.ust · Rehber sayfası · Üst şerit</option><option value="130">giris-konu.alt · Rehber konusu · Alt şerit</option><option value="93">giris-konu.ust · Rehber konusu · Üst şerit</option><option value="102">giris-liste.kart · Beslenme Rehberi · Liste kartı</option><option value="116">giris-liste.kenar · Beslenme Rehberi · Kenar kutusu</option><option value="79">giris-liste.ust · Beslenme Rehberi · Üst şerit</option><option value="129">giris-rota.alt · Rehber kategorisi · Alt şerit</option><option value="92">giris-rota.ust · Rehber kategorisi · Üst şerit</option><option value="44">kategori.alt · Tarif kategorisi sayfası · Alt şerit</option><option value="43">kategori.kart.1 · Tarif kategorisi sayfası · Liste kartı 1</option><option value="67">kategori.kart.2 · Tarif kategorisi sayfası · Liste kartı 2</option><option value="48">kategori.sponsor-paneli · Tarif kategorisi sayfası · Sponsor paneli</option><option value="41">kategori.sunar-hapi · Tarif kategorisi sayfası · "… sunar" hapı</option><option value="42">kategori.suzgec · Tarif kategorisi sayfası · Süzgeç kartı</option><option value="47">kategori.ust · Tarif kategorisi sayfası · Üst şerit</option><option value="137">marka-profil.sayfa · Marka profili · Sayfa sponsorluğu</option><option value="138">marka-profil.takip · Marka profili · Takip düğmesi</option><option value="131">menu.dolap-karti · Menü · Klinik koridoru kartı</option><option value="53">menu.haftanin-tarifi · Menü · Haftanın sponsoru</option><option value="49">menu.kategori-hucresi · Menü · Kategori hücresi</option><option value="140">menu.secki-hucresi · Menü · Seçki hücresi</option><option value="90">menulerim.ust · Haftalık menüm · Üst şerit</option><option value="109">ne-pisirsem.alt · Programını Bul · Alt şerit</option><option value="110">ne-pisirsem.kenar · Programını Bul · Kenar kutusu</option><option value="74">ne-pisirsem.ust · Programını Bul · Üst şerit</option><option value="122">olcu.alt · Hesaplayıcılar · Alt şerit</option><option value="135">olcu.donusturucu · Hesaplayıcı sayfası · Sonuç altı modülü</option><option value="134">olcu.firin · Kaç Kalori sayfası · Porsiyon tablosu modülü</option><option value="123">olcu.kenar · Hesaplayıcılar · Kenar kutusu</option><option value="84">olcu.ust · Hesaplayıcılar · Üst şerit</option><option value="65">pisirme.ust · Sağlıklı Tarif sayfası · Adımların üstü</option><option value="107">puf-detay.alt · Beslenme ipucu · Alt şerit</option><option value="99">puf-detay.alt-kutu · Beslenme ipucu · Alt kutu</option><option value="72">puf-detay.ust · Beslenme ipucu · Üst şerit</option><option value="106">puf-liste.alt · Beslenme İpuçları · Alt şerit</option><option value="98">puf-liste.kart · Beslenme İpuçları · Liste kartı</option><option value="71">puf-liste.ust · Beslenme İpuçları · Üst şerit</option><option value="139">secki.sayfa · Seçki · Sayfa sponsorluğu</option><option value="124">sef-liste.alt · Diyetisyenler · Alt şerit</option><option value="104">sef-liste.kart · Diyetisyenler · Liste kartı</option><option value="85">sef-liste.ust · Diyetisyenler · Üst şerit</option><option value="125">sef-profil.alt · Diyetisyen profili · Alt şerit</option><option value="86">sef-profil.ust · Diyetisyen profili · Üst şerit</option><option value="112">sofra-detay.alt · Program sayfası · Alt şerit</option><option value="145">sofra-detay.klinik-koridoru · Program sayfası · Klinik koridoru şeridi</option><option value="76">sofra-detay.ust · Program sayfası · Üst şerit</option><option value="100">sofra-liste.kart · Programlar · Liste kartı</option><option value="111">sofra-liste.kenar · Programlar · Kenar kutusu</option><option value="75">sofra-liste.ust · Programlar · Üst şerit</option><option value="121">sozluk-detay.alt · Makro Rehberi sayfası · Alt şerit</option><option value="83">sozluk-detay.ust · Makro Rehberi sayfası · Üst şerit</option><option value="120">sozluk-liste.alt · Makro Rehberi · Alt şerit</option><option value="103">sozluk-liste.kart · Makro Rehberi · Liste kartı</option><option value="82">sozluk-liste.ust · Makro Rehberi · Üst şerit</option><option value="146">tahlil-sonucu.klinik-koridoru · Tahlil sonucu · Klinik koridoru şeridi</option><option value="17">tarif-detay.adim · Sağlıklı Tarif sayfası · Adım başlığı</option><option value="16">tarif-detay.alt · Sağlıklı Tarif sayfası · Alt şerit</option><option value="13">tarif-detay.benzer-kart · Sağlıklı Tarif sayfası · Benzer tarif kartı</option><option value="6">tarif-detay.besin-degeri · Sağlıklı Tarif sayfası · Besin değerleri</option><option value="5">tarif-detay.ekipman · Sağlıklı Tarif sayfası · Ekipman</option><option value="14">tarif-detay.icerik-sonu · Sağlıklı Tarif sayfası · İçerik sonu</option><option value="4">tarif-detay.ipucu · Sağlıklı Tarif sayfası · İpucu kutusu</option><option value="59">tarif-detay.kapak-nokta · Sağlıklı Tarif sayfası · Kapak noktası</option><option value="64">tarif-detay.kapak-ustu · Sağlıklı Tarif sayfası · Kapak üstü</option><option value="11">tarif-detay.kenar.1 · Sağlıklı Tarif sayfası · Kenar kutusu 1</option><option value="34">tarif-detay.kenar.2 · Sağlıklı Tarif sayfası · Kenar kutusu 2</option><option value="1">tarif-detay.kunye · Sağlıklı Tarif sayfası · Künye kartı</option><option value="15">tarif-detay.kupon · Sağlıklı Tarif sayfası · Kupon</option><option value="63">tarif-detay.liste-partneri · Sağlıklı Tarif sayfası · Listeye ekleme partneri</option><option value="9">tarif-detay.malzeme · Sağlıklı Tarif sayfası · Malzeme satırı</option><option value="10">tarif-detay.malzeme-alti · Sağlıklı Tarif sayfası · Malzeme altı</option><option value="12">tarif-detay.market-panosu · Sağlıklı Tarif sayfası · Market panosu</option><option value="19">tarif-detay.mobil-yapiskan · Sağlıklı Tarif sayfası · Mobil yapışkan alt şerit</option><option value="8">tarif-detay.porsiyon · Sağlıklı Tarif sayfası · Porsiyon hesabı</option><option value="3">tarif-detay.ses · Sağlıklı Tarif sayfası · Kapak altı medya şeridi (ses)</option><option value="133">tarif-detay.siparis.1 · Sağlıklı Tarif sayfası · Sipariş et 1</option><option value="136">tarif-detay.siparis.2 · Sağlıklı Tarif sayfası · Sipariş et 2</option><option value="2">tarif-detay.ust · Sağlıklı Tarif sayfası · Üst şerit</option><option value="18">tarif-detay.video · Sağlıklı Tarif sayfası · Kapak altı medya şeridi (video)</option><option value="7">tarif-detay.yontem · Sağlıklı Tarif sayfası · Pişirme yöntemi notu</option><option value="68">tarif-detay.yorum-alti · Sağlıklı Tarif sayfası · Hesaplama notu altı</option><option value="40">tarif-liste.alt · Sağlıklı Tarifler listesi · Alt şerit</option><option value="142">tarif-liste.dolap-koprusu · Sağlıklı Tarifler listesi · Besin Kütüphanesi köprüsü</option><option value="39">tarif-liste.kart.1 · Sağlıklı Tarifler listesi · Liste kartı 1</option><option value="66">tarif-liste.kart.2 · Sağlıklı Tarifler listesi · Liste kartı 2</option><option value="46">tarif-liste.kopru-seridi · Sağlıklı Tarifler listesi · Köprü şeridi</option><option value="37">tarif-liste.sunar-hapi · Sağlıklı Tarifler listesi · "… sunar" hapı</option><option value="38">tarif-liste.suzgec · Sağlıklı Tarifler listesi · Süzgeç kartı</option><option value="45">tarif-liste.tema-karti · Sağlıklı Tarifler listesi · Tema kartı</option><option value="33">tarif-liste.ust · Sağlıklı Tarifler listesi · Üst şerit</option><option value="126">video-liste.alt · Testler · Alt şerit</option><option value="105">video-liste.kart · Testler · Liste kartı</option><option value="87">video-liste.ust · Testler · Üst şerit</option><option value="128">video-seri.alt · Test sonucu · Alt şerit</option><option value="89">video-seri.ust · Test sonucu · Üst şerit</option><option value="127">video-seriler.alt · Test kategorileri · Alt şerit</option><option value="88">video-seriler.ust · Test kategorileri · Üst şerit</option></select>
                       </div>
           <div class="alan" data-pk-tur="icerik">
             <label class="alan-etiket" for="pk-kalemler-__OGE__-aylik">Ayda markalı tarif</label>

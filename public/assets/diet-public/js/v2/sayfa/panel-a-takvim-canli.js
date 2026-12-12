@@ -21,12 +21,12 @@
     const izgara = $('takvimIzgara');
     if (!izgara) return;
     /* Prototip: dar ekranda varsayılan görünüm gün. Adreste seçim yoksa bugüne geçilir. */
-    if (window.matchMedia('(max-width:760px)').matches && izgara.dataset.gorunum === 'hafta' && izgara.dataset.secili !== '1' && izgara.dataset.gunAdresi) {
+    if (window.matchMedia('(max-width:760px)').matches && izgara.dataset.gorunum === 'hafta' && izgara.dataset.secili !== '1' && izgara.dataset.gunAdresi && !/[?&](gun|hafta)=/.test(location.search) /* statik kopya: sunucu gün görünümü basamaz, döngüyü kes */) {
       location.replace(izgara.dataset.gunAdresi);
       return;
     }
     /* Prototip: `?randevu=` dar ekranda randevunun gününü gün görünümünde açar (çekmece açık kalır) */
-    if (window.matchMedia('(max-width:760px)').matches && izgara.dataset.gorunum === 'hafta' && izgara.dataset.randevuGunAdresi) {
+    if (window.matchMedia('(max-width:760px)').matches && izgara.dataset.gorunum === 'hafta' && izgara.dataset.randevuGunAdresi && !/[?&](gun|hafta)=/.test(location.search) /* statik kopya: sunucu gün görünümü basamaz, döngüyü kes */) {
       location.replace(izgara.dataset.randevuGunAdresi);
       return;
     }

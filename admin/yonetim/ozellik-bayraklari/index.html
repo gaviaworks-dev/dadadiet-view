@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr" class="kit-ipucu-js"><head><meta name="robots" content="noindex, nofollow">
+<html lang="tr" class="kit-ipucu-js"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <meta name="csrf-token" content="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM">
-    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="statik">
+    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;q9g3V6PBztHVc9ZztWUWAOZYez136qN7Zv4FRE0M&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
     <meta name="dada-panel-dilleri" content="[{&quot;kod&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Türkçe&quot;,&quot;varsayilan&quot;:true,&quot;yedek&quot;:true},{&quot;kod&quot;:&quot;en&quot;,&quot;ad&quot;:&quot;İngilizce&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;de&quot;,&quot;ad&quot;:&quot;Almanca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;es&quot;,&quot;ad&quot;:&quot;İspanyolca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;ru&quot;,&quot;ad&quot;:&quot;Rusça · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false}]">
     <title>Özellik Anahtarları · Dada Diet Yönetim</title>
     <meta name="description" content="Dada Diet yönetim paneli">
@@ -19,233 +19,6 @@
     <meta name="yonetim-bildirim" content="[]">
 <script src="../../f5/yonetim-bildirim.js?v=1816d39efe30" defer=""></script>
         <script src="../../f5/yonetim-ayar-ezmesi.js?v=3e466aaf5244" defer=""></script>
-<script id="browser-logger-active">
-(function() {
-    const ENDPOINT = 'http://127.0.0.1:8812/_boost/browser-logs';
-    const logQueue = [];
-    let flushTimeout = null;
-    const captureTypes = ["error","warning","info","log","debug","table"];
-
-    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
-
-    // Store original console methods
-    const originalConsole = {
-        log: console.log,
-        debug: console.debug,
-        info: console.info,
-        error: console.error,
-        warn: console.warn,
-        table: console.table
-    };
-
-    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
-    function toSafeValue(value, seen) {
-        if (value === null || typeof value !== 'object') {
-            return value;
-        }
-        if (value instanceof Error) {
-            return { name: value.name, message: value.message, stack: value.stack };
-        }
-        // Date has no own enumerable keys, so the walk below would collapse it to {}.
-        if (value instanceof Date) {
-            return value.toISOString();
-        }
-        if (seen.has(value)) {
-            return '[Circular]';
-        }
-        seen.add(value);
-        if (Array.isArray(value)) {
-            return value.map((item) => toSafeValue(item, seen));
-        }
-        const plain = {};
-        for (const key of Object.keys(value)) {
-            if (key === 'toJSON') continue;
-            try {
-                plain[key] = toSafeValue(value[key], seen);
-            } catch (e) {
-                plain[key] = '[Unreadable]';
-            }
-        }
-        return plain;
-    }
-
-    // Helper to safely stringify values
-    function safeStringify(obj) {
-        return JSON.stringify(toSafeValue(obj, new WeakSet()));
-    }
-
-    // Normalize log type for consistency (e.g., 'warn' to 'warning')
-    function normalizeType(type) {
-        return type === 'warn' ? 'warning' : type;
-    }
-
-    // Determine if a log type should be captured based on configured levels
-    function shouldCapture(type) {
-        return captureTypes.includes(normalizeType(type));
-    }
-
-    // Batch and send logs
-    function flushLogs() {
-        if (logQueue.length === 0) return;
-
-        const batch = logQueue.splice(0, logQueue.length);
-
-        fetch(ENDPOINT, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-Requested-With': 'XMLHttpRequest'
-            },
-            body: JSON.stringify({ logs: batch })
-        }).catch(err => {
-            // Silently fail to avoid infinite loops
-            originalConsole.error('Failed to send logs:', err);
-        });
-    }
-
-    // Debounced flush (100ms)
-    function scheduleFlush() {
-        if (flushTimeout) clearTimeout(flushTimeout);
-        flushTimeout = setTimeout(flushLogs, 100);
-    }
-
-    // Intercept console methods
-    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
-        console[method] = function(...args) {
-            // Call original method
-            originalConsole[method].apply(console, args);
-
-            // Capture log data
-            try {
-                if (!shouldCapture(method)) {
-                    return;
-                }
-
-                logQueue.push({
-                    type: method,
-                    timestamp: new Date().toISOString(),
-                    data: args.map(arg => {
-                        try {
-                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
-                        } catch (e) {
-                            return String(arg);
-                        }
-                    }),
-                    url: window.location.href,
-                    userAgent: navigator.userAgent
-                });
-
-                scheduleFlush();
-            } catch (e) {
-                // Fail silently
-            }
-        };
-    });
-
-    // Global error handlers for uncaught errors
-    const originalOnError = window.onerror;
-    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
-        try {
-            if (shouldCapture('error')) {
-                logQueue.push({
-                    type: 'uncaught_error',
-                    timestamp: new Date().toISOString(),
-                    data: [{
-                        message: errorMsg,
-                        filename: url,
-                        lineno: lineNumber,
-                        colno: colNumber,
-                        error: error ? {
-                            name: error.name,
-                            message: error.message,
-                            stack: error.stack
-                        } : null
-                    }],
-                    url: window.location.href,
-                    userAgent: navigator.userAgent
-                });
-
-                scheduleFlush();
-            }
-
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Call original handler if it exists
-        if (originalOnError && typeof originalOnError === 'function') {
-            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
-        }
-
-        // Let the error continue to propagate
-        return false;
-    }
-    window.addEventListener('error', (event) => {
-        try {
-            if (!shouldCapture('error')) {
-                return false;
-            }
-
-            logQueue.push({
-                type: 'window_error',
-                timestamp: new Date().toISOString(),
-                data: [{
-                    message: event.message,
-                    filename: event.filename,
-                    lineno: event.lineno,
-                    colno: event.colno,
-                    error: event.error ? {
-                        name: event.error.name,
-                        message: event.error.message,
-                        stack: event.error.stack
-                    } : null
-                }],
-                url: window.location.href,
-                userAgent: navigator.userAgent
-            });
-
-            scheduleFlush();
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Let the error continue to propagate
-        return false;
-    });
-    window.addEventListener('unhandledrejection', (event) => {
-        try {
-            if (!shouldCapture('error')) {
-                return false;
-            }
-
-            logQueue.push({
-                type: 'error',
-                timestamp: new Date().toISOString(),
-                data: [{
-                    message: 'Unhandled Promise Rejection',
-                    reason: toSafeValue(event.reason, new WeakSet())
-                }],
-                url: window.location.href,
-                userAgent: navigator.userAgent
-            });
-
-            scheduleFlush();
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Let the rejection continue to propagate
-        return false;
-    });
-
-    // Flush on page unload
-    window.addEventListener('beforeunload', () => {
-        if (logQueue.length > 0) {
-            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
-        }
-    });
-})();
-</script>
 <style>#ana-icerik tr[data-canli-gizli]{display:none!important}</style></head>
 <body class="yetkili" data-marka="diet" data-panel="yonetim">
     <a class="atlama-baglantisi" href="#ana-icerik">Ana içeriğe geç</a>
@@ -335,6 +108,7 @@
     <a class="panel-menu-link" href="../siparisler/" data-ipucu="Git · Paket Alımları" data-ipucu-eylem="Git" data-ipucu-nesne="Paket Alımları"><i class="fa-solid fa-credit-card"></i>Paket Alımları</a>
     <a class="panel-menu-link" href="../odemeler/" data-ipucu="Git · Ödemeler" data-ipucu-eylem="Git" data-ipucu-nesne="Ödemeler"><i class="fa-solid fa-money-bill-wave"></i>Ödemeler</a>
     <a class="panel-menu-link" href="../faturalar/" data-ipucu="Git · Faturalar" data-ipucu-eylem="Git" data-ipucu-nesne="Faturalar"><i class="fa-solid fa-file-invoice"></i>Faturalar</a>
+    <a class="panel-menu-link" href="../hakedisler/" data-ipucu="Git · Hakediş Defteri" data-ipucu-eylem="Git" data-ipucu-nesne="Hakediş Defteri"><i class="fa-solid fa-wallet"></i>Hakediş Defteri</a>
       </div>
     </div>
     <div class="menu-grup" data-menu-grup="destek">
@@ -382,7 +156,7 @@
       <button type="button" class="menu-grup-bas" id="menu-grup-sistem" aria-expanded="true"><i class="fa-solid fa-server" aria-hidden="true"></i><span class="menu-grup-ad">Sistem</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
       <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-sistem" data-baslik="Sistem">
     <a class="panel-menu-link" href="../entegrasyonlar/" data-ipucu="Git · Entegrasyonlar" data-ipucu-eylem="Git" data-ipucu-nesne="Entegrasyonlar"><i class="fa-solid fa-plug"></i>Entegrasyonlar</a>
-    <a class="panel-menu-link" href="../sistem-durumu/" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
+    <a class="panel-menu-link" href="#" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
     <a class="panel-menu-link aktif" aria-current="page" href="./" data-ipucu="Git · Özellik Anahtarları" data-ipucu-eylem="Git" data-ipucu-nesne="Özellik Anahtarları"><i class="fa-solid fa-flag"></i>Özellik Anahtarları</a>
       </div>
     </div>
@@ -487,8 +261,8 @@
       </div>
     </div>
   </div>
-  <form id="panelCikis" method="POST" action="../giris/cikis/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
-  <form id="zilTumu" method="POST" action="../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+  <form id="panelCikis" method="POST" action="../giris/cikis/" hidden=""><input type="hidden" name="_token" value="statik" autocomplete="off"></form>
+  <form id="zilTumu" method="POST" action="../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="statik" autocomplete="off"></form>
 </header>
 
 
@@ -503,7 +277,7 @@
 
         <div class="bilgi-notu" id="vbNot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p><b>Panelden değiştirilir.</b> Anahtarı açıp kapatınca değer veritabanına yazılır ve sunucudaki <code>.env</code> değerini ezer; site ve kuyruk işleri yeni değeri hemen kullanır, <code>optimize</code> gerekmez. Değer deploy'dan sonra da kalır. <b>Sunucu değerine dön</b> paneldeki değeri siler, <code>.env</code> geçerli olur. Deploy kitinin <code>bayrak</code> komutu yalnız <code>.env</code>'i yazar: panelde değer varsa panel kazanır, Kaynak sütunu hangisinin geçerli olduğunu gösterir.</p></div>
         
-    <div class="kart-izgara c4" id="vbOzet"><div class="kart kpi"><span class="ikon"><i class="fa-solid fa-flag" aria-hidden="true"></i></span><div class="govde"><span class="etiket">anahtar</span><span class="sayi">47</span><span class="kpi-degisim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> 4 bölüm.</span></div></div><div class="kart kpi"><span class="ikon"><i class="fa-solid fa-toggle-on" aria-hidden="true"></i></span><div class="govde"><span class="etiket">açık</span><span class="sayi">11<small>/47</small></span><span class="kpi-degisim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Bugünkü değer.</span></div></div><div class="kart kpi"><span class="ikon"><i class="fa-solid fa-code-compare" aria-hidden="true"></i></span><div class="govde"><span class="etiket">varsayılandan farklı</span><span class="sayi">0</span><span class="kpi-degisim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Sunucu ayarıyla ya da panelden açılmış veya kapatılmış.</span></div></div><div class="kart kpi"><span class="ikon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></span><div class="govde"><span class="etiket">panelde tutulan</span><span class="sayi">0</span><span class="kpi-degisim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> .env değerini ezen anahtar.</span></div></div></div>
+    <div class="kart-izgara c4" id="vbOzet"><div class="kart kpi"><span class="ikon"><i class="fa-solid fa-flag" aria-hidden="true"></i></span><div class="govde"><span class="etiket">anahtar</span><span class="sayi">47</span><span class="kpi-degisim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> 4 bölüm.</span></div></div><div class="kart kpi"><span class="ikon"><i class="fa-solid fa-toggle-on" aria-hidden="true"></i></span><div class="govde"><span class="etiket">açık</span><span class="sayi">24<small>/47</small></span><span class="kpi-degisim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Bugünkü değer.</span></div></div><div class="kart kpi"><span class="ikon"><i class="fa-solid fa-code-compare" aria-hidden="true"></i></span><div class="govde"><span class="etiket">varsayılandan farklı</span><span class="sayi">13</span><span class="kpi-degisim kotu"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Sunucu ayarıyla ya da panelden açılmış veya kapatılmış.</span></div></div><div class="kart kpi"><span class="ikon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></span><div class="govde"><span class="etiket">panelde tutulan</span><span class="sayi">0</span><span class="kpi-degisim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> .env değerini ezen anahtar.</span></div></div></div>
 
         <div class="kart panel">
       <div class="kart-bas">
@@ -519,7 +293,7 @@
                             <tr data-anahtar="diyetisyen_bul_butce">
                 <td data-kolon="0"><b>Diyetisyen Bul'da bütçe adımı</b><small>diyetisyen_bul_butce · HIZALAMA_V2_DIYETISYEN_BUL_BUTCE</small></td>
                 <td title="b-12 · Diyetisyen Bul sihirbazında Bütçe adımı (adım rayı kalemi, sonuç çipi, sonuç notu). Dayanak: canlı /diyetisyen-bul adımları Hedef, Görüşme, Tercih; bütçe adımı canlıda ve revize listelerinde yok. PLAN §2 Bayraklar." data-kolon="1">Diyetisyen Bul sihirbazına bütçe sorusunu ekler; sonuçlarda bütçe çipi ve notu görünür.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen Bul'da bütçe adımı" data-ezme-anahtar="hizalama.v2.diyetisyen_bul_butce" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen Bul sihirbazına bütçe sorusunu ekler; sonuçlarda bütçe çipi ve notu görünür."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.diyetisyen_bul_butce"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen Bul'da bütçe adımı" data-ezme-anahtar="hizalama.v2.diyetisyen_bul_butce" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen Bul sihirbazına bütçe sorusunu ekler; sonuçlarda bütçe çipi ve notu görünür."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.diyetisyen_bul_butce"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Diyetisyen Bul'da bütçe adımı açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -531,7 +305,7 @@
                             <tr data-anahtar="takvim_haftalik_tekrar">
                 <td data-kolon="0"><b>Randevuda haftalık tekrar</b><small>takvim_haftalik_tekrar · HIZALAMA_V2_TAKVIM_HAFTALIK_TEKRAR</small></td>
                 <td title="pb-2 · Randevu oluştur panelinde &quot;Haftalık tekrarla&quot; kutusu ve hafta seçimi; kapalıyken randevu tek hafta. Dayanak: haftalık tekrar canlıda ve revize listelerinde yok (K9); saat kapatma kalır. PLAN §2 Bayraklar." data-kolon="1">Diyetisyen randevu oluştururken randevuyu haftalık tekrarlayabilir. Kapalıyken randevu tek seferliktir.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Randevuda haftalık tekrar" data-ezme-anahtar="hizalama.v2.takvim_haftalik_tekrar" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen randevu oluştururken randevuyu haftalık tekrarlayabilir. Kapalıyken randevu tek seferliktir."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.takvim_haftalik_tekrar"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Randevuda haftalık tekrar" data-ezme-anahtar="hizalama.v2.takvim_haftalik_tekrar" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen randevu oluştururken randevuyu haftalık tekrarlayabilir. Kapalıyken randevu tek seferliktir."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.takvim_haftalik_tekrar"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Randevuda haftalık tekrar açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -543,7 +317,7 @@
                             <tr data-anahtar="paket_onerisi">
                 <td data-kolon="0"><b>Danışana paket önerisi</b><small>paket_onerisi · HIZALAMA_V2_PAKET_ONERISI</small></td>
                 <td title="7f-akis (Beyar 12.11, inbox Görev 9/3): Randevu Oluştur'da görüşme hakkı olmayan danışana &quot;Paket öner&quot; — diyetisyen yayındaki paketinden birini seçer, danışanın sohbetine paket kartlı ileti + `paket-onerisi` bildirimi gider, üye tek tıkla paketin satın alma yerini (profil `#paket-&lt;uuid&gt;`) açar. Prototipte karşılığı yok (prototip dili/bileşenleriyle tasarlandı); kapalıyken (varsayılan) uç 404, çekmecede yalnız uyarı." data-kolon="1">Görüşme hakkı olmayan danışana randevu formundan paket önerilir; danışan sohbette paket kartı ve bildirim alır, paketi tek tıkla açar. Kapalıyken formda yalnız "hak yok" uyarısı.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Danışana paket önerisi" data-ezme-anahtar="hizalama.v2.paket_onerisi" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Görüşme hakkı olmayan danışana randevu formundan paket önerilir; danışan sohbette paket kartı ve bildirim alır, paketi tek tıkla açar. Kapalıyken formda yalnız &quot;hak yok&quot; uyarısı."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.paket_onerisi"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Danışana paket önerisi" data-ezme-anahtar="hizalama.v2.paket_onerisi" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Görüşme hakkı olmayan danışana randevu formundan paket önerilir; danışan sohbette paket kartı ve bildirim alır, paketi tek tıkla açar. Kapalıyken formda yalnız &quot;hak yok&quot; uyarısı."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.paket_onerisi"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Danışana paket önerisi açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -555,7 +329,7 @@
                             <tr data-anahtar="randevu_sonuc_bekliyor">
                 <td data-kolon="0"><b>"Sonuç bekliyor" randevu durumu</b><small>randevu_sonuc_bekliyor · HIZALAMA_V2_RANDEVU_SONUC_BEKLIYOR</small></td>
                 <td title="pb-2 · Randevu durumu &quot;Sonuç bekliyor&quot; (lejant, uyarı bandı, iş listesi ve bildirimlerde &quot;sonucu gir&quot;, Kazançlar'da &quot;sonucu girilmedi&quot; bağı). Prototipte kapalı; canlıda AÇIK (PLAN §0a P1 &quot;randevu-sonuc-bekliyor bayrağı açılır&quot;, Beyar 09.11)." data-kolon="1">Saati geçmiş randevu "Sonuç bekliyor" olur; diyetisyen sonucu girmesi için uyarı ve bildirim alır.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="&quot;Sonuç bekliyor&quot; randevu durumu" data-ezme-anahtar="hizalama.v2.randevu_sonuc_bekliyor" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Saati geçmiş randevu &quot;Sonuç bekliyor&quot; olur; diyetisyen sonucu girmesi için uyarı ve bildirim alır."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.randevu_sonuc_bekliyor"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="&quot;Sonuç bekliyor&quot; randevu durumu" data-ezme-anahtar="hizalama.v2.randevu_sonuc_bekliyor" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Saati geçmiş randevu &quot;Sonuç bekliyor&quot; olur; diyetisyen sonucu girmesi için uyarı ve bildirim alır."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.randevu_sonuc_bekliyor"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="&quot;Sonuç bekliyor&quot; randevu durumu açık" checked=""><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
@@ -567,7 +341,7 @@
                             <tr data-anahtar="danisan_ekle">
                 <td data-kolon="0"><b>Diyetisyenin danışan eklemesi</b><small>danisan_ekle · HIZALAMA_V2_DANISAN_EKLE</small></td>
                 <td title="pb-4 · Danışanlarım'da &quot;Danışan ekle&quot; düğmesi, davet paneli ve davet satırları. Dayanak: canlıda diyetisyen danışan eklemez, üye talep eder (K9). PLAN §2 Bayraklar." data-kolon="1">Danışanlarım'da "Danışan ekle" düğmesi ve davet. Kapalıyken danışan yalnız üyenin talebiyle gelir.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyenin danışan eklemesi" data-ezme-anahtar="hizalama.v2.danisan_ekle" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Danışanlarım'da &quot;Danışan ekle&quot; düğmesi ve davet. Kapalıyken danışan yalnız üyenin talebiyle gelir."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.danisan_ekle"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyenin danışan eklemesi" data-ezme-anahtar="hizalama.v2.danisan_ekle" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Danışanlarım'da &quot;Danışan ekle&quot; düğmesi ve davet. Kapalıyken danışan yalnız üyenin talebiyle gelir."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.danisan_ekle"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Diyetisyenin danışan eklemesi açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -579,7 +353,7 @@
                             <tr data-anahtar="danisan_toplu_islem">
                 <td data-kolon="0"><b>Danışanlarda toplu işlem</b><small>danisan_toplu_islem · HIZALAMA_V2_DANISAN_TOPLU_ISLEM</small></td>
                 <td title="pb-4 · Danışan tablosunda seçim kolonu, toplu işlem çubuğu ve toplu mesaj paneli. Dayanak: canlı Danışanlarım'da toplu seçim yok (`danisanlar/index.blade.php`). PLAN §2 Bayraklar." data-kolon="1">Danışan listesinde birden çok danışan seçip toplu mesaj gönderme.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Danışanlarda toplu işlem" data-ezme-anahtar="hizalama.v2.danisan_toplu_islem" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Danışan listesinde birden çok danışan seçip toplu mesaj gönderme."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.danisan_toplu_islem"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Danışanlarda toplu işlem" data-ezme-anahtar="hizalama.v2.danisan_toplu_islem" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Danışan listesinde birden çok danışan seçip toplu mesaj gönderme."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.danisan_toplu_islem"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Danışanlarda toplu işlem açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -591,7 +365,7 @@
                             <tr data-anahtar="kazanc_odeme_talebi">
                 <td data-kolon="0"><b>Kazançlarda ödeme talebi</b><small>kazanc_odeme_talebi · HIZALAMA_V2_KAZANC_ODEME_TALEBI</small></td>
                 <td title="pb-12 · Bekleyen Ödeme kartında &quot;Ödeme talep et&quot;, talep zaman çizelgesi ve Ödeme Talebi penceresi. Dayanak: canlı Kazançlarım yalnız satış listesi (ES-DP-35). PLAN §2 Bayraklar; açılışı F4a hakediş kararına (P1-10) bağlı." data-kolon="1">Diyetisyen bekleyen kazancı için ödeme talep eder ve talebin durumunu izler.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Kazançlarda ödeme talebi" data-ezme-anahtar="hizalama.v2.kazanc_odeme_talebi" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen bekleyen kazancı için ödeme talep eder ve talebin durumunu izler."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.kazanc_odeme_talebi"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Kazançlarda ödeme talebi" data-ezme-anahtar="hizalama.v2.kazanc_odeme_talebi" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen bekleyen kazancı için ödeme talep eder ve talebin durumunu izler."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.kazanc_odeme_talebi"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Kazançlarda ödeme talebi açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -603,7 +377,7 @@
                             <tr data-anahtar="kazanc_grafik">
                 <td data-kolon="0"><b>Kazanç grafiği</b><small>kazanc_grafik · HIZALAMA_V2_KAZANC_GRAFIK</small></td>
                 <td title="pb-12 · Kazançlarım'da Son 12 Ay grafiği ve Net / Brüt / Seans seri seçimi. Dayanak: canlıda yok (ES-DP-35). PLAN §2 Bayraklar." data-kolon="1">Kazançlarım'da son 12 ayın grafiği (net, brüt, seans).</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Kazanç grafiği" data-ezme-anahtar="hizalama.v2.kazanc_grafik" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Kazançlarım'da son 12 ayın grafiği (net, brüt, seans)."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.kazanc_grafik"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Kazanç grafiği" data-ezme-anahtar="hizalama.v2.kazanc_grafik" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Kazançlarım'da son 12 ayın grafiği (net, brüt, seans)."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.kazanc_grafik"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Kazanç grafiği açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -615,7 +389,7 @@
                             <tr data-anahtar="hesap_hatirlatma">
                 <td data-kolon="0"><b>Randevu hatırlatma ayarları</b><small>hesap_hatirlatma · HIZALAMA_V2_HESAP_HATIRLATMA</small></td>
                 <td title="pb-13 · Diyetisyen hesap ayarlarında Randevu Hatırlatmaları kartı (danışana otomatik hatırlatma, sabah ajandası, sessiz saatler). Dayanak: canlı hesap ayarları hesap/bildirim/dil/şifre (ES-DP-37/38). PLAN §2 Bayraklar." data-kolon="1">Diyetisyen hesap ayarlarında danışana otomatik hatırlatma, sabah ajandası ve sessiz saatler.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Randevu hatırlatma ayarları" data-ezme-anahtar="hizalama.v2.hesap_hatirlatma" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen hesap ayarlarında danışana otomatik hatırlatma, sabah ajandası ve sessiz saatler."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.hesap_hatirlatma"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Randevu hatırlatma ayarları" data-ezme-anahtar="hizalama.v2.hesap_hatirlatma" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen hesap ayarlarında danışana otomatik hatırlatma, sabah ajandası ve sessiz saatler."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.hesap_hatirlatma"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Randevu hatırlatma ayarları açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -627,7 +401,7 @@
                             <tr data-anahtar="hesap_guvenlik">
                 <td data-kolon="0"><b>Oturum ve güvenlik ayarları</b><small>hesap_guvenlik · HIZALAMA_V2_HESAP_GUVENLIK</small></td>
                 <td title="pb-13 · Diyetisyen hesap ayarlarında Oturum ve Güvenlik kartı (2FA, açık oturumlar, diğer cihazlardan çık). Dayanak: canlıda yok (ES-DP-37/38); 2FA F3 &quot;karar bekleyenler&quot;. PLAN §2 Bayraklar." data-kolon="1">Diyetisyen hesap ayarlarında iki adımlı doğrulama, açık oturumlar ve diğer cihazlardan çıkış.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Oturum ve güvenlik ayarları" data-ezme-anahtar="hizalama.v2.hesap_guvenlik" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen hesap ayarlarında iki adımlı doğrulama, açık oturumlar ve diğer cihazlardan çıkış."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.hesap_guvenlik"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Oturum ve güvenlik ayarları" data-ezme-anahtar="hizalama.v2.hesap_guvenlik" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen hesap ayarlarında iki adımlı doğrulama, açık oturumlar ve diğer cihazlardan çıkış."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.hesap_guvenlik"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Oturum ve güvenlik ayarları açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -639,7 +413,7 @@
                             <tr data-anahtar="bildirim_push_sutunu">
                 <td data-kolon="0"><b>Bildirim tercihlerinde Push sütunu</b><small>bildirim_push_sutunu · HIZALAMA_V2_BILDIRIM_PUSH_SUTUNU</small></td>
                 <td title="7f-proto-b B6 · Diyetisyen hesap ayarları &quot;Bildirim Tercihleri&quot; tablosunda prototipin Push sütunu (`panel-b-hesap.js` BILDIRIM × e-posta + push). Mobil push kanalı YOK (`BildirimGonderimi::KANAL_*` yalnız uygulama içi + e-posta, cihaz jetonu tablosu yok): açıkken anahtarlar basılır ve tercih saklanır (`kimlik_marka_uyelikleri.tercihler['bildirim_push']`, `BildirimTercihi::push`), gönderim yok — `PushKanal` mobil fazında bu tercihi okur. Varsayılan kapalı: Beyar K167 Q8 &quot;push altyapısı gelene kadar basılmaz; çalışmayan anahtar konmaz&quot;. Açmak bu kararı aşar (lider/Beyar)." data-kolon="1">Hesap ayarlarında e-postanın yanında Push sütunu; tercih saklanır, push gönderimi mobil uygulama push kanalıyla başlar.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Bildirim tercihlerinde Push sütunu" data-ezme-anahtar="hizalama.v2.bildirim_push_sutunu" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Hesap ayarlarında e-postanın yanında Push sütunu; tercih saklanır, push gönderimi mobil uygulama push kanalıyla başlar."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.bildirim_push_sutunu"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Bildirim tercihlerinde Push sütunu" data-ezme-anahtar="hizalama.v2.bildirim_push_sutunu" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Hesap ayarlarında e-postanın yanında Push sütunu; tercih saklanır, push gönderimi mobil uygulama push kanalıyla başlar."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.bildirim_push_sutunu"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Bildirim tercihlerinde Push sütunu açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -651,7 +425,7 @@
                             <tr data-anahtar="panel_pro">
                 <td data-kolon="0"><b>Diyetisyen Pro araçları</b><small>panel_pro · HIZALAMA_V2_PANEL_PRO</small></td>
                 <td title="pb-1 · Diyetisyen Genel Bakış'ta &quot;Pro Araçları&quot; kartı, Pro çekmecesi ve &quot;Pro'ya geçiş iste&quot;. Dayanak: diyetisyen için Pro paketi tanımlı değil (SOR pb-1, GİZLE). PLAN §2 Bayraklar." data-kolon="1">Diyetisyen Genel Bakış'ta Pro araçları kartı ve "Pro'ya geçiş iste".</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen Pro araçları" data-ezme-anahtar="hizalama.v2.panel_pro" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen Genel Bakış'ta Pro araçları kartı ve &quot;Pro'ya geçiş iste&quot;."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.panel_pro"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen Pro araçları" data-ezme-anahtar="hizalama.v2.panel_pro" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen Genel Bakış'ta Pro araçları kartı ve &quot;Pro'ya geçiş iste&quot;."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.panel_pro"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Diyetisyen Pro araçları açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -663,7 +437,7 @@
                             <tr data-anahtar="randevu_talep_kuyrugu">
                 <td data-kolon="0"><b>Randevu iptal ve erteleme talepleri</b><small>randevu_talep_kuyrugu · HIZALAMA_V2_RANDEVU_TALEP_KUYRUGU</small></td>
                 <td title="Üyenin iptal / saat değişikliği TALEP kuyruğu (Deploy-7). Beyar K167 (PANEL-EKRAN-PLANI Q1/Q2, 09.11 P0-4'ü geri alır): (c) karma — randevuya 24 saatten fazla varken üye doğrudan iptal eder / erteler, son 24 saatte talep açar; diyetisyen kabul eder ya da reddeder, yanıtsız talep randevu saatinde kapanır (`randevular:talep-zaman-asimi`). Prototipte bayraksız görünür → K152 ilkesiyle varsayılan AÇIK. Kapalıyken uçlar 404 ve üye/panel ekranları Deploy-6'daki gibi." data-kolon="1">Randevuya 24 saatten az kalınca üye iptal ya da saat değişikliği talep eder; diyetisyen kabul eder ya da reddeder.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Randevu iptal ve erteleme talepleri" data-ezme-anahtar="hizalama.v2.randevu_talep_kuyrugu" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Randevuya 24 saatten az kalınca üye iptal ya da saat değişikliği talep eder; diyetisyen kabul eder ya da reddeder."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.randevu_talep_kuyrugu"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Randevu iptal ve erteleme talepleri" data-ezme-anahtar="hizalama.v2.randevu_talep_kuyrugu" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Randevuya 24 saatten az kalınca üye iptal ya da saat değişikliği talep eder; diyetisyen kabul eder ya da reddeder."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.randevu_talep_kuyrugu"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Randevu iptal ve erteleme talepleri açık" checked=""><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
@@ -675,7 +449,7 @@
                             <tr data-anahtar="diyetisyen_iptal_nedeni">
                 <td data-kolon="0"><b>Diyetisyen iptal nedeni</b><small>diyetisyen_iptal_nedeni · HIZALAMA_V2_DIYETISYEN_IPTAL_NEDENI</small></td>
                 <td title="15-karar C-YENI-04 (Beyar K230, sim 15.11): diyetisyen randevuyu iptal ederken isteğe bağlı kısa neden seçer (`Randevu:: DIYETISYEN_IPTAL_NEDENLERI`); danışan randevu listesinde ve bildirim akışında görür. Gastro'da randevu yok. Kapalıyken alan basılmaz, gönderilen neden yok sayılır (bugünkü `diyetisyen_iptal_etti`); kaydedilmiş nedenler danışana görünmeye devam eder." data-kolon="1">Diyetisyen randevuyu iptal ederken kısa bir neden seçebilir; danışan nedeni randevu listesinde ve bildiriminde görür.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen iptal nedeni" data-ezme-anahtar="hizalama.v2.diyetisyen_iptal_nedeni" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Diyetisyen randevuyu iptal ederken kısa bir neden seçebilir; danışan nedeni randevu listesinde ve bildiriminde görür."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.diyetisyen_iptal_nedeni"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen iptal nedeni" data-ezme-anahtar="hizalama.v2.diyetisyen_iptal_nedeni" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Diyetisyen randevuyu iptal ederken kısa bir neden seçebilir; danışan nedeni randevu listesinde ve bildiriminde görür."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.diyetisyen_iptal_nedeni"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Diyetisyen iptal nedeni açık" checked=""><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
@@ -687,7 +461,7 @@
                             <tr data-anahtar="ilk_gorusme_onay_adimi">
                 <td data-kolon="0"><b>İlk görüşme onay adımı</b><small>ilk_gorusme_onay_adimi · HIZALAMA_V2_ILK_GORUSME_ONAY_ADIMI</small></td>
                 <td title="15-karar C-YENI-05 (Beyar K230, sim 15.11): profilde &quot;Randevuyu tamamla&quot; ilk görüşme talebini tek tıkla göndermez; önce özet penceresi (tür, gün, saat, süre; &quot;uzman onaylayınca kesinleşir&quot;) ve &quot;Talebi gönder&quot;. Gastro'da randevu yok. Kapalıyken bugünkü doğrudan gönderim. Not alanı eklenmedi: ilişki aktif olmadan serbest metin (sağlık bilgisi) diyetisyene gitmez (KVKK, künye kuralı)." data-kolon="1">Üye ilk görüşme talebini göndermeden önce tür, gün, saat ve onay kuralını özet penceresinde görür.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="İlk görüşme onay adımı" data-ezme-anahtar="hizalama.v2.ilk_gorusme_onay_adimi" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Üye ilk görüşme talebini göndermeden önce tür, gün, saat ve onay kuralını özet penceresinde görür."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.ilk_gorusme_onay_adimi"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="İlk görüşme onay adımı" data-ezme-anahtar="hizalama.v2.ilk_gorusme_onay_adimi" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Üye ilk görüşme talebini göndermeden önce tür, gün, saat ve onay kuralını özet penceresinde görür."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.ilk_gorusme_onay_adimi"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="İlk görüşme onay adımı açık" checked=""><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
@@ -699,7 +473,7 @@
                             <tr data-anahtar="paket_dogrudan_yayin">
                 <td data-kolon="0"><b>Hizmet paketi doğrudan yayında</b><small>paket_dogrudan_yayin · HIZALAMA_V2_PAKET_DOGRUDAN_YAYIN</small></td>
                 <td title="Görev 59/3 (Yasin Bey, Beyar 16.11): diyetisyenin açtığı hizmet paketi yönetim onayına gitmez, kaydedince yayına girer; yayındaki paketin fiyat değişikliği de doğrudan geçerli olur (alınmış paketin fiyatı sipariş anlık görüntüsünde, değişmez). Korunan kapılar: formun zorunlu alanları ve sınırları (`HizmetPaketiKaydetIstegi`), satış yalnız yayındaki profilde (`satinAlinabilirMi`), yönetimin gerekçeli &quot;yayından kaldır&quot;ı (`yonetimKaldirir`) — yönetimin kaldırdığı ya da reddettiği paket yeniden yayına doğrudan dönmez, onaya gider. Kapalıyken bugünkü onay akışı aynen (yeni paket ve yayındaki fiyat değişikliği yönetim onayından sonra geçerli)." data-kolon="1">Diyetisyenin açtığı paket ve fiyat değişikliği kaydedince yayına girer; yönetim gerekirse yayından kaldırır. Kapalıyken paket yönetim onayına gider.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Hizmet paketi doğrudan yayında" data-ezme-anahtar="hizalama.v2.paket_dogrudan_yayin" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Diyetisyenin açtığı paket ve fiyat değişikliği kaydedince yayına girer; yönetim gerekirse yayından kaldırır. Kapalıyken paket yönetim onayına gider."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.paket_dogrudan_yayin"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Hizmet paketi doğrudan yayında" data-ezme-anahtar="hizalama.v2.paket_dogrudan_yayin" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Diyetisyenin açtığı paket ve fiyat değişikliği kaydedince yayına girer; yönetim gerekirse yayından kaldırır. Kapalıyken paket yönetim onayına gider."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.paket_dogrudan_yayin"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Hizmet paketi doğrudan yayında açık" checked=""><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
@@ -711,7 +485,7 @@
                             <tr data-anahtar="coklu_diyetisyen">
                 <td data-kolon="0"><b>Birden çok diyetisyenle çalışma</b><small>coklu_diyetisyen · HIZALAMA_V2_COKLU_DIYETISYEN</small></td>
                 <td title="Beyar 09.11 (PLAN §0a P1): üye şimdilik tek aktif diyetisyenle çalışır (uye_diyetisyen_iliskileri.aktif_uye_anahtari tekil); prototipteki çoklu diyetisyen görünümü GİZLE." data-kolon="1">Üye aynı anda birden çok diyetisyenle çalışır. Kapalıyken üyenin tek aktif diyetisyeni olur.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Birden çok diyetisyenle çalışma" data-ezme-anahtar="hizalama.v2.coklu_diyetisyen" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Üye aynı anda birden çok diyetisyenle çalışır. Kapalıyken üyenin tek aktif diyetisyeni olur."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.coklu_diyetisyen"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Birden çok diyetisyenle çalışma" data-ezme-anahtar="hizalama.v2.coklu_diyetisyen" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Üye aynı anda birden çok diyetisyenle çalışır. Kapalıyken üyenin tek aktif diyetisyeni olur."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.coklu_diyetisyen"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Birden çok diyetisyenle çalışma açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -739,79 +513,79 @@
                             <tr data-anahtar="ogun_hatirlatici">
                 <td data-kolon="0"><b>Öğün hatırlatıcı</b><small>ogun_hatirlatici · HIZALAMA_V2_OGUN_HATIRLATICI</small></td>
                 <td title="Öğün Hatırlatıcı: Genel Bakış &quot;Bugünün Öğünleri&quot; kartı, Ayarlar → Öğün Saatlerim, `BildirimOgunHatirlatCommand` gönderimi, `/api/v1/ogun-saatleri`. PLAN §3 (davranış, veri, servisler) + §4 F3c." data-kolon="1">Üye öğün saatlerini kaydeder; Genel Bakış'ta bugünün öğünleri görünür ve öğün saatinde hatırlatma gider.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Öğün hatırlatıcı" data-ezme-anahtar="hizalama.v2.ogun_hatirlatici" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Üye öğün saatlerini kaydeder; Genel Bakış'ta bugünün öğünleri görünür ve öğün saatinde hatırlatma gider."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.ogun_hatirlatici"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
-                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Öğün hatırlatıcı açık"><span class="anahtar-ray"></span></label>
-                    <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Öğün hatırlatıcı" data-ezme-anahtar="hizalama.v2.ogun_hatirlatici" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Üye öğün saatlerini kaydeder; Genel Bakış'ta bugünün öğünleri görünür ve öğün saatinde hatırlatma gider."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.ogun_hatirlatici"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Öğün hatırlatıcı açık" checked=""><span class="anahtar-ray"></span></label>
+                    <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
                                     </td>
                 <td data-kolon="3"><span class="rozet pasif"><i class="fa-solid fa-server" aria-hidden="true"></i> .env</span></td>
-                <td data-kolon="4" class="gizli"><span class="rozet durdu">Kapalı</span></td>
+                <td data-kolon="4" class="gizli"><span class="rozet olumlu">Açık</span></td>
                 <td data-kolon="5" class="gizli"><span class="rozet durdu">Kapalı</span></td>
               </tr>
                             <tr data-anahtar="besin_karsilastir">
                 <td data-kolon="0"><b>Besin karşılaştırma aracı</b><small>besin_karsilastir · HIZALAMA_V2_BESIN_KARSILASTIR</small></td>
                 <td title="Besin Karşılaştır (public araç). PLAN §4 F2d." data-kolon="1">Ziyaretçi iki besini besin değerleriyle yan yana karşılaştırır.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Besin karşılaştırma aracı" data-ezme-anahtar="hizalama.v2.besin_karsilastir" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Ziyaretçi iki besini besin değerleriyle yan yana karşılaştırır."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.besin_karsilastir"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
-                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Besin karşılaştırma aracı açık"><span class="anahtar-ray"></span></label>
-                    <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Besin karşılaştırma aracı" data-ezme-anahtar="hizalama.v2.besin_karsilastir" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Ziyaretçi iki besini besin değerleriyle yan yana karşılaştırır."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.besin_karsilastir"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Besin karşılaştırma aracı açık" checked=""><span class="anahtar-ray"></span></label>
+                    <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
                                     </td>
                 <td data-kolon="3"><span class="rozet pasif"><i class="fa-solid fa-server" aria-hidden="true"></i> .env</span></td>
-                <td data-kolon="4" class="gizli"><span class="rozet durdu">Kapalı</span></td>
+                <td data-kolon="4" class="gizli"><span class="rozet olumlu">Açık</span></td>
                 <td data-kolon="5" class="gizli"><span class="rozet durdu">Kapalı</span></td>
               </tr>
                             <tr data-anahtar="aralikli_oruc">
                 <td data-kolon="0"><b>Aralıklı oruç rehberi</b><small>aralikli_oruc · HIZALAMA_V2_ARALIKLI_ORUC</small></td>
                 <td title="Aralıklı Oruç Rehberi (tercih `oruc_protokol`, `ilk_ogun_saati` Öğün Hatırlatıcı ile ortak). PLAN §4 F2d." data-kolon="1">Üye aralıklı oruç düzenini seçer ve ilk öğün saatini ayarlar.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Aralıklı oruç rehberi" data-ezme-anahtar="hizalama.v2.aralikli_oruc" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Üye aralıklı oruç düzenini seçer ve ilk öğün saatini ayarlar."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.aralikli_oruc"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
-                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Aralıklı oruç rehberi açık"><span class="anahtar-ray"></span></label>
-                    <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Aralıklı oruç rehberi" data-ezme-anahtar="hizalama.v2.aralikli_oruc" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Üye aralıklı oruç düzenini seçer ve ilk öğün saatini ayarlar."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.aralikli_oruc"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Aralıklı oruç rehberi açık" checked=""><span class="anahtar-ray"></span></label>
+                    <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
                                     </td>
                 <td data-kolon="3"><span class="rozet pasif"><i class="fa-solid fa-server" aria-hidden="true"></i> .env</span></td>
-                <td data-kolon="4" class="gizli"><span class="rozet durdu">Kapalı</span></td>
+                <td data-kolon="4" class="gizli"><span class="rozet olumlu">Açık</span></td>
                 <td data-kolon="5" class="gizli"><span class="rozet durdu">Kapalı</span></td>
               </tr>
                             <tr data-anahtar="akilli_tabak">
                 <td data-kolon="0"><b>Akıllı Tabak</b><small>akilli_tabak · HIZALAMA_V2_AKILLI_TABAK</small></td>
                 <td title="Akıllı Tabak (tabak yemekleri, bölmeler, muadil kuralları, üye tabak kayıtları). PLAN §4 F2d." data-kolon="1">Tabağı bölmelere göre kurma, muadil önerileri ve üyenin tabak kayıtları.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Akıllı Tabak" data-ezme-anahtar="hizalama.v2.akilli_tabak" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Tabağı bölmelere göre kurma, muadil önerileri ve üyenin tabak kayıtları."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.akilli_tabak"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
-                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Akıllı Tabak açık"><span class="anahtar-ray"></span></label>
-                    <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Akıllı Tabak" data-ezme-anahtar="hizalama.v2.akilli_tabak" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Tabağı bölmelere göre kurma, muadil önerileri ve üyenin tabak kayıtları."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.akilli_tabak"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Akıllı Tabak açık" checked=""><span class="anahtar-ray"></span></label>
+                    <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
                                     </td>
                 <td data-kolon="3"><span class="rozet pasif"><i class="fa-solid fa-server" aria-hidden="true"></i> .env</span></td>
-                <td data-kolon="4" class="gizli"><span class="rozet durdu">Kapalı</span></td>
+                <td data-kolon="4" class="gizli"><span class="rozet olumlu">Açık</span></td>
                 <td data-kolon="5" class="gizli"><span class="rozet durdu">Kapalı</span></td>
               </tr>
                             <tr data-anahtar="disarida_konsept">
                 <td data-kolon="0"><b>Dışarıda yemek konseptleri</b><small>disarida_konsept · HIZALAMA_V2_DISARIDA_KONSEPT</small></td>
                 <td title="Dışarıda beslenme konseptleri (Gourmet mekân verisi + diet konseptleri; veri kaynağı kararı P1-8). Mevcut `hizalama.yh4a.disarida` (Dışarıda Ne Yesem) ayrı bayraktır, bu yalnız yeni konsept katmanı. PLAN §4 F2d + F5." data-kolon="1">Dışarıda Ne Yesem'de mekân türüne göre diyet konseptleri.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Dışarıda yemek konseptleri" data-ezme-anahtar="hizalama.v2.disarida_konsept" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Dışarıda Ne Yesem'de mekân türüne göre diyet konseptleri."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.disarida_konsept"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
-                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Dışarıda yemek konseptleri açık"><span class="anahtar-ray"></span></label>
-                    <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Dışarıda yemek konseptleri" data-ezme-anahtar="hizalama.v2.disarida_konsept" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Dışarıda Ne Yesem'de mekân türüne göre diyet konseptleri."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.disarida_konsept"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Dışarıda yemek konseptleri açık" checked=""><span class="anahtar-ray"></span></label>
+                    <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
                                     </td>
                 <td data-kolon="3"><span class="rozet pasif"><i class="fa-solid fa-server" aria-hidden="true"></i> .env</span></td>
-                <td data-kolon="4" class="gizli"><span class="rozet durdu">Kapalı</span></td>
+                <td data-kolon="4" class="gizli"><span class="rozet olumlu">Açık</span></td>
                 <td data-kolon="5" class="gizli"><span class="rozet durdu">Kapalı</span></td>
               </tr>
                             <tr data-anahtar="diyetisyen_degerlendirme">
                 <td data-kolon="0"><b>Diyetisyen değerlendirmeleri</b><small>diyetisyen_degerlendirme · HIZALAMA_V2_DIYETISYEN_DEGERLENDIRME</small></td>
                 <td title="Diyetisyen değerlendirmeleri: yazma (tamamlanan randevudan sonra), profil Yorumlar sekmesi, liste puanı, moderasyon. PLAN §4 F2c + F5." data-kolon="1">Tamamlanan görüşmeden sonra üye diyetisyeni puanlar; yorumlar profilde görünür ve denetlenir.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen değerlendirmeleri" data-ezme-anahtar="hizalama.v2.diyetisyen_degerlendirme" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Tamamlanan görüşmeden sonra üye diyetisyeni puanlar; yorumlar profilde görünür ve denetlenir."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.diyetisyen_degerlendirme"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
-                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Diyetisyen değerlendirmeleri açık"><span class="anahtar-ray"></span></label>
-                    <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen değerlendirmeleri" data-ezme-anahtar="hizalama.v2.diyetisyen_degerlendirme" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Tamamlanan görüşmeden sonra üye diyetisyeni puanlar; yorumlar profilde görünür ve denetlenir."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.diyetisyen_degerlendirme"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Diyetisyen değerlendirmeleri açık" checked=""><span class="anahtar-ray"></span></label>
+                    <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
                                     </td>
                 <td data-kolon="3"><span class="rozet pasif"><i class="fa-solid fa-server" aria-hidden="true"></i> .env</span></td>
-                <td data-kolon="4" class="gizli"><span class="rozet durdu">Kapalı</span></td>
+                <td data-kolon="4" class="gizli"><span class="rozet olumlu">Açık</span></td>
                 <td data-kolon="5" class="gizli"><span class="rozet durdu">Kapalı</span></td>
               </tr>
                             <tr data-anahtar="dada_diyetisyeni">
                 <td data-kolon="0"><b>Dada'nın Diyetisyeni işareti</b><small>dada_diyetisyeni · HIZALAMA_V2_DADA_DIYETISYENI</small></td>
                 <td title="&quot;Dada'nın Diyetisyeni&quot; işareti (Görev 54, Beyar 16 Kas): `diyetisyen_profilleri.dada_diyetisyeni` işaretli profilin vitrin kartında kurdele, profil başlığında çip (beş dil). Doğrulama rozetinden ayrı; kapalıyken işaretli profil de bugünkü gibi." data-kolon="1">Markanın kendi diyetisyeni olarak işaretlenen profilin kartında ve profil başlığında "Dada'nın Diyetisyeni" işareti görünür.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Dada'nın Diyetisyeni işareti" data-ezme-anahtar="hizalama.v2.dada_diyetisyeni" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Markanın kendi diyetisyeni olarak işaretlenen profilin kartında ve profil başlığında &quot;Dada'nın Diyetisyeni&quot; işareti görünür."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.dada_diyetisyeni"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Dada'nın Diyetisyeni işareti" data-ezme-anahtar="hizalama.v2.dada_diyetisyeni" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Markanın kendi diyetisyeni olarak işaretlenen profilin kartında ve profil başlığında &quot;Dada'nın Diyetisyeni&quot; işareti görünür."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.dada_diyetisyeni"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Dada'nın Diyetisyeni işareti açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -823,7 +597,7 @@
                             <tr data-anahtar="destek_grubu_test">
                 <td data-kolon="0"><b>Gizli test destek grubu</b><small>destek_grubu_test · HIZALAMA_V2_DESTEK_GRUBU_TEST</small></td>
                 <td title="Gizli test destek grubu (22-test-grup, Beyar K237): açıkken yönetim grup formunda &quot;Yalnız test hesapları&quot; görünürlüğü seçilir ve `gruplar:test-grubu-olustur --uygula` koşar. Bayrak yalnız bu yetkiyi açar: test grubu (`destek_gruplari.gorunurluk = test`) bayrak kapalıyken de gerçek üyeye görünmez (liste, adres 404, bildirim); mevcut gruplar etkilenmez." data-kolon="1">Yönetim yalnız test hesaplarının görüp yazabildiği destek grubu açabilir. Kapalıyken yeni test grubu açılmaz; var olan test grubu yine yalnız test hesaplarına görünür.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Gizli test destek grubu" data-ezme-anahtar="hizalama.v2.destek_grubu_test" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Yönetim yalnız test hesaplarının görüp yazabildiği destek grubu açabilir. Kapalıyken yeni test grubu açılmaz; var olan test grubu yine yalnız test hesaplarına görünür."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.destek_grubu_test"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Gizli test destek grubu" data-ezme-anahtar="hizalama.v2.destek_grubu_test" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Yönetim yalnız test hesaplarının görüp yazabildiği destek grubu açabilir. Kapalıyken yeni test grubu açılmaz; var olan test grubu yine yalnız test hesaplarına görünür."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.destek_grubu_test"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Gizli test destek grubu açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -835,7 +609,7 @@
                             <tr data-anahtar="uzman_icerik">
                 <td data-kolon="0"><b>Diyetisyen örnek menüleri</b><small>uzman_icerik · HIZALAMA_V2_UZMAN_ICERIK</small></td>
                 <td title="Uzman içerikleri: örnek menü vitrini (şablon plan → yönetim onayı → profilin İçerikler sekmesi) ve İçerik Onayları'nın &quot;Örnek menüler&quot; sekmesi. Kapalıyken sekme, sayaçlar ve adresler yok (404). PLAN §4 F5." data-kolon="1">Diyetisyenin hazırladığı örnek menüler onaydan sonra profilinin İçerikler sekmesinde yayınlanır.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen örnek menüleri" data-ezme-anahtar="hizalama.v2.uzman_icerik" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyenin hazırladığı örnek menüler onaydan sonra profilinin İçerikler sekmesinde yayınlanır."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.uzman_icerik"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen örnek menüleri" data-ezme-anahtar="hizalama.v2.uzman_icerik" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyenin hazırladığı örnek menüler onaydan sonra profilinin İçerikler sekmesinde yayınlanır."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.uzman_icerik"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Diyetisyen örnek menüleri açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -847,7 +621,7 @@
                             <tr data-anahtar="diyetisyen_belge_yukleme">
                 <td data-kolon="0"><b>Diyetisyen belge yükleme</b><small>diyetisyen_belge_yukleme · HIZALAMA_V2_DIYETISYEN_BELGE_YUKLEME</small></td>
                 <td title="Diyetisyen belge yükleme (d7b P-F3, Beyar K167 Q7): Profilim › Belgeler'de &quot;Yeni belge yüklemek için tıkla&quot; (PDF/JPG/PNG, 10 MB), belge İçerik Onayları'nın &quot;Diyetisyen belgeleri&quot; sekmesine düşer; onaysız belge public profilde görünmez, onaylı belge türüyle &quot;Eğitim ve belgeler&quot; kartında. Prototipte açık. Kapalıyken yükleme ucu ve sekme 404, panel bugünkü gibi (Destek'ten talep notu)." data-kolon="1">Diyetisyen diploma ve sertifikalarını profilinden yükler; onaylanan belge profilde görünür.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen belge yükleme" data-ezme-anahtar="hizalama.v2.diyetisyen_belge_yukleme" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Diyetisyen diploma ve sertifikalarını profilinden yükler; onaylanan belge profilde görünür."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.diyetisyen_belge_yukleme"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen belge yükleme" data-ezme-anahtar="hizalama.v2.diyetisyen_belge_yukleme" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Diyetisyen diploma ve sertifikalarını profilinden yükler; onaylanan belge profilde görünür."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.diyetisyen_belge_yukleme"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Diyetisyen belge yükleme açık" checked=""><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
@@ -859,7 +633,7 @@
                             <tr data-anahtar="diyetisyen_ozel_uzmanlik">
                 <td data-kolon="0"><b>Diyetisyen özel uzmanlık önerisi</b><small>diyetisyen_ozel_uzmanlik · HIZALAMA_V2_DIYETISYEN_OZEL_UZMANLIK</small></td>
                 <td title="Görev 56 (Beyar K235): diyetisyenin listede olmayan uzmanlık alanı önerisi. Profilim › Uzmanlık'ta &quot;Listede yok mu? Alan öner&quot;, öneri İçerik Onayları'nın &quot;Uzmanlık önerileri&quot; sekmesine düşer; onaylanan alan yalnız o profilde (kart, profil, API `uzmanliklar[]`), &quot;genel listeye de ekle&quot; `uzmanlik` eksenine yeni değer açar. Toplam 15 alan (liste + özel), en çok 3'ü özel (Görev 59/7). Kapalıyken uçlar ve sekme 404, panelde bağlantı yok, public çıktı bugünkü gibi. Varsayılan KAPALI; açılış Beyar onayıyla." data-kolon="1">Diyetisyen listede olmayan uzmanlık alanı önerir; yönetici onaylayınca yalnız o profilde görünür, istenirse genel listeye eklenir.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen özel uzmanlık önerisi" data-ezme-anahtar="hizalama.v2.diyetisyen_ozel_uzmanlik" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen listede olmayan uzmanlık alanı önerir; yönetici onaylayınca yalnız o profilde görünür, istenirse genel listeye eklenir."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.diyetisyen_ozel_uzmanlik"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen özel uzmanlık önerisi" data-ezme-anahtar="hizalama.v2.diyetisyen_ozel_uzmanlik" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen listede olmayan uzmanlık alanı önerir; yönetici onaylayınca yalnız o profilde görünür, istenirse genel listeye eklenir."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.diyetisyen_ozel_uzmanlik"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Diyetisyen özel uzmanlık önerisi açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -871,19 +645,19 @@
                             <tr data-anahtar="ilk_gorusme_talebi">
                 <td data-kolon="0"><b>İlk görüşme talebi</b><small>ilk_gorusme_talebi · HIZALAMA_V2_ILK_GORUSME_TALEBI</small></td>
                 <td title="Profilden &quot;ilk görüşme talebi&quot; (ilişki `talep_edildi` + randevu `onay_bekliyor`). PLAN §0a P0-3 + §4 F2b." data-kolon="1">Üye diyetisyenin profilinden ilk görüşmeyi talep eder; diyetisyen onaylar.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="İlk görüşme talebi" data-ezme-anahtar="hizalama.v2.ilk_gorusme_talebi" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Üye diyetisyenin profilinden ilk görüşmeyi talep eder; diyetisyen onaylar."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.ilk_gorusme_talebi"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
-                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="İlk görüşme talebi açık"><span class="anahtar-ray"></span></label>
-                    <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="İlk görüşme talebi" data-ezme-anahtar="hizalama.v2.ilk_gorusme_talebi" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Üye diyetisyenin profilinden ilk görüşmeyi talep eder; diyetisyen onaylar."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.ilk_gorusme_talebi"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="İlk görüşme talebi açık" checked=""><span class="anahtar-ray"></span></label>
+                    <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
                                     </td>
                 <td data-kolon="3"><span class="rozet pasif"><i class="fa-solid fa-server" aria-hidden="true"></i> .env</span></td>
-                <td data-kolon="4" class="gizli"><span class="rozet durdu">Kapalı</span></td>
+                <td data-kolon="4" class="gizli"><span class="rozet olumlu">Açık</span></td>
                 <td data-kolon="5" class="gizli"><span class="rozet durdu">Kapalı</span></td>
               </tr>
                             <tr data-anahtar="on_gorusme_15dk">
                 <td data-kolon="0"><b>Ücretsiz ön görüşme (15 dk)</b><small>on_gorusme_15dk · HIZALAMA_V2_ON_GORUSME_15DK</small></td>
                 <td title="23-ongorusme (Görev 59 m.6, Beyar 16.11): ilk görüşme talebi &quot;Ücretsiz ön görüşme · 15 dk&quot; olur — yeni talepler `kaynak = on_gorusme`, yalnız online slot (slot bütün tutulur, S1), her zaman diyetisyen onayı (S5), sınırlar `config/randevu.php` `on_gorusme.*` (S4: her diyetisyenle 1, 30 günde toplam 5). Diyetisyen tarafında anahtar YOK; tek kapı bu bayrak (`ilk_gorusme_talebi` açıkken anlamlı). Varsayılan KAPALI; kapalıyken ilk görüşme bugünkü gibi (geri dönüş tek anahtar). Eski `ilk_gorusme` kayıtları göçsüz kalır." data-kolon="1">İlk görüşme talebi ücretsiz, online, 15 dakikalık ön görüşme olur; üye her diyetisyenle bir kez, 30 günde en çok beş ön görüşme alır. Kapalıyken ilk görüşme bugünkü gibi.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Ücretsiz ön görüşme (15 dk)" data-ezme-anahtar="hizalama.v2.on_gorusme_15dk" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="İlk görüşme talebi ücretsiz, online, 15 dakikalık ön görüşme olur; üye her diyetisyenle bir kez, 30 günde en çok beş ön görüşme alır. Kapalıyken ilk görüşme bugünkü gibi."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.on_gorusme_15dk"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Ücretsiz ön görüşme (15 dk)" data-ezme-anahtar="hizalama.v2.on_gorusme_15dk" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="İlk görüşme talebi ücretsiz, online, 15 dakikalık ön görüşme olur; üye her diyetisyenle bir kez, 30 günde en çok beş ön görüşme alır. Kapalıyken ilk görüşme bugünkü gibi."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.on_gorusme_15dk"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Ücretsiz ön görüşme (15 dk) açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -895,31 +669,31 @@
                             <tr data-anahtar="genel_bakis">
                 <td data-kolon="0"><b>Üye Genel Bakış</b><small>genel_bakis · HIZALAMA_V2_GENEL_BAKIS</small></td>
                 <td title="Üye Genel Bakış (`GET /hesabim` yeni pano; Hesap Ayarları `/hesabim/ayarlar`'a taşınır). PLAN §4 F3a." data-kolon="1">Hesabım açılınca üyenin özet panosu gelir; hesap ayarları ayrı sayfadadır.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Üye Genel Bakış" data-ezme-anahtar="hizalama.v2.genel_bakis" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Hesabım açılınca üyenin özet panosu gelir; hesap ayarları ayrı sayfadadır."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.genel_bakis"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
-                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Üye Genel Bakış açık"><span class="anahtar-ray"></span></label>
-                    <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Üye Genel Bakış" data-ezme-anahtar="hizalama.v2.genel_bakis" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Hesabım açılınca üyenin özet panosu gelir; hesap ayarları ayrı sayfadadır."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.genel_bakis"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Üye Genel Bakış açık" checked=""><span class="anahtar-ray"></span></label>
+                    <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
                                     </td>
                 <td data-kolon="3"><span class="rozet pasif"><i class="fa-solid fa-server" aria-hidden="true"></i> .env</span></td>
-                <td data-kolon="4" class="gizli"><span class="rozet durdu">Kapalı</span></td>
+                <td data-kolon="4" class="gizli"><span class="rozet olumlu">Açık</span></td>
                 <td data-kolon="5" class="gizli"><span class="rozet durdu">Kapalı</span></td>
               </tr>
                             <tr data-anahtar="mentor">
                 <td data-kolon="0"><b>Dada Mentor</b><small>mentor · HIZALAMA_V2_MENTOR</small></td>
                 <td title="Dada Mentor (Gastro `MentorKabugu` deseni). PLAN §0a P1 &quot;Mentör bu dalgada girer&quot; + §4 F1." data-kolon="1">Üye sayfalarında Dada Mentor bölümü.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Dada Mentor" data-ezme-anahtar="hizalama.v2.mentor" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Üye sayfalarında Dada Mentor bölümü."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.mentor"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
-                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Dada Mentor açık"><span class="anahtar-ray"></span></label>
-                    <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Dada Mentor" data-ezme-anahtar="hizalama.v2.mentor" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Üye sayfalarında Dada Mentor bölümü."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.mentor"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Dada Mentor açık" checked=""><span class="anahtar-ray"></span></label>
+                    <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
                                     </td>
                 <td data-kolon="3"><span class="rozet pasif"><i class="fa-solid fa-server" aria-hidden="true"></i> .env</span></td>
-                <td data-kolon="4" class="gizli"><span class="rozet durdu">Kapalı</span></td>
+                <td data-kolon="4" class="gizli"><span class="rozet olumlu">Açık</span></td>
                 <td data-kolon="5" class="gizli"><span class="rozet durdu">Kapalı</span></td>
               </tr>
                             <tr data-anahtar="plan_receteler">
                 <td data-kolon="0"><b>Yeni plan oluşturucu ve Reçetelerim</b><small>plan_receteler · HIZALAMA_V2_PLAN_RECETELER</small></td>
                 <td title="Diyetisyen paneli v2 plan oluşturucu + Reçetelerim (F4a panel-plan): `routes/diyetisyen/planlar.php`'deki yeni uçlar (`planlar.kurgu.*`, `.govde`, `.program`, `.danisan`, `.besin-secici`, `.tarifler`, `.arsivden-al`, `.receteler.*`) ve Türkçe panelde v2 Planlar listesi (Reçetelerim sekmesi dahil) / oluşturucu. Bu grupta tek istisna: varsayılan AÇIK — beslenme planları canlıda zaten var, v2 ekran onların yeni yüzü. Kapalıyken yeni uçlar 404, Türkçe panel de planları eski nesil ekranlarda açar (öbür panel dilleri gibi); `diyetisyen_receteleri` verisi silinmez. f4a-son." data-kolon="1">Diyetisyen panelinde beslenme planlarının yeni oluşturucusu ve Reçetelerim. Kapalıyken planlar eski ekranlarda açılır.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Yeni plan oluşturucu ve Reçetelerim" data-ezme-anahtar="hizalama.v2.plan_receteler" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Diyetisyen panelinde beslenme planlarının yeni oluşturucusu ve Reçetelerim. Kapalıyken planlar eski ekranlarda açılır."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.plan_receteler"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Yeni plan oluşturucu ve Reçetelerim" data-ezme-anahtar="hizalama.v2.plan_receteler" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Diyetisyen panelinde beslenme planlarının yeni oluşturucusu ve Reçetelerim. Kapalıyken planlar eski ekranlarda açılır."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.plan_receteler"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Yeni plan oluşturucu ve Reçetelerim açık" checked=""><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
@@ -931,31 +705,31 @@
                             <tr data-anahtar="raporlar">
                 <td data-kolon="0"><b>Diyetisyen raporları</b><small>raporlar · HIZALAMA_V2_RAPORLAR</small></td>
                 <td title="Diyetisyen paneli Raporlar (yeni rota; memnuniyet F2c verisinden). PLAN §4 F4a." data-kolon="1">Diyetisyen panelinde Raporlar ekranı (danışan memnuniyeti).</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen raporları" data-ezme-anahtar="hizalama.v2.raporlar" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen panelinde Raporlar ekranı (danışan memnuniyeti)."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.raporlar"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
-                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Diyetisyen raporları açık"><span class="anahtar-ray"></span></label>
-                    <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen raporları" data-ezme-anahtar="hizalama.v2.raporlar" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Diyetisyen panelinde Raporlar ekranı (danışan memnuniyeti)."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.raporlar"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Diyetisyen raporları açık" checked=""><span class="anahtar-ray"></span></label>
+                    <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
                                     </td>
                 <td data-kolon="3"><span class="rozet pasif"><i class="fa-solid fa-server" aria-hidden="true"></i> .env</span></td>
-                <td data-kolon="4" class="gizli"><span class="rozet durdu">Kapalı</span></td>
+                <td data-kolon="4" class="gizli"><span class="rozet olumlu">Açık</span></td>
                 <td data-kolon="5" class="gizli"><span class="rozet durdu">Kapalı</span></td>
               </tr>
                             <tr data-anahtar="hakedis">
                 <td data-kolon="0"><b>Diyetisyen hakedişi</b><small>hakedis · HIZALAMA_V2_HAKEDIS</small></td>
                 <td title="Diyetisyen kazanç/hakediş defteri (`diyetisyen_hakedisleri`, isteğe bağlı ödeme talepleri; P1-10). PLAN §4 F4a." data-kolon="1">Diyetisyen kazançlarının hakediş kayıtları ve ödeme talepleri.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen hakedişi" data-ezme-anahtar="hizalama.v2.hakedis" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen kazançlarının hakediş kayıtları ve ödeme talepleri."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.hakedis"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
-                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Diyetisyen hakedişi açık"><span class="anahtar-ray"></span></label>
-                    <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Diyetisyen hakedişi" data-ezme-anahtar="hizalama.v2.hakedis" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Diyetisyen kazançlarının hakediş kayıtları ve ödeme talepleri."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.hakedis"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Diyetisyen hakedişi açık" checked=""><span class="anahtar-ray"></span></label>
+                    <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
                                     </td>
                 <td data-kolon="3"><span class="rozet pasif"><i class="fa-solid fa-server" aria-hidden="true"></i> .env</span></td>
-                <td data-kolon="4" class="gizli"><span class="rozet durdu">Kapalı</span></td>
+                <td data-kolon="4" class="gizli"><span class="rozet olumlu">Açık</span></td>
                 <td data-kolon="5" class="gizli"><span class="rozet durdu">Kapalı</span></td>
               </tr>
                             <tr data-anahtar="program_gun_kilidi">
                 <td data-kolon="0"><b>Program günlerinde kilit</b><small>program_gun_kilidi · HIZALAMA_V2_PROGRAM_GUN_KILIDI</small></td>
                 <td title="Program detayında gün kilidi (prototip WKA-4-3 / K24.1: 1. gün herkese açık, sonraki günler misafire kilitli + kayıt/giriş bağı). Canlıda yok; kapalıyken bütün günler herkese açık (bugünkü davranış, SEO değişmez). Yalnız görünüm katmanı (`v2/public/program/detay.blade.php`). PLAN §4 F2 + kiyas-public-araclar `program/{slug}`." data-kolon="1">Program sayfasında 1. gün herkese açık, sonraki günler yalnız giriş yapmış üyeye açık.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Program günlerinde kilit" data-ezme-anahtar="hizalama.v2.program_gun_kilidi" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Program sayfasında 1. gün herkese açık, sonraki günler yalnız giriş yapmış üyeye açık."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.program_gun_kilidi"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Program günlerinde kilit" data-ezme-anahtar="hizalama.v2.program_gun_kilidi" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Program sayfasında 1. gün herkese açık, sonraki günler yalnız giriş yapmış üyeye açık."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.program_gun_kilidi"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Program günlerinde kilit açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -967,7 +741,7 @@
                             <tr data-anahtar="program_tercih_uyarlama">
                 <td data-kolon="0"><b>Programı tercihlere uyarlama</b><small>program_tercih_uyarlama · HIZALAMA_V2_PROGRAM_TERCIH_UYARLAMA</small></td>
                 <td title="Program detayında tercihe göre öğün uyarlama (Deploy-6, PARİTE #21; prototip `assets/js/tercih-uyum.js`): giriş yapmış üyenin tercih profiline (beslenme tarzı, alerjenler) çelişen kalem yerine uygun alternatif, bulunamazsa &quot;Tercihine uymuyor&quot; işareti + bilgi notu; tanıtım cümlesi ve benzer programlar da süzülür (`ProgramTercihUyarlayici`). Prototipte açık; misafirde ve kısıtsız üyede sayfa değişmez. Tercih profili (`a11.tercih_profili`) kapalıyken kısıt okunmaz, etkisizdir." data-kolon="1">Program sayfasında üyenin beslenme tarzına ya da alerjenlerine uymayan öğünün yerine uygun alternatif gösterilir.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Programı tercihlere uyarlama" data-ezme-anahtar="hizalama.v2.program_tercih_uyarlama" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Program sayfasında üyenin beslenme tarzına ya da alerjenlerine uymayan öğünün yerine uygun alternatif gösterilir."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.program_tercih_uyarlama"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Programı tercihlere uyarlama" data-ezme-anahtar="hizalama.v2.program_tercih_uyarlama" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Program sayfasında üyenin beslenme tarzına ya da alerjenlerine uymayan öğünün yerine uygun alternatif gösterilir."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.program_tercih_uyarlama"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Programı tercihlere uyarlama açık" checked=""><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
@@ -979,19 +753,19 @@
                             <tr data-anahtar="program_baslat">
                 <td data-kolon="0"><b>Program başlat ekranı</b><small>program_baslat · HIZALAMA_V2_PROGRAM_BASLAT</small></td>
                 <td title="Program Başlat ekranı (`/hesabim/program-baslat?program=&lt;slug&gt;`): özet + başlangıç günü bugün/yarın/gelecek pazartesi, onay canlı `uye.plan.start`; kapalıyken 404 ve program detayı/Kaydedilenler bugünkü gibi doğrudan başlatır. PLAN §4 F3b." data-kolon="1">Üye programa başlamadan önce özeti görür ve başlangıç gününü seçer.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Program başlat ekranı" data-ezme-anahtar="hizalama.v2.program_baslat" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Üye programa başlamadan önce özeti görür ve başlangıç gününü seçer."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.program_baslat"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
-                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Program başlat ekranı açık"><span class="anahtar-ray"></span></label>
-                    <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Program başlat ekranı" data-ezme-anahtar="hizalama.v2.program_baslat" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Üye programa başlamadan önce özeti görür ve başlangıç gününü seçer."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.program_baslat"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Program başlat ekranı açık" checked=""><span class="anahtar-ray"></span></label>
+                    <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
                                     </td>
                 <td data-kolon="3"><span class="rozet pasif"><i class="fa-solid fa-server" aria-hidden="true"></i> .env</span></td>
-                <td data-kolon="4" class="gizli"><span class="rozet durdu">Kapalı</span></td>
+                <td data-kolon="4" class="gizli"><span class="rozet olumlu">Açık</span></td>
                 <td data-kolon="5" class="gizli"><span class="rozet durdu">Kapalı</span></td>
               </tr>
                             <tr data-anahtar="danisan_his">
                 <td data-kolon="0"><b>Danışan his kaydı</b><small>danisan_his · HIZALAMA_V2_DANISAN_HIS</small></td>
                 <td title="Danışan kartında his kaydı (d7 P-D3, Beyar K167 Q4: his ve adım &quot;Günlük takip&quot; veri izni kapsamına girer). Açıkken Özet'te &quot;His Çizgisi&quot; kartı ve Son 7 Gün Dökümü'nde Adım/His kolonları; his yalnız günlük takip izni + üyenin `duygu_durumu` rızası + `yh4a.mood` açıkken okunur (denetim kaydında `his`). Kapalı (varsayılan) çünkü kapsam metni ve KVKK/SVP satırı önce Beyar'a gösterilecek (`olcum/deploy7/d7-panel-danisan/YASAL-SATIR.md`, K164 akışı); kapalıyken kart bugünkü gibi." data-kolon="1">Diyetisyen danışan kartında danışanın his ve adım kayıtlarını görür (danışanın izniyle).</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Danışan his kaydı" data-ezme-anahtar="hizalama.v2.danisan_his" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen danışan kartında danışanın his ve adım kayıtlarını görür (danışanın izniyle)." data-ezme-yasal="Yasal metin gerekir: açmadan önce Sağlık Verisi Politikası ve KVKK aydınlatma metninde danışanın his ve adım kayıtlarının diyetisyenle paylaşıldığı yazmalı (Sağlık Verisi Politikası 1.2)."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.danisan_his"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Danışan his kaydı" data-ezme-anahtar="hizalama.v2.danisan_his" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Diyetisyen danışan kartında danışanın his ve adım kayıtlarını görür (danışanın izniyle)." data-ezme-yasal="Yasal metin gerekir: açmadan önce Sağlık Verisi Politikası ve KVKK aydınlatma metninde danışanın his ve adım kayıtlarının diyetisyenle paylaşıldığı yazmalı (Sağlık Verisi Politikası 1.2)."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.danisan_his"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Danışan his kaydı açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -1003,7 +777,7 @@
                             <tr data-anahtar="meydan_okuma_etkilesim">
                 <td data-kolon="0"><b>Meydan okuma günlük işaret ve vitrin</b><small>meydan_okuma_etkilesim · HIZALAMA_V2_MEYDAN_OKUMA_ETKILESIM</small></td>
                 <td title="Meydan okumalar etkileşim + görünürlük (d7-meydan, Beyar 11.11 madde 14–15; prototipte meydan okuma yüzü var, istenen özellik → K152 ilkesiyle varsayılan AÇIK). Açıkken: Genel Bakış &quot;Bugünün Görevleri&quot; kartı (tek dokunuş &quot;Evet, yaptım&quot; / &quot;Bugün olmadı&quot;), günlük check-in hatırlatması (zil + tercihe göre e-posta, `meydan-okuma-hatirlatma`; imzalı süreli e-posta bağı), Bildirim Tercihleri'nde &quot;Meydan okuma hatırlatması&quot; satırı, herkese açık `/meydan-okumalar` listesi, ana sayfada &quot;Meydan Okumalar&quot; bölümü ve Programlar menüsündeki kalem. Kapalıyken yeni uçlar 404, bağ ve kart basılmaz; `yh4a.meydan_okuma` ayrıca açık olmalı." data-kolon="1">Üye katıldığı meydan okumada günlük hatırlatma alır ve tek dokunuşla işaretler; herkese açık Meydan Okumalar sayfası, ana sayfa bölümü ve Programlar menü kalemi.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Meydan okuma günlük işaret ve vitrin" data-ezme-anahtar="hizalama.v2.meydan_okuma_etkilesim" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Üye katıldığı meydan okumada günlük hatırlatma alır ve tek dokunuşla işaretler; herkese açık Meydan Okumalar sayfası, ana sayfa bölümü ve Programlar menü kalemi."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.meydan_okuma_etkilesim"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Meydan okuma günlük işaret ve vitrin" data-ezme-anahtar="hizalama.v2.meydan_okuma_etkilesim" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Üye katıldığı meydan okumada günlük hatırlatma alır ve tek dokunuşla işaretler; herkese açık Meydan Okumalar sayfası, ana sayfa bölümü ve Programlar menü kalemi."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.meydan_okuma_etkilesim"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Meydan okuma günlük işaret ve vitrin açık" checked=""><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
@@ -1015,7 +789,7 @@
                             <tr data-anahtar="yz_aylik_hak">
                 <td data-kolon="0"><b>Ne Yedim? aylık fotoğraf hakkı</b><small>yz_aylik_hak · HIZALAMA_V2_YZ_AYLIK_HAK</small></td>
                 <td title="Ne Yedim? fotoğraf hakkı (23-yzhak, Beyar 17.11; karar doğrudan geçerli → varsayılan AÇIK): ücretsiz üye ayda 8 fotoğrafla tanıma (Europe/Istanbul takvim ayı), Pro sınırsız ama görünmez günlük 30 tavan; değerler panelde (Menü Planlayıcı → Yapay zekâ ayarları, `YzAyarlari::NE_YEDIM_*`). Mobil `yz/tabak` + `yz/menu` ve web Akıllı Tabak &quot;Fotoğraf&quot; kipi ortak sayaç (`yz_ne_yedim_haklari`, `NeYedimHakki`); hak bitince 429 `aylik_hak_bitti` / `gunluk_tavan`, `yz/kota` yanıtına `ne_yedim` eklenir. Yazı ucu ve elle ekleme etkilenmez. Kapalıyken bugünkü davranış: yalnız dakika/gün hız sınırları, `yz/kota`da `ne_yedim` yok." data-kolon="1">Ücretsiz üye fotoğrafla yemek tanımayı ayda belirli sayıda kullanır (varsayılan 8), Pro sınırsız kullanır; değerler Menü Planlayıcı ayarlarında. Kapalıyken yalnız kısa süreli hız sınırı uygulanır.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Ne Yedim? aylık fotoğraf hakkı" data-ezme-anahtar="hizalama.v2.yz_aylik_hak" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Ücretsiz üye fotoğrafla yemek tanımayı ayda belirli sayıda kullanır (varsayılan 8), Pro sınırsız kullanır; değerler Menü Planlayıcı ayarlarında. Kapalıyken yalnız kısa süreli hız sınırı uygulanır."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.yz_aylik_hak"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Ne Yedim? aylık fotoğraf hakkı" data-ezme-anahtar="hizalama.v2.yz_aylik_hak" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Ücretsiz üye fotoğrafla yemek tanımayı ayda belirli sayıda kullanır (varsayılan 8), Pro sınırsız kullanır; değerler Menü Planlayıcı ayarlarında. Kapalıyken yalnız kısa süreli hız sınırı uygulanır."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.yz_aylik_hak"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Ne Yedim? aylık fotoğraf hakkı açık" checked=""><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
@@ -1027,7 +801,7 @@
                             <tr data-anahtar="program_kalem_degistir">
                 <td data-kolon="0"><b>Program kalemini değiştirme</b><small>program_kalem_degistir · HIZALAMA_V2_PROGRAM_KALEM_DEGISTIR</small></td>
                 <td title="Program kalemi &quot;Değiştir&quot; sunucu kaydı (23-degistir, Beyar inbox 17.11 EK 11:28 ACİL 2; sözleşme `olcum/api-mobil/p3/SOZLESME-program-degistir.md`). Açıkken mobil uçlar (`planlar/{plan}/kalemler/{kalem}/esdegerler`, `…/degisiklik` PUT/DELETE, `planlar/{plan}/degisiklikler`), okuma uçlarında kalem `uuid`/`degistirildi`/`orijinal` alanları, planın okunduğu her yüzeyde (Beslenme Planım, Günlük Takibim, `hesabim/plan`, `gunluk/{tarih}`, öğün hatırlatıcı) değişikliğin uygulanmış hâli ve diyetisyen danışan kartında &quot;Program Değişiklikleri&quot;. Kapalıyken uçlar 404, yanıtlar ve ekranlar bugünkü gibi; `plan_kalem_degisiklikleri` verisi silinmez ve uygulanmaz." data-kolon="1">Üye mobilde programındaki bir besini eşdeğeriyle değiştirir ve geri alır; değişiklik sunucuda saklanır, planın her ekranında ve diyetisyenin danışan kartında görünür.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Program kalemini değiştirme" data-ezme-anahtar="hizalama.v2.program_kalem_degistir" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Üye mobilde programındaki bir besini eşdeğeriyle değiştirir ve geri alır; değişiklik sunucuda saklanır, planın her ekranında ve diyetisyenin danışan kartında görünür."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.program_kalem_degistir"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Program kalemini değiştirme" data-ezme-anahtar="hizalama.v2.program_kalem_degistir" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Üye mobilde programındaki bir besini eşdeğeriyle değiştirir ve geri alır; değişiklik sunucuda saklanır, planın her ekranında ve diyetisyenin danışan kartında görünür."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.program_kalem_degistir"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Program kalemini değiştirme açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -1055,7 +829,7 @@
                             <tr data-anahtar="tarifler">
                 <td data-kolon="0"><b>Sağlıklı Tarifler</b><small>tarifler · HIZALAMA_V2_TARIFLER</small></td>
                 <td title="Sağlıklı Tarifler (YH-3), Beyar 10.11: DadaDiet'ten her yerden kaldırıldı, diyetisyen paneli dahil. Kapalıyken (varsayılan) public tarif adresleri (`/tarifler`, kategori, `/tarif/&lt;slug&gt;`, önizleme, `{locale}/recipes…`, marka seçkisi/profili, `/api/v1/gastro/hafif-tarif`) ve panelin tarif kataloğu ucu (`diyetisyen.planlar.tarifler`) 410 Gone (`TarifYuzeyiKapisi`); Diet'te karşılığı olmayan eski Gastro `/tarif/&lt;slug&gt;` adresi Gastro'ya 301 kalır (`EskiGastroTarifAdresi`). Menülerden (ana, mega, mobil, footer) tarif kalemleri süzülür; ana sayfa rayı, arama sekmesi, site haritası, hreflang, kişisel öneri, test sonucu, üye planındaki tarif bağı, reklam CTA/marka kapıları basılmaz; plan oluşturucuda &quot;Dada Gastro&quot; kaynağı yok (Reçetelerim kalır, var olan plandaki tarif kalemi adıyla görünür); yönetim menüsünde &quot;Sağlıklı Tarifler&quot; satırı gizli (yönetim tarif rotaları ve veri açık kalır). Açılınca her şey bugünkü gibi (`hizalama.yh3.tarif_public` yeniden geçerli)." data-kolon="1">Tarif sayfaları ve sitedeki tarif bağlantıları. Kapalıyken tarif adresleri "kaldırıldı" yanıtı verir.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Sağlıklı Tarifler" data-ezme-anahtar="hizalama.v2.tarifler" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Tarif sayfaları ve sitedeki tarif bağlantıları. Kapalıyken tarif adresleri &quot;kaldırıldı&quot; yanıtı verir."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.tarifler"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Sağlıklı Tarifler" data-ezme-anahtar="hizalama.v2.tarifler" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Tarif sayfaları ve sitedeki tarif bağlantıları. Kapalıyken tarif adresleri &quot;kaldırıldı&quot; yanıtı verir."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.v2.tarifler"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Sağlıklı Tarifler açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -1083,19 +857,19 @@
                             <tr data-anahtar="a11.tercih_profili">
                 <td data-kolon="0"><b>Hoş geldin adımları ve tercih profili</b><small>a11.tercih_profili · A11_TERCIH_PROFILI</small></td>
                 <td title="A11.3 · Onboarding + tercih profili (plan `tasks/diet-onboarding-plan.md`, Beyar onayı 24 Eki): doğrulamadan sonra bir kez `/hesabim/hos-geldin`, Hesabım'da &quot;Profilini tamamla&quot; kartı, `/hesabim/tercihlerim`, Programını Bul / sihirbaz / hesaplayıcı cevaplarının örtük toplanması, misafir aktarımı, `/api/v1/onboarding` + `/api/v1/tercih-profili`." data-kolon="1">Yeni üye hoş geldin adımlarından geçer, tercihlerini kaydeder; öneriler bunlara göre süzülür.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Hoş geldin adımları ve tercih profili" data-ezme-anahtar="hizalama.a11.tercih_profili" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Yeni üye hoş geldin adımlarından geçer, tercihlerini kaydeder; öneriler bunlara göre süzülür."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.a11.tercih_profili"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
-                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Hoş geldin adımları ve tercih profili açık"><span class="anahtar-ray"></span></label>
-                    <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Hoş geldin adımları ve tercih profili" data-ezme-anahtar="hizalama.a11.tercih_profili" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Yeni üye hoş geldin adımlarından geçer, tercihlerini kaydeder; öneriler bunlara göre süzülür."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.a11.tercih_profili"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                    <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Hoş geldin adımları ve tercih profili açık" checked=""><span class="anahtar-ray"></span></label>
+                    <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>
                                     </td>
                 <td data-kolon="3"><span class="rozet pasif"><i class="fa-solid fa-server" aria-hidden="true"></i> .env</span></td>
-                <td data-kolon="4" class="gizli"><span class="rozet durdu">Kapalı</span></td>
+                <td data-kolon="4" class="gizli"><span class="rozet olumlu">Açık</span></td>
                 <td data-kolon="5" class="gizli"><span class="rozet durdu">Kapalı</span></td>
               </tr>
                             <tr data-anahtar="a11.eylem_puani">
                 <td data-kolon="0"><b>Eylem puanı</b><small>a11.eylem_puani · A11_EYLEM_PUANI</small></td>
                 <td title="A11.2 · Eylem puanı: rozetin yanında GERÇEK eylem de puan yazar (`config/puan-eylemleri.php`; değerler yapılandırılabilir, değerler kararlı, Gastro ölçeğinde — `config/puan-eylemleri.php`). Kapalıyken puan bugünkü gibi yalnız rozetten doğar." data-kolon="1">Üye rozetlerin yanında gerçek eylemlerinden de puan kazanır.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Eylem puanı" data-ezme-anahtar="hizalama.a11.eylem_puani" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Üye rozetlerin yanında gerçek eylemlerinden de puan kazanır."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.a11.eylem_puani"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Eylem puanı" data-ezme-anahtar="hizalama.a11.eylem_puani" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Üye rozetlerin yanında gerçek eylemlerinden de puan kazanır."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.a11.eylem_puani"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Eylem puanı açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -1107,7 +881,7 @@
                             <tr data-anahtar="a11.program_bul">
                 <td data-kolon="0"><b>Programını Bul sonucu ve Programlarım</b><small>a11.program_bul · A11_PROGRAM_BUL</small></td>
                 <td title="A11.4 · Programını Bul sonucu: &quot;Neden bu program?&quot; satırları, ana öneri + farklı eksende alternatifler, Kaydet / Programa başla; Hesabım › Programlarım (`/hesabim/programlarim`) ve Kaydedilenler (`/hesabim/kaydedilenler`) + iki menü bağı. Kapalıyken sonuç ekranı bugünkü üç kartlık ızgaradır, iki ekran ve kayıt ucu 404. (S12 öğün/hazırlık puanı bayraksız: panel verisidir, göç `2026_11_25_114100`.)" data-kolon="1">Programını Bul sonucunda "Neden bu program?" açıklaması ve alternatifler; Programlarım ve Kaydedilenler sayfaları.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Programını Bul sonucu ve Programlarım" data-ezme-anahtar="hizalama.a11.program_bul" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Programını Bul sonucunda &quot;Neden bu program?&quot; açıklaması ve alternatifler; Programlarım ve Kaydedilenler sayfaları."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.a11.program_bul"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="Programını Bul sonucu ve Programlarım" data-ezme-anahtar="hizalama.a11.program_bul" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Programını Bul sonucunda &quot;Neden bu program?&quot; açıklaması ve alternatifler; Programlarım ve Kaydedilenler sayfaları."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.a11.program_bul"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="1"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="Programını Bul sonucu ve Programlarım açık"><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Aç</button></noscript>
                   </form>
@@ -1119,7 +893,7 @@
                             <tr data-anahtar="a11.pro_yukselt">
                 <td data-kolon="0"><b>"Pro'ya yükselt" düğmesi</b><small>a11.pro_yukselt · A11_PRO_YUKSELT</small></td>
                 <td title="A11.5 · Ödemelerim'in abonelik kartındaki &quot;Pro'ya yükselt&quot; düğmesi (Gastro'da &quot;Kademeleri incele → /pro&quot;). Beyar onayı 25 Eki (`tasks/diet-odemelerim-hizalama.md`): Pro kararı çıkana kadar gizli, kod silinmez. Beyar 25 Eki akşam: Pro vitrini hazır → AÇIK; düğme `/pro` vitrinine gider. Kapatmak için `A11_PRO_YUKSELT=false`." data-kolon="1">Ödemelerim'deki abonelik kartında Pro vitrinine giden düğme.</td>
-                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="&quot;Pro'ya yükselt&quot; düğmesi" data-ezme-anahtar="hizalama.a11.pro_yukselt" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Ödemelerim'deki abonelik kartında Pro vitrinine giden düğme."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.a11.pro_yukselt"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
+                <td data-kolon="2">                  <form method="post" action="./" data-ezme="" data-ezme-ad="&quot;Pro'ya yükselt&quot; düğmesi" data-ezme-anahtar="hizalama.a11.pro_yukselt" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Ödemelerim'deki abonelik kartında Pro vitrinine giden düğme."><input type="hidden" name="_token" value="statik" autocomplete="off"><input type="hidden" name="anahtar" value="hizalama.a11.pro_yukselt"><input type="hidden" name="surum" value="0"><input type="hidden" name="deger" value="0"><input type="hidden" name="eylem" value="yaz">
                     <label class="anahtar"><input type="checkbox" data-ezme-anahtar-girdi="" aria-label="&quot;Pro'ya yükselt&quot; düğmesi açık" checked=""><span class="anahtar-ray"></span></label>
                     <noscript><button class="dugme hayalet kucuk" type="submit">Kapat</button></noscript>
                   </form>

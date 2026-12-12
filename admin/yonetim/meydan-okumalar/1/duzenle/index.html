@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr" class="kit-ipucu-js"><head><meta name="robots" content="noindex, nofollow">
+<html lang="tr" class="kit-ipucu-js"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <meta name="csrf-token" content="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM">
-    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="statik">
+    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;q9g3V6PBztHVc9ZztWUWAOZYez136qN7Zv4FRE0M&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
     <meta name="dada-panel-dilleri" content="[{&quot;kod&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Türkçe&quot;,&quot;varsayilan&quot;:true,&quot;yedek&quot;:true},{&quot;kod&quot;:&quot;en&quot;,&quot;ad&quot;:&quot;İngilizce&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;de&quot;,&quot;ad&quot;:&quot;Almanca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;es&quot;,&quot;ad&quot;:&quot;İspanyolca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;ru&quot;,&quot;ad&quot;:&quot;Rusça · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false}]">
     <title>21 Gün Şekersiz Yaşam · Meydan okumayı düzenle · Meydan Okumalar · Dada Diet Yönetim</title>
     <meta name="description" content="Dada Diet yönetim paneli">
@@ -20,234 +20,7 @@
 <script src="../../../../f5/yonetim-bildirim.js?v=1816d39efe30" defer=""></script>
         <link rel="stylesheet" href="../../../../f5/yonetim-sayfa-form.css?v=0752ca8d0e1a">
         <script src="../../../../f5/yonetim-kalici-silme.js?v=ae34ae0696e5" defer=""></script>
-    <script id="browser-logger-active">
-(function() {
-    const ENDPOINT = 'http://127.0.0.1:8812/_boost/browser-logs';
-    const logQueue = [];
-    let flushTimeout = null;
-    const captureTypes = ["error","warning","info","log","debug","table"];
-
-    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
-
-    // Store original console methods
-    const originalConsole = {
-        log: console.log,
-        debug: console.debug,
-        info: console.info,
-        error: console.error,
-        warn: console.warn,
-        table: console.table
-    };
-
-    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
-    function toSafeValue(value, seen) {
-        if (value === null || typeof value !== 'object') {
-            return value;
-        }
-        if (value instanceof Error) {
-            return { name: value.name, message: value.message, stack: value.stack };
-        }
-        // Date has no own enumerable keys, so the walk below would collapse it to {}.
-        if (value instanceof Date) {
-            return value.toISOString();
-        }
-        if (seen.has(value)) {
-            return '[Circular]';
-        }
-        seen.add(value);
-        if (Array.isArray(value)) {
-            return value.map((item) => toSafeValue(item, seen));
-        }
-        const plain = {};
-        for (const key of Object.keys(value)) {
-            if (key === 'toJSON') continue;
-            try {
-                plain[key] = toSafeValue(value[key], seen);
-            } catch (e) {
-                plain[key] = '[Unreadable]';
-            }
-        }
-        return plain;
-    }
-
-    // Helper to safely stringify values
-    function safeStringify(obj) {
-        return JSON.stringify(toSafeValue(obj, new WeakSet()));
-    }
-
-    // Normalize log type for consistency (e.g., 'warn' to 'warning')
-    function normalizeType(type) {
-        return type === 'warn' ? 'warning' : type;
-    }
-
-    // Determine if a log type should be captured based on configured levels
-    function shouldCapture(type) {
-        return captureTypes.includes(normalizeType(type));
-    }
-
-    // Batch and send logs
-    function flushLogs() {
-        if (logQueue.length === 0) return;
-
-        const batch = logQueue.splice(0, logQueue.length);
-
-        fetch(ENDPOINT, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-Requested-With': 'XMLHttpRequest'
-            },
-            body: JSON.stringify({ logs: batch })
-        }).catch(err => {
-            // Silently fail to avoid infinite loops
-            originalConsole.error('Failed to send logs:', err);
-        });
-    }
-
-    // Debounced flush (100ms)
-    function scheduleFlush() {
-        if (flushTimeout) clearTimeout(flushTimeout);
-        flushTimeout = setTimeout(flushLogs, 100);
-    }
-
-    // Intercept console methods
-    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
-        console[method] = function(...args) {
-            // Call original method
-            originalConsole[method].apply(console, args);
-
-            // Capture log data
-            try {
-                if (!shouldCapture(method)) {
-                    return;
-                }
-
-                logQueue.push({
-                    type: method,
-                    timestamp: new Date().toISOString(),
-                    data: args.map(arg => {
-                        try {
-                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
-                        } catch (e) {
-                            return String(arg);
-                        }
-                    }),
-                    url: window.location.href,
-                    userAgent: navigator.userAgent
-                });
-
-                scheduleFlush();
-            } catch (e) {
-                // Fail silently
-            }
-        };
-    });
-
-    // Global error handlers for uncaught errors
-    const originalOnError = window.onerror;
-    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
-        try {
-            if (shouldCapture('error')) {
-                logQueue.push({
-                    type: 'uncaught_error',
-                    timestamp: new Date().toISOString(),
-                    data: [{
-                        message: errorMsg,
-                        filename: url,
-                        lineno: lineNumber,
-                        colno: colNumber,
-                        error: error ? {
-                            name: error.name,
-                            message: error.message,
-                            stack: error.stack
-                        } : null
-                    }],
-                    url: window.location.href,
-                    userAgent: navigator.userAgent
-                });
-
-                scheduleFlush();
-            }
-
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Call original handler if it exists
-        if (originalOnError && typeof originalOnError === 'function') {
-            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
-        }
-
-        // Let the error continue to propagate
-        return false;
-    }
-    window.addEventListener('error', (event) => {
-        try {
-            if (!shouldCapture('error')) {
-                return false;
-            }
-
-            logQueue.push({
-                type: 'window_error',
-                timestamp: new Date().toISOString(),
-                data: [{
-                    message: event.message,
-                    filename: event.filename,
-                    lineno: event.lineno,
-                    colno: event.colno,
-                    error: event.error ? {
-                        name: event.error.name,
-                        message: event.error.message,
-                        stack: event.error.stack
-                    } : null
-                }],
-                url: window.location.href,
-                userAgent: navigator.userAgent
-            });
-
-            scheduleFlush();
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Let the error continue to propagate
-        return false;
-    });
-    window.addEventListener('unhandledrejection', (event) => {
-        try {
-            if (!shouldCapture('error')) {
-                return false;
-            }
-
-            logQueue.push({
-                type: 'error',
-                timestamp: new Date().toISOString(),
-                data: [{
-                    message: 'Unhandled Promise Rejection',
-                    reason: toSafeValue(event.reason, new WeakSet())
-                }],
-                url: window.location.href,
-                userAgent: navigator.userAgent
-            });
-
-            scheduleFlush();
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Let the rejection continue to propagate
-        return false;
-    });
-
-    // Flush on page unload
-    window.addEventListener('beforeunload', () => {
-        if (logQueue.length > 0) {
-            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
-        }
-    });
-})();
-</script>
-<style>#ana-icerik tr[data-canli-gizli]{display:none!important}</style></head>
+    <style>#ana-icerik tr[data-canli-gizli]{display:none!important}</style></head>
 <body class="yetkili" data-marka="diet" data-panel="yonetim" style="--kit-cubuk-h: 69px;">
     <a class="atlama-baglantisi" href="#ana-icerik">Ana içeriğe geç</a>
     <aside class="panel-ray" aria-label="Marka rayı">
@@ -336,6 +109,7 @@
     <a class="panel-menu-link" href="../../../siparisler/" data-ipucu="Git · Paket Alımları" data-ipucu-eylem="Git" data-ipucu-nesne="Paket Alımları"><i class="fa-solid fa-credit-card"></i>Paket Alımları</a>
     <a class="panel-menu-link" href="../../../odemeler/" data-ipucu="Git · Ödemeler" data-ipucu-eylem="Git" data-ipucu-nesne="Ödemeler"><i class="fa-solid fa-money-bill-wave"></i>Ödemeler</a>
     <a class="panel-menu-link" href="../../../faturalar/" data-ipucu="Git · Faturalar" data-ipucu-eylem="Git" data-ipucu-nesne="Faturalar"><i class="fa-solid fa-file-invoice"></i>Faturalar</a>
+    <a class="panel-menu-link" href="../../../hakedisler/" data-ipucu="Git · Hakediş Defteri" data-ipucu-eylem="Git" data-ipucu-nesne="Hakediş Defteri"><i class="fa-solid fa-wallet"></i>Hakediş Defteri</a>
       </div>
     </div>
     <div class="menu-grup" data-menu-grup="destek">
@@ -383,7 +157,7 @@
       <button type="button" class="menu-grup-bas" id="menu-grup-sistem" aria-expanded="false"><i class="fa-solid fa-server" aria-hidden="true"></i><span class="menu-grup-ad">Sistem</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
       <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-sistem" data-baslik="Sistem" hidden="">
     <a class="panel-menu-link" href="../../../entegrasyonlar/" data-ipucu="Git · Entegrasyonlar" data-ipucu-eylem="Git" data-ipucu-nesne="Entegrasyonlar"><i class="fa-solid fa-plug"></i>Entegrasyonlar</a>
-    <a class="panel-menu-link" href="../../../sistem-durumu/" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
+    <a class="panel-menu-link" href="#" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
     <a class="panel-menu-link" href="../../../ozellik-bayraklari/" data-ipucu="Git · Özellik Anahtarları" data-ipucu-eylem="Git" data-ipucu-nesne="Özellik Anahtarları"><i class="fa-solid fa-flag"></i>Özellik Anahtarları</a>
       </div>
     </div>
@@ -488,8 +262,8 @@
       </div>
     </div>
   </div>
-  <form id="panelCikis" method="POST" action="../../../giris/cikis/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
-  <form id="zilTumu" method="POST" action="../../../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+  <form id="panelCikis" method="POST" action="../../../giris/cikis/" hidden=""><input type="hidden" name="_token" value="statik" autocomplete="off"></form>
+  <form id="zilTumu" method="POST" action="../../../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="statik" autocomplete="off"></form>
 </header>
 
 
@@ -510,7 +284,7 @@
             
 
       <form class="form-duzen" novalidate="" method="POST" data-form-standart="" action="../" enctype="multipart/form-data" id="moForm">
-        <input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off">                <input type="hidden" name="_method" value="PUT">
+        <input type="hidden" name="_token" value="statik" autocomplete="off">                <input type="hidden" name="_method" value="PUT">
         
         <div class="kart panel">
                     <div role="tabpanel" aria-label="Meydan okuma" data-form-tek-pano="" data-dil-kuruldu="1" data-dil-aktif="tr"><div class="sekmeler dil-sekmeler" role="tablist" aria-label="İçerik dili"><button type="button" class="sekme aktif" role="tab" data-dil-sekme="tr" aria-selected="true" aria-label="Türkçe — 1 alan çevrilmedi">Türkçe<span class="dil-eksik">1</span></button><button type="button" class="sekme" role="tab" data-dil-sekme="en" aria-selected="false" aria-label="İngilizce — 1 alan çevrilmedi">İngilizce<span class="dil-eksik">1</span></button><button type="button" class="sekme" role="tab" data-dil-sekme="de" aria-selected="false" aria-label="Almanca · Taslak — 1 alan çevrilmedi">Almanca · Taslak<span class="dil-eksik">1</span></button><button type="button" class="sekme" role="tab" data-dil-sekme="es" aria-selected="false" aria-label="İspanyolca · Taslak — 1 alan çevrilmedi">İspanyolca · Taslak<span class="dil-eksik">1</span></button><button type="button" class="sekme" role="tab" data-dil-sekme="ru" aria-selected="false" aria-label="Rusça · Taslak — 1 alan çevrilmedi">Rusça · Taslak<span class="dil-eksik">1</span></button></div>
@@ -562,7 +336,7 @@
               <h3 class="form-bolum-bas"><i class="fa-solid fa-image" aria-hidden="true"></i> Kart görseli</h3>
               <link rel="stylesheet" href="../../../../f5/yonetim-gorsel-alani.css?v=7d58c77d0728">
 <script src="../../../../f5/yonetim-gorsel-alani.js?v=9f5c29f8954c" defer=""></script>
-<script>window.DM_MEDYA_KUTUPHANE = {"kayitlar":[{"kullanimda":true,"id":1264,"ad":"firinda-az-yagli-kiymali-patates.webp","olcu":"1600×1200","boyut":"122 KB","not":"Kıymalı Patates","url":"/storage/medya/diet/2026/10/5d8642ee-ab0e-4ba7-b79e-7713a2ef72a1.webp"},{"kullanimda":true,"id":1263,"ad":"az-yagli-sebzeli-mini-kofte.webp","olcu":"1600×1200","boyut":"190 KB","not":"Sebzeli Mini Köfte","url":"/storage/medya/diet/2026/10/cc2b883e-8f2c-4597-93f2-1887edd9e7dc.webp"},{"kullanimda":true,"id":1262,"ad":"az-yagli-etli-sogan-dolmasi.webp","olcu":"1600×1200","boyut":"123 KB","not":"Etli Soğan Dolması","url":"/storage/medya/diet/2026/10/d42e9687-1206-41ea-8a50-b340f29aada8.webp"},{"kullanimda":true,"id":1261,"ad":"az-yagli-etli-patlican-dolmasi.webp","olcu":"1600×1200","boyut":"154 KB","not":"Etli Patlıcan Dolması","url":"/storage/medya/diet/2026/10/cc913091-01b2-4422-af8e-3581f0f33f10.webp"},{"kullanimda":true,"id":1260,"ad":"az-yagli-etli-lahana-sarmasi.webp","olcu":"1600×1200","boyut":"157 KB","not":"Etli Lahana Sarması","url":"/storage/medya/diet/2026/10/23a8f51d-61d7-4a50-9976-1d0225289fd6.webp"},{"kullanimda":true,"id":1259,"ad":"az-yagli-etli-kabak-dolmasi.webp","olcu":"1600×1200","boyut":"116 KB","not":"Etli Kabak Dolması","url":"/storage/medya/diet/2026/10/9265590e-05c0-4c35-a12c-1e2411ae5b13.webp"},{"kullanimda":true,"id":1258,"ad":"az-yagli-dalyan-kofte.webp","olcu":"1600×1200","boyut":"110 KB","not":"Dalyan Köfte","url":"/storage/medya/diet/2026/10/f7c861a0-daf7-47eb-aad0-8bb7b864d63d.webp"},{"kullanimda":true,"id":1257,"ad":"az-yagli-bezelyeli-kiyma-sote.webp","olcu":"1600×1200","boyut":"175 KB","not":"Bezelyeli Kıyma Sote","url":"/storage/medya/diet/2026/10/74782fff-65c3-4894-9237-d571f06caf6c.webp"},{"kullanimda":true,"id":1256,"ad":"az-yagli-alinazik-kebap.webp","olcu":"1600×1200","boyut":"123 KB","not":"Alinazik Kebap","url":"/storage/medya/diet/2026/10/219f6a88-fb91-4315-a604-c96e3eb480f8.webp"},{"kullanimda":true,"id":1255,"ad":"az-kasarli-kiymali-makarna.webp","olcu":"1600×1200","boyut":"112 KB","not":"Kıymalı Makarna","url":"/storage/medya/diet/2026/10/73f443d5-326b-4683-bd60-9c34a8f3e7dc.webp"},{"kullanimda":true,"id":1254,"ad":"kuyruk-yagsiz-adana-kebabi.webp","olcu":"1600×1200","boyut":"152 KB","not":"Adana Kebabı","url":"/storage/medya/diet/2026/10/c7c23f62-e71f-48f3-82f6-c6045c8647b3.webp"},{"kullanimda":true,"id":1253,"ad":"firinda-az-yagli-musakka.webp","olcu":"1600×1200","boyut":"267 KB","not":"Musakka","url":"/storage/medya/diet/2026/10/5396ee1c-e591-4711-a91b-b7aa4efa374f.webp"},{"kullanimda":true,"id":1252,"ad":"firinda-az-yagli-karniyarik.webp","olcu":"1600×1200","boyut":"176 KB","not":"Karnıyarık","url":"/storage/medya/diet/2026/10/6653b96d-5e37-4f52-b1af-5c09554706e5.webp"},{"kullanimda":true,"id":1251,"ad":"az-yagli-terbiyeli-sulu-kofte.webp","olcu":"1600×1200","boyut":"176 KB","not":"Terbiyeli Sulu Köfte","url":"/storage/medya/diet/2026/10/7c7fb79d-db21-4069-aa3d-f2211e87778f.webp"},{"kullanimda":true,"id":1250,"ad":"az-yagli-izmir-kofte.webp","olcu":"1600×1200","boyut":"239 KB","not":"İzmir Köfte","url":"/storage/medya/diet/2026/10/969ebfee-1a44-431c-ac50-5ba32a42985b.webp"},{"kullanimda":true,"id":1249,"ad":"az-yagli-izgara-kofte.webp","olcu":"1600×1200","boyut":"188 KB","not":"Izgara Köfte","url":"/storage/medya/diet/2026/10/db981001-19d8-4cbe-8bc9-3bdc366b90f0.webp"},{"kullanimda":true,"id":1248,"ad":"patates-ve-ekmek-ne-kadar-kizarmali.webp","olcu":"1600×1600","boyut":"156 KB","not":"Patates ve ekmek ne kadar kızarmalı?","url":"/storage/medya/diet/2026/10/0f0c5cd6-a7c5-44b9-bb1a-5e43c8c654e2.webp"},{"kullanimda":true,"id":1247,"ad":"tatliyi-ogunle-mi-ogun-arasinda-mi-yemeli.webp","olcu":"1600×1600","boyut":"123 KB","not":"Tatlıyı öğünle mi, öğün arasında mı yemeli?","url":"/storage/medya/diet/2026/10/e06ab14e-2b2a-4974-97f3-7ad813c25799.webp"},{"kullanimda":true,"id":1246,"ad":"yulaf-beyaz.webp","olcu":"1200×1200","boyut":"80 KB","not":"Yulaf (beyaz)","url":"/storage/medya/diet/2026/10/d12da3d2-d94e-4c97-a423-71aa0ee3b08e.webp"},{"kullanimda":true,"id":1245,"ad":"yogurt-yarim-yagli.webp","olcu":"1200×1200","boyut":"21 KB","not":"Yoğurt (yarım yağlı)","url":"/storage/medya/diet/2026/10/be37c941-3653-4bc3-b09a-3b6e626d3e00.webp"},{"kullanimda":true,"id":1244,"ad":"yogurt-tam-yagli.webp","olcu":"1200×1200","boyut":"21 KB","not":"Yoğurt (tam yağlı)","url":"/storage/medya/diet/2026/10/c21e4c57-9c9f-4c18-b0fc-f7693c2fb560.webp"},{"kullanimda":true,"id":1243,"ad":"yogurt-probiyotik.webp","olcu":"1200×1200","boyut":"18 KB","not":"Yoğurt (probiyotik · sade)","url":"/storage/medya/diet/2026/10/57fc788a-ab03-4dba-afcf-9f4be361280c.webp"},{"kullanimda":true,"id":1242,"ad":"yogurt-kaymakli.webp","olcu":"1200×1200","boyut":"26 KB","not":"Yoğurt (kaymaklı)","url":"/storage/medya/diet/2026/10/8ae5b349-a6eb-44ad-829a-9fa233d7fb5b.webp"},{"kullanimda":true,"id":1241,"ad":"yogurt-cilekli.webp","olcu":"1200×1200","boyut":"31 KB","not":"Yoğurt (çilekli)","url":"/storage/medya/diet/2026/10/0b22eadc-4795-46c0-943b-d7340c80940b.webp"}],"sayfa":1,"son_sayfa":53,"toplam":1261,"kaynak":"Medya kütüphanesi","adres":null,"secici":"http://127.0.0.1:8812/yonetim/medya/secici","sonraki":"http://127.0.0.1:8812/yonetim/medya/secici?sayfa=2"};</script>
+<script>window.DM_MEDYA_KUTUPHANE = {"kayitlar":[{"kullanimda":true,"id":1264,"ad":"firinda-az-yagli-kiymali-patates.webp","olcu":"1600×1200","boyut":"122 KB","not":"Kıymalı Patates","url":"/storage/medya/diet/2026/10/5d8642ee-ab0e-4ba7-b79e-7713a2ef72a1.webp"},{"kullanimda":true,"id":1263,"ad":"az-yagli-sebzeli-mini-kofte.webp","olcu":"1600×1200","boyut":"190 KB","not":"Sebzeli Mini Köfte","url":"/storage/medya/diet/2026/10/cc2b883e-8f2c-4597-93f2-1887edd9e7dc.webp"},{"kullanimda":true,"id":1262,"ad":"az-yagli-etli-sogan-dolmasi.webp","olcu":"1600×1200","boyut":"123 KB","not":"Etli Soğan Dolması","url":"/storage/medya/diet/2026/10/d42e9687-1206-41ea-8a50-b340f29aada8.webp"},{"kullanimda":true,"id":1261,"ad":"az-yagli-etli-patlican-dolmasi.webp","olcu":"1600×1200","boyut":"154 KB","not":"Etli Patlıcan Dolması","url":"/storage/medya/diet/2026/10/cc913091-01b2-4422-af8e-3581f0f33f10.webp"},{"kullanimda":true,"id":1260,"ad":"az-yagli-etli-lahana-sarmasi.webp","olcu":"1600×1200","boyut":"157 KB","not":"Etli Lahana Sarması","url":"/storage/medya/diet/2026/10/23a8f51d-61d7-4a50-9976-1d0225289fd6.webp"},{"kullanimda":true,"id":1259,"ad":"az-yagli-etli-kabak-dolmasi.webp","olcu":"1600×1200","boyut":"116 KB","not":"Etli Kabak Dolması","url":"/storage/medya/diet/2026/10/9265590e-05c0-4c35-a12c-1e2411ae5b13.webp"},{"kullanimda":true,"id":1258,"ad":"az-yagli-dalyan-kofte.webp","olcu":"1600×1200","boyut":"110 KB","not":"Dalyan Köfte","url":"/storage/medya/diet/2026/10/f7c861a0-daf7-47eb-aad0-8bb7b864d63d.webp"},{"kullanimda":true,"id":1257,"ad":"az-yagli-bezelyeli-kiyma-sote.webp","olcu":"1600×1200","boyut":"175 KB","not":"Bezelyeli Kıyma Sote","url":"/storage/medya/diet/2026/10/74782fff-65c3-4894-9237-d571f06caf6c.webp"},{"kullanimda":true,"id":1256,"ad":"az-yagli-alinazik-kebap.webp","olcu":"1600×1200","boyut":"123 KB","not":"Alinazik Kebap","url":"/storage/medya/diet/2026/10/219f6a88-fb91-4315-a604-c96e3eb480f8.webp"},{"kullanimda":true,"id":1255,"ad":"az-kasarli-kiymali-makarna.webp","olcu":"1600×1200","boyut":"112 KB","not":"Kıymalı Makarna","url":"/storage/medya/diet/2026/10/73f443d5-326b-4683-bd60-9c34a8f3e7dc.webp"},{"kullanimda":true,"id":1254,"ad":"kuyruk-yagsiz-adana-kebabi.webp","olcu":"1600×1200","boyut":"152 KB","not":"Adana Kebabı","url":"/storage/medya/diet/2026/10/c7c23f62-e71f-48f3-82f6-c6045c8647b3.webp"},{"kullanimda":true,"id":1253,"ad":"firinda-az-yagli-musakka.webp","olcu":"1600×1200","boyut":"267 KB","not":"Musakka","url":"/storage/medya/diet/2026/10/5396ee1c-e591-4711-a91b-b7aa4efa374f.webp"},{"kullanimda":true,"id":1252,"ad":"firinda-az-yagli-karniyarik.webp","olcu":"1600×1200","boyut":"176 KB","not":"Karnıyarık","url":"/storage/medya/diet/2026/10/6653b96d-5e37-4f52-b1af-5c09554706e5.webp"},{"kullanimda":true,"id":1251,"ad":"az-yagli-terbiyeli-sulu-kofte.webp","olcu":"1600×1200","boyut":"176 KB","not":"Terbiyeli Sulu Köfte","url":"/storage/medya/diet/2026/10/7c7fb79d-db21-4069-aa3d-f2211e87778f.webp"},{"kullanimda":true,"id":1250,"ad":"az-yagli-izmir-kofte.webp","olcu":"1600×1200","boyut":"239 KB","not":"İzmir Köfte","url":"/storage/medya/diet/2026/10/969ebfee-1a44-431c-ac50-5ba32a42985b.webp"},{"kullanimda":true,"id":1249,"ad":"az-yagli-izgara-kofte.webp","olcu":"1600×1200","boyut":"188 KB","not":"Izgara Köfte","url":"/storage/medya/diet/2026/10/db981001-19d8-4cbe-8bc9-3bdc366b90f0.webp"},{"kullanimda":true,"id":1248,"ad":"patates-ve-ekmek-ne-kadar-kizarmali.webp","olcu":"1600×1600","boyut":"156 KB","not":"Patates ve ekmek ne kadar kızarmalı?","url":"/storage/medya/diet/2026/10/0f0c5cd6-a7c5-44b9-bb1a-5e43c8c654e2.webp"},{"kullanimda":true,"id":1247,"ad":"tatliyi-ogunle-mi-ogun-arasinda-mi-yemeli.webp","olcu":"1600×1600","boyut":"123 KB","not":"Tatlıyı öğünle mi, öğün arasında mı yemeli?","url":"/storage/medya/diet/2026/10/e06ab14e-2b2a-4974-97f3-7ad813c25799.webp"},{"kullanimda":true,"id":1246,"ad":"yulaf-beyaz.webp","olcu":"1200×1200","boyut":"80 KB","not":"Yulaf (beyaz)","url":"/storage/medya/diet/2026/10/d12da3d2-d94e-4c97-a423-71aa0ee3b08e.webp"},{"kullanimda":true,"id":1245,"ad":"yogurt-yarim-yagli.webp","olcu":"1200×1200","boyut":"21 KB","not":"Yoğurt (yarım yağlı)","url":"/storage/medya/diet/2026/10/be37c941-3653-4bc3-b09a-3b6e626d3e00.webp"},{"kullanimda":true,"id":1244,"ad":"yogurt-tam-yagli.webp","olcu":"1200×1200","boyut":"21 KB","not":"Yoğurt (tam yağlı)","url":"/storage/medya/diet/2026/10/c21e4c57-9c9f-4c18-b0fc-f7693c2fb560.webp"},{"kullanimda":true,"id":1243,"ad":"yogurt-probiyotik.webp","olcu":"1200×1200","boyut":"18 KB","not":"Yoğurt (probiyotik · sade)","url":"/storage/medya/diet/2026/10/57fc788a-ab03-4dba-afcf-9f4be361280c.webp"},{"kullanimda":true,"id":1242,"ad":"yogurt-kaymakli.webp","olcu":"1200×1200","boyut":"26 KB","not":"Yoğurt (kaymaklı)","url":"/storage/medya/diet/2026/10/8ae5b349-a6eb-44ad-829a-9fa233d7fb5b.webp"},{"kullanimda":true,"id":1241,"ad":"yogurt-cilekli.webp","olcu":"1200×1200","boyut":"31 KB","not":"Yoğurt (çilekli)","url":"/storage/medya/diet/2026/10/0b22eadc-4795-46c0-943b-d7340c80940b.webp"}],"sayfa":1,"son_sayfa":53,"toplam":1261,"kaynak":"Medya kütüphanesi","adres":null,"secici":"/dadadiet-view/admin/yonetim/medya/secici","sonraki":"/dadadiet-view/admin/yonetim/medya/secici?sayfa=2"};</script>
 <div class="alan">
   <span class="alan-etiket yalniz-okuyucu" id="moGorsel-etiket">Kart görseli</span>
   <div class="form-gorsel" data-gorsel-alani="" data-gorsel-kuruldu="1" data-oran="3:2" data-azami-mb="5" data-turler="jpg,jpeg,png,webp,heic,heif">

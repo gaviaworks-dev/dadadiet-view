@@ -1,0 +1,294 @@
+/* donör: https://gaviaworks-dev.github.io/DadaMentor/Diet/test__beslenme.html
+   (aynı şablonun kardeşleri: test__tabak-kompozisyonu, test__tuz-ve-baharat-kullanimi,
+   test__mevsim-urunu-tercihi, test__artan-yemek-kullanimi, test__beslenme-bilgisi-kaynagi,
+   test__dunya-mutfaklari-pusulasi — hepsi bu sayfa-CSS'i BİREBİR paylaşıyor)
+   2026-09-12, 18.479 B, md5 d9ee9bc98e28f5b3295498c5b00c5632 — donörün kendi satır
+   içi `<style>` bloğunun BAYT KOPYASI. Donör bu sayfada sayfaya-özel hiçbir `<link>`
+   YÜKLEMİYOR (ölçüldü: <head>'te yalnız fontawesome/dd-shell/dd-kabuk/kanon/dm-diet-*
+   var) — sayfa CSS'i tamamen bu satır içi bloktaydı. Eski `testler-v1.css` donörün
+   bir nesil ESKİ hâliydi (`.test-detail`/`.question-list`/`.test-empty` — donörde HİÇ
+   GEÇMEYEN sınıflar) ve bu yüzden show.blade.php'nin @push('head')'inden SÖKÜLDÜ.
+
+   TEK DEĞİŞİKLİK — `.tst-top` arka plan görselinin yolu bizim ağacımıza çevrildi:
+   donör `varliklar/_dis/images.unsplash.com/photo-1490645935967-10de6ba17061.avif`
+   diyor; o görsel bizde ZATEN VAR (`public/assets/diet-public/media/` altında, testler
+   hub'ının da kullandığı aynı dosya), bu dosya `css/` dizininde durduğu için yol
+   `../media/photo-1490645935967-10de6ba17061.avif` oldu. `url()` DIŞINDA hiçbir
+   değer değiştirilmedi (diff'le doğrulandı).
+
+   `.qz-result`/`.qz-res-*`/`.qz-share`/`.shr-pop`/`.share-btn` bloğu donörün KENDİ
+   yorumuyla "gerçek gönderimde bu sayfa terk edilir… bu sınıflar artık
+   KULLANILMIYOR" diyor — donörün PROTOTİP tarihinde öyleydi. Bizim gerçek akışımızda
+   (TestDegerlendirController → aynı show rotasına `test_sonucu_id` flash'ıyla geri
+   dönüş, TestSunumlayici::sonucGoster()) sonuç GERÇEKTEN bu sayfada basılıyor; bu
+   yüzden blade bu sınıfları (maket değil) gerçek `$sonuc` verisiyle kullanır. CSS
+   buna rağmen donörden BİREBİR — tek kullanım kararı blade'de. */
+/* ===== SAYFA CSS — kabuk CSS'i assets/css/dd-shell.css'te ===== */
+/* =====================================================================
+   FİNAL CİLA — TEST DETAY · ?test=slug şablonu (kapak → quiz → sonuç)
+   Quiz dili: saglik-testler-v1 .qz-* ailesi VERBATIM MİRAS.
+   r-card: v3a VERBATIM · hub-card: saglik-testler'den (benzer test köprüleri)
+   Yeni doğan: .tcv-* test kapağı kartı (token dili, pill yok)
+   ===================================================================== */
+
+/* ---- ÜST BÖLGE (H3 kompakt fonksiyonel — sol-hizalı, krem; hero görseli YOK) ---- */
+.tst-top{position:relative;padding-top:128px;background-image:linear-gradient(90deg,rgba(18,28,22,.94),rgba(20,32,25,.74)),url('../media/photo-1490645935967-10de6ba17061.avif');background-size:cover;background-position:center}
+.rd-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:18px 0 14px;font-size:13px;font-weight:500;color:var(--muted)}
+.rd-crumb a{color:var(--muted);transition:.18s}
+.rd-crumb a:hover{color:var(--green-deep)}
+.rd-crumb i{font-size:9px;color:#c7c7c7}
+.rd-crumb b{color:var(--slate);font-weight:700}
+.tst-head{padding:6px 0 30px;max-width:720px}
+.tst-head .eyebrow{color:var(--green-deep)}
+.tst-head .eyebrow::before{background:var(--green)}
+.tst-head h1{font-size:36px;margin:14px 0 12px;letter-spacing:-.02em}
+.tst-head .lead{color:var(--muted);font-weight:500;font-size:15.5px}
+/* R7 (Beyar, revizyon turu 2026-08-24) — yatay ikonlu `.tst-meta` satırı
+   kalktı; banner'ın sağında, dikey ince ayraçla ayrılmış sayaç bloğu geldi
+   (referans: kardeş markanın tarif listesi banner'ı, salt-okuma — kod bağı yok).
+   Banner koyu hero zemin taşıdığı için (aşağıdaki HERO ZENGINLESTIRME'ye
+   bak) renkler doğrudan beyaz/açık yeşil — .tst-banner-row/.tst-stats
+   index.blade.php'deki AYNI kural. */
+.tst-banner-row{display:flex;align-items:flex-end;justify-content:space-between;gap:36px}
+.tst-stats{display:flex;flex-direction:column;gap:16px;flex:none;margin-bottom:2px;padding-left:28px;border-left:1px solid rgba(255,255,255,.22)}
+.tst-stat b{display:block;font-size:26px;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1}
+.tst-stat span{display:block;font-size:11.5px;font-weight:600;color:#cfe0d6;margin-top:5px}
+
+/* ---- TEST KAPAĞI (yeni bileşen — token dili) ---- */
+.quiz-wrap{max-width:720px;margin:0 auto}
+.tcv-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--sh-md)}
+.tcv-media{position:relative;height:232px;background-size:cover;background-position:center}
+.tcv-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,30,22,0) 45%,rgba(20,18,12,.45))}
+.tcv-media .hub-cat{position:absolute;top:14px;left:14px;z-index:2}
+.tcv-body{padding:28px 36px 32px}
+.tcv-desc{font-size:15px;color:var(--slate-2);font-weight:500;line-height:1.65}
+.tcv-list{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:11px}
+.tcv-list li{display:flex;align-items:flex-start;gap:11px;font-size:14px;font-weight:600;color:var(--slate)}
+.tcv-list li i{flex:none;width:22px;height:22px;border-radius:var(--radius-circle);background:#E3F4EA;color:var(--green-deep);display:grid;place-items:center;font-size:10px;margin-top:1px}
+.tcv-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.tcv-note{font-size:12.5px;color:var(--muted);font-weight:500;display:inline-flex;align-items:center;gap:7px}
+.tcv-note i{color:var(--green)}
+
+/* ---- QUIZ KARTI — saglik-testler-v1 .qz-* VERBATIM ---- */
+.qz-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-xl);padding:34px 36px;box-shadow:var(--sh-md)}
+.qz-prog-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.qz-step{font-size:13px;color:var(--green-deep);font-weight:700;letter-spacing:.02em}
+.qz-pct{font-size:13px;color:var(--muted);font-weight:600}
+.qz-bar{height:8px;background:var(--line);border-radius:var(--radius-sm);overflow:hidden}
+.qz-bar i{display:block;height:100%;width:12.5%;background:var(--green);border-radius:var(--radius-sm);transition:width .4s var(--ease)}
+.qz-q{font-size:24px;font-weight:700;color:var(--slate);margin:26px 0 22px;letter-spacing:-.01em;line-height:1.25}
+/* soru sahnesi — otomatik geçişte fade (Onedio akışı) */
+.qz-stage.anim{animation:fadeUp .32s var(--ease)}
+.qz-qimg{height:170px;border-radius:var(--radius-md);background-size:cover;background-position:center;margin:-4px 0 20px}
+
+/* SEÇİM KARTLARI — bugun-ne-pisirsem .pick ailesinden TÜRETME (yeşil sağlık bağlamı)
+   .pick/.pk-ico/.pk-txt/.pk-check CSS'i bnp'den VERBATIM; quiz'e 2×2 grid + foto varyantı eklendi */
+.pick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pick-grid.c3{grid-template-columns:repeat(3,1fr)}
+.pick-grid.c2{grid-template-columns:repeat(2,1fr)}
+.pick{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:11px;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius-lg);padding:20px 14px;cursor:pointer;font-family:inherit;transition:transform .15s var(--ease),border-color .18s var(--ease),background .18s var(--ease),box-shadow .18s var(--ease)}
+.pick .pk-ico{width:52px;height:52px;border-radius:var(--radius-circle);background:#E3F4EA;color:var(--green-deep);display:grid;place-items:center;font-size:22px;transition:transform .18s var(--ease),background .18s var(--ease),color .18s var(--ease)}
+.pick .pk-txt b{display:block;font-size:14.5px;color:var(--slate);font-weight:700;line-height:1.25}
+.pick .pk-txt small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:3px}
+.pick .pk-check{position:absolute;top:11px;right:11px;width:22px;height:22px;border-radius:var(--radius-circle);border:1.5px solid #d8d8d8;background:var(--paper);display:grid;place-items:center;color:#fff;font-size:10px;transform:scale(.8);opacity:0;transition:.18s var(--ease);z-index:2}
+.pick:hover{border-color:rgba(0,154,68,.4);transform:translateY(-4px);box-shadow:var(--sh-md)}
+.pick:hover .pk-ico{transform:scale(1.06)}
+.pick.sel{border-color:var(--green);background:#E3F4EA}
+.pick.sel .pk-ico{background:var(--tomato-deep);color:#fff}
+.pick.sel .pk-check{background:var(--green);border-color:var(--green);opacity:1;transform:scale(1)}
+/* foto seçenek varyantı (Onedio dili — div+bg-image, <img> yok) */
+.pick.pick-photo{padding:10px 10px 16px}
+.pick .pk-img{width:100%;aspect-ratio:16/10;border-radius:var(--radius-md);background-size:cover;background-position:center}
+/* quiz (sağlık ailesi) bağlam override'ı — yeşil aksan */
+.qz-card .pick:hover{border-color:rgba(0,154,68,.55)}
+.qz-card .pick.sel{border-color:var(--green);background:#E3F4EA}
+.qz-card .pick .pk-ico{background:#E3F4EA;color:var(--green-deep)}
+.qz-card .pick.sel .pk-ico{background:var(--tomato-deep);color:#fff}
+.qz-card .pick.sel .pk-check{background:var(--green);border-color:var(--green)}
+.qz-card .pick-grid.lock .pick{pointer-events:none}
+/* ŞIK KARTI (A10.4, 2026-10-24) — programini-bul-v1.css .wz-opt ailesi BAYT KOPYA (donör: https://dadadiet.com/programini-bul);
+   brief: seçili hâl (çerçeve + tik) Programını Bul ile aynı. Test oynatıcısı bu kartı basar, yukarıdaki .pick artık basılmaz. */
+.wz-opts{display:grid;gap:12px}
+.wz-opts.cols-2{grid-template-columns:1fr 1fr}
+.wz-opt{display:flex;align-items:center;gap:14px;text-align:left;font-family:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius-lg);padding:16px 18px;cursor:pointer;transition:.18s var(--ease);position:relative}
+.wz-oico{flex:none;width:44px;height:44px;border-radius:var(--radius-md);background:var(--bg-cream);color:var(--green);display:grid;place-items:center;font-size:18px;transition:.18s var(--ease)}
+.wz-otxt{min-width:0}
+.wz-otxt b{display:block;font-size:15px;font-weight:700;color:var(--slate);line-height:1.25}
+.wz-otick{margin-left:auto;flex:none;width:22px;height:22px;border-radius:var(--radius-circle);border:1.5px solid #d8d8d8;display:grid;place-items:center;color:#fff;font-size:11px;transition:.18s var(--ease)}
+.wz-otick i{transform:scale(0);transition:transform .16s var(--ease)}
+.wz-opt:hover{border-color:var(--green);background:var(--tomato-tint)}
+.wz-opt:hover .wz-oico{background:#fff}
+.wz-opt:focus-visible{outline:3px solid var(--tomato-tint);outline-offset:2px}
+.wz-opt.selected{border-color:var(--green);background:var(--tomato-tint)}
+.wz-opt.selected .wz-oico{background:var(--green);color:#fff}
+.wz-opt.selected .wz-otick{background:var(--green);border-color:var(--green)}
+.wz-opt.selected .wz-otick i{transform:scale(1)}
+/* oynatıcıya özgü: seçimden sonraki otomatik geçişte ikinci tık kilidi (.pick-grid.lock'un karşılığı) ve
+   ikon yuvasındaki dilim/sıklık SVG'sinin ölçüsü (18px ikonla aynı optik ağırlık) */
+.qz-card .wz-opts.lock .wz-opt{pointer-events:none}
+.wz-oico .qz-gosterge{display:block;width:24px;height:24px}
+.qz-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:26px}
+.qz-back{font-family:inherit;font-size:14px;font-weight:700;color:var(--muted);background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+.qz-back:hover{color:var(--slate)}
+.qz-back[disabled]{opacity:.35;cursor:default}
+.qz-hint{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-weight:500}
+.qz-hint i{color:var(--green);font-size:12px}
+
+/* ---- SONUÇ EKRANI — saglik-testler-v1 VERBATIM (kurallar dosya başı yorumunda:
+   gerçek gönderimde bu sayfa terk edilir, gerçek sonuç `result.blade.php`'de
+   basılır — bu sınıflar burada artık KULLANILMIYOR, CSS'e (yasak alan) dokunulmadı) ---- */
+.qz-result{max-width:720px;margin:0 auto}
+.qz-res-card{background:linear-gradient(180deg,#EFF9F3,#E3F4EA);border:1px solid #c9ead8;border-radius:var(--radius-xl);padding:40px;text-align:center}
+.qz-res-ico{width:78px;height:78px;border-radius:var(--radius-circle);background:var(--tomato-deep);color:#fff;display:grid;place-items:center;font-size:34px;margin:0 auto 20px;box-shadow:0 12px 30px rgba(0,154,68,.35)}
+.qz-res-eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-deep)}
+.qz-res-card h2{font-size:30px;margin:10px 0 8px;letter-spacing:-.02em}
+.qz-res-card .qz-score{font-size:15px;color:var(--slate-2);font-weight:600;margin-bottom:16px}
+.qz-res-card .qz-score b{color:var(--green-deep)}
+.qz-res-card p{font-size:15px;color:var(--slate-2);font-weight:500;line-height:1.65;max-width:520px;margin:0 auto 8px}
+.qz-bars{display:flex;flex-direction:column;gap:14px;max-width:480px;margin:26px auto 0;text-align:left}
+.qz-brow .ql{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--slate);margin-bottom:7px}
+.qz-brow .ql span:last-child{color:var(--green-deep);font-weight:700}
+.qz-btrack{height:9px;background:#fff;border:1px solid #c9ead8;border-radius:var(--radius-sm);overflow:hidden}
+.qz-btrack i{display:block;height:100%;background:var(--green);border-radius:var(--radius-sm)}
+.qz-res-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn-green{background:var(--tomato-deep);color:#fff}
+.btn-green:hover{background:var(--green-deep);transform:translateY(-2px)}
+
+/* KİŞİLİK KARTI varyantı — qz-res-card üstüne görselli bant (overlay 0.3–0.4 kuralı) */
+.qz-res-card.persona{padding:0;overflow:hidden}
+.qz-res-media{position:relative;height:216px;background-size:cover;background-position:center}
+.qz-res-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,12,.12),rgba(20,18,12,.4))}
+.qz-res-body{padding:0 40px 40px}
+.persona .qz-res-ico{margin:-39px auto 18px;position:relative;z-index:2;border:4px solid #fff}
+.qz-res-kicker{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--slate-2);margin-top:2px}
+.persona h2{font-size:32px;margin:8px 0 10px;letter-spacing:-.02em}
+
+/* PAYLAŞ POPOVER — tarif-detay .share-btn dili VERBATIM + küçük popover kabuğu */
+.qz-share{position:relative;display:inline-block}
+.shr-pop{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(6px);background:#fff;border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--sh-md);padding:12px 14px;display:flex;align-items:center;gap:9px;white-space:nowrap;opacity:0;visibility:hidden;transition:.22s var(--ease);z-index:6}
+.shr-pop::after{content:"";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.qz-share.open .shr-pop{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.shr-pop .lbl{font-size:12px;font-weight:700;color:var(--muted);margin-right:2px}
+.share-btn{width:34px;height:34px;border-radius:var(--radius-circle);border:1px solid var(--line);background:var(--paper);color:var(--slate-2);display:grid;place-items:center;font-size:13px;cursor:pointer;transition:.2s var(--ease);font-family:inherit}
+.share-btn:hover{transform:translateY(-2px);color:#fff}
+.share-btn.xx:hover{background:#111;border-color:#111}
+.share-btn.wa:hover{background:#25D366;border-color:#25D366}
+.share-btn.cp:hover{background:var(--green);border-color:var(--green)}
+.share-btn.ok,.share-btn.ok:hover{background:var(--tomato-deep);border-color:var(--tomato-deep);color:#fff}
+
+/* ---- r-card sistemi (v3a VERBATIM) ---- */
+.r-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;transition:.3s var(--ease);cursor:pointer;display:flex;flex-direction:column}
+.r-card:hover{transform:translateY(-6px);border-color:#dcdcdc}
+.r-media-wrap{overflow:hidden}
+.r-media{position:relative;height:200px;background-size:cover;background-position:center;transition:.5s var(--ease)}
+.r-card:hover .r-media{transform:scale(1.04)}
+.r-chip{position:absolute;top:13px;left:13px;background:rgba(255,255,255,.94);color:var(--slate);font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:var(--radius-sm);letter-spacing:.02em}
+.r-save{position:absolute;top:11px;right:11px;width:38px;height:38px;border-radius:var(--radius-circle);background:rgba(255,255,255,.94);border:none;color:var(--slate);cursor:pointer;display:grid;place-items:center;font-size:15px;transition:.2s var(--ease)}
+.r-save:hover{background:#fff;color:var(--tomato)}
+.r-save.saved{background:var(--tomato);color:#fff}
+.m-types{position:absolute;bottom:13px;right:13px;display:flex;gap:6px}
+.mt{display:inline-flex;align-items:center;gap:5px;background:rgba(20,18,12,.72);color:#fff;font-size:11px;font-weight:700;padding:6px 10px;border-radius:var(--radius-sm);backdrop-filter:blur(4px)}
+.r-body{padding:17px 18px 19px;display:flex;flex-direction:column;flex:1}
+.r-body h4{font-size:18px;margin-bottom:11px;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.r-card:hover .r-body h4{color:var(--tomato)}
+.r-facts{display:flex;align-items:center;font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:13px}
+.r-facts span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.r-facts i{font-size:12px;color:var(--tomato)}
+.r-facts span+span{border-left:1px solid var(--line);padding-left:12px;margin-left:12px}
+.r-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:13px;border-top:1px solid var(--line)}
+.r-author{display:flex;align-items:center;gap:9px;min-width:0}
+.r-author .av{width:28px;height:28px;border-radius:var(--radius-circle);background-size:cover;background-position:center;flex:none}
+.r-author span{font-size:12.5px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.r-author b{color:var(--slate);font-weight:700}
+.r-stats{display:flex;align-items:center;gap:12px;flex:none}
+.r-rate{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--slate);font-weight:700}
+.r-rate i{color:var(--yellow)}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:0}
+
+/* ---- hub-card (diğer testlere köprü — saglik-testler'den) ---- */
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hub-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:.3s var(--ease)}
+.hub-card:hover{transform:translateY(-6px);border-color:#dcdcdc;box-shadow:var(--sh-md)}
+.hub-media{position:relative;height:160px;background-size:cover;background-position:center}
+.hub-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,30,22,0) 52%,rgba(20,18,12,.5))}
+.hub-cat{position:absolute;top:12px;left:12px;z-index:2;font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:var(--radius-sm);letter-spacing:.02em;background:var(--tomato-deep);color:#fff}
+.hub-tags{position:absolute;bottom:12px;left:12px;z-index:2;display:flex;gap:6px}
+.hub-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(20,18,12,.72);color:#fff;font-size:11px;font-weight:700;padding:6px 10px;border-radius:var(--radius-sm);backdrop-filter:blur(4px)}
+/* B1 KANON (Beyar, revizyon turu 2026-08-24): `.hub-body`/`.hub-foot`
+   KONTEYNER kuralları dd-shell.css'e taşındı; yerel kopya `margin-top:16px`
+   ile kanonu (margin-top:auto) eziyordu. Alt seçiciler burada kaldı. */
+.hub-body h4{font-size:16.5px;margin-bottom:8px;letter-spacing:-.01em}
+.hub-card:hover .hub-body h4{color:var(--green-deep)}
+.hub-body p{font-size:13.5px;color:var(--muted);font-weight:500;line-height:1.55}
+.hub-foot .go{display:inline-flex;align-items:center;gap:7px;color:var(--green-deep);font-weight:700}
+.hub-foot .go i{transition:.2s var(--ease)}
+.hub-card:hover .hub-foot .go i{transform:translateX(3px)}
+
+/* ---- responsive ---- */
+@media(max-width:1024px){
+  .grid-4{grid-template-columns:1fr 1fr}
+  .hub-grid{grid-template-columns:1fr 1fr}
+  .tst-head h1{font-size:30px}
+}
+@media(max-width:640px){
+  .grid-4,.hub-grid{grid-template-columns:1fr;gap:18px}
+  .qz-card{padding:24px 20px}
+  .qz-q{font-size:20px}
+  .tst-head h1{font-size:25px}
+  .tst-banner-row{flex-direction:column;align-items:flex-start;gap:18px}
+  .tst-stats{flex-direction:row;flex-wrap:wrap;gap:20px;width:100%;padding-left:0;padding-top:14px;border-left:none;border-top:1px solid rgba(255,255,255,.22)}
+  .qz-res-card{padding:28px 20px}
+  .qz-res-card.persona{padding:0}
+  .qz-res-media{height:148px}
+  .qz-res-body{padding:0 18px 26px}
+  .persona h2{font-size:25px}
+  .pick{padding:15px 10px;gap:9px}
+  .pick .pk-ico{width:44px;height:44px;font-size:18px}
+  .pick .pk-txt b{font-size:13px}
+  .pick.pick-photo{padding:8px 8px 13px}
+  .wz-opts.cols-2,.wz-opts.cols-3{grid-template-columns:1fr}
+  .qz-qimg{height:128px}
+  .tcv-media{height:172px}
+  .tcv-body{padding:22px 20px 26px}
+  .tcv-cta .btn{width:100%}
+}
+/* HERO ZENGINLESTIRME (hero-zengin ADIM2) */
+.tst-top .wrap{position:relative}
+.tst-top .rd-crumb,.tst-top .rd-crumb a{color:#bcd0c4}
+.tst-top .rd-crumb a:hover{color:#99d7b4}
+.tst-top .rd-crumb i{color:rgba(255,255,255,.4)}
+.tst-top .rd-crumb b{color:#fff}
+.tst-top .eyebrow{color:#99d7b4}
+.tst-top h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.tst-top h1 .accent{color:#7fcca1}
+.tst-top .lead{color:#e3ede7;text-shadow:0 1px 14px rgba(0,0,0,.3)}
+@media(max-width:640px){.tst-top{padding-top:74px}}
+/* saglik-renk: aktif "Saglik" nav linki yesil (saglik ailesi) — chrome override, sadece bu link */
+.nav a.active[href="saglik-hub-v1.html"]{color:var(--green)}
+.nav a.active[href="saglik-hub-v1.html"]::after{background:var(--green)}
+
+/* saglik-dropdown: scoped health chrome */
+/* diğer dropdown/mega aktif-item (turuncu kanon, underline gizli) */
+.dropdown:not(.dropdown-health) a.active{background:var(--tomato-tint)}
+.dropdown a.active::after,.mega-cats a.active::after{display:none}
+.mega-cats a.active{background:var(--tomato-tint)}
+.nav a[href="saglik-hub-v1.html"]:hover{color:var(--green);background:rgba(0,154,68,.10)}
+
+/* ---- TIBBİ ŞERH NOTU — BİLİNÇLİ SAPMA (Beyar kararı 2026-09-15) ----
+   Bu altı kural donörün test şablonunun satır içi <style> bloğunda YOKTUR;
+   yukarıdaki her şeyin aksine bu blok bayt kopyası DEĞİL bir EKLEMEDİR ve
+   docs/HANDOFF.md'de sapma olarak kayıtlıdır. Kurallar yine de uydurulmadı:
+   `ipucu-detay-v1.css:169-174` ve `kac-kalori-detay-v1.css:174-179` ile
+   BİREBİR aynıdır (diff'le doğrulandı) — `.reh-note` bu külliyatın aile
+   şablonu bileşenidir ve beş donör sayfa-CSS'inde aynı gövdeyle geçer.
+   `programlar-v1.css`/`besin-kutuphanesi-liste-v1.css` kopyalarındaki
+   `.reh-note p a:hover` satırı ALINMADI: şerh metninde `<a>` yok, o iki
+   dosyanın fazlasını taşımak kopyayı kirletirdi.
+   Kullandığı iki token (`--tomato-tint` · `--tomato-deep`) dd-shell.css ve
+   kanon-govde.css'in :root'unda tanımlı, ikisi de bu sayfada yüklü. ---- */
+.reh-note{display:flex;gap:14px;align-items:flex-start;margin-top:30px;background:var(--tomato-tint);border:1px solid #bae4cc;border-radius:var(--radius-lg);padding:18px 20px}
+.reh-note>i{color:var(--tomato-deep);font-size:18px;margin-top:2px;flex:none}
+.reh-note p{font-size:14px;color:var(--slate-2);font-weight:500;line-height:1.6}
+.reh-note p a{color:var(--tomato-deep);font-weight:700}
+.reh-note-lg{margin-top:26px;padding:24px 26px}
+.reh-note-lg .btn{margin-top:14px}

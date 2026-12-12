@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr" class="kit-ipucu-js"><head><meta name="robots" content="noindex, nofollow">
+<html lang="tr" class="kit-ipucu-js"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <meta name="csrf-token" content="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM">
-    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="statik">
+    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;q9g3V6PBztHVc9ZztWUWAOZYez136qN7Zv4FRE0M&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
     <meta name="dada-panel-dilleri" content="[{&quot;kod&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Türkçe&quot;,&quot;varsayilan&quot;:true,&quot;yedek&quot;:true},{&quot;kod&quot;:&quot;en&quot;,&quot;ad&quot;:&quot;İngilizce&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;de&quot;,&quot;ad&quot;:&quot;Almanca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;es&quot;,&quot;ad&quot;:&quot;İspanyolca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;ru&quot;,&quot;ad&quot;:&quot;Rusça · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false}]">
     <title>Sıkça Sorulan Sorular · Dada Diet Yönetim</title>
     <meta name="description" content="Dada Diet yönetim paneli">
@@ -22,233 +22,6 @@
     <script src="../../f5/yonetim-sunucu-liste.js?v=e957344caa2d" defer=""></script>
     <script src="../../f5/yonetim-disa-aktar.js?v=d6c2e2843c20" defer=""></script>
     <script src="../../f5/yonetim-kalici-silme.js?v=ae34ae0696e5" defer=""></script>
-<script id="browser-logger-active">
-(function() {
-    const ENDPOINT = 'http://127.0.0.1:8812/_boost/browser-logs';
-    const logQueue = [];
-    let flushTimeout = null;
-    const captureTypes = ["error","warning","info","log","debug","table"];
-
-    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
-
-    // Store original console methods
-    const originalConsole = {
-        log: console.log,
-        debug: console.debug,
-        info: console.info,
-        error: console.error,
-        warn: console.warn,
-        table: console.table
-    };
-
-    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
-    function toSafeValue(value, seen) {
-        if (value === null || typeof value !== 'object') {
-            return value;
-        }
-        if (value instanceof Error) {
-            return { name: value.name, message: value.message, stack: value.stack };
-        }
-        // Date has no own enumerable keys, so the walk below would collapse it to {}.
-        if (value instanceof Date) {
-            return value.toISOString();
-        }
-        if (seen.has(value)) {
-            return '[Circular]';
-        }
-        seen.add(value);
-        if (Array.isArray(value)) {
-            return value.map((item) => toSafeValue(item, seen));
-        }
-        const plain = {};
-        for (const key of Object.keys(value)) {
-            if (key === 'toJSON') continue;
-            try {
-                plain[key] = toSafeValue(value[key], seen);
-            } catch (e) {
-                plain[key] = '[Unreadable]';
-            }
-        }
-        return plain;
-    }
-
-    // Helper to safely stringify values
-    function safeStringify(obj) {
-        return JSON.stringify(toSafeValue(obj, new WeakSet()));
-    }
-
-    // Normalize log type for consistency (e.g., 'warn' to 'warning')
-    function normalizeType(type) {
-        return type === 'warn' ? 'warning' : type;
-    }
-
-    // Determine if a log type should be captured based on configured levels
-    function shouldCapture(type) {
-        return captureTypes.includes(normalizeType(type));
-    }
-
-    // Batch and send logs
-    function flushLogs() {
-        if (logQueue.length === 0) return;
-
-        const batch = logQueue.splice(0, logQueue.length);
-
-        fetch(ENDPOINT, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-Requested-With': 'XMLHttpRequest'
-            },
-            body: JSON.stringify({ logs: batch })
-        }).catch(err => {
-            // Silently fail to avoid infinite loops
-            originalConsole.error('Failed to send logs:', err);
-        });
-    }
-
-    // Debounced flush (100ms)
-    function scheduleFlush() {
-        if (flushTimeout) clearTimeout(flushTimeout);
-        flushTimeout = setTimeout(flushLogs, 100);
-    }
-
-    // Intercept console methods
-    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
-        console[method] = function(...args) {
-            // Call original method
-            originalConsole[method].apply(console, args);
-
-            // Capture log data
-            try {
-                if (!shouldCapture(method)) {
-                    return;
-                }
-
-                logQueue.push({
-                    type: method,
-                    timestamp: new Date().toISOString(),
-                    data: args.map(arg => {
-                        try {
-                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
-                        } catch (e) {
-                            return String(arg);
-                        }
-                    }),
-                    url: window.location.href,
-                    userAgent: navigator.userAgent
-                });
-
-                scheduleFlush();
-            } catch (e) {
-                // Fail silently
-            }
-        };
-    });
-
-    // Global error handlers for uncaught errors
-    const originalOnError = window.onerror;
-    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
-        try {
-            if (shouldCapture('error')) {
-                logQueue.push({
-                    type: 'uncaught_error',
-                    timestamp: new Date().toISOString(),
-                    data: [{
-                        message: errorMsg,
-                        filename: url,
-                        lineno: lineNumber,
-                        colno: colNumber,
-                        error: error ? {
-                            name: error.name,
-                            message: error.message,
-                            stack: error.stack
-                        } : null
-                    }],
-                    url: window.location.href,
-                    userAgent: navigator.userAgent
-                });
-
-                scheduleFlush();
-            }
-
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Call original handler if it exists
-        if (originalOnError && typeof originalOnError === 'function') {
-            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
-        }
-
-        // Let the error continue to propagate
-        return false;
-    }
-    window.addEventListener('error', (event) => {
-        try {
-            if (!shouldCapture('error')) {
-                return false;
-            }
-
-            logQueue.push({
-                type: 'window_error',
-                timestamp: new Date().toISOString(),
-                data: [{
-                    message: event.message,
-                    filename: event.filename,
-                    lineno: event.lineno,
-                    colno: event.colno,
-                    error: event.error ? {
-                        name: event.error.name,
-                        message: event.error.message,
-                        stack: event.error.stack
-                    } : null
-                }],
-                url: window.location.href,
-                userAgent: navigator.userAgent
-            });
-
-            scheduleFlush();
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Let the error continue to propagate
-        return false;
-    });
-    window.addEventListener('unhandledrejection', (event) => {
-        try {
-            if (!shouldCapture('error')) {
-                return false;
-            }
-
-            logQueue.push({
-                type: 'error',
-                timestamp: new Date().toISOString(),
-                data: [{
-                    message: 'Unhandled Promise Rejection',
-                    reason: toSafeValue(event.reason, new WeakSet())
-                }],
-                url: window.location.href,
-                userAgent: navigator.userAgent
-            });
-
-            scheduleFlush();
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Let the rejection continue to propagate
-        return false;
-    });
-
-    // Flush on page unload
-    window.addEventListener('beforeunload', () => {
-        if (logQueue.length > 0) {
-            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
-        }
-    });
-})();
-</script>
 <style>#ana-icerik tr[data-canli-gizli]{display:none!important}</style></head>
 <body class="yetkili" data-marka="diet" data-panel="yonetim" style="--kit-cubuk-h: 101px;">
     <a class="atlama-baglantisi" href="#ana-icerik">Ana içeriğe geç</a>
@@ -338,6 +111,7 @@
     <a class="panel-menu-link" href="../siparisler/" data-ipucu="Git · Paket Alımları" data-ipucu-eylem="Git" data-ipucu-nesne="Paket Alımları"><i class="fa-solid fa-credit-card"></i>Paket Alımları</a>
     <a class="panel-menu-link" href="../odemeler/" data-ipucu="Git · Ödemeler" data-ipucu-eylem="Git" data-ipucu-nesne="Ödemeler"><i class="fa-solid fa-money-bill-wave"></i>Ödemeler</a>
     <a class="panel-menu-link" href="../faturalar/" data-ipucu="Git · Faturalar" data-ipucu-eylem="Git" data-ipucu-nesne="Faturalar"><i class="fa-solid fa-file-invoice"></i>Faturalar</a>
+    <a class="panel-menu-link" href="../hakedisler/" data-ipucu="Git · Hakediş Defteri" data-ipucu-eylem="Git" data-ipucu-nesne="Hakediş Defteri"><i class="fa-solid fa-wallet"></i>Hakediş Defteri</a>
       </div>
     </div>
     <div class="menu-grup" data-menu-grup="destek" data-aktif="">
@@ -385,7 +159,7 @@
       <button type="button" class="menu-grup-bas" id="menu-grup-sistem" aria-expanded="false"><i class="fa-solid fa-server" aria-hidden="true"></i><span class="menu-grup-ad">Sistem</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
       <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-sistem" data-baslik="Sistem" hidden="">
     <a class="panel-menu-link" href="../entegrasyonlar/" data-ipucu="Git · Entegrasyonlar" data-ipucu-eylem="Git" data-ipucu-nesne="Entegrasyonlar"><i class="fa-solid fa-plug"></i>Entegrasyonlar</a>
-    <a class="panel-menu-link" href="../sistem-durumu/" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
+    <a class="panel-menu-link" href="#" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
     <a class="panel-menu-link" href="../ozellik-bayraklari/" data-ipucu="Git · Özellik Anahtarları" data-ipucu-eylem="Git" data-ipucu-nesne="Özellik Anahtarları"><i class="fa-solid fa-flag"></i>Özellik Anahtarları</a>
       </div>
     </div>
@@ -490,13 +264,13 @@
       </div>
     </div>
   </div>
-  <form id="panelCikis" method="POST" action="../giris/cikis/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
-  <form id="zilTumu" method="POST" action="../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+  <form id="panelCikis" method="POST" action="../giris/cikis/" hidden=""><input type="hidden" name="_token" value="statik" autocomplete="off"></form>
+  <form id="zilTumu" method="POST" action="../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="statik" autocomplete="off"></form>
 </header>
 
 
     <main id="ana-icerik" class="panel-govde" tabindex="-1">
-        <form id="ssToplu" method="post" action="./toplu/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form><div class="panel-sayfa">
+        <form id="ssToplu" method="post" action="./toplu/" hidden=""><input type="hidden" name="_token" value="statik" autocomplete="off"></form><div class="panel-sayfa">
             <div class="panel-bas">
         <div>
           <h1>Sıkça Sorulan Sorular</h1>
@@ -517,7 +291,7 @@
         </div>
         <div class="kart kpi">
           <span class="ikon"><i class="fa-solid fa-tags" aria-hidden="true"></i></span>
-          <div class="govde"><span class="etiket">Konu</span><span class="sayi">7</span>
+          <div class="govde"><span class="etiket">Konu</span><span class="sayi">11</span>
             <span class="kpi-degisim"><i class="fa-solid fa-minus" aria-hidden="true"></i> Çözüm Merkezi'nde her konu bir sekme</span></div>
         </div>
         <div class="kart kpi">
@@ -535,7 +309,7 @@
       <div class="kart panel" data-sekme-karti="">
         <div class="sekmeler" role="tablist" aria-label="S.S.S. görünümü">
           <button class="sekme aktif" type="button" role="tab" aria-selected="true" data-sekme="ss-tumu" tabindex="0" data-ss-git="./">Tüm sorular <span class="sekme-sayi">27</span></button>
-          <button class="sekme" type="button" role="tab" aria-selected="false" data-sekme="ss-kategori" tabindex="-1" data-ss-git="./?sekme=ss-kategori">Konular <span class="sekme-sayi">7</span></button>
+          <button class="sekme" type="button" role="tab" aria-selected="false" data-sekme="ss-kategori" tabindex="-1" data-ss-git="./?sekme=ss-kategori">Konular <span class="sekme-sayi">11</span></button>
         </div>
 
       <div role="tabpanel" aria-label="Tüm sorular">
@@ -550,32 +324,36 @@
           <span hidden="" data-suzgec="sekme"></span>
           <label class="yalniz-okuyucu" for="ssAra">Soru ara</label>
           <div class="panel-arama"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="ssAra" class="panel-arama-girdi" name="q" value="" placeholder="Soru ya da cevap ara" aria-label="Soru ara" enterkeyhint="search" autocomplete="off" data-suzgec="q" aria-describedby="canliAramaDurumu" aria-controls="ssTablo"></div>
-                    <div class="coklu-secim"><button class="suzgec-dugme" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ssSuz-konu" data-suzgec="suz[konu]"><span data-rol="etiket">Konu</span><span class="sayi" data-sayi="0"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="acilir-yuzey suzgec" id="ssSuz-konu" role="group" aria-label="Konu" hidden="" data-suzgec-disi=""><div class="acilir-bas">Konu <button type="button" data-eylem="suzgec-temizle">Temizle</button></div><button class="cip suzgec aktif" type="button" role="option" aria-selected="true" data-cip-tumu="">Tümü</button>
-                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="uyelik-hesap">Üyelik ve hesap</button>
-                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="programlar">Programlar</button>
-                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="kisisel-takip">Kişisel takip</button>
-                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="araclar-testler">Hesaplayıcılar ve testler</button>
-                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="besin-kutuphanesi">Besin kütüphanesi</button>
-                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="beslenme-kavramlari">Beslenme kavramları</button>
-                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="pro">Pro ve ödeme</button>
-                      </div><input type="hidden" data-cs="" name="coklu[]"><div class="cipler"></div></div>
+                    <div class="coklu-secim"><button class="suzgec-dugme" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ssSuz-konu" data-suzgec="suz[konu]"><span data-rol="etiket">Konu</span><span class="sayi" data-sayi="0"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="acilir-yuzey suzgec" id="ssSuz-konu" role="group" aria-label="Konu" hidden="" data-aranabilir-kuruldu="" data-suzgec-disi=""><div class="acilir-bas">Konu <button type="button" data-eylem="suzgec-temizle">Temizle</button></div><input type="text" class="acilir-arama" placeholder="Ara…" data-aranabilir-ek="" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ssSuz-konu" autocomplete="off" spellcheck="false" aria-label="Konu seçenekleri içinde ara"><button class="cip suzgec aktif" type="button" role="option" aria-selected="true" id="ssSuz-konu-k1" data-cip-tumu="">Tümü</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="uyelik-hesap" id="ssSuz-konu-k2">Üyelik ve hesap</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="programlar" id="ssSuz-konu-k3">Programlar</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="kisisel-takip" id="ssSuz-konu-k4">Kişisel takip</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="araclar-testler" id="ssSuz-konu-k5">Hesaplayıcılar ve testler</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="besin-kutuphanesi" id="ssSuz-konu-k6">Besin kütüphanesi</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="beslenme-kavramlari" id="ssSuz-konu-k7">Beslenme kavramları</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="pro" id="ssSuz-konu-k8">Pro ve ödeme</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="aliskanlik-ve-davranis" id="ssSuz-konu-k9">Alışkanlık ve davranış</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="icerik-ve-kaynak" id="ssSuz-konu-k10">İçerik ve kaynaklar</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="diyetisyen-randevu" id="ssSuz-konu-k11">Diyetisyen ve randevu</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="veri-gizlilik" id="ssSuz-konu-k12">Veri ve gizlilik</button>
+                      <p class="acilir-bos" hidden="" data-aranabilir-ek="">Sonuç bulunamadı.</p></div><input type="hidden" data-cs="" name="coklu[]"><div class="cipler"></div></div>
                     <div class="coklu-secim"><button class="suzgec-dugme" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ssSuz-durum" data-suzgec="suz[durum]"><span data-rol="etiket">Durum</span><span class="sayi" data-sayi="0"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="acilir-yuzey suzgec" id="ssSuz-durum" role="group" aria-label="Durum" hidden="" data-suzgec-disi=""><div class="acilir-bas">Durum <button type="button" data-eylem="suzgec-temizle">Temizle</button></div><button class="cip suzgec aktif" type="button" role="option" aria-selected="true" data-cip-tumu="">Tümü</button>
                         <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="taslak">Taslak</button>
                         <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="incelemede">İncelemede</button>
                         <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="yayinda">Yayında</button>
                         <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="pasif">Pasif</button>
                       </div><input type="hidden" data-cs="" name="coklu[]"><div class="cipler"></div></div>
-                    <div class="suzgec-tasma" hidden=""><button type="button" class="suzgec-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="suztasma-vj38b" aria-label="Daha fazla süzgeç" data-ipucu-eylem="Aç" data-ipucu-nesne="Daha fazla süzgeç" data-ipucu="Aç · Daha fazla süzgeç"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span class="sayi" data-sayi=""></span></button><div class="acilir-yuzey suzgec-tasma-yuzey" id="suztasma-vj38b" role="group" aria-label="Daha fazla süzgeç" hidden=""></div></div><div class="sag">
+                    <div class="suzgec-tasma" hidden=""><button type="button" class="suzgec-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="suztasma-he4d2" aria-label="Daha fazla süzgeç" data-ipucu-eylem="Aç" data-ipucu-nesne="Daha fazla süzgeç" data-ipucu="Aç · Daha fazla süzgeç"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span class="sayi" data-sayi=""></span></button><div class="acilir-yuzey suzgec-tasma-yuzey" id="suztasma-he4d2" role="group" aria-label="Daha fazla süzgeç" hidden=""></div></div><div class="sag">
             <div class="coklu-secim"><button class="suzgec-dugme" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ssKolon" aria-label="Kolon seçimi" data-eylem="kolonlar"><i class="fa-solid fa-table-columns" aria-hidden="true"></i> Kolonlar</button><div class="acilir-yuzey saga kolon-secim" id="ssKolon" role="group" aria-label="Görünecek kolonlar" hidden=""><div class="acilir-bas">Kolonlar <button type="button">Sıfırla</button></div><div class="kolon-secim"><label class="acilir-kalem kilitli yalniz-okuyucu" data-etiketlendi="1"><input type="checkbox" checked="" disabled="" data-kolon-anahtar="1" aria-label="Soru zorunlu"> Soru <span class="yan">zorunlu</span></label><label class="acilir-kalem yalniz-okuyucu" data-etiketlendi="1"><input type="checkbox" checked="" data-kolon-anahtar="2" aria-label="Konu"> Konu</label><label class="acilir-kalem yalniz-okuyucu" data-etiketlendi="1"><input type="checkbox" checked="" data-kolon-anahtar="3" aria-label="Konudaki sırası"> Konudaki sırası</label><label class="acilir-kalem yalniz-okuyucu" data-etiketlendi="1"><input type="checkbox" checked="" data-kolon-anahtar="4" aria-label="Durum"> Durum</label><label class="acilir-kalem yalniz-okuyucu" data-etiketlendi="1"><input type="checkbox" checked="" data-kolon-anahtar="5" aria-label="Çözüm Merkezi"> Çözüm Merkezi</label></div></div><input type="hidden" data-cs="" name="coklu[]"><div class="cipler"></div></div>
             
             <span class="suzgec-sayac"><strong>27</strong> soru</span><button class="suzgec-temizle" type="button" data-eylem="suzgec-temizle" hidden="">Temizle</button>
           </div>
         </div>
 
-                <div class="toplu-islem" hidden="" role="region" aria-label="Toplu işlem"><b><span data-rol="secim-sayisi">0</span> soru seçildi</b><div class="eylem-satiri">
+                <div class="toplu-islem" hidden="" role="region" aria-label="Toplu işlem"><b><span data-rol="secim-sayisi">0</span> soru seçildi</b><div class="eylem-satiri acilir-kap">
                     <button class="dugme hayalet kucuk" type="submit" form="ssToplu" name="islem" value="yayinla"><i class="fa-solid fa-upload" aria-hidden="true"></i> Yayınla</button>
           <button class="dugme hayalet kucuk" type="submit" form="ssToplu" name="islem" value="pasif"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Pasif yap</button>
-          <label class="yalniz-okuyucu" for="ssTopluKat">Taşınacak konu</label><select class="alan-secim" id="ssTopluKat" name="konu_id" form="ssToplu"><option value="1">Üyelik ve hesap</option><option value="2">Programlar</option><option value="3">Kişisel takip</option><option value="4">Hesaplayıcılar ve testler</option><option value="5">Besin kütüphanesi</option><option value="6">Beslenme kavramları</option><option value="7">Pro ve ödeme</option></select>
+          <label class="yalniz-okuyucu" for="ssTopluKat">Taşınacak konu</label><select class="alan-secim" id="ssTopluKat" name="konu_id" form="ssToplu" aria-haspopup="listbox" aria-expanded="false" data-aranabilir-kuruldu=""><option value="1">Üyelik ve hesap</option><option value="2">Programlar</option><option value="3">Kişisel takip</option><option value="4">Hesaplayıcılar ve testler</option><option value="5">Besin kütüphanesi</option><option value="6">Beslenme kavramları</option><option value="7">Pro ve ödeme</option><option value="8">Alışkanlık ve davranış</option><option value="9">İçerik ve kaynaklar</option><option value="10">Diyetisyen ve randevu</option><option value="11">Veri ve gizlilik</option></select><div class="acilir-yuzey" id="ars-ssTopluKat" hidden="" data-aranabilir-yuzey=""><input type="search" class="acilir-arama" placeholder="Ara…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ars-ssTopluKat-liste" aria-label="Taşınacak konu — seçeneklerde ara"><div id="ars-ssTopluKat-liste" role="listbox" aria-label="Taşınacak konu"></div><p class="acilir-bos" hidden="">Eşleşen seçenek yok.</p></div>
           <button class="dugme hayalet kucuk" type="submit" form="ssToplu" name="islem" value="kategori"><i class="fa-solid fa-tags" aria-hidden="true"></i> Konusunu değiştir</button>
                     <button class="dugme hayalet kucuk" type="submit" form="ssToplu" name="islem" value="kopyala"><i class="fa-solid fa-copy" aria-hidden="true"></i> Kopyala</button>          <button class="dugme hayalet kucuk" type="button" data-disa-aktar="./disa-aktar/"><i class="fa-solid fa-file-export" aria-hidden="true"></i> Toplu aktar</button>        </div></div>
                 <div class="alan-ozet" id="ssTopluHata" role="alert" hidden="">
@@ -846,7 +624,7 @@
           </div>
         </div>
 
-                <form method="POST" action="./sira/" id="ssSiraForm" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>        <div class="kart-alt form-eylem cubuk-sabit">
+                <form method="POST" action="./sira/" id="ssSiraForm" hidden=""><input type="hidden" name="_token" value="statik" autocomplete="off"></form>        <div class="kart-alt form-eylem cubuk-sabit">
           <span class="not"><b>7 konu</b> · 27 soru. Tutamaktan sürükle ya da ↑/↓ ile taşı; sıra konu içindedir. Kaydedilene kadar Çözüm Merkezi'nde değişmez.</span>
                     <div class="eylem-satiri">
             <a class="dugme hayalet" href="./"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Değişiklikleri geri al</a>
@@ -866,7 +644,7 @@
         <div class="kart-govde bosluksuz">
           <div class="tablo-kap gomulu">
             <table class="tablo panel" id="ssKonuTablo">
-              <caption class="yalniz-okuyucu">Konular — 7 kayıt</caption>
+              <caption class="yalniz-okuyucu">Konular — 11 kayıt</caption>
               <thead>
                 <tr>
                   <th scope="col" data-kolon="1">Konu</th>
@@ -918,11 +696,35 @@
                   <td data-kolon="3"><span class="durum-hapi basari">Aktif</span></td>
                   <td class="eylem" data-kolon="4"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Pro ve ödeme — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Pro ve ödeme — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Pro ve ödeme — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssKonuSiraForm" name="sira[]" value="7"><a class="ikon-dugme" href="./konular/7/duzenle/" aria-label="Pro ve ödeme konusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Pro ve ödeme konusu" data-ipucu="Düzenle · Pro ve ödeme konusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></div></td>
                 </tr>
+                                <tr data-id="8" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td data-kolon="1"><b><i class="fa-solid fa-seedling" aria-hidden="true"></i> Alışkanlık ve davranış</b></td>
+                  <td class="num" data-kolon="2"> 0 soru </td>
+                  <td data-kolon="3"><span class="durum-hapi basari">Aktif</span></td>
+                  <td class="eylem" data-kolon="4"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Alışkanlık ve davranış — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Alışkanlık ve davranış — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Alışkanlık ve davranış — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssKonuSiraForm" name="sira[]" value="8"><a class="ikon-dugme" href="./konular/8/duzenle/" aria-label="Alışkanlık ve davranış konusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Alışkanlık ve davranış konusu" data-ipucu="Düzenle · Alışkanlık ve davranış konusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></div></td>
+                </tr>
+                                <tr data-id="9" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td data-kolon="1"><b><i class="fa-solid fa-book" aria-hidden="true"></i> İçerik ve kaynaklar</b></td>
+                  <td class="num" data-kolon="2"> 0 soru </td>
+                  <td data-kolon="3"><span class="durum-hapi basari">Aktif</span></td>
+                  <td class="eylem" data-kolon="4"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="İçerik ve kaynaklar — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="İçerik ve kaynaklar — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="İçerik ve kaynaklar — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssKonuSiraForm" name="sira[]" value="9"><a class="ikon-dugme" href="./konular/9/duzenle/" aria-label="İçerik ve kaynaklar konusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="İçerik ve kaynaklar konusu" data-ipucu="Düzenle · İçerik ve kaynaklar konusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></div></td>
+                </tr>
+                                <tr data-id="10" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td data-kolon="1"><b><i class="fa-solid fa-user-doctor" aria-hidden="true"></i> Diyetisyen ve randevu</b></td>
+                  <td class="num" data-kolon="2"> 0 soru </td>
+                  <td data-kolon="3"><span class="durum-hapi basari">Aktif</span></td>
+                  <td class="eylem" data-kolon="4"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Diyetisyen ve randevu — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Diyetisyen ve randevu — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Diyetisyen ve randevu — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssKonuSiraForm" name="sira[]" value="10"><a class="ikon-dugme" href="./konular/10/duzenle/" aria-label="Diyetisyen ve randevu konusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Diyetisyen ve randevu konusu" data-ipucu="Düzenle · Diyetisyen ve randevu konusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></div></td>
+                </tr>
+                                <tr data-id="11" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td data-kolon="1"><b><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Veri ve gizlilik</b></td>
+                  <td class="num" data-kolon="2"> 0 soru </td>
+                  <td data-kolon="3"><span class="durum-hapi basari">Aktif</span></td>
+                  <td class="eylem" data-kolon="4"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Veri ve gizlilik — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Veri ve gizlilik — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Veri ve gizlilik — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssKonuSiraForm" name="sira[]" value="11"><a class="ikon-dugme" href="./konular/11/duzenle/" aria-label="Veri ve gizlilik konusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Veri ve gizlilik konusu" data-ipucu="Düzenle · Veri ve gizlilik konusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></div></td>
+                </tr>
                               </tbody>
             </table>
           </div>
         </div>
-        <form method="POST" action="./konular/sira/" id="ssKonuSiraForm" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>        <div class="kart-alt form-eylem">
+        <form method="POST" action="./konular/sira/" id="ssKonuSiraForm" hidden=""><input type="hidden" name="_token" value="statik" autocomplete="off"></form>        <div class="kart-alt form-eylem">
           <span class="not">Tutamaktan sürükle ya da ↑/↓ ile taşı; sıra kaydedilene kadar Çözüm Merkezi'nde değişmez.  Pasif konu sekmede görünmez.</span>
                     <div class="eylem-satiri">
             <a class="dugme hayalet" href="./?sekme=ss-kategori"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Değişiklikleri geri al</a>

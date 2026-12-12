@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr" class="kit-ipucu-js"><head><meta name="robots" content="noindex, nofollow">
+<html lang="tr" class="kit-ipucu-js"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <meta name="csrf-token" content="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM">
-    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="statik">
+    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;q9g3V6PBztHVc9ZztWUWAOZYez136qN7Zv4FRE0M&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
     <meta name="dada-panel-dilleri" content="[{&quot;kod&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Türkçe&quot;,&quot;varsayilan&quot;:true,&quot;yedek&quot;:true},{&quot;kod&quot;:&quot;en&quot;,&quot;ad&quot;:&quot;İngilizce&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;de&quot;,&quot;ad&quot;:&quot;Almanca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;es&quot;,&quot;ad&quot;:&quot;İspanyolca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;ru&quot;,&quot;ad&quot;:&quot;Rusça · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false}]">
     <title>Reklam kreatifleri · Dada Diet Yönetim</title>
     <meta name="description" content="Dada Diet yönetim paneli">
@@ -21,233 +21,6 @@
     <link rel="stylesheet" href="../../reklam/reklam-yonetim.css?v=0aed008dbe7c">
 <link rel="stylesheet" href="../../f5/yonetim-reklam-onizle.css?v=93526c2a25cc">
 <script src="../../f5/yonetim-reklam-onizle.js?v=67d7a2cdf1a6" defer=""></script>
-<script id="browser-logger-active">
-(function() {
-    const ENDPOINT = 'http://127.0.0.1:8812/_boost/browser-logs';
-    const logQueue = [];
-    let flushTimeout = null;
-    const captureTypes = ["error","warning","info","log","debug","table"];
-
-    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
-
-    // Store original console methods
-    const originalConsole = {
-        log: console.log,
-        debug: console.debug,
-        info: console.info,
-        error: console.error,
-        warn: console.warn,
-        table: console.table
-    };
-
-    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
-    function toSafeValue(value, seen) {
-        if (value === null || typeof value !== 'object') {
-            return value;
-        }
-        if (value instanceof Error) {
-            return { name: value.name, message: value.message, stack: value.stack };
-        }
-        // Date has no own enumerable keys, so the walk below would collapse it to {}.
-        if (value instanceof Date) {
-            return value.toISOString();
-        }
-        if (seen.has(value)) {
-            return '[Circular]';
-        }
-        seen.add(value);
-        if (Array.isArray(value)) {
-            return value.map((item) => toSafeValue(item, seen));
-        }
-        const plain = {};
-        for (const key of Object.keys(value)) {
-            if (key === 'toJSON') continue;
-            try {
-                plain[key] = toSafeValue(value[key], seen);
-            } catch (e) {
-                plain[key] = '[Unreadable]';
-            }
-        }
-        return plain;
-    }
-
-    // Helper to safely stringify values
-    function safeStringify(obj) {
-        return JSON.stringify(toSafeValue(obj, new WeakSet()));
-    }
-
-    // Normalize log type for consistency (e.g., 'warn' to 'warning')
-    function normalizeType(type) {
-        return type === 'warn' ? 'warning' : type;
-    }
-
-    // Determine if a log type should be captured based on configured levels
-    function shouldCapture(type) {
-        return captureTypes.includes(normalizeType(type));
-    }
-
-    // Batch and send logs
-    function flushLogs() {
-        if (logQueue.length === 0) return;
-
-        const batch = logQueue.splice(0, logQueue.length);
-
-        fetch(ENDPOINT, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-Requested-With': 'XMLHttpRequest'
-            },
-            body: JSON.stringify({ logs: batch })
-        }).catch(err => {
-            // Silently fail to avoid infinite loops
-            originalConsole.error('Failed to send logs:', err);
-        });
-    }
-
-    // Debounced flush (100ms)
-    function scheduleFlush() {
-        if (flushTimeout) clearTimeout(flushTimeout);
-        flushTimeout = setTimeout(flushLogs, 100);
-    }
-
-    // Intercept console methods
-    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
-        console[method] = function(...args) {
-            // Call original method
-            originalConsole[method].apply(console, args);
-
-            // Capture log data
-            try {
-                if (!shouldCapture(method)) {
-                    return;
-                }
-
-                logQueue.push({
-                    type: method,
-                    timestamp: new Date().toISOString(),
-                    data: args.map(arg => {
-                        try {
-                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
-                        } catch (e) {
-                            return String(arg);
-                        }
-                    }),
-                    url: window.location.href,
-                    userAgent: navigator.userAgent
-                });
-
-                scheduleFlush();
-            } catch (e) {
-                // Fail silently
-            }
-        };
-    });
-
-    // Global error handlers for uncaught errors
-    const originalOnError = window.onerror;
-    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
-        try {
-            if (shouldCapture('error')) {
-                logQueue.push({
-                    type: 'uncaught_error',
-                    timestamp: new Date().toISOString(),
-                    data: [{
-                        message: errorMsg,
-                        filename: url,
-                        lineno: lineNumber,
-                        colno: colNumber,
-                        error: error ? {
-                            name: error.name,
-                            message: error.message,
-                            stack: error.stack
-                        } : null
-                    }],
-                    url: window.location.href,
-                    userAgent: navigator.userAgent
-                });
-
-                scheduleFlush();
-            }
-
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Call original handler if it exists
-        if (originalOnError && typeof originalOnError === 'function') {
-            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
-        }
-
-        // Let the error continue to propagate
-        return false;
-    }
-    window.addEventListener('error', (event) => {
-        try {
-            if (!shouldCapture('error')) {
-                return false;
-            }
-
-            logQueue.push({
-                type: 'window_error',
-                timestamp: new Date().toISOString(),
-                data: [{
-                    message: event.message,
-                    filename: event.filename,
-                    lineno: event.lineno,
-                    colno: event.colno,
-                    error: event.error ? {
-                        name: event.error.name,
-                        message: event.error.message,
-                        stack: event.error.stack
-                    } : null
-                }],
-                url: window.location.href,
-                userAgent: navigator.userAgent
-            });
-
-            scheduleFlush();
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Let the error continue to propagate
-        return false;
-    });
-    window.addEventListener('unhandledrejection', (event) => {
-        try {
-            if (!shouldCapture('error')) {
-                return false;
-            }
-
-            logQueue.push({
-                type: 'error',
-                timestamp: new Date().toISOString(),
-                data: [{
-                    message: 'Unhandled Promise Rejection',
-                    reason: toSafeValue(event.reason, new WeakSet())
-                }],
-                url: window.location.href,
-                userAgent: navigator.userAgent
-            });
-
-            scheduleFlush();
-        } catch (e) {
-            // Fail silently
-        }
-
-        // Let the rejection continue to propagate
-        return false;
-    });
-
-    // Flush on page unload
-    window.addEventListener('beforeunload', () => {
-        if (logQueue.length > 0) {
-            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
-        }
-    });
-})();
-</script>
 <style>#ana-icerik tr[data-canli-gizli]{display:none!important}</style><script src="../../f5/a5-panel.js" defer=""></script></head>
 <body class="yetkili" data-marka="diet" data-panel="yonetim">
     <a class="atlama-baglantisi" href="#ana-icerik">Ana içeriğe geç</a>
@@ -337,6 +110,7 @@
     <a class="panel-menu-link" href="../siparisler/" data-ipucu="Git · Paket Alımları" data-ipucu-eylem="Git" data-ipucu-nesne="Paket Alımları"><i class="fa-solid fa-credit-card"></i>Paket Alımları</a>
     <a class="panel-menu-link" href="../odemeler/" data-ipucu="Git · Ödemeler" data-ipucu-eylem="Git" data-ipucu-nesne="Ödemeler"><i class="fa-solid fa-money-bill-wave"></i>Ödemeler</a>
     <a class="panel-menu-link" href="../faturalar/" data-ipucu="Git · Faturalar" data-ipucu-eylem="Git" data-ipucu-nesne="Faturalar"><i class="fa-solid fa-file-invoice"></i>Faturalar</a>
+    <a class="panel-menu-link" href="../hakedisler/" data-ipucu="Git · Hakediş Defteri" data-ipucu-eylem="Git" data-ipucu-nesne="Hakediş Defteri"><i class="fa-solid fa-wallet"></i>Hakediş Defteri</a>
       </div>
     </div>
     <div class="menu-grup" data-menu-grup="destek">
@@ -384,7 +158,7 @@
       <button type="button" class="menu-grup-bas" id="menu-grup-sistem" aria-expanded="false"><i class="fa-solid fa-server" aria-hidden="true"></i><span class="menu-grup-ad">Sistem</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
       <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-sistem" data-baslik="Sistem" hidden="">
     <a class="panel-menu-link" href="../entegrasyonlar/" data-ipucu="Git · Entegrasyonlar" data-ipucu-eylem="Git" data-ipucu-nesne="Entegrasyonlar"><i class="fa-solid fa-plug"></i>Entegrasyonlar</a>
-    <a class="panel-menu-link" href="../sistem-durumu/" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
+    <a class="panel-menu-link" href="#" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
     <a class="panel-menu-link" href="../ozellik-bayraklari/" data-ipucu="Git · Özellik Anahtarları" data-ipucu-eylem="Git" data-ipucu-nesne="Özellik Anahtarları"><i class="fa-solid fa-flag"></i>Özellik Anahtarları</a>
       </div>
     </div>
@@ -489,8 +263,8 @@
       </div>
     </div>
   </div>
-  <form id="panelCikis" method="POST" action="../giris/cikis/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
-  <form id="zilTumu" method="POST" action="../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+  <form id="panelCikis" method="POST" action="../giris/cikis/" hidden=""><input type="hidden" name="_token" value="statik" autocomplete="off"></form>
+  <form id="zilTumu" method="POST" action="../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="statik" autocomplete="off"></form>
 </header>
 
 
@@ -503,7 +277,7 @@
         </div>
         <div class="eylem-satiri">
                     <a class="dugme birincil" href="../reklam-kreatif-form/"><i class="fa-solid fa-plus" aria-hidden="true"></i>Yeni kreatif</a>
-                  <div class="eylem-tasma" hidden=""><button type="button" class="ikon-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="tasma-kb8fa" aria-label="Diğer eylemler" data-ipucu-eylem="Aç" data-ipucu-nesne="Diğer eylemler" data-ipucu="Aç · Diğer eylemler"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button><div class="eylem-tasma-yuzey" id="tasma-kb8fa" hidden=""></div></div></div>
+                  <div class="eylem-tasma" hidden=""><button type="button" class="ikon-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="tasma-pgfz1" aria-label="Diğer eylemler" data-ipucu-eylem="Aç" data-ipucu-nesne="Diğer eylemler" data-ipucu="Aç · Diğer eylemler"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button><div class="eylem-tasma-yuzey" id="tasma-pgfz1" hidden=""></div></div></div>
       </div>
       <div class="kart panel" data-sekme-karti="">
         
@@ -525,14 +299,14 @@
           <div class="panel-arama">
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             <label class="yalniz-okuyucu" for="krAra">Kreatif ara</label>
-            <input class="panel-arama-girdi" id="krAra" type="search" name="q" value="" placeholder="Kreatif ya da marka ara" autocomplete="off" aria-describedby="canliAramaDurumu" aria-controls="canliTabloa8begq">
+            <input class="panel-arama-girdi" id="krAra" type="search" name="q" value="" placeholder="Kreatif ya da marka ara" autocomplete="off" aria-describedby="canliAramaDurumu" aria-controls="canliTablo0xmw7f">
           </div>
           <label class="yalniz-okuyucu" for="krAlan">Reklam alanı</label>
           
           <button class="dugme hayalet kucuk" type="submit">Süz</button>
-          <div class="suzgec-tasma"><button type="button" class="suzgec-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="suztasma-0gx2g" aria-label="Daha fazla süzgeç" data-ipucu-eylem="Aç" data-ipucu-nesne="Daha fazla süzgeç" data-ipucu="Aç · Daha fazla süzgeç"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span class="sayi" data-sayi="1"></span></button><div class="acilir-yuzey suzgec-tasma-yuzey acilir-kap" id="suztasma-0gx2g" role="group" aria-label="Daha fazla süzgeç" hidden=""><select class="alan-secim" id="krAlan" name="alan" aria-haspopup="listbox" aria-expanded="false" data-aranabilir-kuruldu="">
+          <div class="suzgec-tasma"><button type="button" class="suzgec-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="suztasma-xwt4l" aria-label="Daha fazla süzgeç" data-ipucu-eylem="Aç" data-ipucu-nesne="Daha fazla süzgeç" data-ipucu="Aç · Daha fazla süzgeç"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span class="sayi" data-sayi="1"></span></button><div class="acilir-yuzey suzgec-tasma-yuzey acilir-kap" id="suztasma-xwt4l" role="group" aria-label="Daha fazla süzgeç" hidden=""><select class="alan-secim" id="krAlan" name="alan" aria-haspopup="listbox" aria-expanded="false" data-aranabilir-kuruldu="">
             <option value="">Tüm alanlar</option>
-            <option value="TD-BYLINE">TD-BYLINE</option><option value="TD-T1">TD-T1</option><option value="TD-AUDIO">TD-AUDIO</option><option value="TD-TIP">TD-TIP</option><option value="TD-EQUIP">TD-EQUIP</option><option value="TD-NUT">TD-NUT</option><option value="TD-MW">TD-MW</option><option value="TD-PORS">TD-PORS</option><option value="TD-ING">TD-ING</option><option value="TD-CART">TD-CART</option><option value="TD-SB1">TD-SB1</option><option value="TD-SHOP">TD-SHOP</option><option value="TD-SIM">TD-SIM</option><option value="TD-END">TD-END</option><option value="TD-COUPON">TD-COUPON</option><option value="TD-B1">TD-B1</option><option value="TD-COOK">TD-COOK</option><option value="TD-VIDEO">TD-VIDEO</option><option value="TD-STK">TD-STK</option><option value="Y7">Y7</option><option value="AS-T1">AS-T1</option><option value="AS-FEAT">AS-FEAT</option><option value="AS-FIND">AS-FIND</option><option value="AS-HERO">AS-HERO</option><option value="AS-CAT">AS-CAT</option><option value="AS-GUIDE">AS-GUIDE</option><option value="AS-M1">AS-M1</option><option value="AS-VID">AS-VID</option><option value="AS-DAY">AS-DAY</option><option value="AS-SHOP">AS-SHOP</option><option value="AS-CHEF">AS-CHEF</option><option value="AS-B1">AS-B1</option><option value="TL-T1">TL-T1</option><option value="TD-SB2">TD-SB2</option><option value="AS-COUPON">AS-COUPON</option><option value="AS-HUB">AS-HUB</option><option value="TL-HERO">TL-HERO</option><option value="TL-FILTER">TL-FILTER</option><option value="TL-M1">TL-M1</option><option value="TL-B1">TL-B1</option><option value="KT-HERO">KT-HERO</option><option value="KT-FILTER">KT-FILTER</option><option value="KT-M1">KT-M1</option><option value="KT-B1">KT-B1</option><option value="TL-THEME">TL-THEME</option><option value="TL-BRIDGE">TL-BRIDGE</option><option value="KT-T1">KT-T1</option><option value="KT-SPON">KT-SPON</option><option value="HD-MEGA">HD-MEGA</option><option value="AL-P1">AL-P1</option><option value="AL-P2">AL-P2</option><option value="HD-WEEK">HD-WEEK</option><option value="DN-FRIDGE">DN-FRIDGE</option><option value="DN-P1">DN-P1</option><option value="TD-LISTE-PARTNER">TD-LISTE-PARTNER</option><option value="TD-TOP">TD-TOP</option><option value="CM-TOP">CM-TOP</option><option value="TL-M2">TL-M2</option><option value="KT-M2">KT-M2</option><option value="TD-YORUM-ALT">TD-YORUM-ALT</option><option value="AS-SEF-1">AS-SEF-1</option><option value="AS-SEF-2">AS-SEF-2</option><option value="PL-B1">PL-B1</option><option value="PD-END">PD-END</option><option value="AR-B1">AR-B1</option><option value="NP-B1">NP-B1</option><option value="SF-B1">SF-B1</option><option value="SD-B1">SD-B1</option><option value="AN-B1">AN-B1</option><option value="AD-B1">AD-B1</option><option value="MG-B1">MG-B1</option><option value="MD-B1">MD-B1</option><option value="MD-READ">MD-READ</option><option value="SZ-B1">SZ-B1</option><option value="ZD-B1">ZD-B1</option><option value="OB-B1">OB-B1</option><option value="SF-L1">SF-L1</option><option value="SF-P1">SF-P1</option><option value="VD-B1">VD-B1</option><option value="VS-B1">VS-B1</option><option value="VD-S1">VD-S1</option><option value="MN-B1">MN-B1</option><option value="DF-B1">DF-B1</option><option value="MG-ROTA">MG-ROTA</option><option value="MG-KONU">MG-KONU</option><option value="STD-SIDE">STD-SIDE</option><option value="STD-POPUP">STD-POPUP</option><option value="STD-ALTBAR">STD-ALTBAR</option><option value="PL-N1">PL-N1</option><option value="PD-R1">PD-R1</option><option value="SF-N1">SF-N1</option><option value="AN-N1">AN-N1</option><option value="MG-N1">MG-N1</option><option value="SZ-N1">SZ-N1</option><option value="SF-N2">SF-N2</option><option value="VD-N1">VD-N1</option><option value="PL-B1-END">PL-B1-END</option><option value="PD-END-END">PD-END-END</option><option value="AR-B1-END">AR-B1-END</option><option value="NP-B1-END">NP-B1-END</option><option value="NP-B1-SIDE">NP-B1-SIDE</option><option value="SF-B1-SIDE">SF-B1-SIDE</option><option value="SD-B1-END">SD-B1-END</option><option value="AN-B1-END">AN-B1-END</option><option value="AD-B1-END">AD-B1-END</option><option value="AD-B1-SIDE">AD-B1-SIDE</option><option value="MG-B1-SIDE">MG-B1-SIDE</option><option value="MD-B1-END">MD-B1-END</option><option value="MD-READ-END">MD-READ-END</option><option value="MD-READ-SIDE">MD-READ-SIDE</option><option value="SZ-B1-END">SZ-B1-END</option><option value="ZD-B1-END">ZD-B1-END</option><option value="OB-B1-END">OB-B1-END</option><option value="OB-B1-SIDE">OB-B1-SIDE</option><option value="SF-L1-END">SF-L1-END</option><option value="SF-P1-END">SF-P1-END</option><option value="VD-B1-END">VD-B1-END</option><option value="VS-B1-END">VS-B1-END</option><option value="VD-S1-END">VD-S1-END</option><option value="MG-ROTA-END">MG-ROTA-END</option><option value="MG-KONU-END">MG-KONU-END</option><option value="HD-DOLAP-SPON">HD-DOLAP-SPON</option><option value="STD-SIDE-LEFT">STD-SIDE-LEFT</option><option value="TD-SIPARIS-YS">TD-SIPARIS-YS</option><option value="OB-FIRIN">OB-FIRIN</option><option value="OB-DONUSTURUCU">OB-DONUSTURUCU</option><option value="TD-SIPARIS-A101">TD-SIPARIS-A101</option><option value="KL-ANASAYFA">KL-ANASAYFA</option><option value="KL-PROGRAM">KL-PROGRAM</option><option value="KL-TAHLIL">KL-TAHLIL</option><option value="marka-profil.sayfa">marka-profil.sayfa</option><option value="secki.sayfa">secki.sayfa</option><option value="menu.secki-hucresi">menu.secki-hucresi</option>          </select><div class="acilir-yuzey" id="ars-krAlan" hidden="" data-aranabilir-yuzey=""><input type="search" class="acilir-arama" placeholder="Ara…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ars-krAlan-liste" aria-label="Reklam alanı — seçeneklerde ara"><div id="ars-krAlan-liste" role="listbox" aria-label="Reklam alanı"></div><p class="acilir-bos" hidden="">Eşleşen seçenek yok.</p></div></div></div><div class="sag"><span class="suzgec-sayac"><b>148</b> kreatif</span></div>
+            <option value="TD-BYLINE">TD-BYLINE</option><option value="TD-T1">TD-T1</option><option value="TD-AUDIO">TD-AUDIO</option><option value="TD-TIP">TD-TIP</option><option value="TD-EQUIP">TD-EQUIP</option><option value="TD-NUT">TD-NUT</option><option value="TD-MW">TD-MW</option><option value="TD-PORS">TD-PORS</option><option value="TD-ING">TD-ING</option><option value="TD-CART">TD-CART</option><option value="TD-SB1">TD-SB1</option><option value="TD-SHOP">TD-SHOP</option><option value="TD-SIM">TD-SIM</option><option value="TD-END">TD-END</option><option value="TD-COUPON">TD-COUPON</option><option value="TD-B1">TD-B1</option><option value="TD-COOK">TD-COOK</option><option value="TD-VIDEO">TD-VIDEO</option><option value="TD-STK">TD-STK</option><option value="Y7">Y7</option><option value="AS-T1">AS-T1</option><option value="AS-FEAT">AS-FEAT</option><option value="AS-FIND">AS-FIND</option><option value="AS-HERO">AS-HERO</option><option value="AS-CAT">AS-CAT</option><option value="AS-GUIDE">AS-GUIDE</option><option value="AS-M1">AS-M1</option><option value="AS-VID">AS-VID</option><option value="AS-DAY">AS-DAY</option><option value="AS-SHOP">AS-SHOP</option><option value="AS-CHEF">AS-CHEF</option><option value="AS-B1">AS-B1</option><option value="TL-T1">TL-T1</option><option value="TD-SB2">TD-SB2</option><option value="AS-COUPON">AS-COUPON</option><option value="AS-HUB">AS-HUB</option><option value="TL-HERO">TL-HERO</option><option value="TL-FILTER">TL-FILTER</option><option value="TL-M1">TL-M1</option><option value="TL-B1">TL-B1</option><option value="KT-HERO">KT-HERO</option><option value="KT-FILTER">KT-FILTER</option><option value="KT-M1">KT-M1</option><option value="KT-B1">KT-B1</option><option value="TL-THEME">TL-THEME</option><option value="TL-BRIDGE">TL-BRIDGE</option><option value="KT-T1">KT-T1</option><option value="KT-SPON">KT-SPON</option><option value="HD-MEGA">HD-MEGA</option><option value="AL-P1">AL-P1</option><option value="AL-P2">AL-P2</option><option value="HD-WEEK">HD-WEEK</option><option value="KL-HOSPITAL">KL-HOSPITAL</option><option value="KL-DOOR1">KL-DOOR1</option><option value="TD-LISTE-PARTNER">TD-LISTE-PARTNER</option><option value="TD-TOP">TD-TOP</option><option value="CM-TOP">CM-TOP</option><option value="TL-M2">TL-M2</option><option value="KT-M2">KT-M2</option><option value="TD-YORUM-ALT">TD-YORUM-ALT</option><option value="AS-SEF-1">AS-SEF-1</option><option value="AS-SEF-2">AS-SEF-2</option><option value="PL-B1">PL-B1</option><option value="PD-END">PD-END</option><option value="AR-B1">AR-B1</option><option value="NP-B1">NP-B1</option><option value="SF-B1">SF-B1</option><option value="SD-B1">SD-B1</option><option value="AN-B1">AN-B1</option><option value="AD-B1">AD-B1</option><option value="MG-B1">MG-B1</option><option value="MD-B1">MD-B1</option><option value="MD-READ">MD-READ</option><option value="SZ-B1">SZ-B1</option><option value="ZD-B1">ZD-B1</option><option value="OB-B1">OB-B1</option><option value="SF-L1">SF-L1</option><option value="SF-P1">SF-P1</option><option value="VD-B1">VD-B1</option><option value="VS-B1">VS-B1</option><option value="VD-S1">VD-S1</option><option value="MN-B1">MN-B1</option><option value="DF-B1">DF-B1</option><option value="MG-ROTA">MG-ROTA</option><option value="MG-KONU">MG-KONU</option><option value="STD-SIDE">STD-SIDE</option><option value="STD-POPUP">STD-POPUP</option><option value="STD-ALTBAR">STD-ALTBAR</option><option value="PL-N1">PL-N1</option><option value="PD-R1">PD-R1</option><option value="SF-N1">SF-N1</option><option value="AN-N1">AN-N1</option><option value="MG-N1">MG-N1</option><option value="SZ-N1">SZ-N1</option><option value="SF-N2">SF-N2</option><option value="VD-N1">VD-N1</option><option value="PL-B1-END">PL-B1-END</option><option value="PD-END-END">PD-END-END</option><option value="AR-B1-END">AR-B1-END</option><option value="NP-B1-END">NP-B1-END</option><option value="NP-B1-SIDE">NP-B1-SIDE</option><option value="SF-B1-SIDE">SF-B1-SIDE</option><option value="SD-B1-END">SD-B1-END</option><option value="AN-B1-END">AN-B1-END</option><option value="AD-B1-END">AD-B1-END</option><option value="AD-B1-SIDE">AD-B1-SIDE</option><option value="MG-B1-SIDE">MG-B1-SIDE</option><option value="MD-B1-END">MD-B1-END</option><option value="MD-READ-END">MD-READ-END</option><option value="MD-READ-SIDE">MD-READ-SIDE</option><option value="SZ-B1-END">SZ-B1-END</option><option value="ZD-B1-END">ZD-B1-END</option><option value="OB-B1-END">OB-B1-END</option><option value="OB-B1-SIDE">OB-B1-SIDE</option><option value="SF-L1-END">SF-L1-END</option><option value="SF-P1-END">SF-P1-END</option><option value="VD-B1-END">VD-B1-END</option><option value="VS-B1-END">VS-B1-END</option><option value="VD-S1-END">VD-S1-END</option><option value="MG-ROTA-END">MG-ROTA-END</option><option value="MG-KONU-END">MG-KONU-END</option><option value="HD-DOLAP-SPON">HD-DOLAP-SPON</option><option value="STD-SIDE-LEFT">STD-SIDE-LEFT</option><option value="TD-SIPARIS-YS">TD-SIPARIS-YS</option><option value="OB-FIRIN">OB-FIRIN</option><option value="OB-DONUSTURUCU">OB-DONUSTURUCU</option><option value="TD-SIPARIS-A101">TD-SIPARIS-A101</option><option value="KL-ANASAYFA">KL-ANASAYFA</option><option value="KL-PROGRAM">KL-PROGRAM</option><option value="KL-TAHLIL">KL-TAHLIL</option><option value="marka-profil.sayfa">marka-profil.sayfa</option><option value="secki.sayfa">secki.sayfa</option><option value="menu.secki-hucresi">menu.secki-hucresi</option>          </select><div class="acilir-yuzey" id="ars-krAlan" hidden="" data-aranabilir-yuzey=""><input type="search" class="acilir-arama" placeholder="Ara…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ars-krAlan-liste" aria-label="Reklam alanı — seçeneklerde ara"><div id="ars-krAlan-liste" role="listbox" aria-label="Reklam alanı"></div><p class="acilir-bos" hidden="">Eşleşen seçenek yok.</p></div></div></div><div class="sag"><span class="suzgec-sayac"><b>148</b> kreatif</span></div>
         </form>
         <div class="kart-govde bosluksuz">
           <div class="alan-ozet" role="alert" hidden="">
@@ -540,7 +314,7 @@
   <span></span>
 </div>
                     <div class="tablo-kap gomulu">
-            <table class="tablo panel" id="canliTabloa8begq" data-kolon-disiplin="1">
+            <table class="tablo panel" id="canliTablo0xmw7f" data-kolon-disiplin="1">
               <caption class="yalniz-okuyucu">Reklam kreatifleri</caption>
               <thead>
                 <tr><th data-kolon="0" scope="col">Kreatif</th><th data-kolon="1" scope="col">Kampanya</th><th data-kolon="2" scope="col">Alan</th><th class="num sag gizli" data-kolon="3" scope="col">Gösterim</th><th data-kolon="4" scope="col">Durum</th><th class="eylem" data-kolon="5" scope="col">İşlem</th></tr>
@@ -643,44 +417,44 @@
                   <td class="eylem" data-kolon="5"><div class="satir-eylem"><button class="ikon-dugme" type="button" aria-label="secki.sayfa · Eti Lifalif — önizle" aria-haspopup="dialog" data-rk-onizle="../reklam-onizle/kreatif/137/" data-ipucu-eylem="Önizle" data-ipucu-nesne="secki.sayfa · Eti Lifalif —" data-ipucu="Önizle · secki.sayfa · Eti Lifalif —"><i class="fa-solid fa-eye" aria-hidden="true"></i></button><a class="ikon-dugme" href="../reklam-kreatif-form/?kreatif=137" aria-label="secki.sayfa · Eti Lifalif — düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="secki.sayfa · Eti Lifalif —" data-ipucu="Düzenle · secki.sayfa · Eti Lifalif —"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="secki.sayfa · Eti Lifalif — sil" data-a5-sil="./137/" data-a5-sil-metin="Bu işlem geri alınamaz. “secki.sayfa · Eti Lifalif” ve görsel/video dosyaları silinecek." data-ipucu-eylem="Sil" data-ipucu-nesne="secki.sayfa · Eti Lifalif —" data-ipucu="Sil · secki.sayfa · Eti Lifalif —"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button> </div></td>
                 </tr>
                                                 <tr data-id="136">
-                  <td data-kolon="0"><b>DN-P1 · Memorial · Kapı 5</b><small>Memorial</small></td>
+                  <td data-kolon="0"><b>KL-DOOR1 · Memorial · Kapı 5</b><small>Memorial</small></td>
                   <td data-kolon="1">Memorial klinik koridoru (demo)<small>KAMP-DIET-DEMO-KL-MEMORIAL</small></td>
-                  <td data-kolon="2">DN-P1<small>800×600</small></td>
+                  <td data-kolon="2">KL-DOOR1<small>800×600</small></td>
                   <td class="num gizli" data-kolon="3">0<small>0 tıklama</small></td>
                   <td data-kolon="4"><span class="rozet pasif"><i class="fa-solid fa-flask" aria-hidden="true"></i> Demo</span></td>
-                  <td class="eylem" data-kolon="5"><div class="satir-eylem"><button class="ikon-dugme" type="button" aria-label="DN-P1 · Memorial · Kapı 5 — önizle" aria-haspopup="dialog" data-rk-onizle="../reklam-onizle/kreatif/136/" data-ipucu-eylem="Önizle" data-ipucu-nesne="DN-P1 · Memorial · Kapı 5 —" data-ipucu="Önizle · DN-P1 · Memorial · Kapı 5 —"><i class="fa-solid fa-eye" aria-hidden="true"></i></button><a class="ikon-dugme" href="../reklam-kreatif-form/?kreatif=136" aria-label="DN-P1 · Memorial · Kapı 5 — düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="DN-P1 · Memorial · Kapı 5 —" data-ipucu="Düzenle · DN-P1 · Memorial · Kapı 5 —"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="DN-P1 · Memorial · Kapı 5 — sil" data-a5-sil="./136/" data-a5-sil-metin="Bu işlem geri alınamaz. “DN-P1 · Memorial · Kapı 5” ve görsel/video dosyaları silinecek." data-ipucu-eylem="Sil" data-ipucu-nesne="DN-P1 · Memorial · Kapı 5 —" data-ipucu="Sil · DN-P1 · Memorial · Kapı 5 —"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button> </div></td>
+                  <td class="eylem" data-kolon="5"><div class="satir-eylem"><button class="ikon-dugme" type="button" aria-label="KL-DOOR1 · Memorial · Kapı 5 — önizle" aria-haspopup="dialog" data-rk-onizle="../reklam-onizle/kreatif/136/" data-ipucu-eylem="Önizle" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 5 —" data-ipucu="Önizle · KL-DOOR1 · Memorial · Kapı 5 —"><i class="fa-solid fa-eye" aria-hidden="true"></i></button><a class="ikon-dugme" href="../reklam-kreatif-form/?kreatif=136" aria-label="KL-DOOR1 · Memorial · Kapı 5 — düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 5 —" data-ipucu="Düzenle · KL-DOOR1 · Memorial · Kapı 5 —"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="KL-DOOR1 · Memorial · Kapı 5 — sil" data-a5-sil="./136/" data-a5-sil-metin="Bu işlem geri alınamaz. “KL-DOOR1 · Memorial · Kapı 5” ve görsel/video dosyaları silinecek." data-ipucu-eylem="Sil" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 5 —" data-ipucu="Sil · KL-DOOR1 · Memorial · Kapı 5 —"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button> </div></td>
                 </tr>
                                                 <tr data-id="135">
-                  <td data-kolon="0"><b>DN-P1 · Memorial · Kapı 4</b><small>Memorial</small></td>
+                  <td data-kolon="0"><b>KL-DOOR1 · Memorial · Kapı 4</b><small>Memorial</small></td>
                   <td data-kolon="1">Memorial klinik koridoru (demo)<small>KAMP-DIET-DEMO-KL-MEMORIAL</small></td>
-                  <td data-kolon="2">DN-P1<small>800×600</small></td>
+                  <td data-kolon="2">KL-DOOR1<small>800×600</small></td>
                   <td class="num gizli" data-kolon="3">0<small>0 tıklama</small></td>
                   <td data-kolon="4"><span class="rozet pasif"><i class="fa-solid fa-flask" aria-hidden="true"></i> Demo</span></td>
-                  <td class="eylem" data-kolon="5"><div class="satir-eylem"><button class="ikon-dugme" type="button" aria-label="DN-P1 · Memorial · Kapı 4 — önizle" aria-haspopup="dialog" data-rk-onizle="../reklam-onizle/kreatif/135/" data-ipucu-eylem="Önizle" data-ipucu-nesne="DN-P1 · Memorial · Kapı 4 —" data-ipucu="Önizle · DN-P1 · Memorial · Kapı 4 —"><i class="fa-solid fa-eye" aria-hidden="true"></i></button><a class="ikon-dugme" href="../reklam-kreatif-form/?kreatif=135" aria-label="DN-P1 · Memorial · Kapı 4 — düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="DN-P1 · Memorial · Kapı 4 —" data-ipucu="Düzenle · DN-P1 · Memorial · Kapı 4 —"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="DN-P1 · Memorial · Kapı 4 — sil" data-a5-sil="./135/" data-a5-sil-metin="Bu işlem geri alınamaz. “DN-P1 · Memorial · Kapı 4” ve görsel/video dosyaları silinecek." data-ipucu-eylem="Sil" data-ipucu-nesne="DN-P1 · Memorial · Kapı 4 —" data-ipucu="Sil · DN-P1 · Memorial · Kapı 4 —"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button> </div></td>
+                  <td class="eylem" data-kolon="5"><div class="satir-eylem"><button class="ikon-dugme" type="button" aria-label="KL-DOOR1 · Memorial · Kapı 4 — önizle" aria-haspopup="dialog" data-rk-onizle="../reklam-onizle/kreatif/135/" data-ipucu-eylem="Önizle" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 4 —" data-ipucu="Önizle · KL-DOOR1 · Memorial · Kapı 4 —"><i class="fa-solid fa-eye" aria-hidden="true"></i></button><a class="ikon-dugme" href="../reklam-kreatif-form/?kreatif=135" aria-label="KL-DOOR1 · Memorial · Kapı 4 — düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 4 —" data-ipucu="Düzenle · KL-DOOR1 · Memorial · Kapı 4 —"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="KL-DOOR1 · Memorial · Kapı 4 — sil" data-a5-sil="./135/" data-a5-sil-metin="Bu işlem geri alınamaz. “KL-DOOR1 · Memorial · Kapı 4” ve görsel/video dosyaları silinecek." data-ipucu-eylem="Sil" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 4 —" data-ipucu="Sil · KL-DOOR1 · Memorial · Kapı 4 —"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button> </div></td>
                 </tr>
                                                 <tr data-id="134">
-                  <td data-kolon="0"><b>DN-P1 · Memorial · Kapı 3</b><small>Memorial</small></td>
+                  <td data-kolon="0"><b>KL-DOOR1 · Memorial · Kapı 3</b><small>Memorial</small></td>
                   <td data-kolon="1">Memorial klinik koridoru (demo)<small>KAMP-DIET-DEMO-KL-MEMORIAL</small></td>
-                  <td data-kolon="2">DN-P1<small>800×600</small></td>
+                  <td data-kolon="2">KL-DOOR1<small>800×600</small></td>
                   <td class="num gizli" data-kolon="3">0<small>0 tıklama</small></td>
                   <td data-kolon="4"><span class="rozet pasif"><i class="fa-solid fa-flask" aria-hidden="true"></i> Demo</span></td>
-                  <td class="eylem" data-kolon="5"><div class="satir-eylem"><button class="ikon-dugme" type="button" aria-label="DN-P1 · Memorial · Kapı 3 — önizle" aria-haspopup="dialog" data-rk-onizle="../reklam-onizle/kreatif/134/" data-ipucu-eylem="Önizle" data-ipucu-nesne="DN-P1 · Memorial · Kapı 3 —" data-ipucu="Önizle · DN-P1 · Memorial · Kapı 3 —"><i class="fa-solid fa-eye" aria-hidden="true"></i></button><a class="ikon-dugme" href="../reklam-kreatif-form/?kreatif=134" aria-label="DN-P1 · Memorial · Kapı 3 — düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="DN-P1 · Memorial · Kapı 3 —" data-ipucu="Düzenle · DN-P1 · Memorial · Kapı 3 —"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="DN-P1 · Memorial · Kapı 3 — sil" data-a5-sil="./134/" data-a5-sil-metin="Bu işlem geri alınamaz. “DN-P1 · Memorial · Kapı 3” ve görsel/video dosyaları silinecek." data-ipucu-eylem="Sil" data-ipucu-nesne="DN-P1 · Memorial · Kapı 3 —" data-ipucu="Sil · DN-P1 · Memorial · Kapı 3 —"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button> </div></td>
+                  <td class="eylem" data-kolon="5"><div class="satir-eylem"><button class="ikon-dugme" type="button" aria-label="KL-DOOR1 · Memorial · Kapı 3 — önizle" aria-haspopup="dialog" data-rk-onizle="../reklam-onizle/kreatif/134/" data-ipucu-eylem="Önizle" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 3 —" data-ipucu="Önizle · KL-DOOR1 · Memorial · Kapı 3 —"><i class="fa-solid fa-eye" aria-hidden="true"></i></button><a class="ikon-dugme" href="../reklam-kreatif-form/?kreatif=134" aria-label="KL-DOOR1 · Memorial · Kapı 3 — düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 3 —" data-ipucu="Düzenle · KL-DOOR1 · Memorial · Kapı 3 —"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="KL-DOOR1 · Memorial · Kapı 3 — sil" data-a5-sil="./134/" data-a5-sil-metin="Bu işlem geri alınamaz. “KL-DOOR1 · Memorial · Kapı 3” ve görsel/video dosyaları silinecek." data-ipucu-eylem="Sil" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 3 —" data-ipucu="Sil · KL-DOOR1 · Memorial · Kapı 3 —"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button> </div></td>
                 </tr>
                                                 <tr data-id="133">
-                  <td data-kolon="0"><b>DN-P1 · Memorial · Kapı 2</b><small>Memorial</small></td>
+                  <td data-kolon="0"><b>KL-DOOR1 · Memorial · Kapı 2</b><small>Memorial</small></td>
                   <td data-kolon="1">Memorial klinik koridoru (demo)<small>KAMP-DIET-DEMO-KL-MEMORIAL</small></td>
-                  <td data-kolon="2">DN-P1<small>800×600</small></td>
+                  <td data-kolon="2">KL-DOOR1<small>800×600</small></td>
                   <td class="num gizli" data-kolon="3">0<small>0 tıklama</small></td>
                   <td data-kolon="4"><span class="rozet pasif"><i class="fa-solid fa-flask" aria-hidden="true"></i> Demo</span></td>
-                  <td class="eylem" data-kolon="5"><div class="satir-eylem"><button class="ikon-dugme" type="button" aria-label="DN-P1 · Memorial · Kapı 2 — önizle" aria-haspopup="dialog" data-rk-onizle="../reklam-onizle/kreatif/133/" data-ipucu-eylem="Önizle" data-ipucu-nesne="DN-P1 · Memorial · Kapı 2 —" data-ipucu="Önizle · DN-P1 · Memorial · Kapı 2 —"><i class="fa-solid fa-eye" aria-hidden="true"></i></button><a class="ikon-dugme" href="../reklam-kreatif-form/?kreatif=133" aria-label="DN-P1 · Memorial · Kapı 2 — düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="DN-P1 · Memorial · Kapı 2 —" data-ipucu="Düzenle · DN-P1 · Memorial · Kapı 2 —"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="DN-P1 · Memorial · Kapı 2 — sil" data-a5-sil="./133/" data-a5-sil-metin="Bu işlem geri alınamaz. “DN-P1 · Memorial · Kapı 2” ve görsel/video dosyaları silinecek." data-ipucu-eylem="Sil" data-ipucu-nesne="DN-P1 · Memorial · Kapı 2 —" data-ipucu="Sil · DN-P1 · Memorial · Kapı 2 —"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button> </div></td>
+                  <td class="eylem" data-kolon="5"><div class="satir-eylem"><button class="ikon-dugme" type="button" aria-label="KL-DOOR1 · Memorial · Kapı 2 — önizle" aria-haspopup="dialog" data-rk-onizle="../reklam-onizle/kreatif/133/" data-ipucu-eylem="Önizle" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 2 —" data-ipucu="Önizle · KL-DOOR1 · Memorial · Kapı 2 —"><i class="fa-solid fa-eye" aria-hidden="true"></i></button><a class="ikon-dugme" href="../reklam-kreatif-form/?kreatif=133" aria-label="KL-DOOR1 · Memorial · Kapı 2 — düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 2 —" data-ipucu="Düzenle · KL-DOOR1 · Memorial · Kapı 2 —"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="KL-DOOR1 · Memorial · Kapı 2 — sil" data-a5-sil="./133/" data-a5-sil-metin="Bu işlem geri alınamaz. “KL-DOOR1 · Memorial · Kapı 2” ve görsel/video dosyaları silinecek." data-ipucu-eylem="Sil" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 2 —" data-ipucu="Sil · KL-DOOR1 · Memorial · Kapı 2 —"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button> </div></td>
                 </tr>
                                                 <tr data-id="132">
-                  <td data-kolon="0"><b>DN-P1 · Memorial · Kapı 1</b><small>Memorial</small></td>
+                  <td data-kolon="0"><b>KL-DOOR1 · Memorial · Kapı 1</b><small>Memorial</small></td>
                   <td data-kolon="1">Memorial klinik koridoru (demo)<small>KAMP-DIET-DEMO-KL-MEMORIAL</small></td>
-                  <td data-kolon="2">DN-P1<small>800×600</small></td>
+                  <td data-kolon="2">KL-DOOR1<small>800×600</small></td>
                   <td class="num gizli" data-kolon="3">0<small>0 tıklama</small></td>
                   <td data-kolon="4"><span class="rozet pasif"><i class="fa-solid fa-flask" aria-hidden="true"></i> Demo</span></td>
-                  <td class="eylem" data-kolon="5"><div class="satir-eylem"><button class="ikon-dugme" type="button" aria-label="DN-P1 · Memorial · Kapı 1 — önizle" aria-haspopup="dialog" data-rk-onizle="../reklam-onizle/kreatif/132/" data-ipucu-eylem="Önizle" data-ipucu-nesne="DN-P1 · Memorial · Kapı 1 —" data-ipucu="Önizle · DN-P1 · Memorial · Kapı 1 —"><i class="fa-solid fa-eye" aria-hidden="true"></i></button><a class="ikon-dugme" href="../reklam-kreatif-form/?kreatif=132" aria-label="DN-P1 · Memorial · Kapı 1 — düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="DN-P1 · Memorial · Kapı 1 —" data-ipucu="Düzenle · DN-P1 · Memorial · Kapı 1 —"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="DN-P1 · Memorial · Kapı 1 — sil" data-a5-sil="./132/" data-a5-sil-metin="Bu işlem geri alınamaz. “DN-P1 · Memorial · Kapı 1” ve görsel/video dosyaları silinecek." data-ipucu-eylem="Sil" data-ipucu-nesne="DN-P1 · Memorial · Kapı 1 —" data-ipucu="Sil · DN-P1 · Memorial · Kapı 1 —"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button> </div></td>
+                  <td class="eylem" data-kolon="5"><div class="satir-eylem"><button class="ikon-dugme" type="button" aria-label="KL-DOOR1 · Memorial · Kapı 1 — önizle" aria-haspopup="dialog" data-rk-onizle="../reklam-onizle/kreatif/132/" data-ipucu-eylem="Önizle" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 1 —" data-ipucu="Önizle · KL-DOOR1 · Memorial · Kapı 1 —"><i class="fa-solid fa-eye" aria-hidden="true"></i></button><a class="ikon-dugme" href="../reklam-kreatif-form/?kreatif=132" aria-label="KL-DOOR1 · Memorial · Kapı 1 — düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 1 —" data-ipucu="Düzenle · KL-DOOR1 · Memorial · Kapı 1 —"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="KL-DOOR1 · Memorial · Kapı 1 — sil" data-a5-sil="./132/" data-a5-sil-metin="Bu işlem geri alınamaz. “KL-DOOR1 · Memorial · Kapı 1” ve görsel/video dosyaları silinecek." data-ipucu-eylem="Sil" data-ipucu-nesne="KL-DOOR1 · Memorial · Kapı 1 —" data-ipucu="Sil · KL-DOOR1 · Memorial · Kapı 1 —"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button> </div></td>
                 </tr>
                                                 <tr data-id="131">
                   <td data-kolon="0"><b>SF-N2 · Memorial</b><small>Memorial</small></td>

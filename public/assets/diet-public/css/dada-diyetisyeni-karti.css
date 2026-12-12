@@ -1,0 +1,59 @@
+/* "Dada'nın Diyetisyeni" liste kartı (`.ddl`) — Görev 60, Beyar EK 19.11 00:34 (ana sayfada yok: Beyar 19.11 01.25).
+   Çerçeve (kenar, köşe, zemin, hover) `.vitrin-kart` (TR v2) ya da `.dz-card` (EN/DE/ES/RU) sınıfından gelir: öbür kartlarla aynı boy ve iskelet. Bu dosya yalnız içini kurar; iki nesle bağımsız (renkler sabit,
+   çizgi ve şerit zemini sitenin değişkeni varsa ondan). Gastro'daki "Dada'nın Şefi" kartının karşılığı: halka + mavi tik, kalın ad,
+   rozet, tek eylem şeridi. Kontrast (beyaz zeminde): rozet #00733A 6,0:1, ikincil yazı #5E5E5E 6,4:1, eylem #00602B 7,6:1 (AA).
+   Eylemler 48px yüksek (dokunma hedefi ≥ 44); odak 2px yeşil halka. Ad bağı kartı kaplar (::after), eylemler üstte (z 2). */
+.ddl { --dd-yesil: #009A44; --dd-koyu: #00602B; --dd-rozet: #00733A; --dd-tik: #1D9BF0; --dd-soluk: #5E5E5E;
+  --dd-cizgi: var(--cizgi, var(--line, #ECECEC)); --dd-zemin: var(--zemin, var(--bg-cream, #F7F6F2)); }
+
+/* ── Avatar: Diet yeşili degrade halka (3px) + beyaz boşluk + köşede mavi tik ── */
+.ddl__avatar { position: relative; flex: none; display: block; width: 84px; height: 84px; padding: 3px; border-radius: 50%;
+  background: linear-gradient(135deg, #00602B, #009A44 55%, #2BC46B); }
+.ddl__avatar > img, .ddl__avatar > span { display: grid; place-items: center; width: 100%; height: 100%; border: 3px solid #fff; border-radius: 50%;
+  object-fit: cover; background: #E3F4EA; color: var(--dd-koyu); font-size: 28px; font-weight: 700; line-height: 1; }
+.ddl__tik { position: absolute; right: -1px; bottom: 1px; z-index: 1; width: 24px; height: 24px; color: var(--dd-tik); font-style: normal; }
+.ddl__tik .dada-tik-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ddl__tik .dada-tik-zemin, .ddl__tik .dada-tik-isaret { stroke: #fff; stroke-width: 2.1; stroke-linejoin: round; stroke-linecap: round; paint-order: stroke; }
+
+/* ── Liste kartı ── */
+.ddl { text-align: center; }
+.ddl__ust { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 20px 18px; }
+.ddl__ust .ddl__avatar { margin-bottom: 6px; }
+/* Ad kırpılmaz: dar kartta iki satıra iner (uzun unvanlı ad), daha uzunsa iki satırda "…". */
+.ddl h3.ddl__ad { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 100%; margin: 0; overflow: hidden; font-size: 17px;
+  font-weight: 700; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: anywhere; color: #211E16; }
+.ddl__bag { color: inherit; text-decoration: none; }
+.ddl__bag::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.ddl:hover h3.ddl__ad { color: var(--dd-koyu); }
+p.ddl__rozet { display: inline-flex; align-items: center; justify-content: center; gap: 5px; max-width: 100%; margin: 0; font-size: 12.5px; font-weight: 700;
+  line-height: 1.3; letter-spacing: .01em; white-space: nowrap; color: var(--dd-rozet); }
+p.ddl__rozet i { font-size: 11px; }
+p.ddl__kullanici { max-width: 100%; margin: 0; overflow: hidden; font-size: 12.5px; font-weight: 500; line-height: 1.35; text-overflow: ellipsis;
+  white-space: nowrap; color: var(--dd-soluk); }
+p.ddl__tanim { margin: 0; padding: 14px 18px; overflow: hidden; border-top: 1px solid var(--dd-cizgi); font-size: 13px; font-weight: 500; line-height: 1.45;
+  text-overflow: ellipsis; white-space: nowrap; color: var(--dd-soluk); }
+p.ddl__guven { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; padding: 12px 18px 16px; border-top: 1px solid var(--dd-cizgi);
+  font-size: 12.5px; font-weight: 600; line-height: 1.3; color: #211E16; }
+p.ddl__guven { flex-wrap: wrap; column-gap: 12px; row-gap: 4px; }
+p.ddl__guven > span { display: inline-flex; align-items: center; gap: 6px; }
+.ddl__guven i { font-size: 12px; color: var(--dd-yesil); }
+.ddl__alt { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; margin-top: auto; border-top: 1px solid var(--dd-cizgi);
+  background: var(--dd-zemin); }
+.ddl__eylem { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 8px; font-size: 13px; font-weight: 700;
+  line-height: 1.2; text-align: center; white-space: nowrap; text-decoration: none; color: var(--dd-koyu); transition: background-color .2s ease, color .2s ease; }
+/* Dar kartta (3 sütunlu ızgarada ~275px) uzun çeviri ("Book appointment") tek satırda kalsın. */
+.ddl { container-type: inline-size; container-name: ddl; }
+@container ddl (max-width: 300px) { .ddl .ddl__eylem { font-size: 12.5px; } }
+.ddl__alt .ddl__eylem + .ddl__eylem { border-left: 1px solid var(--dd-cizgi); }
+.ddl__eylem i { font-size: 11px; transition: transform .2s ease; }
+.ddl__eylem--randevu { color: #211E16; }
+.ddl__eylem--randevu i { font-size: 12px; color: var(--dd-yesil); }
+.ddl__eylem:hover { background: #E3F4EA; color: var(--dd-koyu); }
+.ddl__eylem--profil:hover i { transform: translateX(3px); }
+.ddl a:focus-visible { outline: 2px solid var(--dd-yesil); outline-offset: -2px; border-radius: 10px; }
+.ddl__bag:focus-visible::after { outline: 2px solid var(--dd-yesil); outline-offset: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ddl__eylem, .ddl__eylem i { transition: none; }
+  .ddl__eylem--profil:hover i { transform: none; }
+}
