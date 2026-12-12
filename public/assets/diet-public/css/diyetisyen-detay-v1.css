@@ -1,0 +1,498 @@
+/* donör: https://gaviaworks-dev.github.io/DadaMentor/Diet/diyetisyen__dyt-elif-sahin.html (satır içi <style>)
+   (2026-09-12, 37330 B, md5 07a54a6061cec1fcc84c0d8950e145c9 — bayt kopyası, url() YOK
+   — sayfanın avatar/banner görselleri markup'ta inline style="background-image" ile
+   geliyor, bu CSS bloğunda hiç url() referansı yok, ölçüldü: 0 eşleşme).
+   322 seçici, donörle birebir (lead ölçümüyle doğrulandı: 322=322). Donörün kendi
+   yorumu: "SAYFA CSS — kabuk CSS'i assets/css/dd-shell.css'te"; `dd-shell.css` ile
+   `dd-kabuk.css` ARASINDA yükleniyor — layouts/public.blade.php'de @stack('head')
+   aynı aralığa denk geliyor, bu yüzden bu dosya layout'a dokunmadan blade'in kendi
+   @push('head')'ine bağlandı (ATOM desenini diyetisyen-ol-v1.css'ten kopyaladı).
+   Bu yedi kardeş sayfanın (diyetisyen__dyt-burak-demir/dyt-elif-sahin/dyt-kerem-polat/
+   dyt-mert-aydin/dyt-onur-tas/uzm-dyt-deniz-aksoy/uzm-dyt-selin-korkmaz) HEPSİ aynı
+   322 kuralı taşıyor (şablon sabiti, veri değil) — dyt-elif-sahin'den çıkarıldı ama
+   herhangi birinden çıkarılsaydı aynı dosya çıkardı.
+   Dosya kasıtlı olarak kanon bileşen katmanını (bilesenler.css/diet-taban.css) VARSAYAR
+   — donör bu sayfada onları da yüklüyor (tokenlar→diet→bilesenler→diet-taban→dd-kabuk
+   sırasıyla). O iki dosyanın bu rotaya bağlanıp bağlanmaması layout'un kararı (lead'e
+   raporlandı, ölçüm gürültülüydü) — bu dosya onlardan bağımsız, kendi başına donörle
+   birebir. */
+
+/* ===== SAYFA CSS — kabuk CSS'i assets/css/dd-shell.css'te ===== */
+/* ============ KİMLİK TOKEN'LARI (brand-tokens.md) ============ */
+:root{
+  --tomato:#009A44;          /* DadaDiet kabuk aksanı — NANE (Beyar kararı A5; site default domatesten bilinçli sapma, --green token'ı). DadaFit'in doygun #0093d0 sporcu yeşilinden daha yumuşak/klinik → beslenme tonu */
+  --tomato-dark:#007E38;     /* hover türevi (nane koyu, --green-deep ile aynı) */
+  --tomato-deep:#00602b;     /* nane derin — CTA/footer/aksan metin (WCAG AA: beyaz üstü & beyaz zeminde ≥4.5) */
+  --tomato-tint:#DDF2E6;     /* nane fısıltısı zemin */
+  --slate:#211E16;           /* Pantone Process Black C — başlık/koyu metin/panel */
+  --slate-2:#56514a;           /* sıcak muted koyu */
+  --green:#009A44;           /* yalnız sağlık bloğu */
+  /* R37 (2026-08-24): bu satır KALDIRILDI — kabuğun kanon değeri geçerli.
+     Ölçüldü: #007e38 eyebrow metni olarak beyazda 3,59:1 / kremde 3,41:1,
+     WCAG AA metin eşiği 4,5:1. dd-shell.css'in kendi --green-deep'i
+     #00602b ve o eşiği geçiyor (5,33 / 5,06). Buradaki yeniden tanım
+     kanondan KAYMIŞ bir kopyaydı; yeni renk açılmadı, kayma kaldırıldı. */
+  --yellow:#FAC045;          /* yalnız puan */
+  --muted:#717171;           /* ikincil metin (AA: beyaz zeminde ≥4.5) */
+  --line:#ECECEC;            /* hairline ayraç */
+  --cream:#EFE5D3;           /* sıcak nötr */
+  --cream-2:#F7F1E6;
+  /* kurumsal alternatif renkler (kılavuz) */
+  --c-purple:#b14fc5; --c-mint:#6cca98; --c-green:#0093d0; --c-petrol:#006072;
+  --paper:#ffffff;
+  --bg:#f9f9f9;              /* eski site grisi — sayfa zemini (Revize T3 M12) */
+  --ink:#211E16;
+  /* section zemin ritmi — açık bölüm alternasyonu (gri ↔ beyaz, eski site ekseni) */
+  --bg-white:#ffffff;        /* saf beyaz */
+  --bg-cream:#f9f9f9;        /* eski site section grisi (own.css'teki en yaygın zemin) */
+
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-xl:24px; --radius-pill:999px; --radius-circle:50%;
+  /* legacy alias → yeni ölçek */
+  --r:var(--radius-lg); --r-sm:var(--radius-sm); --r-lg:var(--radius-xl);
+  --sh-sm:0 1px 2px rgba(33,30,22,.04), 0 2px 6px rgba(33,30,22,.05);
+  --sh-md:0 6px 22px rgba(33,30,22,.09);
+  --sh-lg:0 18px 50px rgba(33,30,22,.16);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --wrap:1240px;
+}
+:root{--c-mint-deep:#009A44}
+:root{
+  --d-3:#322D26; --d-deep:#161310;
+  --dline:rgba(251,248,243,.16);
+  --r-md:12px; --r-lg:16px; --r-xl:24px; --r-circle:50%;
+  --ease-spring:cubic-bezier(.16,1,.3,1);
+  --tomato-rgb:59,183,126;
+  --sh-3:0 18px 50px rgba(33,30,22,.16);
+  --panel-fl:360px;
+  --b-diet:#009A44;    --b-diet-l:#7FCCA1;
+  --b-fit:#0093d0;     --b-fit-l:#4DB4DE;
+  --b-akademi:#006072; --b-akademi-l:#2E97AB;
+}
+/* T5 STICKY FIX (faz6, page-local): kok overflow-x hidden body-yi scroll-container yapip position:sticky panelleri kiriyor; clip yatayi keser ama overflow-y visible kalir -> sticky calisir. */
+html,body{overflow-x:clip}
+.drawer-lang-list button.active{border-color:rgba(0,154,68,.4);background:var(--tomato-tint);color:var(--tomato)}
+/* aktif: yarı saydam domates (primary) — glass korunur, radius-lg pill ile uyumlu */
+.bn-item.active{color:var(--tomato);background:rgba(0,154,68,.15)}
+.bn-fab{
+  width:52px;height:52px;border-radius:var(--radius-lg);border:none;color:#fff;
+  background:var(--tomato);
+  display:grid;place-items:center;font-size:19px;
+  box-shadow:0 8px 20px rgba(0,154,68,.5);
+}
+.fb-topic.active{border-color:rgba(0,154,68,.4);background:var(--tomato-tint);color:var(--tomato);font-weight:700}
+.fb-emoji button.active{filter:none;opacity:1;border-color:rgba(0,154,68,.4);background:var(--tomato-tint);transform:scale(1.06)}
+
+/* ============ F12a — DİYETİSYEN PUBLIC PROFİL ============ */
+/* ---- profil hero (.pf-* — mutfak-defteri profil dili MİRAS, diyetisyen varyantı) ---- */
+.pf-top{padding-top:112px;background:var(--bg-white)}
+/* ---- breadcrumb (diyetisyen-ol rd-crumb dili MİRAS) ---- */
+.rd-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:18px 0 14px;font-size:13px;font-weight:500;color:var(--muted)}
+.rd-crumb a{color:var(--muted);transition:.18s}
+.rd-crumb a:hover{color:var(--green)}
+.rd-crumb i{font-size:9px;color:#c7c7c7}
+.rd-crumb b{color:var(--slate);font-weight:700}
+.pf-banner{position:relative;height:240px;border-radius:var(--radius-xl);overflow:hidden;background-size:cover;background-position:center;box-shadow:var(--sh-md)}
+.pf-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,30,22,.18),rgba(20,18,12,.42))}
+.pf-mark{position:absolute;right:22px;top:18px;z-index:2;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(20,18,12,.4);backdrop-filter:blur(6px);padding:8px 14px;border-radius:var(--radius-sm);max-width:calc(100% - 44px)}
+.pf-mark i{color:var(--tomato)}
+.pf-head{position:relative;z-index:3;display:flex;gap:26px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--sh-md);padding:26px 30px 28px;margin:-78px 28px 0}
+.pf-ava{position:relative;flex:none;width:128px;height:128px;border-radius:var(--radius-circle);background-size:cover;background-position:center;border:4px solid #fff;box-shadow:var(--sh-md);margin-top:-70px}
+.pf-ava .pf-on{position:absolute;right:6px;bottom:9px;width:22px;height:22px;border-radius:var(--radius-circle);background:var(--green);border:3px solid #fff}
+.pf-id{flex:1;min-width:0}
+.pf-id h1{font-size:29px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pf-verify{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--green-deep);background:rgba(0,154,68,.13);padding:5px 11px;border-radius:var(--radius-sm)}
+.pf-verify i{font-size:12px}
+.pf-handle{display:block;font-size:14px;color:var(--muted);font-weight:600;margin-top:5px}
+.pf-bio{font-size:14.5px;color:var(--slate-2);font-weight:500;line-height:1.6;max-width:560px;margin-top:13px}
+.pf-meta{display:flex;flex-wrap:wrap;gap:7px 20px;margin-top:14px;font-size:13px;color:var(--muted);font-weight:500}
+.pf-meta span{display:inline-flex;align-items:center;gap:7px}
+.pf-meta i{font-size:12px;color:var(--green)}
+.pf-actions{flex:none;display:flex;flex-direction:column;gap:9px;align-items:stretch;width:194px}
+.pf-book{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:inherit;font-size:14px;font-weight:700;color:#fff;background:var(--tomato-deep);border:1px solid var(--tomato-deep);border-radius:var(--radius-md);padding:14px 22px;cursor:pointer;transition:.2s var(--ease);white-space:nowrap}
+.pf-book:hover{background:var(--green-deep);transform:translateY(-2px)}
+.pf-msgrow{display:flex;gap:9px}
+.pf-msg{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--slate);background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px 16px;cursor:pointer;transition:.2s var(--ease)}
+.pf-msg:hover{border-color:var(--green);color:var(--green)}
+.pf-share{flex:none;width:46px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--paper);color:var(--slate);font-size:15px;cursor:pointer;display:grid;place-items:center;transition:.2s var(--ease)}
+.pf-share:hover{border-color:var(--green);color:var(--green)}
+.pf-resp{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;color:var(--green-deep);font-weight:600;margin-top:1px}
+/* sahibi görünümü: panel girişi (mock giriş varsayımı — Dalga 4 nav) */
+.pf-panel{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--green-deep);background:#E7F6EF;border:1px dashed var(--green);border-radius:var(--radius-md);padding:10px 14px;transition:.2s var(--ease)}
+.pf-panel:hover{background:var(--green);color:#fff}
+.pf-stats{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);margin:20px 28px 0;overflow:hidden}
+.pfs{flex:1;display:flex;align-items:center;gap:12px;padding:15px 20px;min-width:0;background:none;border:none;font-family:inherit;text-align:left}
+.pfs+.pfs{border-left:1px solid var(--line)}
+.pfs i{flex:none;width:38px;height:38px;border-radius:var(--radius-md);background:rgba(0,154,68,.13);color:var(--green-deep);display:grid;place-items:center;font-size:15px}
+.pfs div{min-width:0}
+.pfs span{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+.pfs b{display:block;font-size:16.5px;font-weight:700;color:var(--slate);white-space:nowrap}
+.pfs.score i{background:#FDF3DC;color:#D99A1B}
+.pfs.green i{background:rgba(0,154,68,.13);color:var(--green-deep)}
+
+/* ---- rozet teaser bandı (Foundation .badge-band — mutfak-defteri'den TÜKETİLDİ;
+   header altı, sekme çubuğundan önce, pf-head/pf-stats ile aynı yatay marj) ---- */
+.pf-badges{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);margin:20px 28px 0;padding:18px 24px 20px}
+.badge-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.badge-head h3{font-size:16px;display:inline-flex;align-items:center;gap:9px;letter-spacing:-.01em}
+.badge-head h3 i{color:var(--green);font-size:14px}
+.badge-head .tbadge{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:6px 12px;border-radius:var(--radius-sm);background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(0,154,68,.32)}
+.badge-head .tbadge i{font-size:11.5px}
+.badge-head .bh-cnt{font-size:12.5px;color:var(--muted);font-weight:500}
+.badge-head .see-all{margin-left:auto;padding:0;border:none;background:transparent;font-size:13px;color:var(--green)}
+.badge-head .see-all:hover{border-color:transparent}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px}
+.badge-card{position:relative;display:flex;align-items:center;gap:11px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:10px 13px;text-align:left;cursor:pointer;transition:.2s var(--ease)}
+.badge-card:hover{border-color:#dcdcdc}
+.badge-ico{flex:none;width:34px;height:34px;border-radius:var(--radius-md);background:var(--bg);color:var(--slate-2);display:grid;place-items:center;font-size:14px;transition:color .2s var(--ease)}
+.badge-card:hover .badge-ico{color:var(--green)}
+.badge-card b{display:block;font-size:12.5px;font-weight:700;color:var(--slate);line-height:1.2}
+.badge-card span:not(.badge-ico){display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}
+.badge-card.locked{border-style:dashed;border-color:#ddd;background:transparent}
+.badge-card.locked:hover{border-color:#c9c9c9}
+.badge-card.locked .badge-ico{background:transparent;color:#c2c2c2}
+.badge-card.locked:hover .badge-ico{color:#c2c2c2}
+.badge-card.locked b{color:var(--muted)}
+.badge-card .b-rare{position:absolute;top:9px;right:11px;font-size:9px;color:#e8a13c}
+.badge-lock{position:absolute;top:9px;right:11px;font-size:10px;color:#c2c2c2}
+@media(max-width:640px){.pf-badges{margin:18px 12px 0;padding:16px 16px 18px}}
+
+/* ---- sekme barı (.pf-tabbar — MİRAS) ---- */
+.pf-tabbar{position:sticky;top:112px;z-index:40;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);padding:12px 0;margin-bottom:30px}
+.pf-tabs{display:flex;justify-content:center;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:4px;overflow-x:auto;scrollbar-width:none}
+.pf-tabs::-webkit-scrollbar{display:none}
+.pf-tabs .dt{font-family:inherit;font-weight:700;font-size:13px;color:var(--muted);background:transparent;border:none;border-radius:var(--radius-sm);padding:10px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.2s var(--ease);white-space:nowrap;flex:none}
+.pf-tabs .dt:hover{color:var(--green)}
+.pf-tabs .dt.active{background:var(--tomato-deep);color:#fff}
+.pf-tabs .dt .cnt{font-size:11px;font-weight:700;opacity:.6}
+.pf-pane{animation:fadeUp .35s var(--ease)}
+.pf-pane[hidden]{display:none}
+
+/* ---- HAKKINDA: prose + yan bilgi kartı ---- */
+.ab-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:30px;align-items:start}
+.ab-main h2{font-size:22px;margin:0 0 14px}
+.ab-main h2:not(:first-child){margin-top:34px}
+.ab-main p{font-size:15px;color:var(--slate-2);font-weight:500;line-height:1.75;margin-bottom:14px}
+.ab-spec{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.ab-spec .chip{cursor:default}
+.ab-approach{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.ap-item{display:flex;gap:14px;background:var(--bg-cream);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px 18px}
+.ap-item i{flex:none;width:42px;height:42px;border-radius:var(--radius-md);background:rgba(0,154,68,.13);color:var(--green-deep);display:grid;place-items:center;font-size:16px}
+.ap-item b{display:block;font-size:14.5px;color:var(--slate);margin-bottom:4px}
+.ap-item span{font-size:13px;color:var(--muted);font-weight:500;line-height:1.55}
+.ab-side{position:sticky;top:180px;display:flex;flex-direction:column;gap:18px}
+.info-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--sh-sm);padding:20px 22px}
+.info-card h4{font-size:14px;display:flex;align-items:center;gap:9px;margin-bottom:15px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.info-card h4 i{color:var(--green);font-size:13px}
+.ic-row{display:flex;gap:13px;padding:10px 0}
+.ic-row+.ic-row{border-top:1px solid var(--line)}
+.ic-row .ic-ico{flex:none;width:34px;height:34px;border-radius:var(--radius-md);background:var(--bg);color:var(--slate-2);display:grid;place-items:center;font-size:13px;margin-top:2px}
+.ic-row b{display:block;font-size:13.5px;color:var(--slate);font-weight:700;line-height:1.3}
+.ic-row span{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+.ic-verify{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--green-deep);background:rgba(0,154,68,.12);padding:3px 8px;border-radius:var(--radius-sm);margin-top:5px}
+
+/* ---- HİZMETLER: paket kartları ---- */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc-card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px 22px;transition:.25s var(--ease)}
+.svc-card:hover{border-color:#dcdcdc;box-shadow:var(--sh-sm);transform:translateY(-4px)}
+.svc-card.feat{border-color:rgba(0,154,68,.4);box-shadow:0 10px 30px rgba(0,154,68,.08)}
+.svc-tag{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green-deep);background:rgba(0,154,68,.13);padding:5px 11px;border-radius:var(--radius-sm);margin-bottom:14px}
+.svc-ico{width:48px;height:48px;border-radius:var(--radius-md);background:rgba(0,154,68,.13);color:var(--green-deep);display:grid;place-items:center;font-size:19px;margin-bottom:16px}
+.svc-card h3{font-size:18px;margin-bottom:7px}
+.svc-card>p{font-size:13.5px;color:var(--muted);font-weight:500;line-height:1.6;margin-bottom:16px}
+.svc-feats{list-style:none;margin:0 0 20px;display:flex;flex-direction:column;gap:9px}
+.svc-feats li{display:flex;gap:10px;font-size:13.5px;color:var(--slate-2);font-weight:500;line-height:1.4}
+.svc-feats li i{flex:none;color:var(--green);font-size:13px;margin-top:3px}
+.svc-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+.svc-price b{font-size:23px;font-weight:700;color:var(--slate);letter-spacing:-.02em}
+.svc-price span{font-size:12px;color:var(--muted);font-weight:500}
+.svc-book{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:13.5px;font-weight:700;color:#fff;background:var(--green);border:none;border-radius:var(--radius-md);padding:12px 18px;cursor:pointer;transition:.2s var(--ease);white-space:nowrap}
+.svc-book:hover{background:var(--green-deep)}
+
+/* ---- ÖRNEK MENÜLER (menu-card MİRAS) + İLGİLİ TARİFLER (r-card MİRAS) ---- */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.menu-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;cursor:pointer;transition:.3s var(--ease)}
+.menu-card:hover{transform:translateY(-6px);border-color:#dcdcdc;box-shadow:var(--sh-sm)}
+.menu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.menu-head h4{font-size:17.5px;line-height:1.25}
+.menu-head h4 small{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:4px}
+.menu-cnt{flex:none;font-size:11.5px;font-weight:700;color:var(--green-deep);background:rgba(0,154,68,.12);padding:6px 11px;border-radius:var(--radius-sm);white-space:nowrap}
+.menu-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.menu-thumbs .mth{position:relative;aspect-ratio:1;border-radius:var(--radius-md);background-size:cover;background-position:center;overflow:hidden}
+.mth.more{display:grid;place-items:center}
+.mth.more::after{content:"";position:absolute;inset:0;background:rgba(20,18,12,.55)}
+.mth.more span{position:relative;z-index:2;color:#fff;font-size:13.5px;font-weight:700}
+.menu-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
+.menu-meta span{display:inline-flex;align-items:center;gap:6px}
+.menu-meta i{font-size:12px;color:var(--green)}
+/* r-card (v3a/list MİRAS) — ilgili tarifler */
+.rr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.r-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;transition:.3s var(--ease);cursor:pointer;display:flex;flex-direction:column}
+.r-card:hover{transform:translateY(-6px);border-color:#dcdcdc}
+.r-media-wrap{overflow:hidden}
+.r-media{position:relative;height:170px;background-size:cover;background-position:center;transition:.5s var(--ease)}
+.r-card:hover .r-media{transform:scale(1.04)}
+.r-media .r-chip{position:absolute;top:13px;left:13px}
+.r-save{position:absolute;top:11px;right:11px;width:38px;height:38px;border-radius:var(--radius-circle);background:rgba(255,255,255,.94);border:none;color:var(--slate);cursor:pointer;display:grid;place-items:center;font-size:15px;transition:.2s var(--ease)}
+.r-save:hover{background:#fff;color:var(--tomato)}
+.r-save.saved{background:var(--tomato);color:#fff}
+.r-body{padding:16px 17px 18px;display:flex;flex-direction:column;flex:1}
+.r-body h4{font-size:16px;margin-bottom:11px;letter-spacing:-.01em}
+.r-card:hover .r-body h4{color:var(--tomato)}
+.r-author{display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:13px;border-top:1px solid var(--line)}
+.r-author .av{width:26px;height:26px;border-radius:var(--radius-circle);background-size:cover;background-position:center;flex:none}
+.r-author span{font-size:12px;color:var(--muted);font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-author b{color:var(--slate);font-weight:700}
+.r-author .r-rate{margin-left:auto;flex:none;color:var(--slate);font-weight:700;font-size:13px}
+.r-author .r-rate i{color:var(--yellow);font-size:12px}
+.m-types{position:absolute;bottom:13px;right:13px;display:flex;gap:6px}
+.mt{display:inline-flex;align-items:center;gap:5px;background:rgba(20,18,12,.72);color:#fff;font-size:11px;font-weight:700;padding:6px 10px;border-radius:var(--radius-sm);backdrop-filter:blur(4px)}
+
+/* ---- YORUMLAR (danışan yorumları) ---- */
+.rev-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:30px;align-items:start}
+.rev-summary{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px 22px;position:sticky;top:180px}
+.rev-big{text-align:center;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.rev-big b{display:block;font-size:46px;font-weight:700;color:var(--slate);letter-spacing:-.03em;line-height:1}
+.rev-stars{color:var(--yellow);font-size:15px;margin:9px 0 6px}
+.rev-big span{font-size:12.5px;color:var(--muted);font-weight:500}
+.rs-bars{display:flex;flex-direction:column;gap:9px}
+.rs-bar{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-weight:600}
+.rs-bar .rl{flex:none;width:30px;display:inline-flex;align-items:center;gap:3px}
+.rs-bar .rl i{color:var(--yellow);font-size:10px}
+.rs-track{flex:1;height:7px;border-radius:var(--radius-sm);background:var(--bg);overflow:hidden}
+.rs-fill{height:100%;border-radius:var(--radius-sm);background:var(--yellow)}
+.rs-bar .rn{flex:none;width:30px;text-align:right}
+.rev-main{min-width:0}
+.rev-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.rev-filter .chip.active{border-color:var(--green);color:var(--green-deep);background:rgba(0,154,68,.13);font-weight:700}
+.rev-list{display:flex;flex-direction:column;gap:16px}
+.rev-item{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 22px}
+.rev-top{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.rev-av{flex:none;width:44px;height:44px;border-radius:var(--radius-circle);background-size:cover;background-position:center}
+.rev-who{min-width:0;flex:1}
+.rev-who b{font-size:14.5px;color:var(--slate);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rev-badge{font-size:10px;font-weight:700;color:var(--green-deep);background:rgba(0,154,68,.12);padding:3px 8px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;gap:5px}
+.rev-who span{font-size:12px;color:var(--muted);font-weight:500}
+.rev-rate{flex:none;color:var(--yellow);font-size:13px;letter-spacing:1px}
+.rev-text{font-size:14px;color:var(--slate-2);font-weight:500;line-height:1.65}
+.rev-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.rev-tag{font-size:11.5px;font-weight:600;color:var(--slate-2);background:var(--bg);border:1px solid var(--line);padding:5px 10px;border-radius:var(--radius-sm)}
+.rev-foot{display:flex;align-items:center;gap:18px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.rev-help{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--muted);background:none;border:none;cursor:pointer;transition:.18s}
+.rev-help:hover{color:var(--green)}
+.rev-reply{font-size:13px;color:var(--slate-2);font-weight:500;line-height:1.6;margin-top:13px;padding:14px 16px;background:rgba(0,154,68,.06);border:1px solid rgba(0,154,68,.18);border-radius:var(--radius-md)}
+.rev-reply b{color:var(--green-deep);display:inline-flex;align-items:center;gap:7px;font-size:12.5px;margin-bottom:5px}
+.rev-more{display:flex;justify-content:center;margin-top:22px}
+
+/* ---- RANDEVU MODALI (slot seçici) ---- */
+.apt-overlay{position:fixed;inset:0;background:rgba(20,18,12,.5);z-index:97;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility .25s}
+.apt-overlay.show{opacity:1;visibility:visible}
+.apt-modal{position:fixed;inset:0;z-index:98;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s var(--ease),visibility .25s}
+.apt-modal.show{opacity:1;visibility:visible;pointer-events:auto}
+.apt-panel{width:min(580px,100%);max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;border-radius:var(--radius-lg);box-shadow:var(--sh-lg);transform:translateY(14px);transition:transform .3s var(--ease)}
+.apt-modal.show .apt-panel{transform:translateY(0)}
+.apt-head{display:flex;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.apt-av{flex:none;width:46px;height:46px;border-radius:var(--radius-circle);background-size:cover;background-position:center}
+.apt-head h3{font-size:18px}
+.apt-head p{font-size:12.5px;color:var(--muted);font-weight:500;margin-top:2px;display:inline-flex;align-items:center;gap:6px}
+.apt-head p i{color:var(--green-deep)}
+.apt-close{margin-left:auto;flex:none;width:40px;height:40px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--paper);color:var(--slate);font-size:16px;cursor:pointer;display:grid;place-items:center;transition:.2s var(--ease)}
+.apt-close:hover{border-color:var(--green);color:var(--green)}
+.apt-body{padding:22px 24px 24px}
+.apt-block+.apt-block{margin-top:22px}
+.apt-lbl{font-size:13px;font-weight:700;color:var(--slate);margin-bottom:11px;display:flex;align-items:center;gap:8px}
+.apt-lbl i{color:var(--green);font-size:12px}
+.apt-svc{display:flex;flex-direction:column;gap:8px}
+.apt-svc label{position:relative;display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:var(--radius-md);cursor:pointer;transition:.18s var(--ease)}
+.apt-svc input{position:absolute;opacity:0;pointer-events:none}
+.apt-svc label:hover{border-color:var(--green)}
+.apt-svc .rd{flex:none;width:20px;height:20px;border-radius:var(--radius-circle);border:1.5px solid #d8d8d8;display:grid;place-items:center;transition:.18s}
+.apt-svc .rd::after{content:"";width:10px;height:10px;border-radius:var(--radius-circle);background:var(--green);transform:scale(0);transition:.18s}
+.apt-svc input:checked~.rd{border-color:var(--green)}
+.apt-svc input:checked~.rd::after{transform:scale(1)}
+.apt-svc input:checked~.si b{color:var(--green-deep)}
+.apt-svc label:has(input:checked){border-color:var(--green);background:rgba(0,154,68,.10)}
+.apt-svc .si{flex:1;min-width:0}
+.apt-svc .si b{font-size:14px;font-weight:700;color:var(--slate);display:block}
+.apt-svc .si span{font-size:12px;color:var(--muted);font-weight:500}
+.apt-svc .sp{flex:none;font-size:14px;font-weight:700;color:var(--slate)}
+.apt-days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.apt-days::-webkit-scrollbar{display:none}
+.apt-day{flex:none;min-width:66px;text-align:center;padding:11px 8px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--paper);cursor:pointer;font-family:inherit;transition:.18s var(--ease)}
+.apt-day span{display:block;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.apt-day b{display:block;font-size:18px;color:var(--slate);font-weight:700;margin-top:3px}
+.apt-day small{display:block;font-size:10px;color:var(--green-deep);font-weight:600;margin-top:3px}
+.apt-day:hover{border-color:var(--green)}
+.apt-day.sel{border-color:var(--green);background:var(--green)}
+.apt-day.sel span,.apt-day.sel b,.apt-day.sel small{color:#fff}
+.apt-day.off{opacity:.4;pointer-events:none}
+.apt-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.apt-slot{padding:11px 0;text-align:center;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--paper);cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--slate);transition:.18s var(--ease)}
+.apt-slot:hover{border-color:var(--green);color:var(--green)}
+.apt-slot.sel{border-color:var(--green);background:var(--green);color:#fff}
+.apt-slot.off{opacity:.4;pointer-events:none;text-decoration:line-through}
+.apt-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.apt-sum{font-size:12px;color:var(--muted);font-weight:500}
+.apt-sum b{display:block;font-size:15px;color:var(--slate);font-weight:700;margin-top:2px}
+.apt-confirm{flex:none}
+.apt-success{text-align:center;padding:22px 0 10px}
+.apt-success .ok{width:64px;height:64px;border-radius:var(--radius-circle);background:#E3F4EA;color:var(--green);display:grid;place-items:center;font-size:27px;margin:0 auto 16px}
+.apt-success h4{font-size:19px;margin-bottom:8px}
+.apt-success p{font-size:13.5px;color:var(--muted);font-weight:500;max-width:380px;margin:0 auto;line-height:1.6}
+
+/* =========================================================
+   PÜF KARTI IZGARASI — kartın kendisi (.puf-card ailesi) artık
+   dd-shell.css'te, kac-kalori sayfalarıyla paylaşılıyor. Burada yalnız
+   ızgara kalır: kart dar profil kolonunun içinde durduğu için tek kolona
+   ineceği kırılma noktası liste sayfasınınkinden farklı (≤640, aşağıda).
+   ========================================================= */
+.pufl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ---- İKİ YANA YASLAMA — yalnız akıcı paragraf metinleri ----
+   Kapsam: biyografi (.pf-bio), çalışma yaklaşımı (.ab-main>p) ve danışan
+   yorumları (.rev-text). Başlık, etiket, rozet, liste kalemi, tablo hücresi,
+   yardım metni ve tek satırlık açıklamalar sola yaslı kalır.
+   Hizmet kartı açıklaması (.svc-card p) kapsam DIŞI: kolonu 331px ve iki
+   satır, yaslama tek satırı gerdirip talimatın uyardığı boşluğu üretiyor.
+   Kelime bölme açık — Türkçenin uzun sözcükleri satır içi boşlukları açar.
+   YENİ SINIF YOK: üçü de sayfada zaten tanımlı seçiciler. */
+.pf-bio,.ab-main>p,.rev-text{text-align:start;-webkit-hyphens:auto;hyphens:auto}
+/* .pf-bio kolonu ≤1024'te avatarın yanında 230px'e kadar daralıyor, ≤640'ta
+   .pf-head ortalanıyor — o bantlarda yaslama kapalı, hizalama devralınır. */
+@media(max-width:1024px){
+  .pf-bio{text-align:inherit;-webkit-hyphens:manual;hyphens:manual}
+}
+
+/* ===================== TABLET (≤1024px) ===================== */
+@media(max-width:1024px){
+  .ab-grid{grid-template-columns:1fr}
+  .ab-side{position:static}
+  .ab-approach{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .rr-grid{grid-template-columns:1fr 1fr}
+  .rev-layout{grid-template-columns:1fr}
+  .rev-summary{position:static}
+}
+
+/* ===================== MOBİL (≤640px) ===================== */
+@media(max-width:640px){
+  /* dar kolonda kelime araları aşırı açılıyor — yaslama kapalı */
+  .ab-main>p,.rev-text{text-align:left;-webkit-hyphens:manual;hyphens:manual}
+  .pf-top{padding-top:62px}
+  .pf-banner{height:160px;border-radius:var(--radius-lg)}
+  .pf-head{flex-direction:column;align-items:center;text-align:center;gap:16px;padding:20px 18px 22px;margin:-58px 12px 0}
+  .pf-ava{width:104px;height:104px;margin-top:-72px}
+  .pf-id h1{justify-content:center;font-size:24px}
+  .pf-bio{margin-left:auto;margin-right:auto}
+  .pf-meta{justify-content:center}
+  .pf-actions{width:100%}
+  .pf-stats{flex-wrap:wrap;margin:18px 12px 0}
+  .pfs{flex:1 1 45%;min-width:140px}
+  .pfs:nth-child(2){border-left:none}
+  .pf-tabbar{top:62px}
+  .svc-grid,.menu-grid,.rr-grid,.pufl-grid{grid-template-columns:1fr}
+  /* .puf-fig / .puf-body mobil daraltması kabuğun kendi ≤640 bloğunda */
+  .ab-main h2{font-size:19px}
+  .apt-slots{grid-template-columns:repeat(3,1fr)}
+}
+
+/* saglik-dropdown: scoped health chrome */
+/* diğer dropdown/mega aktif-item (turuncu kanon, underline gizli) */
+.dropdown:not(.dropdown-health) a.active{background:var(--tomato-tint)}
+.dropdown a.active::after,.mega-cats a.active::after{display:none}
+.mega-cats a.active{background:var(--tomato-tint)}
+.nav a[href="saglik-hub-v1.html"]:hover{color:var(--green);background:rgba(0,154,68,.10)}
+/* aktif "Sağlıklı Yaşam" üst-nav öğesi = yeşil (saglik-hub deseni) */
+.nav a.active[href="saglik-hub-v1.html"]{color:var(--green)}
+.nav a.active[href="saglik-hub-v1.html"]::after{background:var(--green)}
+/* sağlık-modülü birincil CTA'ları (randevu onay + uzmana mesaj) = yeşil; paylaşılan .btn-primary turuncu kalır */
+.apt-confirm.btn-primary,#msgSend.btn-primary{background:var(--tomato-deep)}
+.apt-confirm.btn-primary:hover,#msgSend.btn-primary:hover{background:var(--green-deep)}
+
+/* ===== PRO-GATE (Foundation F1) — ÜCRETLİ premium içerik kilidi (lg-gate kardeşi).
+   _shell.html canonical bloğunun BİREBİR kopyası — yeniden icat YOK.
+   [data-pro-gate] taşıyan öğeler kapıyı açar (data-pro-title / data-pro-desc ile metin özelleştir → "Pro'ya Yükselt" CTA = pro-v1.html). SS: ?pro=1 ===== */
+.pg-overlay{position:fixed;inset:0;background:rgba(20,18,12,.5);z-index:97;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility .25s}
+.pg-overlay.show{opacity:1;visibility:visible}
+.pro-gate{position:fixed;inset:0;z-index:98;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s var(--ease),visibility .25s}
+.pro-gate.show{opacity:1;visibility:visible;pointer-events:auto}
+.pg-panel{position:relative;width:min(420px,100%);background:#fff;border-radius:var(--radius-lg);box-shadow:var(--sh-lg);padding:32px 26px 26px;text-align:center;transform:translateY(14px);transition:transform .3s var(--ease)}
+.pro-gate.show .pg-panel{transform:translateY(0)}
+.pg-close{position:absolute;top:13px;right:13px;width:36px;height:36px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--paper);color:var(--slate);font-size:15px;cursor:pointer;display:grid;place-items:center;transition:.2s var(--ease)}
+.pg-close:hover{border-color:var(--tomato);color:var(--tomato)}
+.pg-ico{width:62px;height:62px;border-radius:var(--radius-circle);background:var(--tomato-tint);color:var(--tomato);display:grid;place-items:center;font-size:25px;margin:0 auto 14px}
+.pg-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tomato);background:var(--tomato-tint);padding:4px 11px;border-radius:999px;margin-bottom:10px}
+.pro-gate h4{font-size:19px;margin-bottom:8px}
+.pro-gate p{font-size:13.5px;color:var(--muted);font-weight:500;max-width:320px;margin:0 auto 16px;line-height:1.55}
+.pg-feats{list-style:none;max-width:300px;margin:0 auto 20px;text-align:left;display:flex;flex-direction:column;gap:9px}
+.pg-feats li{display:flex;gap:9px;font-size:13px;font-weight:600;color:var(--slate-2)}
+.pg-feats li i{color:var(--green-deep);font-size:12px;margin-top:3px;flex:none}
+.pg-acts{display:flex;gap:10px}
+.pg-acts .btn{flex:1}
+/* ===== /PRO-GATE ===== */
+
+/* ===== PRO TARİF BANDI (Madde 8) — diyetisyen profilinde pro içerik işareti (visitor-facing teaser).
+   Pro koleksiyon canonical .pro-gate ile kilitli ([data-pro-gate], CTA → pro-v1.html). ===== */
+.pf-pro-band{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,#FBE9E3 0%,#FFF6F2 60%,#fff 100%);border:1px solid #F3D6CC;border-radius:var(--radius-lg);padding:18px 22px;margin-bottom:22px;cursor:pointer;transition:.2s var(--ease)}
+.pf-pro-band:hover{border-color:var(--tomato);transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,154,68,.10)}
+.pf-pro-ico{width:48px;height:48px;flex:none;border-radius:var(--radius-md);background:var(--tomato);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 6px 16px rgba(0,154,68,.28)}
+.pf-pro-tt{flex:1;min-width:0}
+.pf-pro-tt b{display:block;font-size:15.5px;color:var(--slate);font-weight:800;letter-spacing:-.01em}
+.pf-pro-tt b .pf-pro-tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--tomato);background:#fff;border:1px solid #F3D6CC;padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.pf-pro-tt span{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-top:3px;line-height:1.5}
+.pf-pro-cta{flex:none;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff;background:var(--tomato);border-radius:var(--radius-md);padding:11px 18px;white-space:nowrap;transition:.2s var(--ease)}
+.pf-pro-band:hover .pf-pro-cta{background:var(--tomato-dark)}
+@media(max-width:680px){.pf-pro-band{flex-wrap:wrap}.pf-pro-cta{width:100%;justify-content:center}}
+/* ===== /PRO TARİF BANDI ===== */
+
+/* (Rozet galerisi alt bölümü .pfr-* CSS'i kaldırıldı — bölüm artık yok. Üst .pf-badges + paylaşılan .badge-* korunur.) */
+
+/* ===== A4 GÜVEN KATMANI: Örnek rozeti + iskelet notu + bekleyen-doğrulama + tıbbi şerit ===== */
+.pf-ornek{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--slate-2);background:var(--cream-2);border:1px solid var(--line);padding:3px 9px;border-radius:var(--radius-sm)}
+.pf-ornek i{font-size:10px;color:var(--tomato-deep)}
+.pf-ornek-note{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5}
+.pf-verify.pending{color:var(--slate-2);background:var(--cream-2)}
+.pf-disclaimer{background:var(--tomato-tint);border-top:1px solid rgba(0,154,68,.25)}
+.pf-disclaimer .wrap{display:flex;gap:14px;align-items:flex-start;padding-top:22px;padding-bottom:22px}
+.pf-disclaimer i{color:var(--tomato-deep);font-size:17px;margin-top:2px;flex:none}
+.pf-disclaimer p{font-size:13.5px;color:var(--slate-2);font-weight:500;line-height:1.65;max-width:960px}
+.pf-disclaimer b{color:var(--slate);font-weight:700}
+
+/* ===== EK (onaylı karar — Beyar, 2026-09-14) =====
+   Profil sayfasında hero altı zemin BEYAZ: donörde `#pageMain` = var(--bg) rgb(249,249,249), sayaç
+   şeridinin altından tıbbi şeride kadar gri kalıyordu. Bu dosya yalnız public.diyetisyen.detay
+   (TR/EN) rotasında bağlı, başka sayfaya değmez; kartların çizgi/gölgesi donördeki gibi kalır. */
+#pageMain{background:#fff}
+
+/* ===== EK 2 (2026-09-14) — donörün kanon bileşen katmanından bu sayfada EKSİK kalanlar =====
+   Donör bu sayfada `kanon/bilesenler.css` + `diet-taban.css` de yüklüyor; bizde yüklenmiyor
+   (layout kararı, bkz. layouts/public.blade.php). Chromium'da donörün `.zebra` altındaki her
+   elemana uyan bilesenler/diet-taban kuralı bizim uyan kurallarımızla karşılaştırıldı; bizde
+   karşılığı olmayanlar aşağıda BİREBİR (değer uydurulmadı), `.zebra` kapsamında:
+   · `.kart-sayac` flex+wrap yoktu → dört sayaç alt alta 1082px basılıyordu (donörde 4 kolon 257px).
+   · `.dugme`ye Vite `app.css` `border:1px solid #0000; border-radius:11px` basıyor; donörde
+     kenar yok, yarıçap `--yuvarlak-md` (12px).
+   · Aynı `app.css` kuralı `.dugme`ye `font-size:14px; padding:10px 18px` da basıyor; donörün
+     tabanı 14.5px · 14/26 (`.dugme.orta` 13.5px · 11/18) — geri yazıldı.
+   · `.kart-alt` / `.dugme.hayalet` / `.bolum-bas .giris-metni` / mobil `.kart-bas` wrap.
+*/
+.zebra .kart-sayac{display:flex;flex-wrap:wrap;column-gap:var(--bosluk-18);row-gap:var(--bosluk-4)}
+.zebra .dugme{border:none;border-radius:var(--yuvarlak-md);font-size:var(--yazi-14-5);padding:var(--bosluk-14) var(--bosluk-26)}
+.zebra .dugme.orta{padding:var(--bosluk-11) var(--bosluk-18);font-size:var(--yazi-13-5)}
+.zebra a.dugme{text-decoration:none}
+.zebra .dugme.hayalet{background:var(--kagit);color:var(--aksan-koyu);border:var(--cizgi-1) solid var(--aksan);padding:calc(var(--bosluk-14) - var(--cizgi-1)) calc(var(--bosluk-26) - var(--cizgi-1))}
+.zebra .kart-alt{display:flex;align-items:center;gap:var(--bosluk-16);flex-wrap:wrap;padding:var(--bosluk-16) var(--bosluk-24);border-top:var(--cizgi-1) solid var(--cizgi);justify-content:flex-end}
+.zebra .kart-alt>.dugme{margin-left:0;order:1}
+.zebra .kart-alt>.dugme.birincil{order:2}
+.zebra .bolum-bas .giris-metni{max-width:none}
+@media (max-width:640px){.zebra .kart-bas{flex-wrap:wrap}}
+
+/* Sayfa sonu tıbbi şerit (Beyar, 2026-09-14): metin sola yaslı ve sayfa genişliğine yayılır —
+   donörün 960px sınırı kalktı (bilinçli sapma). /diyetisyenler ile aynı. */
+.pf-disclaimer p{flex:1 1 auto;max-width:none;text-align:start}
+
+/* Site taraması (390): "Danışan puanı" satırında sağdaki `.durum-hapi` ("Henüz puan yok", 117px, kanonda
+   `nowrap`) `.as-metin`i 95px'e sıkıştırıyor ve "değerlendirmesinden" sözcüğü kutudan 27px taşıyordu — donörde
+   de aynı (+27). Kanonun dar sütundaki metin kuralı (`.alan-dosya-ad`, `.okuma-notu`): kırılamayan sözcük
+   satır kırar; satırın yerleşimi donördeki gibi kalır. */
+.zebra .as-metin span{overflow-wrap:anywhere}

@@ -1,0 +1,29 @@
+/* donör: Dada Gourmet `site/mekanlar` (filtre panelinin konum grubu, "Yakınımdakiler" · `fa-location-crosshairs`; salt okuma)
+   Revize 25 Eki (Beyar, madde 13) — Dışarıda Ne Yesem: konum isteği hero'dan filtre panelinin en üstüne (Şehir'in üstüne)
+   taşındı. Düğme Diet'in `.btn`'i (panel genişliğinde, kompakt); altında gizlilik notu ipucu, izin verilmezse ret satırı.
+   Ölçüler panelin `.fct` dilinde (çizgi `--line`, 12 px yardımcı metin); renkler Diet jetonları. Donör kopyası
+   (`diyetisyenler-v1.css`) düzenlenmez, bu dosya ondan sonra bağlanır. */
+/* r2 (2026-10-28): üst boşluk 2 → 15 px. Panelin her grubu `.fil-top` çizgisinden 15 px sonra başlar (`.fct-head` 15px 0 —
+   donör diyetisyenler.html ve Gourmet `/mekanlar`ın Konum grubu, 1440 ve 390'da ölçüldü); düğme 2 px'te çizgiye yapışıktı. */
+.ds-yakin { display: grid; gap: 8px; padding: 15px 0 16px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.ds-yakin-btn { width: 100%; justify-content: center; gap: 8px; padding: 10px 14px; font-size: 13.5px; }
+.ds-yakin-not, .ds-yakin-hata { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--muted); }
+.ds-yakin-not i { flex: none; margin-top: 2px; color: var(--green-deep); }
+.ds-yakin-hata { color: var(--uyari); }
+.ds-yakin-hata i { flex: none; margin-top: 2px; }
+.ds-yakin-hata[hidden] { display: none; }
+
+/* Canlı revize 2 · madde 3 (bayrak `hizalama.r2.disarida_bant`): bandın ortasındaki "Giriş yap" düğmesi kalktı; misafire giriş
+   çağrısı filtre panelinde, "Yakınımdakiler" notunun altında aynı ölçüde küçük bir not. Bağ Diet yeşili, kalın. */
+.ds-giris-not a { color: var(--green-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.ds-giris-not i { flex: none; margin-top: 2px; color: var(--green-deep); }
+/* Bandın şehir çipleri (yalnız mekanı olan iller, en kalabalık dört): Hakkımızda bandının cam çipi — `kurumsal-v1.css:77-79`
+   ve ≤640 kayan satırı `:424-426` birebir (o dosya bu sayfada bağlı değil). */
+.lst-top .lh-chips { margin-top: 20px; }
+.lst-top .lh-chips .chip { gap: 7px; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.22); color: #fff; }
+.lst-top .lh-chips .chip:hover { background: var(--green); border-color: var(--green); color: #fff; }
+@media (max-width: 640px) {
+  .lst-top .lh-chips { margin-top: 16px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .lst-top .lh-chips::-webkit-scrollbar { display: none; }
+  .lst-top .lh-chips .chip { flex: none; }
+}

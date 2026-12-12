@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="tr" class="kit-ipucu-js"><head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="csrf-token" content="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM">
+    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
+    <meta name="dada-panel-dilleri" content="[{&quot;kod&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Türkçe&quot;,&quot;varsayilan&quot;:true,&quot;yedek&quot;:true},{&quot;kod&quot;:&quot;en&quot;,&quot;ad&quot;:&quot;İngilizce&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;de&quot;,&quot;ad&quot;:&quot;Almanca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;es&quot;,&quot;ad&quot;:&quot;İspanyolca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;ru&quot;,&quot;ad&quot;:&quot;Rusça · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false}]">
+    <title>Sponsorlar &amp; partnerler · Dada Diet Yönetim</title>
+    <meta name="description" content="Dada Diet yönetim paneli">
+    <link rel="stylesheet" href="../../assets/diet-admin/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../../kanon/tokenlar.css?v=fb3b665f089b">
+    <link rel="stylesheet" href="../../kanon/markalar/diet.css?v=7db0225b1005">
+    <link rel="stylesheet" href="../../kanon/bilesenler.css?v=e94a751ed66c">
+    <link rel="stylesheet" href="../../vendor/flatpickr/4.6.13/flatpickr.min.css?v=1b34a42552c9">
+    <link rel="stylesheet" href="../../kanon/admin.css?v=2850d2d501e6">
+    <link rel="stylesheet" href="../../panel/diet-ek.css?v=ff4b6f915e30">
+    <link rel="stylesheet" href="../../panel/menu-gruplari.css?v=4aff7e21731e">
+    <meta name="yonetim-bildirim" content="[]">
+<script src="../../f5/yonetim-bildirim.js?v=1816d39efe30" defer=""></script>
+    <link rel="stylesheet" href="../../f5/yonetim-reklam-veren.css?v=ef7125d09bb1">
+<link rel="stylesheet" href="../../f5/yonetim-reklam-onizle.css?v=93526c2a25cc">
+<script src="../../f5/yonetim-reklam-onizle.js?v=67d7a2cdf1a6" defer=""></script>
+<script id="browser-logger-active">
+(function() {
+    const ENDPOINT = 'http://127.0.0.1:8812/_boost/browser-logs';
+    const logQueue = [];
+    let flushTimeout = null;
+    const captureTypes = ["error","warning","info","log","debug","table"];
+
+    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
+
+    // Store original console methods
+    const originalConsole = {
+        log: console.log,
+        debug: console.debug,
+        info: console.info,
+        error: console.error,
+        warn: console.warn,
+        table: console.table
+    };
+
+    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
+    function toSafeValue(value, seen) {
+        if (value === null || typeof value !== 'object') {
+            return value;
+        }
+        if (value instanceof Error) {
+            return { name: value.name, message: value.message, stack: value.stack };
+        }
+        // Date has no own enumerable keys, so the walk below would collapse it to {}.
+        if (value instanceof Date) {
+            return value.toISOString();
+        }
+        if (seen.has(value)) {
+            return '[Circular]';
+        }
+        seen.add(value);
+        if (Array.isArray(value)) {
+            return value.map((item) => toSafeValue(item, seen));
+        }
+        const plain = {};
+        for (const key of Object.keys(value)) {
+            if (key === 'toJSON') continue;
+            try {
+                plain[key] = toSafeValue(value[key], seen);
+            } catch (e) {
+                plain[key] = '[Unreadable]';
+            }
+        }
+        return plain;
+    }
+
+    // Helper to safely stringify values
+    function safeStringify(obj) {
+        return JSON.stringify(toSafeValue(obj, new WeakSet()));
+    }
+
+    // Normalize log type for consistency (e.g., 'warn' to 'warning')
+    function normalizeType(type) {
+        return type === 'warn' ? 'warning' : type;
+    }
+
+    // Determine if a log type should be captured based on configured levels
+    function shouldCapture(type) {
+        return captureTypes.includes(normalizeType(type));
+    }
+
+    // Batch and send logs
+    function flushLogs() {
+        if (logQueue.length === 0) return;
+
+        const batch = logQueue.splice(0, logQueue.length);
+
+        fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ logs: batch })
+        }).catch(err => {
+            // Silently fail to avoid infinite loops
+            originalConsole.error('Failed to send logs:', err);
+        });
+    }
+
+    // Debounced flush (100ms)
+    function scheduleFlush() {
+        if (flushTimeout) clearTimeout(flushTimeout);
+        flushTimeout = setTimeout(flushLogs, 100);
+    }
+
+    // Intercept console methods
+    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
+        console[method] = function(...args) {
+            // Call original method
+            originalConsole[method].apply(console, args);
+
+            // Capture log data
+            try {
+                if (!shouldCapture(method)) {
+                    return;
+                }
+
+                logQueue.push({
+                    type: method,
+                    timestamp: new Date().toISOString(),
+                    data: args.map(arg => {
+                        try {
+                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
+                        } catch (e) {
+                            return String(arg);
+                        }
+                    }),
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            } catch (e) {
+                // Fail silently
+            }
+        };
+    });
+
+    // Global error handlers for uncaught errors
+    const originalOnError = window.onerror;
+    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
+        try {
+            if (shouldCapture('error')) {
+                logQueue.push({
+                    type: 'uncaught_error',
+                    timestamp: new Date().toISOString(),
+                    data: [{
+                        message: errorMsg,
+                        filename: url,
+                        lineno: lineNumber,
+                        colno: colNumber,
+                        error: error ? {
+                            name: error.name,
+                            message: error.message,
+                            stack: error.stack
+                        } : null
+                    }],
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            }
+
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Call original handler if it exists
+        if (originalOnError && typeof originalOnError === 'function') {
+            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
+        }
+
+        // Let the error continue to propagate
+        return false;
+    }
+    window.addEventListener('error', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'window_error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: event.message,
+                    filename: event.filename,
+                    lineno: event.lineno,
+                    colno: event.colno,
+                    error: event.error ? {
+                        name: event.error.name,
+                        message: event.error.message,
+                        stack: event.error.stack
+                    } : null
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the error continue to propagate
+        return false;
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: 'Unhandled Promise Rejection',
+                    reason: toSafeValue(event.reason, new WeakSet())
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the rejection continue to propagate
+        return false;
+    });
+
+    // Flush on page unload
+    window.addEventListener('beforeunload', () => {
+        if (logQueue.length > 0) {
+            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
+        }
+    });
+})();
+</script>
+<style>#ana-icerik tr[data-canli-gizli]{display:none!important}</style><script src="../../f5/a5-panel.js" defer=""></script></head>
+<body class="yetkili" data-marka="diet" data-panel="yonetim">
+    <a class="atlama-baglantisi" href="#ana-icerik">Ana içeriğe geç</a>
+    <aside class="panel-ray" aria-label="Marka rayı">
+  <a class="panel-ray-ikon" data-eko="fit" aria-label="DadaFit, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaFit" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaFit"><i class="fa-solid fa-dumbbell"></i></a>
+  <a class="panel-ray-ikon" data-eko="gastro" aria-label="DadaGastro, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGastro" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGastro"><i class="fa-solid fa-utensils"></i></a>
+  <a class="panel-ray-ikon aktif" href="../" data-eko="diet" aria-label="Dada Diet" data-ipucu="Panele geç · Dada Diet" aria-current="true" data-ipucu-eylem="Panele geç" data-ipucu-nesne="Dada Diet"><i class="fa-solid fa-heart-pulse"></i></a>
+  <a class="panel-ray-ikon" data-eko="gourmet" aria-label="DadaGourmet, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGourmet" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGourmet"><i class="fa-solid fa-map-location-dot"></i></a>
+  <a class="panel-ray-ikon" data-eko="campus" aria-label="DadaCampus, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaCampus" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaCampus"><i class="fa-solid fa-graduation-cap"></i></a>
+  <span class="panel-ray-ikon kilitli" data-eko="store" title="DadaStore — erişimin yok" aria-label="DadaStore, erişim yok" data-ipucu="Panele geç · DadaStore — erişimin yok" data-ipucu-eylem="Panele geç" data-ipucu-nesne="DadaStore — erişimin yok"><i class="fa-solid fa-bag-shopping"></i></span>
+  <div class="panel-ray-alt">
+    <a class="panel-ray-imza" href="https://gaviaworks.com" target="_blank" rel="noopener" aria-label="Gaviaworks — gaviaworks.com" data-ipucu="Yeni sekmede aç · Gaviaworks" data-ipucu-eylem="Yeni sekmede aç" data-ipucu-nesne="Gaviaworks">
+      <span class="yalniz-okuyucu">Gavia Works</span>
+    </a>
+  </div>
+</aside>
+    <nav class="panel-menu" id="panelMenu" aria-label="Modüller">
+  <div class="panel-menu-bas">
+    <a class="panel-marka" href="../" aria-label="Dada Diet yönetim paneli">
+      <span class="yalniz-okuyucu">Dada Diet · Yönetim paneli</span>
+    </a>
+  </div>
+  <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt" data-ipucu-eylem="Daralt" data-ipucu-nesne="Menü" data-ipucu="Daralt · Menü"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <div class="panel-menu-govde">
+
+    <div class="panel-menu-bolum">01 Genel</div>
+    <a class="panel-menu-link" href="../" data-ipucu="Git · Genel Bakış" data-ipucu-eylem="Git" data-ipucu-nesne="Genel Bakış"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
+    <a class="panel-menu-link" href="../sayfalar/" data-ipucu="Git · Sayfalar &amp; SEO" data-ipucu-eylem="Git" data-ipucu-nesne="Sayfalar &amp; SEO"><i class="fa-solid fa-file-lines"></i>Sayfalar &amp; SEO</a>
+    <a class="panel-menu-link" href="../taksonomi/" data-ipucu="Git · Taksonomi" data-ipucu-eylem="Git" data-ipucu-nesne="Taksonomi"><i class="fa-solid fa-tags"></i>Taksonomi</a>
+    <a class="panel-menu-link" href="../arama-yonetimi/" data-ipucu="Git · Arama Yönetimi" data-ipucu-eylem="Git" data-ipucu-nesne="Arama Yönetimi"><i class="fa-solid fa-magnifying-glass"></i>Arama Yönetimi</a>
+
+    <div class="panel-menu-bolum">Marka modülleri</div>
+    <div class="menu-grup" data-menu-grup="saglik-araclari">
+      <button type="button" class="menu-grup-bas" id="menu-grup-saglik-araclari" aria-expanded="false"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i><span class="menu-grup-ad">Sağlık Araçları</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-saglik-araclari" data-baslik="Sağlık Araçları" hidden="">
+    <a class="panel-menu-link" href="../hesaplayicilar/" data-ipucu="Git · Hesaplayıcılar" data-ipucu-eylem="Git" data-ipucu-nesne="Hesaplayıcılar"><i class="fa-solid fa-calculator"></i>Hesaplayıcılar</a>
+    <a class="panel-menu-link" href="../testler/" data-ipucu="Git · Beslenme Testleri" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Testleri"><i class="fa-solid fa-clipboard-check"></i>Beslenme Testleri</a>
+    <a class="panel-menu-link" href="../akilli-tabak/" data-ipucu="Git · Akıllı Tabak" data-ipucu-eylem="Git" data-ipucu-nesne="Akıllı Tabak"><i class="fa-solid fa-chart-pie"></i>Akıllı Tabak</a>
+    <a class="panel-menu-link" href="../durum-onerileri/" data-ipucu="Git · Durum Önerileri" data-ipucu-eylem="Git" data-ipucu-nesne="Durum Önerileri"><i class="fa-solid fa-face-smile"></i>Durum Önerileri</a>
+    <a class="panel-menu-link" href="../tahlil-sozlugu/" data-ipucu="Git · Tahlil Sözlüğü" data-ipucu-eylem="Git" data-ipucu-nesne="Tahlil Sözlüğü"><i class="fa-solid fa-vial"></i>Tahlil Sözlüğü</a>
+    <a class="panel-menu-link" href="../menu-planlayici/" data-ipucu="Git · Menü Planlayıcı" data-ipucu-eylem="Git" data-ipucu-nesne="Menü Planlayıcı"><i class="fa-solid fa-robot"></i>Menü Planlayıcı</a>
+    <a class="panel-menu-link" href="../ogun-sablonlari/" data-ipucu="Git · Öğün Şablonları" data-ipucu-eylem="Git" data-ipucu-nesne="Öğün Şablonları"><i class="fa-solid fa-clock"></i>Öğün Şablonları</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="beslenme">
+      <button type="button" class="menu-grup-bas" id="menu-grup-beslenme" aria-expanded="false"><i class="fa-solid fa-compass" aria-hidden="true"></i><span class="menu-grup-ad">Beslenme</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-beslenme" data-baslik="Beslenme" hidden="">
+    <a class="panel-menu-link" href="../rehberler/" data-ipucu="Git · Beslenme Rehberi" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Rehberi"><i class="fa-solid fa-compass"></i>Beslenme Rehberi</a>
+    <a class="panel-menu-link" href="../besinler/" data-ipucu="Git · Besin Kütüphanesi" data-ipucu-eylem="Git" data-ipucu-nesne="Besin Kütüphanesi"><i class="fa-solid fa-apple-whole"></i>Besin Kütüphanesi</a>
+    <a class="panel-menu-link" href="../kac-kalori/" data-ipucu="Git · Kaç Kalori" data-ipucu-eylem="Git" data-ipucu-nesne="Kaç Kalori"><i class="fa-solid fa-fire"></i>Kaç Kalori</a>
+    <a class="panel-menu-link" href="../ipuclari/" data-ipucu="Git · Beslenme İpuçları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme İpuçları"><i class="fa-solid fa-lightbulb"></i>Beslenme İpuçları</a>
+    <a class="panel-menu-link" href="../gurme/" data-ipucu="Git · Dışarıda Ne Yesem" data-ipucu-eylem="Git" data-ipucu-nesne="Dışarıda Ne Yesem"><i class="fa-solid fa-map-location-dot"></i>Dışarıda Ne Yesem</a>
+    <a class="panel-menu-link" href="../puf-noktalari/" data-ipucu="Git · Beslenmenin Püf Noktaları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenmenin Püf Noktaları"><i class="fa-solid fa-wand-magic-sparkles"></i>Beslenmenin Püf Noktaları</a>
+    <a class="panel-menu-link" href="../besin-karsilastir/" data-ipucu="Git · Besin Karşılaştır" data-ipucu-eylem="Git" data-ipucu-nesne="Besin Karşılaştır"><i class="fa-solid fa-scale-unbalanced"></i>Besin Karşılaştır</a>
+    <a class="panel-menu-link" href="../disarida-konseptleri/" data-ipucu="Git · Dışarıda Konseptleri" data-ipucu-eylem="Git" data-ipucu-nesne="Dışarıda Konseptleri"><i class="fa-solid fa-tags"></i>Dışarıda Konseptleri</a>
+    <a class="panel-menu-link" href="../makro/" data-ipucu="Git · Makro Rehberi" data-ipucu-eylem="Git" data-ipucu-nesne="Makro Rehberi"><i class="fa-solid fa-chart-pie"></i>Makro Rehberi</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="programlar">
+      <button type="button" class="menu-grup-bas" id="menu-grup-programlar" aria-expanded="false"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span class="menu-grup-ad">Programlar</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-programlar" data-baslik="Programlar" hidden="">
+    <a class="panel-menu-link" href="../programlar/" data-ipucu="Git · Beslenme Programları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Programları"><i class="fa-solid fa-clipboard-list"></i>Beslenme Programları</a>
+    <a class="panel-menu-link" href="../program-bul/" data-ipucu="Git · Programını Bul" data-ipucu-eylem="Git" data-ipucu-nesne="Programını Bul"><i class="fa-solid fa-signs-post"></i>Programını Bul</a>
+    <a class="panel-menu-link" href="../meydan-okumalar/" data-ipucu="Git · Meydan Okumalar" data-ipucu-eylem="Git" data-ipucu-nesne="Meydan Okumalar"><i class="fa-solid fa-trophy"></i>Meydan Okumalar</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="diyetisyenler">
+      <button type="button" class="menu-grup-bas" id="menu-grup-diyetisyenler" aria-expanded="false"><i class="fa-solid fa-user-check" aria-hidden="true"></i><span class="menu-grup-ad">Diyetisyenler</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-diyetisyenler" data-baslik="Diyetisyenler" hidden="">
+    <a class="panel-menu-link" href="../diyetisyenler/" data-ipucu="Git · Diyetisyenler" data-ipucu-eylem="Git" data-ipucu-nesne="Diyetisyenler"><i class="fa-solid fa-user-check"></i>Diyetisyenler</a>
+    <a class="panel-menu-link" href="../hizmet-paketleri/" data-ipucu="Git · Hizmet Paketleri" data-ipucu-eylem="Git" data-ipucu-nesne="Hizmet Paketleri"><i class="fa-solid fa-basket-shopping"></i>Hizmet Paketleri</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="topluluk">
+      <button type="button" class="menu-grup-bas" id="menu-grup-topluluk" aria-expanded="false"><i class="fa-solid fa-people-group" aria-hidden="true"></i><span class="menu-grup-ad">Topluluk</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-topluluk" data-baslik="Topluluk" hidden="">
+    <a class="panel-menu-link" href="../destek-gruplari/" data-ipucu="Git · Destek Grupları" data-ipucu-eylem="Git" data-ipucu-nesne="Destek Grupları"><i class="fa-solid fa-people-group"></i>Destek Grupları</a>
+      </div>
+    </div>
+
+    <div class="panel-menu-bolum">02 Operasyon</div>
+    <a class="panel-menu-link" href="../uyeler/" data-ipucu="Git · Üyeler" data-ipucu-eylem="Git" data-ipucu-nesne="Üyeler"><i class="fa-solid fa-users"></i>Üyeler</a>
+    <a class="panel-menu-link" href="../randevular/" data-ipucu="Git · Randevular" data-ipucu-eylem="Git" data-ipucu-nesne="Randevular"><i class="fa-solid fa-calendar-check"></i>Randevular</a>
+    <div class="menu-grup" data-menu-grup="satis-odemeler">
+      <button type="button" class="menu-grup-bas" id="menu-grup-satis-odemeler" aria-expanded="false"><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span class="menu-grup-ad">Satış &amp; Ödemeler</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-satis-odemeler" data-baslik="Satış &amp; Ödemeler" hidden="">
+    <a class="panel-menu-link" href="../siparisler/" data-ipucu="Git · Paket Alımları" data-ipucu-eylem="Git" data-ipucu-nesne="Paket Alımları"><i class="fa-solid fa-credit-card"></i>Paket Alımları</a>
+    <a class="panel-menu-link" href="../odemeler/" data-ipucu="Git · Ödemeler" data-ipucu-eylem="Git" data-ipucu-nesne="Ödemeler"><i class="fa-solid fa-money-bill-wave"></i>Ödemeler</a>
+    <a class="panel-menu-link" href="../faturalar/" data-ipucu="Git · Faturalar" data-ipucu-eylem="Git" data-ipucu-nesne="Faturalar"><i class="fa-solid fa-file-invoice"></i>Faturalar</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="destek">
+      <button type="button" class="menu-grup-bas" id="menu-grup-destek" aria-expanded="false"><i class="fa-solid fa-headset" aria-hidden="true"></i><span class="menu-grup-ad">Destek</span><span class="menu-grup-toplam">6</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-destek" data-baslik="Destek" hidden="">
+    <a class="panel-menu-link" href="../destek/" data-ipucu="Git · Destek Talepleri" data-ipucu-eylem="Git" data-ipucu-nesne="Destek Talepleri"><i class="fa-solid fa-life-ring"></i>Destek Talepleri<span class="sayac">5</span></a>
+    <a class="panel-menu-link" href="../geri-bildirimler/" data-ipucu="Git · Geri Bildirimler" data-ipucu-eylem="Git" data-ipucu-nesne="Geri Bildirimler"><i class="fa-solid fa-comment-dots"></i>Geri Bildirimler<span class="sayac">1</span></a>
+    <a class="panel-menu-link" href="../reklam-teklifleri/" data-ipucu="Git · Reklam Teklifleri" data-ipucu-eylem="Git" data-ipucu-nesne="Reklam Teklifleri"><i class="fa-solid fa-bullhorn"></i>Reklam Teklifleri</a>
+    <a class="panel-menu-link" href="../sss/" data-ipucu="Git · Sıkça Sorulan Sorular" data-ipucu-eylem="Git" data-ipucu-nesne="Sıkça Sorulan Sorular"><i class="fa-solid fa-circle-question"></i>Sıkça Sorulan Sorular</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="icerik-denetimi">
+      <button type="button" class="menu-grup-bas" id="menu-grup-icerik-denetimi" aria-expanded="false"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span class="menu-grup-ad">İçerik Denetimi</span><span class="menu-grup-toplam">9</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-icerik-denetimi" data-baslik="İçerik Denetimi" hidden="">
+    <a class="panel-menu-link" href="../icerik-onaylari/" data-ipucu="Git · İçerik Onayları" data-ipucu-eylem="Git" data-ipucu-nesne="İçerik Onayları"><i class="fa-solid fa-circle-check"></i>İçerik Onayları<span class="sayac">6</span></a>
+    <a class="panel-menu-link" href="../moderasyon/" data-ipucu="Git · Moderasyon" data-ipucu-eylem="Git" data-ipucu-nesne="Moderasyon"><i class="fa-solid fa-shield-halved"></i>Moderasyon<span class="sayac">3</span></a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../ceviri-eksikleri/" data-ipucu="Git · Çeviri Eksikleri" data-ipucu-eylem="Git" data-ipucu-nesne="Çeviri Eksikleri"><i class="fa-solid fa-language"></i>Çeviri Eksikleri</a>
+    <a class="panel-menu-link" href="../rozetler/" data-ipucu="Git · Rozetler &amp; Kademeler" data-ipucu-eylem="Git" data-ipucu-nesne="Rozetler &amp; Kademeler"><i class="fa-solid fa-medal"></i>Rozetler &amp; Kademeler</a>
+    <div class="menu-grup" data-menu-grup="mobil-uygulama">
+      <button type="button" class="menu-grup-bas" id="menu-grup-mobil-uygulama" aria-expanded="false"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span class="menu-grup-ad">Mobil Uygulama</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-mobil-uygulama" data-baslik="Mobil Uygulama" hidden="">
+    <a class="panel-menu-link" href="../barkod-urunleri/" data-ipucu="Git · Barkod Kataloğu" data-ipucu-eylem="Git" data-ipucu-nesne="Barkod Kataloğu"><i class="fa-solid fa-barcode"></i>Barkod Kataloğu</a>
+    <a class="panel-menu-link" href="../katki-sozlugu/" data-ipucu="Git · Katkı &amp; Etiket Sözlüğü" data-ipucu-eylem="Git" data-ipucu-nesne="Katkı &amp; Etiket Sözlüğü"><i class="fa-solid fa-flask"></i>Katkı &amp; Etiket Sözlüğü</a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../log/" data-ipucu="Git · Log Kayıtları" data-ipucu-eylem="Git" data-ipucu-nesne="Log Kayıtları"><i class="fa-solid fa-list-check"></i>Log Kayıtları</a>
+    <a class="panel-menu-link" href="../iletisim-kayitlari/" data-ipucu="Git · E-posta &amp; İletişim Kayıtları" data-ipucu-eylem="Git" data-ipucu-nesne="E-posta &amp; İletişim Kayıtları"><i class="fa-solid fa-envelope"></i>E-posta &amp; İletişim Kayıtları</a>
+
+    <div class="panel-menu-bolum">03 Yapılandırma</div>
+    <a class="panel-menu-link" href="../menu/" data-ipucu="Git · Menü &amp; Navigasyon" data-ipucu-eylem="Git" data-ipucu-nesne="Menü &amp; Navigasyon"><i class="fa-solid fa-bars"></i>Menü &amp; Navigasyon</a>
+    <a class="panel-menu-link" href="../yasal/" data-ipucu="Git · Yasal Metinler" data-ipucu-eylem="Git" data-ipucu-nesne="Yasal Metinler"><i class="fa-solid fa-scale-balanced"></i>Yasal Metinler</a>
+    <div class="menu-grup" data-menu-grup="satis-ayarlari">
+      <button type="button" class="menu-grup-bas" id="menu-grup-satis-ayarlari" aria-expanded="false"><i class="fa-solid fa-store" aria-hidden="true"></i><span class="menu-grup-ad">Satış Ayarları</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-satis-ayarlari" data-baslik="Satış Ayarları" hidden="">
+    <a class="panel-menu-link" href="../paketler/" data-ipucu="Git · Paketler &amp; Özellikler" data-ipucu-eylem="Git" data-ipucu-nesne="Paketler &amp; Özellikler"><i class="fa-solid fa-layer-group"></i>Paketler &amp; Özellikler</a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../bildirim-sablonlari/" data-ipucu="Git · Bildirim Şablonları" data-ipucu-eylem="Git" data-ipucu-nesne="Bildirim Şablonları"><i class="fa-solid fa-bell"></i>Bildirim Şablonları</a>
+    <a class="panel-menu-link aktif" aria-current="page" href="../reklam/" data-ipucu="Git · Reklam &amp; Sponsorluk" data-ipucu-eylem="Git" data-ipucu-nesne="Reklam &amp; Sponsorluk"><i class="fa-solid fa-bullhorn"></i>Reklam &amp; Sponsorluk</a>
+    <a class="panel-menu-link" href="../raporlar/" data-ipucu="Git · Raporlar" data-ipucu-eylem="Git" data-ipucu-nesne="Raporlar"><i class="fa-solid fa-chart-line"></i>Raporlar</a>
+    <a class="panel-menu-link" href="../ayarlar/" data-ipucu="Git · Ayarlar" data-ipucu-eylem="Git" data-ipucu-nesne="Ayarlar"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
+    <div class="menu-grup" data-menu-grup="sistem">
+      <button type="button" class="menu-grup-bas" id="menu-grup-sistem" aria-expanded="false"><i class="fa-solid fa-server" aria-hidden="true"></i><span class="menu-grup-ad">Sistem</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-sistem" data-baslik="Sistem" hidden="">
+    <a class="panel-menu-link" href="../entegrasyonlar/" data-ipucu="Git · Entegrasyonlar" data-ipucu-eylem="Git" data-ipucu-nesne="Entegrasyonlar"><i class="fa-solid fa-plug"></i>Entegrasyonlar</a>
+    <a class="panel-menu-link" href="../sistem-durumu/" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
+    <a class="panel-menu-link" href="../ozellik-bayraklari/" data-ipucu="Git · Özellik Anahtarları" data-ipucu-eylem="Git" data-ipucu-nesne="Özellik Anahtarları"><i class="fa-solid fa-flag"></i>Özellik Anahtarları</a>
+      </div>
+    </div>
+
+  </div>
+  <div class="panel-menu-alt">
+    <a class="panel-menu-link" href="../../../public/" data-ipucu="Gör · Site" data-ipucu-eylem="Gör" data-ipucu-nesne="Site"><i class="fa-solid fa-arrow-up-right-from-square"></i>Siteyi gör</a>
+  </div>
+</nav><script data-menu-konum="">(function () {
+  'use strict';
+
+  var KONUM = 'dm-panel-menu-konum';
+  var GRUPLAR = 'dm-panel-menu-gruplar';
+  var govde = document.querySelector('.panel-menu-govde');
+  if (!govde) return;
+  var kok = document.body;
+  var cekmece = window.matchMedia('(max-width:1100px)');   // kanon §75i; `menu-gruplari.js` ile aynı
+
+  function oku(anahtar) {
+    try { return JSON.parse(sessionStorage.getItem(anahtar) || 'null'); } catch (e) { return null; }
+  }
+  function kip() {
+    if (cekmece.matches) return 'cekmece';
+    return kok.classList.contains('panel-katli') ? 'dar' : 'genis';
+  }
+
+  // 1 · dar kip
+  try { if (localStorage.getItem('dm-admin-menu-katli') === '1') kok.classList.add('panel-katli'); } catch (e) { /* özel pencere */ }
+
+  // 2 · gruplar
+  var gruplar = oku(GRUPLAR);
+  if (gruplar && typeof gruplar === 'object') {
+    govde.querySelectorAll('.menu-grup').forEach(function (grup) {
+      var acik = gruplar[grup.getAttribute('data-menu-grup')];
+      if (typeof acik !== 'boolean' || grup.hasAttribute('data-aktif')) return;
+      var bas = grup.querySelector(':scope > .menu-grup-bas');
+      var g = grup.querySelector(':scope > .menu-grup-govde');
+      if (!bas || !g) return;
+      bas.setAttribute('aria-expanded', String(acik));
+      g.hidden = !acik;
+    });
+  }
+
+  // 3 · konum
+  var konum = oku(KONUM);
+  if (konum && konum.kip === kip() && typeof konum.y === 'number') govde.scrollTop = konum.y;
+  var aktif = govde.querySelector('a.panel-menu-link.aktif');
+  if (aktif && !aktif.getClientRects().length) {
+    var grup = aktif.closest('.menu-grup');
+    aktif = grup ? grup.querySelector(':scope > .menu-grup-bas') : null;
+  }
+  if (aktif) {
+    var k = govde.getBoundingClientRect();
+    var r = aktif.getBoundingClientRect();
+    if (r.top < k.top) govde.scrollTop -= k.top - r.top;
+    else if (r.bottom > k.bottom) govde.scrollTop += Math.min(r.bottom - k.bottom, r.top - k.top);
+  }
+
+  // 4 · çıkarken
+  window.addEventListener('pagehide', function () {
+    try { sessionStorage.setItem(KONUM, JSON.stringify({ kip: kip(), y: govde.scrollTop })); } catch (e) { /* depo kapalı */ }
+  });
+})();</script>
+    <header class="panel-ust">
+  <button class="panel-ust-dugme panel-ac" type="button" aria-expanded="false" aria-controls="panelMenu" aria-label="Modül menüsünü aç" data-ipucu-eylem="Aç" data-ipucu-nesne="Modül menüsü" data-ipucu="Aç · Modül menüsü">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+  <div class="panel-arama">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" class="panel-arama-girdi" placeholder="Ekran, kayıt ya da kişi ara" role="combobox" autocomplete="off" aria-label="Yönetimde ara" aria-expanded="false" aria-controls="ustAramaAcilir">
+    <div class="acilir-yuzey" id="ustAramaAcilir" role="listbox" aria-label="Arama sonuçları" hidden="">
+      <div class="acilir-bas">Sonuçlar</div>
+      <a class="acilir-kalem" href="../uyeler/" role="option"><i class="fa-solid fa-users"></i>Üyeler<span class="yan">Modül</span></a>
+      <a class="acilir-kalem" href="../odemeler/" role="option"><i class="fa-solid fa-credit-card"></i>Ödemeler<span class="yan">Modül</span></a>
+    </div>
+  </div>
+  <div class="panel-ust-sag">
+    <div class="acilir-kap" data-zil="" data-zil-etiket="Bildirimler, :n okunmamış" data-zil-etiket-sifir="Bildirimler">
+      <button class="panel-ust-dugme" type="button" aria-expanded="false" aria-controls="zilAcilir" aria-label="Bildirimler" data-ipucu="Aç · Bildirimler" data-ipucu-eylem="Aç" data-ipucu-nesne="Bildirimler">
+        <i class="fa-solid fa-bell"></i><span class="benek" aria-hidden="true" hidden=""></span>
+      </button>
+      <div class="acilir-yuzey saga" id="zilAcilir" role="menu" aria-label="Bildirimler" hidden="">
+        <div class="acilir-bas">Bildirimler</div>
+                <div class="acilir-bos" data-zil-bos="">Okunmamış bildirim yok.</div>
+        <button class="acilir-kalem" type="submit" form="zilTumu" role="menuitem" data-zil-tumu="" hidden=""><i class="fa-solid fa-check-double"></i>Tümünü okundu işaretle</button>
+        
+        <a class="acilir-kalem" href="../bildirimlerim/" role="menuitem"><i class="fa-solid fa-list"></i>Tüm bildirimler</a>
+      </div>
+    </div>
+    <a class="panel-ust-dugme" aria-disabled="true" aria-label="Yardım" data-ipucu="Yardım" data-ipucu-eylem="Yardım"><i class="fa-solid fa-circle-question"></i></a>
+    <div class="acilir-kap">
+      <button class="panel-ust-ben" type="button" aria-expanded="false" aria-controls="hesapAcilir">
+        <span class="kisi-avatar" aria-hidden="true">BY</span>
+        <span><span class="ad">Beyar Yönetici</span><span class="rol">Sistem yöneticisi</span></span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="acilir-yuzey saga" id="hesapAcilir" role="menu" aria-label="Hesap" hidden="">
+        <div class="acilir-bas">Beyar Yönetici</div>
+        <a class="acilir-kalem" role="menuitem" aria-disabled="true"><i class="fa-solid fa-user"></i>Profilim</a>
+        <a class="acilir-kalem" role="menuitem" aria-disabled="true"><i class="fa-solid fa-sliders"></i>Panel tercihleri</a>
+        <button class="acilir-kalem" type="submit" form="panelCikis" role="menuitem"><i class="fa-solid fa-right-from-bracket"></i>Çıkış yap</button>
+      </div>
+    </div>
+  </div>
+  <form id="panelCikis" method="POST" action="../giris/cikis/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+  <form id="zilTumu" method="POST" action="../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+</header>
+
+
+    <main id="ana-icerik" class="panel-govde" tabindex="-1">
+            <div class="panel-sayfa">
+      <div class="panel-bas">
+        <div>
+          <h1>Reklam &amp; Sponsorluk</h1>
+          <p> Komisyonla çalışan kanal markaları ("Sipariş et" ve alışveriş listesi). Markanın oranı yoksa genel oran geçerlidir.</p>
+        </div>
+        <div class="eylem-satiri">
+          <a class="dugme cizgili" href="../reklam-komisyon-ayarlari/"><i class="fa-solid fa-sliders" aria-hidden="true"></i>Komisyon ayarları</a>
+                    <a class="dugme birincil" href="../reklam-komisyon-form/"><i class="fa-solid fa-plus" aria-hidden="true"></i>Defter satırı</a>
+                  <div class="eylem-tasma" hidden=""><button type="button" class="ikon-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="tasma-5qxvq" aria-label="Diğer eylemler" data-ipucu-eylem="Aç" data-ipucu-nesne="Diğer eylemler" data-ipucu="Aç · Diğer eylemler"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button><div class="eylem-tasma-yuzey" id="tasma-5qxvq" hidden=""></div></div></div>
+      </div>
+
+      <div class="alan-ozet goster bilgi" role="note" data-sabit-uyari="partner">
+  <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+  <span>Partner entegrasyonları henüz bağlı değil; satış tutarları elle girilir, komisyon otomatik hesaplanır.</span>
+</div>
+      <div class="alan-ozet" role="alert" hidden="">
+  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+  <span></span>
+</div>
+
+      <div class="kart panel" data-sekme-karti="">
+        
+        <button type="button" class="sayfa-dugme sade ok" data-serit-ok="sol" data-serit-no="1" aria-label="Önceki sekmeler" hidden=""><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="sayfa-dugme sade ok" data-serit-ok="sag" data-serit-no="1" aria-label="Sonraki sekmeler"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button><div class="sekmeler" role="tablist" aria-label="Reklam modülü" data-serit-tasma="sag" data-serit-no="1" data-serit-oklu="">
+    <button class="sekme" type="button" role="tab" aria-selected="false" tabindex="-1" data-a5-git="../reklam/?sekme=alanlar">Reklam alanları<span class="sekme-sayi">195</span></button>
+    <button class="sekme" type="button" role="tab" aria-selected="false" tabindex="-1" data-a5-git="../reklam/">Kampanyalar<span class="sekme-sayi">22</span></button>
+    <button class="sekme" type="button" role="tab" aria-selected="false" tabindex="-1" data-a5-git="../reklam-verenler/">Reklam verenler<span class="sekme-sayi">4</span></button>
+    <button class="sekme aktif" type="button" role="tab" aria-selected="true" tabindex="0" data-a5-git="./">Sponsorlar &amp; partnerler<span class="sekme-sayi">0</span></button>
+    <button class="sekme" type="button" role="tab" aria-selected="false" tabindex="-1" data-a5-git="../reklam-takvim/">Yayın takvimi</button>
+    <button class="sekme" type="button" role="tab" aria-selected="false" tabindex="-1" data-a5-git="../reklam-performans/">Performans</button>
+    <button class="sekme" type="button" role="tab" aria-selected="false" tabindex="-1" data-a5-git="../reklam-raporlari/">Raporlar</button>
+    <button class="sekme" type="button" role="tab" aria-selected="false" tabindex="-1" data-a5-git="../reklam-kreatifler/">Kreatifler</button>
+    <button class="sekme" type="button" role="tab" aria-selected="false" tabindex="-1" data-a5-git="../reklam-noktalar/">Noktalar</button>
+    <button class="sekme" type="button" role="tab" aria-selected="false" tabindex="-1" data-a5-git="../reklam-sunum-ayarlari/">Kurallar</button>
+    <button class="sekme" type="button" role="tab" aria-selected="false" tabindex="-1" data-a5-git="../reklam-konumlar/">Konumlar</button>
+    <button class="sekme" type="button" role="tab" aria-selected="false" tabindex="-1" data-a5-git="../reklam-paketler/">Paketler<span class="sekme-sayi">18</span></button>
+  </div>
+        <div class="cipler tek-satir" role="tablist" aria-label="Sponsorlar ve partnerler">
+                    <button class="cip aktif" type="button" role="tab" aria-selected="true" tabindex="0" data-a5-git="./">Kanal markaları<span class="cip-sayi">0</span></button>
+                    <button class="cip" type="button" role="tab" aria-selected="false" tabindex="-1" data-a5-git="./?sekme=defter">Komisyon defteri<span class="cip-sayi">0</span></button>
+                  </div>
+        <div class="suzgec-cubuk">
+                    <div class="suzgec-tasma" hidden=""><button type="button" class="suzgec-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="suztasma-y9zfp" aria-label="Daha fazla süzgeç" data-ipucu-eylem="Aç" data-ipucu-nesne="Daha fazla süzgeç" data-ipucu="Aç · Daha fazla süzgeç"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span class="sayi" data-sayi=""></span></button><div class="acilir-yuzey suzgec-tasma-yuzey" id="suztasma-y9zfp" role="group" aria-label="Daha fazla süzgeç" hidden=""></div></div><div class="sag"><span class="suzgec-sayac"><b>0</b> marka</span></div>
+        </div>
+        <div class="kart-govde bosluksuz">
+                    <div class="bos-durum kart-ici" data-durum="bos">
+            <span class="bos-ikon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+            <h3>Kanal markası yok</h3>
+            <p>Reklam verenlerde türü "Kanal markası" olan marka burada listelenir.</p>
+                      </div>
+                  </div>
+              </div>
+
+    </div>
+    </main>
+    <script src="../../panel/panel.js?v=b5d8ffd9517a"></script>
+    <script src="../../vendor/tinymce/7.3.0/tinymce.min.js?v=19433a7fb75b"></script>
+    <script src="../../vendor/flatpickr/4.6.13/flatpickr.min.js?v=1eeab1cb7794"></script>
+    <script src="../../vendor/flatpickr/4.6.13/l10n/tr.js?v=d14f62d02aa4"></script>
+    <script src="../../kanon/admin-editor-tr.js?v=df29684849a3"></script>
+    <script src="../../kanon/admin-ikon-kutuphane.js?v=891e48f93dc0"></script>
+    <script src="../../kanon/admin-veri.js?v=b2a9b3ced3e4"></script>
+    <script>window.DM_DILLER = [{"kod":"tr","ad":"T\u00fcrk\u00e7e","varsayilan":true,"yedek":true},{"kod":"en","ad":"\u0130ngilizce","varsayilan":false,"yedek":false},{"kod":"de","ad":"Almanca \u00b7 Taslak","varsayilan":false,"yedek":false},{"kod":"es","ad":"\u0130spanyolca \u00b7 Taslak","varsayilan":false,"yedek":false},{"kod":"ru","ad":"Rus\u00e7a \u00b7 Taslak","varsayilan":false,"yedek":false}];</script>
+    <script src="../../kanon/admin-kit.js?v=1672eb532e45"></script>
+    <script src="../../kanon/admin-editor.js?v=4412b802f8ee"></script>
+    <script src="../../kanon/admin-tarih.js?v=d26ba373b033"></script>
+    <script src="../../panel/diet-ek.js?v=3c9f42d50f2d"></script>
+    <script src="../../panel/menu-gruplari.js?v=38da23fad450"></script>
+    
+    <script src="../../f5/yonetim-canli-arama.js?v=28c7c3fce77f"></script><div class="yalniz-okuyucu" id="canliAramaDurumu" role="status" aria-live="polite" aria-atomic="true"></div>
+        <link rel="stylesheet" href="../../f5/yonetim-zil.css?v=57fa5b080b59">
+    <script src="../../f5/diyetisyen-zil.js?v=7cb6896662de" defer=""></script>
+    <script src="../../f5/yonetim-reklam-sponsorlar.js?v=3791a3b52d21"></script>
+
+
+</body></html>

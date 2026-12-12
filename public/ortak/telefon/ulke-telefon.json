@@ -1,0 +1,4315 @@
+{
+    "surum": "2026-11-21",
+    "aciklama": "Dada ortak telefon bileşeni verisi (Hesap Ayarları standardı §2). Sıra: Türkiye, sık kullanılanlar, geri kalanlar Türkçe alfabetik. desen/uzunluk/on_ek/ornek: libphonenumber-for-php-lite v9.0.43 metaverisi (üretimde kullanıldı, çalışma anında bağımlılık yok). Adlar: Dada Gourmet listesi (TR), olmayanlar ICU (tr/en).",
+    "varsayilan": "TR",
+    "sik": [
+        "TR",
+        "DE",
+        "NL",
+        "GB",
+        "US",
+        "FR",
+        "AT",
+        "BE",
+        "AZ",
+        "CY",
+        "RU"
+    ],
+    "ulkeler": [
+        {
+            "iso": "TR",
+            "ad": {
+                "tr": "Türkiye",
+                "en": "Türkiye"
+            },
+            "kod": "90",
+            "bayrak": "🇹🇷",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                10,
+                12,
+                13
+            ],
+            "desen": "4\\d{6}|8\\d{11,12}|(?:[2-58]\\d\\d|900)\\d{7}",
+            "ornek": "5012345678",
+            "sik": true
+        },
+        {
+            "iso": "DE",
+            "ad": {
+                "tr": "Almanya",
+                "en": "Germany"
+            },
+            "kod": "49",
+            "bayrak": "🇩🇪",
+            "on_ek": "0",
+            "uzunluk": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+            ],
+            "desen": "[2579]\\d{5,14}|49(?:[34]0|69|8\\d)\\d\\d?|49(?:37|49|60|7[089]|9\\d)\\d{1,3}|49(?:2[024-9]|3[2-689]|7[1-7])\\d{1,8}|(?:1|[368]\\d|4[0-8])\\d{3,13}|49(?:[015]\\d|2[13]|31|[46][1-8])\\d{1,9}",
+            "ornek": "15123456789",
+            "sik": true
+        },
+        {
+            "iso": "NL",
+            "ad": {
+                "tr": "Hollanda",
+                "en": "Netherlands"
+            },
+            "kod": "31",
+            "bayrak": "🇳🇱",
+            "on_ek": "0",
+            "uzunluk": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+            ],
+            "desen": "(?:[124-7]\\d\\d|3(?:[02-9]\\d|1[0-8]))\\d{6}|8\\d{6,9}|9\\d{6,10}|1\\d{4,5}",
+            "ornek": "612345678",
+            "sik": true
+        },
+        {
+            "iso": "GB",
+            "ad": {
+                "tr": "Birleşik Krallık",
+                "en": "United Kingdom"
+            },
+            "kod": "44",
+            "bayrak": "🇬🇧",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                9,
+                10
+            ],
+            "desen": "[1-357-9]\\d{9}|[18]\\d{8}|8\\d{6}",
+            "ornek": "7400123456",
+            "sik": true
+        },
+        {
+            "iso": "US",
+            "ad": {
+                "tr": "Amerika Birleşik Devletleri",
+                "en": "United States"
+            },
+            "kod": "1",
+            "bayrak": "🇺🇸",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "[2-9]\\d{9}|3\\d{6}",
+            "ornek": "2015550123",
+            "sik": true
+        },
+        {
+            "iso": "FR",
+            "ad": {
+                "tr": "Fransa",
+                "en": "France"
+            },
+            "kod": "33",
+            "bayrak": "🇫🇷",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "[1-9]\\d{8}",
+            "ornek": "612345678",
+            "sik": true
+        },
+        {
+            "iso": "AT",
+            "ad": {
+                "tr": "Avusturya",
+                "en": "Austria"
+            },
+            "kod": "43",
+            "bayrak": "🇦🇹",
+            "on_ek": "0",
+            "uzunluk": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+            ],
+            "desen": "1\\d{3,12}|2\\d{6,12}|43(?:(?:0\\d|5[02-9])\\d{3,9}|2\\d{4,5}|[3467]\\d{4}|8\\d{4,6}|9\\d{4,7})|5\\d{4,12}|8\\d{7,12}|9\\d{8,12}|(?:[367]\\d|4[0-24-9])\\d{4,11}",
+            "ornek": "664123456",
+            "sik": true
+        },
+        {
+            "iso": "BE",
+            "ad": {
+                "tr": "Belçika",
+                "en": "Belgium"
+            },
+            "kod": "32",
+            "bayrak": "🇧🇪",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "4\\d{8}|[1-9]\\d{7}",
+            "ornek": "450001234",
+            "sik": true
+        },
+        {
+            "iso": "AZ",
+            "ad": {
+                "tr": "Azerbaycan",
+                "en": "Azerbaijan"
+            },
+            "kod": "994",
+            "bayrak": "🇦🇿",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "365\\d{6}|(?:[124579]\\d|60|88)\\d{7}",
+            "ornek": "401234567",
+            "sik": true
+        },
+        {
+            "iso": "CY",
+            "ad": {
+                "tr": "Kıbrıs",
+                "en": "Cyprus"
+            },
+            "kod": "357",
+            "bayrak": "🇨🇾",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "(?:[279]\\d|[58]0)\\d{6}",
+            "ornek": "96123456",
+            "sik": true
+        },
+        {
+            "iso": "RU",
+            "ad": {
+                "tr": "Rusya",
+                "en": "Russia"
+            },
+            "kod": "7",
+            "bayrak": "🇷🇺",
+            "on_ek": "8",
+            "uzunluk": [
+                10,
+                14
+            ],
+            "desen": "8\\d{13}|[347-9]\\d{9}",
+            "ornek": "9123456789",
+            "sik": true
+        },
+        {
+            "iso": "VI",
+            "ad": {
+                "tr": "ABD Virjin Adaları",
+                "en": "U.S. Virgin Islands"
+            },
+            "kod": "1",
+            "bayrak": "🇻🇮",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "[58]\\d{9}|(?:34|90)0\\d{7}",
+            "ornek": "3406421234",
+            "sik": false
+        },
+        {
+            "iso": "AF",
+            "ad": {
+                "tr": "Afganistan",
+                "en": "Afghanistan"
+            },
+            "kod": "93",
+            "bayrak": "🇦🇫",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "[2-7]\\d{8}",
+            "ornek": "701234567",
+            "sik": false
+        },
+        {
+            "iso": "AX",
+            "ad": {
+                "tr": "Åland Adaları",
+                "en": "Åland Islands"
+            },
+            "kod": "358",
+            "bayrak": "🇦🇽",
+            "on_ek": "0",
+            "uzunluk": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+            ],
+            "desen": "2\\d{4,9}|35\\d{4,5}|(?:60\\d\\d|800)\\d{4,6}|7\\d{5,11}|(?:[14]\\d|3[0-46-9]|50)\\d{4,8}",
+            "ornek": "412345678",
+            "sik": false
+        },
+        {
+            "iso": "AS",
+            "ad": {
+                "tr": "Amerikan Samoası",
+                "en": "American Samoa"
+            },
+            "kod": "1",
+            "bayrak": "🇦🇸",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:[58]\\d\\d|684|900)\\d{7}",
+            "ornek": "6847331234",
+            "sik": false
+        },
+        {
+            "iso": "AD",
+            "ad": {
+                "tr": "Andorra",
+                "en": "Andorra"
+            },
+            "kod": "376",
+            "bayrak": "🇦🇩",
+            "on_ek": "",
+            "uzunluk": [
+                6,
+                8,
+                9
+            ],
+            "desen": "(?:1|6\\d)\\d{7}|[135-9]\\d{5}",
+            "ornek": "312345",
+            "sik": false
+        },
+        {
+            "iso": "AO",
+            "ad": {
+                "tr": "Angola",
+                "en": "Angola"
+            },
+            "kod": "244",
+            "bayrak": "🇦🇴",
+            "on_ek": "",
+            "uzunluk": [
+                9
+            ],
+            "desen": "[29]\\d{8}",
+            "ornek": "923123456",
+            "sik": false
+        },
+        {
+            "iso": "AI",
+            "ad": {
+                "tr": "Anguilla",
+                "en": "Anguilla"
+            },
+            "kod": "1",
+            "bayrak": "🇦🇮",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:264|[58]\\d\\d|900)\\d{7}",
+            "ornek": "2642351234",
+            "sik": false
+        },
+        {
+            "iso": "AG",
+            "ad": {
+                "tr": "Antigua ve Barbuda",
+                "en": "Antigua & Barbuda"
+            },
+            "kod": "1",
+            "bayrak": "🇦🇬",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:268|[58]\\d\\d|900)\\d{7}",
+            "ornek": "2684641234",
+            "sik": false
+        },
+        {
+            "iso": "AR",
+            "ad": {
+                "tr": "Arjantin",
+                "en": "Argentina"
+            },
+            "kod": "54",
+            "bayrak": "🇦🇷",
+            "on_ek": "0",
+            "uzunluk": [
+                10,
+                11
+            ],
+            "desen": "(?:11|[89]\\d\\d)\\d{8}|[2368]\\d{9}",
+            "ornek": "91123456789",
+            "sik": false
+        },
+        {
+            "iso": "AL",
+            "ad": {
+                "tr": "Arnavutluk",
+                "en": "Albania"
+            },
+            "kod": "355",
+            "bayrak": "🇦🇱",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9
+            ],
+            "desen": "(?:700\\d\\d|900)\\d{3}|8\\d{5,7}|(?:[2-5]|6\\d)\\d{7}",
+            "ornek": "672123456",
+            "sik": false
+        },
+        {
+            "iso": "AW",
+            "ad": {
+                "tr": "Aruba",
+                "en": "Aruba"
+            },
+            "kod": "297",
+            "bayrak": "🇦🇼",
+            "on_ek": "",
+            "uzunluk": [
+                7
+            ],
+            "desen": "(?:[25-79]\\d\\d|800)\\d{4}",
+            "ornek": "5601234",
+            "sik": false
+        },
+        {
+            "iso": "AC",
+            "ad": {
+                "tr": "Ascension Adası",
+                "en": "Ascension Island"
+            },
+            "kod": "247",
+            "bayrak": "🇦🇨",
+            "on_ek": "",
+            "uzunluk": [
+                5,
+                6
+            ],
+            "desen": "(?:[01589]\\d|[2-467])\\d{4}",
+            "ornek": "40123",
+            "sik": false
+        },
+        {
+            "iso": "AU",
+            "ad": {
+                "tr": "Avustralya",
+                "en": "Australia"
+            },
+            "kod": "61",
+            "bayrak": "🇦🇺",
+            "on_ek": "0",
+            "uzunluk": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12
+            ],
+            "desen": "1(?:[0-79]\\d{7}(?:\\d(?:\\d{2})?)?|8[0-24-9]\\d{7})|[2-478]\\d{8}|1\\d{4,7}",
+            "ornek": "412345678",
+            "sik": false
+        },
+        {
+            "iso": "BS",
+            "ad": {
+                "tr": "Bahamalar",
+                "en": "Bahamas"
+            },
+            "kod": "1",
+            "bayrak": "🇧🇸",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:242|[58]\\d\\d|900)\\d{7}",
+            "ornek": "2423591234",
+            "sik": false
+        },
+        {
+            "iso": "BH",
+            "ad": {
+                "tr": "Bahreyn",
+                "en": "Bahrain"
+            },
+            "kod": "973",
+            "bayrak": "🇧🇭",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "[136-9]\\d{7}",
+            "ornek": "36001234",
+            "sik": false
+        },
+        {
+            "iso": "BD",
+            "ad": {
+                "tr": "Bangladeş",
+                "en": "Bangladesh"
+            },
+            "kod": "880",
+            "bayrak": "🇧🇩",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "desen": "[1-469]\\d{9}|8[0-79]\\d{7,8}|[2-79]\\d{8}|[2-9]\\d{7}|[3-9]\\d{6}|[57-9]\\d{5}",
+            "ornek": "1812345678",
+            "sik": false
+        },
+        {
+            "iso": "BB",
+            "ad": {
+                "tr": "Barbados",
+                "en": "Barbados"
+            },
+            "kod": "1",
+            "bayrak": "🇧🇧",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:246|[58]\\d\\d|900)\\d{7}",
+            "ornek": "2462501234",
+            "sik": false
+        },
+        {
+            "iso": "EH",
+            "ad": {
+                "tr": "Batı Sahra",
+                "en": "Western Sahara"
+            },
+            "kod": "212",
+            "bayrak": "🇪🇭",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "[5-8]\\d{8}",
+            "ornek": "650123456",
+            "sik": false
+        },
+        {
+            "iso": "BY",
+            "ad": {
+                "tr": "Belarus",
+                "en": "Belarus"
+            },
+            "kod": "375",
+            "bayrak": "🇧🇾",
+            "on_ek": "8",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+            ],
+            "desen": "(?:[12]\\d|33|44|902)\\d{7}|8(?:0[0-79]\\d{5,7}|[1-7]\\d{9})|8(?:1[0-489]|[5-79]\\d)\\d{7}|8[1-79]\\d{6,7}|8[0-79]\\d{5}|8\\d{5}",
+            "ornek": "294911911",
+            "sik": false
+        },
+        {
+            "iso": "BZ",
+            "ad": {
+                "tr": "Belize",
+                "en": "Belize"
+            },
+            "kod": "501",
+            "bayrak": "🇧🇿",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                11
+            ],
+            "desen": "(?:0800\\d|[2-8])\\d{6}",
+            "ornek": "6221234",
+            "sik": false
+        },
+        {
+            "iso": "BJ",
+            "ad": {
+                "tr": "Benin",
+                "en": "Benin"
+            },
+            "kod": "229",
+            "bayrak": "🇧🇯",
+            "on_ek": "",
+            "uzunluk": [
+                10
+            ],
+            "desen": "01\\d{8}",
+            "ornek": "195123456",
+            "sik": false
+        },
+        {
+            "iso": "BM",
+            "ad": {
+                "tr": "Bermuda",
+                "en": "Bermuda"
+            },
+            "kod": "1",
+            "bayrak": "🇧🇲",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:441|[58]\\d\\d|900)\\d{7}",
+            "ornek": "4413701234",
+            "sik": false
+        },
+        {
+            "iso": "BT",
+            "ad": {
+                "tr": "Bhutan",
+                "en": "Bhutan"
+            },
+            "kod": "975",
+            "bayrak": "🇧🇹",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8
+            ],
+            "desen": "[178]\\d{7}|[2-8]\\d{6}",
+            "ornek": "17123456",
+            "sik": false
+        },
+        {
+            "iso": "AE",
+            "ad": {
+                "tr": "Birleşik Arap Emirlikleri",
+                "en": "United Arab Emirates"
+            },
+            "kod": "971",
+            "bayrak": "🇦🇪",
+            "on_ek": "0",
+            "uzunluk": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+            ],
+            "desen": "(?:[4-7]\\d|9[0-689])\\d{7}|800\\d{2,9}|[2-4679]\\d{7}",
+            "ornek": "501234567",
+            "sik": false
+        },
+        {
+            "iso": "BO",
+            "ad": {
+                "tr": "Bolivya",
+                "en": "Bolivia"
+            },
+            "kod": "591",
+            "bayrak": "🇧🇴",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "(?:[2-7]\\d\\d|8001)\\d{5}",
+            "ornek": "71234567",
+            "sik": false
+        },
+        {
+            "iso": "BA",
+            "ad": {
+                "tr": "Bosna-Hersek",
+                "en": "Bosnia & Herzegovina"
+            },
+            "kod": "387",
+            "bayrak": "🇧🇦",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "6\\d{8}|(?:[35689]\\d|49|70)\\d{6}",
+            "ornek": "61123456",
+            "sik": false
+        },
+        {
+            "iso": "BW",
+            "ad": {
+                "tr": "Botsvana",
+                "en": "Botswana"
+            },
+            "kod": "267",
+            "bayrak": "🇧🇼",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8,
+                10
+            ],
+            "desen": "90\\d{5}|(?:0800|[2-6]|(?:7|800)\\d)\\d{6}",
+            "ornek": "71123456",
+            "sik": false
+        },
+        {
+            "iso": "BR",
+            "ad": {
+                "tr": "Brezilya",
+                "en": "Brazil"
+            },
+            "kod": "55",
+            "bayrak": "🇧🇷",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10,
+                11
+            ],
+            "desen": "[1-467]\\d{9,10}|55[0-46-9]\\d{8}|[34]\\d{7}|55\\d{7,8}|(?:5[0-46-9]|[89]\\d)\\d{7,9}",
+            "ornek": "11961234567",
+            "sik": false
+        },
+        {
+            "iso": "IO",
+            "ad": {
+                "tr": "Britanya Hint Okyanusu Toprakları",
+                "en": "British Indian Ocean Territory"
+            },
+            "kod": "246",
+            "bayrak": "🇮🇴",
+            "on_ek": "",
+            "uzunluk": [
+                7
+            ],
+            "desen": "3\\d{6}",
+            "ornek": "3801234",
+            "sik": false
+        },
+        {
+            "iso": "VG",
+            "ad": {
+                "tr": "Britanya Virjin Adaları",
+                "en": "British Virgin Islands"
+            },
+            "kod": "1",
+            "bayrak": "🇻🇬",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:284|[58]\\d\\d|900)\\d{7}",
+            "ornek": "2843001234",
+            "sik": false
+        },
+        {
+            "iso": "BN",
+            "ad": {
+                "tr": "Brunei",
+                "en": "Brunei"
+            },
+            "kod": "673",
+            "bayrak": "🇧🇳",
+            "on_ek": "",
+            "uzunluk": [
+                7
+            ],
+            "desen": "[2-578]\\d{6}",
+            "ornek": "7123456",
+            "sik": false
+        },
+        {
+            "iso": "BG",
+            "ad": {
+                "tr": "Bulgaristan",
+                "en": "Bulgaria"
+            },
+            "kod": "359",
+            "bayrak": "🇧🇬",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9,
+                12
+            ],
+            "desen": "00800\\d{7}|[2-7]\\d{6,7}|[89]\\d{6,8}|2\\d{5}",
+            "ornek": "43012345",
+            "sik": false
+        },
+        {
+            "iso": "BF",
+            "ad": {
+                "tr": "Burkina Faso",
+                "en": "Burkina Faso"
+            },
+            "kod": "226",
+            "bayrak": "🇧🇫",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "[024-7]\\d{7}",
+            "ornek": "70123456",
+            "sik": false
+        },
+        {
+            "iso": "BI",
+            "ad": {
+                "tr": "Burundi",
+                "en": "Burundi"
+            },
+            "kod": "257",
+            "bayrak": "🇧🇮",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "(?:[267]\\d|31)\\d{6}",
+            "ornek": "79561234",
+            "sik": false
+        },
+        {
+            "iso": "KY",
+            "ad": {
+                "tr": "Cayman Adaları",
+                "en": "Cayman Islands"
+            },
+            "kod": "1",
+            "bayrak": "🇰🇾",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:345|[58]\\d\\d|900)\\d{7}",
+            "ornek": "3453231234",
+            "sik": false
+        },
+        {
+            "iso": "GI",
+            "ad": {
+                "tr": "Cebelitarık",
+                "en": "Gibraltar"
+            },
+            "kod": "350",
+            "bayrak": "🇬🇮",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "(?:[25]\\d|60)\\d{6}",
+            "ornek": "57123456",
+            "sik": false
+        },
+        {
+            "iso": "DZ",
+            "ad": {
+                "tr": "Cezayir",
+                "en": "Algeria"
+            },
+            "kod": "213",
+            "bayrak": "🇩🇿",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "(?:[1-4]|[5-79]\\d|80)\\d{7}",
+            "ornek": "551234567",
+            "sik": false
+        },
+        {
+            "iso": "CX",
+            "ad": {
+                "tr": "Christmas Adası",
+                "en": "Christmas Island"
+            },
+            "kod": "61",
+            "bayrak": "🇨🇽",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                12
+            ],
+            "desen": "1(?:[0-79]\\d{8}(?:\\d{2})?|8[0-24-9]\\d{7})|[148]\\d{8}|1\\d{5,7}",
+            "ornek": "412345678",
+            "sik": false
+        },
+        {
+            "iso": "DJ",
+            "ad": {
+                "tr": "Cibuti",
+                "en": "Djibouti"
+            },
+            "kod": "253",
+            "bayrak": "🇩🇯",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "(?:2\\d|77)\\d{6}",
+            "ornek": "77831001",
+            "sik": false
+        },
+        {
+            "iso": "CC",
+            "ad": {
+                "tr": "Cocos (Keeling) Adaları",
+                "en": "Cocos (Keeling) Islands"
+            },
+            "kod": "61",
+            "bayrak": "🇨🇨",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                12
+            ],
+            "desen": "1(?:[0-79]\\d{8}(?:\\d{2})?|8[0-24-9]\\d{7})|[148]\\d{8}|1\\d{5,7}",
+            "ornek": "412345678",
+            "sik": false
+        },
+        {
+            "iso": "CK",
+            "ad": {
+                "tr": "Cook Adaları",
+                "en": "Cook Islands"
+            },
+            "kod": "682",
+            "bayrak": "🇨🇰",
+            "on_ek": "",
+            "uzunluk": [
+                5
+            ],
+            "desen": "[2-578]\\d{4}",
+            "ornek": "71234",
+            "sik": false
+        },
+        {
+            "iso": "CW",
+            "ad": {
+                "tr": "Curaçao",
+                "en": "Curaçao"
+            },
+            "kod": "599",
+            "bayrak": "🇨🇼",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8
+            ],
+            "desen": "(?:[34]1|60|(?:7|9\\d)\\d)\\d{5}",
+            "ornek": "95181234",
+            "sik": false
+        },
+        {
+            "iso": "TD",
+            "ad": {
+                "tr": "Çad",
+                "en": "Chad"
+            },
+            "kod": "235",
+            "bayrak": "🇹🇩",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "(?:22|[3689]\\d|77)\\d{6}",
+            "ornek": "63012345",
+            "sik": false
+        },
+        {
+            "iso": "CZ",
+            "ad": {
+                "tr": "Çekya",
+                "en": "Czechia"
+            },
+            "kod": "420",
+            "bayrak": "🇨🇿",
+            "on_ek": "",
+            "uzunluk": [
+                9,
+                10,
+                11,
+                12
+            ],
+            "desen": "(?:[2-578]\\d|60)\\d{7}|9\\d{8,11}",
+            "ornek": "601123456",
+            "sik": false
+        },
+        {
+            "iso": "CN",
+            "ad": {
+                "tr": "Çin",
+                "en": "China"
+            },
+            "kod": "86",
+            "bayrak": "🇨🇳",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+            ],
+            "desen": "(?:(?:1[03-689]|2\\d)\\d\\d|6)\\d{8}|1\\d{10}|[126]\\d{6}(?:\\d(?:\\d{2})?)?|86\\d{5,6}|(?:[3-579]\\d|8[0-57-9])\\d{5,9}",
+            "ornek": "13123456789",
+            "sik": false
+        },
+        {
+            "iso": "DK",
+            "ad": {
+                "tr": "Danimarka",
+                "en": "Denmark"
+            },
+            "kod": "45",
+            "bayrak": "🇩🇰",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "[2-9]\\d{7}",
+            "ornek": "34412345",
+            "sik": false
+        },
+        {
+            "iso": "CD",
+            "ad": {
+                "tr": "Demokratik Kongo",
+                "en": "Congo - Kinshasa"
+            },
+            "kod": "243",
+            "bayrak": "🇨🇩",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                8,
+                9,
+                10
+            ],
+            "desen": "(?:(?:[189]|5\\d)\\d|2)\\d{7}|[1-68]\\d{6}",
+            "ornek": "991234567",
+            "sik": false
+        },
+        {
+            "iso": "TL",
+            "ad": {
+                "tr": "Doğu Timor",
+                "en": "Timor-Leste"
+            },
+            "kod": "670",
+            "bayrak": "🇹🇱",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8
+            ],
+            "desen": "7\\d{7}|(?:[2-47]\\d|[89]0)\\d{5}",
+            "ornek": "77212345",
+            "sik": false
+        },
+        {
+            "iso": "DO",
+            "ad": {
+                "tr": "Dominik Cumhuriyeti",
+                "en": "Dominican Republic"
+            },
+            "kod": "1",
+            "bayrak": "🇩🇴",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:[58]\\d\\d|900)\\d{7}",
+            "ornek": "8092345678",
+            "sik": false
+        },
+        {
+            "iso": "DM",
+            "ad": {
+                "tr": "Dominika",
+                "en": "Dominica"
+            },
+            "kod": "1",
+            "bayrak": "🇩🇲",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:[58]\\d\\d|767|900)\\d{7}",
+            "ornek": "7672251234",
+            "sik": false
+        },
+        {
+            "iso": "EC",
+            "ad": {
+                "tr": "Ekvador",
+                "en": "Ecuador"
+            },
+            "kod": "593",
+            "bayrak": "🇪🇨",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10,
+                11
+            ],
+            "desen": "1\\d{9,10}|(?:[2-7]|9\\d)\\d{7}",
+            "ornek": "991234567",
+            "sik": false
+        },
+        {
+            "iso": "GQ",
+            "ad": {
+                "tr": "Ekvator Ginesi",
+                "en": "Equatorial Guinea"
+            },
+            "kod": "240",
+            "bayrak": "🇬🇶",
+            "on_ek": "",
+            "uzunluk": [
+                9
+            ],
+            "desen": "222\\d{6}|(?:3\\d|55|[89]0)\\d{7}",
+            "ornek": "222123456",
+            "sik": false
+        },
+        {
+            "iso": "SV",
+            "ad": {
+                "tr": "El Salvador",
+                "en": "El Salvador"
+            },
+            "kod": "503",
+            "bayrak": "🇸🇻",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8,
+                11
+            ],
+            "desen": "[25-7]\\d{7}|(?:80\\d|900)\\d{4}(?:\\d{4})?",
+            "ornek": "70123456",
+            "sik": false
+        },
+        {
+            "iso": "ID",
+            "ad": {
+                "tr": "Endonezya",
+                "en": "Indonesia"
+            },
+            "kod": "62",
+            "bayrak": "🇮🇩",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+            ],
+            "desen": "00[1-9]\\d{9,14}|(?:[1-36]|8\\d{5})\\d{6}|00\\d{9}|[1-9]\\d{8,10}|[2-9]\\d{7}",
+            "ornek": "812345678",
+            "sik": false
+        },
+        {
+            "iso": "ER",
+            "ad": {
+                "tr": "Eritre",
+                "en": "Eritrea"
+            },
+            "kod": "291",
+            "bayrak": "🇪🇷",
+            "on_ek": "0",
+            "uzunluk": [
+                7
+            ],
+            "desen": "[178]\\d{6}",
+            "ornek": "7123456",
+            "sik": false
+        },
+        {
+            "iso": "AM",
+            "ad": {
+                "tr": "Ermenistan",
+                "en": "Armenia"
+            },
+            "kod": "374",
+            "bayrak": "🇦🇲",
+            "on_ek": "0",
+            "uzunluk": [
+                8
+            ],
+            "desen": "(?:[1-489]\\d|55|60|77)\\d{6}",
+            "ornek": "77123456",
+            "sik": false
+        },
+        {
+            "iso": "EE",
+            "ad": {
+                "tr": "Estonya",
+                "en": "Estonia"
+            },
+            "kod": "372",
+            "bayrak": "🇪🇪",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8,
+                10
+            ],
+            "desen": "8\\d{9}|[4578]\\d{7}|(?:[3-8]\\d|90)\\d{5}",
+            "ornek": "51234567",
+            "sik": false
+        },
+        {
+            "iso": "SZ",
+            "ad": {
+                "tr": "Esvatini",
+                "en": "Eswatini"
+            },
+            "kod": "268",
+            "bayrak": "🇸🇿",
+            "on_ek": "",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "0800\\d{4}|(?:[237]\\d|900)\\d{6}",
+            "ornek": "76123456",
+            "sik": false
+        },
+        {
+            "iso": "ET",
+            "ad": {
+                "tr": "Etiyopya",
+                "en": "Ethiopia"
+            },
+            "kod": "251",
+            "bayrak": "🇪🇹",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "(?:11|[2-57-9]\\d)\\d{7}",
+            "ornek": "911234567",
+            "sik": false
+        },
+        {
+            "iso": "FK",
+            "ad": {
+                "tr": "Falkland Adaları",
+                "en": "Falkland Islands"
+            },
+            "kod": "500",
+            "bayrak": "🇫🇰",
+            "on_ek": "",
+            "uzunluk": [
+                5
+            ],
+            "desen": "[2-7]\\d{4}",
+            "ornek": "51234",
+            "sik": false
+        },
+        {
+            "iso": "FO",
+            "ad": {
+                "tr": "Faroe Adaları",
+                "en": "Faroe Islands"
+            },
+            "kod": "298",
+            "bayrak": "🇫🇴",
+            "on_ek": "",
+            "uzunluk": [
+                6
+            ],
+            "desen": "[2-9]\\d{5}",
+            "ornek": "211234",
+            "sik": false
+        },
+        {
+            "iso": "MA",
+            "ad": {
+                "tr": "Fas",
+                "en": "Morocco"
+            },
+            "kod": "212",
+            "bayrak": "🇲🇦",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "[5-8]\\d{8}",
+            "ornek": "650123456",
+            "sik": false
+        },
+        {
+            "iso": "FJ",
+            "ad": {
+                "tr": "Fiji",
+                "en": "Fiji"
+            },
+            "kod": "679",
+            "bayrak": "🇫🇯",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                11
+            ],
+            "desen": "45\\d{5}|(?:0800\\d|[235-9])\\d{6}",
+            "ornek": "7012345",
+            "sik": false
+        },
+        {
+            "iso": "CI",
+            "ad": {
+                "tr": "Fildişi Sahili",
+                "en": "Côte d’Ivoire"
+            },
+            "kod": "225",
+            "bayrak": "🇨🇮",
+            "on_ek": "",
+            "uzunluk": [
+                10
+            ],
+            "desen": "[02]\\d{9}",
+            "ornek": "123456789",
+            "sik": false
+        },
+        {
+            "iso": "PH",
+            "ad": {
+                "tr": "Filipinler",
+                "en": "Philippines"
+            },
+            "kod": "63",
+            "bayrak": "🇵🇭",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+            ],
+            "desen": "(?:[2-7]|9\\d)\\d{8}|2\\d{5}|(?:1800|8)\\d{7,9}",
+            "ornek": "9051234567",
+            "sik": false
+        },
+        {
+            "iso": "PS",
+            "ad": {
+                "tr": "Filistin",
+                "en": "Palestinian Territories"
+            },
+            "kod": "970",
+            "bayrak": "🇵🇸",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10
+            ],
+            "desen": "[2489]2\\d{6}|(?:1\\d|5)\\d{8}",
+            "ornek": "599123456",
+            "sik": false
+        },
+        {
+            "iso": "FI",
+            "ad": {
+                "tr": "Finlandiya",
+                "en": "Finland"
+            },
+            "kod": "358",
+            "bayrak": "🇫🇮",
+            "on_ek": "0",
+            "uzunluk": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+            ],
+            "desen": "[1-35689]\\d{4}|7\\d{10,11}|(?:[124-7]\\d|3[0-46-9])\\d{8}|[1-9]\\d{5,8}",
+            "ornek": "412345678",
+            "sik": false
+        },
+        {
+            "iso": "GF",
+            "ad": {
+                "tr": "Fransız Guyanası",
+                "en": "French Guiana"
+            },
+            "kod": "594",
+            "bayrak": "🇬🇫",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "(?:694\\d|7093)\\d{5}|(?:59|[89]\\d)\\d{7}",
+            "ornek": "694201234",
+            "sik": false
+        },
+        {
+            "iso": "PF",
+            "ad": {
+                "tr": "Fransız Polinezyası",
+                "en": "French Polynesia"
+            },
+            "kod": "689",
+            "bayrak": "🇵🇫",
+            "on_ek": "",
+            "uzunluk": [
+                6,
+                8,
+                9
+            ],
+            "desen": "4\\d{5}(?:\\d{2})?|8\\d{7,8}",
+            "ornek": "87123456",
+            "sik": false
+        },
+        {
+            "iso": "GA",
+            "ad": {
+                "tr": "Gabon",
+                "en": "Gabon"
+            },
+            "kod": "241",
+            "bayrak": "🇬🇦",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8
+            ],
+            "desen": "(?:[067]\\d|11)\\d{6}|[2-7]\\d{6}",
+            "ornek": "6031234",
+            "sik": false
+        },
+        {
+            "iso": "GM",
+            "ad": {
+                "tr": "Gambiya",
+                "en": "Gambia"
+            },
+            "kod": "220",
+            "bayrak": "🇬🇲",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                9
+            ],
+            "desen": "[48]\\d{8}|[2-9]\\d{6}",
+            "ornek": "3012345",
+            "sik": false
+        },
+        {
+            "iso": "GH",
+            "ad": {
+                "tr": "Gana",
+                "en": "Ghana"
+            },
+            "kod": "233",
+            "bayrak": "🇬🇭",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "[235]\\d{8}|800\\d{5,6}",
+            "ornek": "231234567",
+            "sik": false
+        },
+        {
+            "iso": "GN",
+            "ad": {
+                "tr": "Gine",
+                "en": "Guinea"
+            },
+            "kod": "224",
+            "bayrak": "🇬🇳",
+            "on_ek": "",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "722\\d{6}|(?:3|6\\d)\\d{7}",
+            "ornek": "601123456",
+            "sik": false
+        },
+        {
+            "iso": "GW",
+            "ad": {
+                "tr": "Gine-Bissau",
+                "en": "Guinea-Bissau"
+            },
+            "kod": "245",
+            "bayrak": "🇬🇼",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                9
+            ],
+            "desen": "[49]\\d{8}|4\\d{6}",
+            "ornek": "955012345",
+            "sik": false
+        },
+        {
+            "iso": "GD",
+            "ad": {
+                "tr": "Grenada",
+                "en": "Grenada"
+            },
+            "kod": "1",
+            "bayrak": "🇬🇩",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:473|[58]\\d\\d|900)\\d{7}",
+            "ornek": "4734031234",
+            "sik": false
+        },
+        {
+            "iso": "GL",
+            "ad": {
+                "tr": "Grönland",
+                "en": "Greenland"
+            },
+            "kod": "299",
+            "bayrak": "🇬🇱",
+            "on_ek": "",
+            "uzunluk": [
+                6
+            ],
+            "desen": "(?:19|[2-689]\\d|70)\\d{4}",
+            "ornek": "221234",
+            "sik": false
+        },
+        {
+            "iso": "GP",
+            "ad": {
+                "tr": "Guadeloupe",
+                "en": "Guadeloupe"
+            },
+            "kod": "590",
+            "bayrak": "🇬🇵",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "7090\\d{5}|(?:[56]9|[89]\\d)\\d{7}",
+            "ornek": "690001234",
+            "sik": false
+        },
+        {
+            "iso": "GU",
+            "ad": {
+                "tr": "Guam",
+                "en": "Guam"
+            },
+            "kod": "1",
+            "bayrak": "🇬🇺",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:[58]\\d\\d|671|900)\\d{7}",
+            "ornek": "6713001234",
+            "sik": false
+        },
+        {
+            "iso": "GT",
+            "ad": {
+                "tr": "Guatemala",
+                "en": "Guatemala"
+            },
+            "kod": "502",
+            "bayrak": "🇬🇹",
+            "on_ek": "",
+            "uzunluk": [
+                8,
+                11
+            ],
+            "desen": "80\\d{6}|(?:1\\d{3}|[2-7])\\d{7}",
+            "ornek": "51234567",
+            "sik": false
+        },
+        {
+            "iso": "GG",
+            "ad": {
+                "tr": "Guernsey",
+                "en": "Guernsey"
+            },
+            "kod": "44",
+            "bayrak": "🇬🇬",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                9,
+                10
+            ],
+            "desen": "(?:1481|[357-9]\\d{3})\\d{6}|8\\d{6}(?:\\d{2})?",
+            "ornek": "7781123456",
+            "sik": false
+        },
+        {
+            "iso": "GY",
+            "ad": {
+                "tr": "Guyana",
+                "en": "Guyana"
+            },
+            "kod": "592",
+            "bayrak": "🇬🇾",
+            "on_ek": "",
+            "uzunluk": [
+                7
+            ],
+            "desen": "(?:[2-8]\\d{3}|9008)\\d{3}",
+            "ornek": "6091234",
+            "sik": false
+        },
+        {
+            "iso": "ZA",
+            "ad": {
+                "tr": "Güney Afrika",
+                "en": "South Africa"
+            },
+            "kod": "27",
+            "bayrak": "🇿🇦",
+            "on_ek": "0",
+            "uzunluk": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "desen": "[1-79]\\d{8}|8\\d{4,9}",
+            "ornek": "711234567",
+            "sik": false
+        },
+        {
+            "iso": "KR",
+            "ad": {
+                "tr": "Güney Kore",
+                "en": "South Korea"
+            },
+            "kod": "82",
+            "bayrak": "🇰🇷",
+            "on_ek": "0",
+            "uzunluk": [
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "desen": "00[1-9]\\d{8,11}|(?:[12]|5\\d{3})\\d{7}|[13-6]\\d{9}|(?:[1-6]\\d|80)\\d{7}|[3-6]\\d{4,5}|(?:00|7)0\\d{8}",
+            "ornek": "1020000000",
+            "sik": false
+        },
+        {
+            "iso": "SS",
+            "ad": {
+                "tr": "Güney Sudan",
+                "en": "South Sudan"
+            },
+            "kod": "211",
+            "bayrak": "🇸🇸",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "[19]\\d{8}",
+            "ornek": "977123456",
+            "sik": false
+        },
+        {
+            "iso": "GE",
+            "ad": {
+                "tr": "Gürcistan",
+                "en": "Georgia"
+            },
+            "kod": "995",
+            "bayrak": "🇬🇪",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "(?:[3-57]\\d\\d|800)\\d{6}",
+            "ornek": "555123456",
+            "sik": false
+        },
+        {
+            "iso": "HT",
+            "ad": {
+                "tr": "Haiti",
+                "en": "Haiti"
+            },
+            "kod": "509",
+            "bayrak": "🇭🇹",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "[2-589]\\d{7}",
+            "ornek": "34101234",
+            "sik": false
+        },
+        {
+            "iso": "HR",
+            "ad": {
+                "tr": "Hırvatistan",
+                "en": "Croatia"
+            },
+            "kod": "385",
+            "bayrak": "🇭🇷",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                8,
+                9
+            ],
+            "desen": "[2-69]\\d{8}|80\\d{5,7}|[1-79]\\d{7}|6\\d{6}",
+            "ornek": "921234567",
+            "sik": false
+        },
+        {
+            "iso": "IN",
+            "ad": {
+                "tr": "Hindistan",
+                "en": "India"
+            },
+            "kod": "91",
+            "bayrak": "🇮🇳",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+            ],
+            "desen": "(?:000800|[2-9]\\d\\d)\\d{7}|1\\d{7,12}",
+            "ornek": "8123456789",
+            "sik": false
+        },
+        {
+            "iso": "HN",
+            "ad": {
+                "tr": "Honduras",
+                "en": "Honduras"
+            },
+            "kod": "504",
+            "bayrak": "🇭🇳",
+            "on_ek": "",
+            "uzunluk": [
+                8,
+                11
+            ],
+            "desen": "8\\d{10}|[237-9]\\d{7}",
+            "ornek": "91234567",
+            "sik": false
+        },
+        {
+            "iso": "HK",
+            "ad": {
+                "tr": "Hong Kong",
+                "en": "Hong Kong SAR China"
+            },
+            "kod": "852",
+            "bayrak": "🇭🇰",
+            "on_ek": "",
+            "uzunluk": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                11
+            ],
+            "desen": "8[0-46-9]\\d{6,7}|9\\d{4,7}|(?:[2-7]|9\\d{3})\\d{7}",
+            "ornek": "51234567",
+            "sik": false
+        },
+        {
+            "iso": "IQ",
+            "ad": {
+                "tr": "Irak",
+                "en": "Iraq"
+            },
+            "kod": "964",
+            "bayrak": "🇮🇶",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10
+            ],
+            "desen": "(?:1|7\\d\\d)\\d{7}|[2-6]\\d{7,8}",
+            "ornek": "7912345678",
+            "sik": false
+        },
+        {
+            "iso": "IR",
+            "ad": {
+                "tr": "İran",
+                "en": "Iran"
+            },
+            "kod": "98",
+            "bayrak": "🇮🇷",
+            "on_ek": "0",
+            "uzunluk": [
+                4,
+                5,
+                6,
+                7,
+                10
+            ],
+            "desen": "[1-9]\\d{9}|(?:[1-8]\\d\\d|9)\\d{3,4}",
+            "ornek": "9123456789",
+            "sik": false
+        },
+        {
+            "iso": "IE",
+            "ad": {
+                "tr": "İrlanda",
+                "en": "Ireland"
+            },
+            "kod": "353",
+            "bayrak": "🇮🇪",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                8,
+                9,
+                10
+            ],
+            "desen": "(?:1\\d|[2569])\\d{6,8}|4\\d{6,9}|7\\d{8}|8\\d{8,9}",
+            "ornek": "850123456",
+            "sik": false
+        },
+        {
+            "iso": "ES",
+            "ad": {
+                "tr": "İspanya",
+                "en": "Spain"
+            },
+            "kod": "34",
+            "bayrak": "🇪🇸",
+            "on_ek": "",
+            "uzunluk": [
+                9
+            ],
+            "desen": "400\\d{6}|(?:51|[6-9]\\d)\\d{7}",
+            "ornek": "612345678",
+            "sik": false
+        },
+        {
+            "iso": "IL",
+            "ad": {
+                "tr": "İsrail",
+                "en": "Israel"
+            },
+            "kod": "972",
+            "bayrak": "🇮🇱",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+            ],
+            "desen": "1\\d{6}(?:\\d{3,5})?|[57]\\d{8}|[1-489]\\d{7}",
+            "ornek": "502345678",
+            "sik": false
+        },
+        {
+            "iso": "SE",
+            "ad": {
+                "tr": "İsveç",
+                "en": "Sweden"
+            },
+            "kod": "46",
+            "bayrak": "🇸🇪",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                12
+            ],
+            "desen": "(?:[26]\\d\\d|9)\\d{9}|[1-9]\\d{8}|[1-689]\\d{7}|[1-4689]\\d{6}|2\\d{5}",
+            "ornek": "701234567",
+            "sik": false
+        },
+        {
+            "iso": "CH",
+            "ad": {
+                "tr": "İsviçre",
+                "en": "Switzerland"
+            },
+            "kod": "41",
+            "bayrak": "🇨🇭",
+            "on_ek": "0",
+            "uzunluk": [
+                9,
+                12
+            ],
+            "desen": "8\\d{11}|[2-9]\\d{8}",
+            "ornek": "781234567",
+            "sik": false
+        },
+        {
+            "iso": "IT",
+            "ad": {
+                "tr": "İtalya",
+                "en": "Italy"
+            },
+            "kod": "39",
+            "bayrak": "🇮🇹",
+            "on_ek": "",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+            ],
+            "desen": "0\\d{5,11}|1\\d{8,10}|3(?:[0-8]\\d{7,10}|9\\d{7,8})|(?:43|55|70)\\d{8}|8\\d{5}(?:\\d{2,4})?",
+            "ornek": "3123456789",
+            "sik": false
+        },
+        {
+            "iso": "IS",
+            "ad": {
+                "tr": "İzlanda",
+                "en": "Iceland"
+            },
+            "kod": "354",
+            "bayrak": "🇮🇸",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                9
+            ],
+            "desen": "(?:38\\d|[4-9])\\d{6}",
+            "ornek": "6111234",
+            "sik": false
+        },
+        {
+            "iso": "JM",
+            "ad": {
+                "tr": "Jamaika",
+                "en": "Jamaica"
+            },
+            "kod": "1",
+            "bayrak": "🇯🇲",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:[58]\\d\\d|658|900)\\d{7}",
+            "ornek": "8762101234",
+            "sik": false
+        },
+        {
+            "iso": "JP",
+            "ad": {
+                "tr": "Japonya",
+                "en": "Japan"
+            },
+            "kod": "81",
+            "bayrak": "🇯🇵",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+            ],
+            "desen": "00[1-9]\\d{6,14}|[25-9]\\d{9}|(?:00|[1-9]\\d\\d)\\d{6}",
+            "ornek": "9012345678",
+            "sik": false
+        },
+        {
+            "iso": "JE",
+            "ad": {
+                "tr": "Jersey",
+                "en": "Jersey"
+            },
+            "kod": "44",
+            "bayrak": "🇯🇪",
+            "on_ek": "0",
+            "uzunluk": [
+                10
+            ],
+            "desen": "1534\\d{6}|(?:[3578]\\d|90)\\d{8}",
+            "ornek": "7797712345",
+            "sik": false
+        },
+        {
+            "iso": "KH",
+            "ad": {
+                "tr": "Kamboçya",
+                "en": "Cambodia"
+            },
+            "kod": "855",
+            "bayrak": "🇰🇭",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10
+            ],
+            "desen": "1\\d{9}|[1-9]\\d{7,8}",
+            "ornek": "91234567",
+            "sik": false
+        },
+        {
+            "iso": "CM",
+            "ad": {
+                "tr": "Kamerun",
+                "en": "Cameroon"
+            },
+            "kod": "237",
+            "bayrak": "🇨🇲",
+            "on_ek": "",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "[26]\\d{8}|88\\d{6,7}",
+            "ornek": "671234567",
+            "sik": false
+        },
+        {
+            "iso": "CA",
+            "ad": {
+                "tr": "Kanada",
+                "en": "Canada"
+            },
+            "kod": "1",
+            "bayrak": "🇨🇦",
+            "on_ek": "1",
+            "uzunluk": [
+                7,
+                10
+            ],
+            "desen": "[2-9]\\d{9}|3\\d{6}",
+            "ornek": "5062345678",
+            "sik": false
+        },
+        {
+            "iso": "ME",
+            "ad": {
+                "tr": "Karadağ",
+                "en": "Montenegro"
+            },
+            "kod": "382",
+            "bayrak": "🇲🇪",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "(?:20|[3-79]\\d)\\d{6}|80\\d{6,7}",
+            "ornek": "60123456",
+            "sik": false
+        },
+        {
+            "iso": "BQ",
+            "ad": {
+                "tr": "Karayip Hollandası",
+                "en": "Caribbean Netherlands"
+            },
+            "kod": "599",
+            "bayrak": "🇧🇶",
+            "on_ek": "",
+            "uzunluk": [
+                7
+            ],
+            "desen": "(?:[34]1|7\\d)\\d{5}",
+            "ornek": "3181234",
+            "sik": false
+        },
+        {
+            "iso": "QA",
+            "ad": {
+                "tr": "Katar",
+                "en": "Qatar"
+            },
+            "kod": "974",
+            "bayrak": "🇶🇦",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8,
+                9,
+                11
+            ],
+            "desen": "800\\d{4}|(?:2|800)\\d{6}|(?:0080|[3-7])\\d{7}",
+            "ornek": "33123456",
+            "sik": false
+        },
+        {
+            "iso": "KZ",
+            "ad": {
+                "tr": "Kazakistan",
+                "en": "Kazakhstan"
+            },
+            "kod": "7",
+            "bayrak": "🇰🇿",
+            "on_ek": "8",
+            "uzunluk": [
+                10,
+                14
+            ],
+            "desen": "8\\d{13}|[78]\\d{9}",
+            "ornek": "7710009998",
+            "sik": false
+        },
+        {
+            "iso": "KE",
+            "ad": {
+                "tr": "Kenya",
+                "en": "Kenya"
+            },
+            "kod": "254",
+            "bayrak": "🇰🇪",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                8,
+                9,
+                10
+            ],
+            "desen": "(?:[17]\\d\\d|900)\\d{6}|(?:2|80)0\\d{6,7}|[4-6]\\d{6,8}",
+            "ornek": "712123456",
+            "sik": false
+        },
+        {
+            "iso": "KG",
+            "ad": {
+                "tr": "Kırgızistan",
+                "en": "Kyrgyzstan"
+            },
+            "kod": "996",
+            "bayrak": "🇰🇬",
+            "on_ek": "0",
+            "uzunluk": [
+                9,
+                10
+            ],
+            "desen": "8\\d{9}|[235-9]\\d{8}",
+            "ornek": "700123456",
+            "sik": false
+        },
+        {
+            "iso": "KI",
+            "ad": {
+                "tr": "Kiribati",
+                "en": "Kiribati"
+            },
+            "kod": "686",
+            "bayrak": "🇰🇮",
+            "on_ek": "0",
+            "uzunluk": [
+                5,
+                8
+            ],
+            "desen": "(?:[37]\\d|6[0-79])\\d{6}|(?:[2-48]\\d|50)\\d{3}",
+            "ornek": "72001234",
+            "sik": false
+        },
+        {
+            "iso": "CO",
+            "ad": {
+                "tr": "Kolombiya",
+                "en": "Colombia"
+            },
+            "kod": "57",
+            "bayrak": "🇨🇴",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                10,
+                11
+            ],
+            "desen": "(?:46|60\\d\\d)\\d{6}|(?:1\\d|[39])\\d{9}",
+            "ornek": "3211234567",
+            "sik": false
+        },
+        {
+            "iso": "KM",
+            "ad": {
+                "tr": "Komorlar",
+                "en": "Comoros"
+            },
+            "kod": "269",
+            "bayrak": "🇰🇲",
+            "on_ek": "",
+            "uzunluk": [
+                7
+            ],
+            "desen": "[3478]\\d{6}",
+            "ornek": "3212345",
+            "sik": false
+        },
+        {
+            "iso": "CG",
+            "ad": {
+                "tr": "Kongo",
+                "en": "Congo - Brazzaville"
+            },
+            "kod": "242",
+            "bayrak": "🇨🇬",
+            "on_ek": "",
+            "uzunluk": [
+                9
+            ],
+            "desen": "222\\d{6}|(?:0\\d|80)\\d{7}",
+            "ornek": "61234567",
+            "sik": false
+        },
+        {
+            "iso": "XK",
+            "ad": {
+                "tr": "Kosova",
+                "en": "Kosovo"
+            },
+            "kod": "383",
+            "bayrak": "🇽🇰",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10,
+                11,
+                12
+            ],
+            "desen": "2\\d{7,8}|3\\d{7,11}|(?:4\\d\\d|[89]00)\\d{5}",
+            "ornek": "43201234",
+            "sik": false
+        },
+        {
+            "iso": "CR",
+            "ad": {
+                "tr": "Kosta Rika",
+                "en": "Costa Rica"
+            },
+            "kod": "506",
+            "bayrak": "🇨🇷",
+            "on_ek": "",
+            "uzunluk": [
+                8,
+                10
+            ],
+            "desen": "(?:8\\d|90)\\d{8}|(?:[24-8]\\d{3}|3005)\\d{4}",
+            "ornek": "83123456",
+            "sik": false
+        },
+        {
+            "iso": "KW",
+            "ad": {
+                "tr": "Kuveyt",
+                "en": "Kuwait"
+            },
+            "kod": "965",
+            "bayrak": "🇰🇼",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8
+            ],
+            "desen": "18\\d{5}|(?:[2569]\\d|41)\\d{6}",
+            "ornek": "50012345",
+            "sik": false
+        },
+        {
+            "iso": "KP",
+            "ad": {
+                "tr": "Kuzey Kore",
+                "en": "North Korea"
+            },
+            "kod": "850",
+            "bayrak": "🇰🇵",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                10
+            ],
+            "desen": "85\\d{6}|(?:19\\d|[2-7])\\d{7}",
+            "ornek": "1921234567",
+            "sik": false
+        },
+        {
+            "iso": "MK",
+            "ad": {
+                "tr": "Kuzey Makedonya",
+                "en": "North Macedonia"
+            },
+            "kod": "389",
+            "bayrak": "🇲🇰",
+            "on_ek": "0",
+            "uzunluk": [
+                8
+            ],
+            "desen": "[2-578]\\d{7}",
+            "ornek": "72345678",
+            "sik": false
+        },
+        {
+            "iso": "MP",
+            "ad": {
+                "tr": "Kuzey Mariana Adaları",
+                "en": "Northern Mariana Islands"
+            },
+            "kod": "1",
+            "bayrak": "🇲🇵",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "[58]\\d{9}|(?:67|90)0\\d{7}",
+            "ornek": "6702345678",
+            "sik": false
+        },
+        {
+            "iso": "CU",
+            "ad": {
+                "tr": "Küba",
+                "en": "Cuba"
+            },
+            "kod": "53",
+            "bayrak": "🇨🇺",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                10
+            ],
+            "desen": "(?:[2-7]|8\\d\\d)\\d{7}|[2-47]\\d{6}|[34]\\d{5}",
+            "ornek": "51234567",
+            "sik": false
+        },
+        {
+            "iso": "LA",
+            "ad": {
+                "tr": "Laos",
+                "en": "Laos"
+            },
+            "kod": "856",
+            "bayrak": "🇱🇦",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10
+            ],
+            "desen": "(?:2\\d|3)\\d{8}|(?:[235-8]\\d|41)\\d{6}",
+            "ornek": "2023123456",
+            "sik": false
+        },
+        {
+            "iso": "LS",
+            "ad": {
+                "tr": "Lesotho",
+                "en": "Lesotho"
+            },
+            "kod": "266",
+            "bayrak": "🇱🇸",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "(?:[256]\\d\\d|800)\\d{5}",
+            "ornek": "50123456",
+            "sik": false
+        },
+        {
+            "iso": "LV",
+            "ad": {
+                "tr": "Letonya",
+                "en": "Latvia"
+            },
+            "kod": "371",
+            "bayrak": "🇱🇻",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "(?:[268]\\d|78|90)\\d{6}",
+            "ornek": "21234567",
+            "sik": false
+        },
+        {
+            "iso": "LR",
+            "ad": {
+                "tr": "Liberya",
+                "en": "Liberia"
+            },
+            "kod": "231",
+            "bayrak": "🇱🇷",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                8,
+                9
+            ],
+            "desen": "(?:[2457]\\d|33|88)\\d{7}|(?:2\\d|[4-6])\\d{6}",
+            "ornek": "770123456",
+            "sik": false
+        },
+        {
+            "iso": "LY",
+            "ad": {
+                "tr": "Libya",
+                "en": "Libya"
+            },
+            "kod": "218",
+            "bayrak": "🇱🇾",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "[2-9]\\d{8}",
+            "ornek": "912345678",
+            "sik": false
+        },
+        {
+            "iso": "LI",
+            "ad": {
+                "tr": "Liechtenstein",
+                "en": "Liechtenstein"
+            },
+            "kod": "423",
+            "bayrak": "🇱🇮",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                9
+            ],
+            "desen": "[68]\\d{8}|(?:[2378]\\d|90)\\d{5}",
+            "ornek": "660234567",
+            "sik": false
+        },
+        {
+            "iso": "LT",
+            "ad": {
+                "tr": "Litvanya",
+                "en": "Lithuania"
+            },
+            "kod": "370",
+            "bayrak": "🇱🇹",
+            "on_ek": "0",
+            "uzunluk": [
+                8
+            ],
+            "desen": "(?:[3469]\\d|52|[78]0)\\d{6}",
+            "ornek": "61234567",
+            "sik": false
+        },
+        {
+            "iso": "LB",
+            "ad": {
+                "tr": "Lübnan",
+                "en": "Lebanon"
+            },
+            "kod": "961",
+            "bayrak": "🇱🇧",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                8
+            ],
+            "desen": "[27-9]\\d{7}|[13-9]\\d{6}",
+            "ornek": "71123456",
+            "sik": false
+        },
+        {
+            "iso": "LU",
+            "ad": {
+                "tr": "Lüksemburg",
+                "en": "Luxembourg"
+            },
+            "kod": "352",
+            "bayrak": "🇱🇺",
+            "on_ek": "",
+            "uzunluk": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+            ],
+            "desen": "35[013-9]\\d{4,8}|6\\d{8}|35\\d{2,4}|(?:[2457-9]\\d|3[0-46-9])\\d{2,9}",
+            "ornek": "628123456",
+            "sik": false
+        },
+        {
+            "iso": "HU",
+            "ad": {
+                "tr": "Macaristan",
+                "en": "Hungary"
+            },
+            "kod": "36",
+            "bayrak": "🇭🇺",
+            "on_ek": "06",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "[235-7]\\d{8}|[1-9]\\d{7}",
+            "ornek": "201234567",
+            "sik": false
+        },
+        {
+            "iso": "MG",
+            "ad": {
+                "tr": "Madagaskar",
+                "en": "Madagascar"
+            },
+            "kod": "261",
+            "bayrak": "🇲🇬",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "[23]\\d{8}",
+            "ornek": "321234567",
+            "sik": false
+        },
+        {
+            "iso": "MO",
+            "ad": {
+                "tr": "Makao",
+                "en": "Macao SAR China"
+            },
+            "kod": "853",
+            "bayrak": "🇲🇴",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8
+            ],
+            "desen": "0800\\d{3}|(?:28|[68]\\d)\\d{6}",
+            "ornek": "66123456",
+            "sik": false
+        },
+        {
+            "iso": "MW",
+            "ad": {
+                "tr": "Malavi",
+                "en": "Malawi"
+            },
+            "kod": "265",
+            "bayrak": "🇲🇼",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                9
+            ],
+            "desen": "(?:[1289]\\d|31|77)\\d{7}|1\\d{6}",
+            "ornek": "991234567",
+            "sik": false
+        },
+        {
+            "iso": "MV",
+            "ad": {
+                "tr": "Maldivler",
+                "en": "Maldives"
+            },
+            "kod": "960",
+            "bayrak": "🇲🇻",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                10
+            ],
+            "desen": "(?:800|9[0-57-9]\\d)\\d{7}|[34679]\\d{6}",
+            "ornek": "7712345",
+            "sik": false
+        },
+        {
+            "iso": "MY",
+            "ad": {
+                "tr": "Malezya",
+                "en": "Malaysia"
+            },
+            "kod": "60",
+            "bayrak": "🇲🇾",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10
+            ],
+            "desen": "1\\d{8,9}|(?:3\\d|[4-9])\\d{7}",
+            "ornek": "123456789",
+            "sik": false
+        },
+        {
+            "iso": "ML",
+            "ad": {
+                "tr": "Mali",
+                "en": "Mali"
+            },
+            "kod": "223",
+            "bayrak": "🇲🇱",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "[24-9]\\d{7}",
+            "ornek": "65012345",
+            "sik": false
+        },
+        {
+            "iso": "MT",
+            "ad": {
+                "tr": "Malta",
+                "en": "Malta"
+            },
+            "kod": "356",
+            "bayrak": "🇲🇹",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "3550\\d{4}|(?:[2579]\\d\\d|800)\\d{5}",
+            "ornek": "96961234",
+            "sik": false
+        },
+        {
+            "iso": "IM",
+            "ad": {
+                "tr": "Man Adası",
+                "en": "Isle of Man"
+            },
+            "kod": "44",
+            "bayrak": "🇮🇲",
+            "on_ek": "0",
+            "uzunluk": [
+                10
+            ],
+            "desen": "1624\\d{6}|(?:[3578]\\d|90)\\d{8}",
+            "ornek": "7924123456",
+            "sik": false
+        },
+        {
+            "iso": "MH",
+            "ad": {
+                "tr": "Marshall Adaları",
+                "en": "Marshall Islands"
+            },
+            "kod": "692",
+            "bayrak": "🇲🇭",
+            "on_ek": "1",
+            "uzunluk": [
+                7
+            ],
+            "desen": "329\\d{4}|(?:[256]\\d|45)\\d{5}",
+            "ornek": "2351234",
+            "sik": false
+        },
+        {
+            "iso": "MQ",
+            "ad": {
+                "tr": "Martinik",
+                "en": "Martinique"
+            },
+            "kod": "596",
+            "bayrak": "🇲🇶",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "7091\\d{5}|(?:[56]9|[89]\\d)\\d{7}",
+            "ornek": "696201234",
+            "sik": false
+        },
+        {
+            "iso": "MU",
+            "ad": {
+                "tr": "Mauritius",
+                "en": "Mauritius"
+            },
+            "kod": "230",
+            "bayrak": "🇲🇺",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8,
+                10
+            ],
+            "desen": "(?:[57]|8\\d\\d)\\d{7}|[2-468]\\d{6}",
+            "ornek": "52512345",
+            "sik": false
+        },
+        {
+            "iso": "YT",
+            "ad": {
+                "tr": "Mayotte",
+                "en": "Mayotte"
+            },
+            "kod": "262",
+            "bayrak": "🇾🇹",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "(?:639\\d|7093)\\d{5}|(?:26|80|9\\d)\\d{7}",
+            "ornek": "639012345",
+            "sik": false
+        },
+        {
+            "iso": "MX",
+            "ad": {
+                "tr": "Meksika",
+                "en": "Mexico"
+            },
+            "kod": "52",
+            "bayrak": "🇲🇽",
+            "on_ek": "",
+            "uzunluk": [
+                10
+            ],
+            "desen": "[2-9]\\d{9}",
+            "ornek": "2221234567",
+            "sik": false
+        },
+        {
+            "iso": "EG",
+            "ad": {
+                "tr": "Mısır",
+                "en": "Egypt"
+            },
+            "kod": "20",
+            "bayrak": "🇪🇬",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10
+            ],
+            "desen": "[189]\\d{8,9}|[24-6]\\d{8}|[135]\\d{7}",
+            "ornek": "1001234567",
+            "sik": false
+        },
+        {
+            "iso": "FM",
+            "ad": {
+                "tr": "Mikronezya",
+                "en": "Micronesia"
+            },
+            "kod": "691",
+            "bayrak": "🇫🇲",
+            "on_ek": "",
+            "uzunluk": [
+                7
+            ],
+            "desen": "(?:[39]\\d\\d|820)\\d{4}",
+            "ornek": "3501234",
+            "sik": false
+        },
+        {
+            "iso": "MN",
+            "ad": {
+                "tr": "Moğolistan",
+                "en": "Mongolia"
+            },
+            "kod": "976",
+            "bayrak": "🇲🇳",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10
+            ],
+            "desen": "[12]\\d{7,9}|[5-9]\\d{7}",
+            "ornek": "88123456",
+            "sik": false
+        },
+        {
+            "iso": "MD",
+            "ad": {
+                "tr": "Moldova",
+                "en": "Moldova"
+            },
+            "kod": "373",
+            "bayrak": "🇲🇩",
+            "on_ek": "0",
+            "uzunluk": [
+                8
+            ],
+            "desen": "(?:[235-7]\\d|[89]0)\\d{6}",
+            "ornek": "62112345",
+            "sik": false
+        },
+        {
+            "iso": "MC",
+            "ad": {
+                "tr": "Monako",
+                "en": "Monaco"
+            },
+            "kod": "377",
+            "bayrak": "🇲🇨",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "(?:[3489]|[67]\\d)\\d{7}",
+            "ornek": "612345678",
+            "sik": false
+        },
+        {
+            "iso": "MS",
+            "ad": {
+                "tr": "Montserrat",
+                "en": "Montserrat"
+            },
+            "kod": "1",
+            "bayrak": "🇲🇸",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:[58]\\d\\d|664|900)\\d{7}",
+            "ornek": "6644923456",
+            "sik": false
+        },
+        {
+            "iso": "MR",
+            "ad": {
+                "tr": "Moritanya",
+                "en": "Mauritania"
+            },
+            "kod": "222",
+            "bayrak": "🇲🇷",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "(?:[2-4]\\d\\d|800)\\d{5}",
+            "ornek": "22123456",
+            "sik": false
+        },
+        {
+            "iso": "MZ",
+            "ad": {
+                "tr": "Mozambik",
+                "en": "Mozambique"
+            },
+            "kod": "258",
+            "bayrak": "🇲🇿",
+            "on_ek": "",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "(?:2|8\\d)\\d{7}",
+            "ornek": "821234567",
+            "sik": false
+        },
+        {
+            "iso": "MM",
+            "ad": {
+                "tr": "Myanmar",
+                "en": "Myanmar (Burma)"
+            },
+            "kod": "95",
+            "bayrak": "🇲🇲",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "desen": "1\\d{5,7}|95\\d{6}|(?:[4-7]|9[0-46-9])\\d{6,8}|(?:2|8\\d)\\d{5,8}",
+            "ornek": "92123456",
+            "sik": false
+        },
+        {
+            "iso": "NA",
+            "ad": {
+                "tr": "Namibya",
+                "en": "Namibia"
+            },
+            "kod": "264",
+            "bayrak": "🇳🇦",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "[68]\\d{7,8}",
+            "ornek": "811234567",
+            "sik": false
+        },
+        {
+            "iso": "NR",
+            "ad": {
+                "tr": "Nauru",
+                "en": "Nauru"
+            },
+            "kod": "674",
+            "bayrak": "🇳🇷",
+            "on_ek": "",
+            "uzunluk": [
+                7
+            ],
+            "desen": "(?:222|444|(?:55|8\\d)\\d|666|777|999)\\d{4}",
+            "ornek": "5551234",
+            "sik": false
+        },
+        {
+            "iso": "NP",
+            "ad": {
+                "tr": "Nepal",
+                "en": "Nepal"
+            },
+            "kod": "977",
+            "bayrak": "🇳🇵",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                10,
+                11
+            ],
+            "desen": "(?:1\\d|9)\\d{9}|[1-9]\\d{7}",
+            "ornek": "9841234567",
+            "sik": false
+        },
+        {
+            "iso": "NE",
+            "ad": {
+                "tr": "Nijer",
+                "en": "Niger"
+            },
+            "kod": "227",
+            "bayrak": "🇳🇪",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "[027-9]\\d{7}",
+            "ornek": "93123456",
+            "sik": false
+        },
+        {
+            "iso": "NG",
+            "ad": {
+                "tr": "Nijerya",
+                "en": "Nigeria"
+            },
+            "kod": "234",
+            "bayrak": "🇳🇬",
+            "on_ek": "0",
+            "uzunluk": [
+                10,
+                11,
+                12,
+                13,
+                14
+            ],
+            "desen": "(?:20|9\\d)\\d{8}|[78]\\d{9,13}",
+            "ornek": "8021234567",
+            "sik": false
+        },
+        {
+            "iso": "NI",
+            "ad": {
+                "tr": "Nikaragua",
+                "en": "Nicaragua"
+            },
+            "kod": "505",
+            "bayrak": "🇳🇮",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "(?:1800|[25-8]\\d{3})\\d{4}",
+            "ornek": "81234567",
+            "sik": false
+        },
+        {
+            "iso": "NU",
+            "ad": {
+                "tr": "Niue",
+                "en": "Niue"
+            },
+            "kod": "683",
+            "bayrak": "🇳🇺",
+            "on_ek": "",
+            "uzunluk": [
+                4,
+                7
+            ],
+            "desen": "(?:[4-7]|888\\d)\\d{3}",
+            "ornek": "8884012",
+            "sik": false
+        },
+        {
+            "iso": "NF",
+            "ad": {
+                "tr": "Norfolk Adası",
+                "en": "Norfolk Island"
+            },
+            "kod": "672",
+            "bayrak": "🇳🇫",
+            "on_ek": "",
+            "uzunluk": [
+                6
+            ],
+            "desen": "[13]\\d{5}",
+            "ornek": "381234",
+            "sik": false
+        },
+        {
+            "iso": "NO",
+            "ad": {
+                "tr": "Norveç",
+                "en": "Norway"
+            },
+            "kod": "47",
+            "bayrak": "🇳🇴",
+            "on_ek": "",
+            "uzunluk": [
+                5,
+                8
+            ],
+            "desen": "(?:0|[2-9]\\d{3})\\d{4}",
+            "ornek": "40612345",
+            "sik": false
+        },
+        {
+            "iso": "CF",
+            "ad": {
+                "tr": "Orta Afrika Cumhuriyeti",
+                "en": "Central African Republic"
+            },
+            "kod": "236",
+            "bayrak": "🇨🇫",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "8776\\d{4}|(?:[27]\\d|61)\\d{6}",
+            "ornek": "70012345",
+            "sik": false
+        },
+        {
+            "iso": "UZ",
+            "ad": {
+                "tr": "Özbekistan",
+                "en": "Uzbekistan"
+            },
+            "kod": "998",
+            "bayrak": "🇺🇿",
+            "on_ek": "",
+            "uzunluk": [
+                9
+            ],
+            "desen": "(?:20|33|[5-9]\\d)\\d{7}",
+            "ornek": "912345678",
+            "sik": false
+        },
+        {
+            "iso": "PK",
+            "ad": {
+                "tr": "Pakistan",
+                "en": "Pakistan"
+            },
+            "kod": "92",
+            "bayrak": "🇵🇰",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10,
+                11,
+                12
+            ],
+            "desen": "122\\d{6}|[24-8]\\d{10,11}|9(?:[013-9]\\d{8,10}|2(?:[01]\\d\\d|2(?:[06-8]\\d|1[01]))\\d{7})|(?:[2-8]\\d{3}|92(?:[0-7]\\d|8[1-9]))\\d{6}|[24-9]\\d{8}|[89]\\d{7}",
+            "ornek": "3012345678",
+            "sik": false
+        },
+        {
+            "iso": "PW",
+            "ad": {
+                "tr": "Palau",
+                "en": "Palau"
+            },
+            "kod": "680",
+            "bayrak": "🇵🇼",
+            "on_ek": "",
+            "uzunluk": [
+                7
+            ],
+            "desen": "(?:[24-8]\\d\\d|345|900)\\d{4}",
+            "ornek": "6201234",
+            "sik": false
+        },
+        {
+            "iso": "PA",
+            "ad": {
+                "tr": "Panama",
+                "en": "Panama"
+            },
+            "kod": "507",
+            "bayrak": "🇵🇦",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8,
+                10,
+                11
+            ],
+            "desen": "(?:00800|8\\d{3})\\d{6}|[68]\\d{7}|[1-57-9]\\d{6}",
+            "ornek": "61234567",
+            "sik": false
+        },
+        {
+            "iso": "PG",
+            "ad": {
+                "tr": "Papua Yeni Gine",
+                "en": "Papua New Guinea"
+            },
+            "kod": "675",
+            "bayrak": "🇵🇬",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8
+            ],
+            "desen": "(?:180|[78]\\d{3})\\d{4}|(?:[2-589]\\d|64)\\d{5}",
+            "ornek": "70123456",
+            "sik": false
+        },
+        {
+            "iso": "PY",
+            "ad": {
+                "tr": "Paraguay",
+                "en": "Paraguay"
+            },
+            "kod": "595",
+            "bayrak": "🇵🇾",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+            ],
+            "desen": "[36-8]\\d{5,8}|4\\d{6,8}|59\\d{6}|9\\d{5,10}|(?:2\\d|5[0-8])\\d{6,7}",
+            "ornek": "961456789",
+            "sik": false
+        },
+        {
+            "iso": "PE",
+            "ad": {
+                "tr": "Peru",
+                "en": "Peru"
+            },
+            "kod": "51",
+            "bayrak": "🇵🇪",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "(?:[14-8]|9\\d)\\d{7}",
+            "ornek": "912345678",
+            "sik": false
+        },
+        {
+            "iso": "PL",
+            "ad": {
+                "tr": "Polonya",
+                "en": "Poland"
+            },
+            "kod": "48",
+            "bayrak": "🇵🇱",
+            "on_ek": "",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "desen": "(?:6|8\\d\\d)\\d{7}|[1-9]\\d{6}(?:\\d{2})?|[26]\\d{5}",
+            "ornek": "512345678",
+            "sik": false
+        },
+        {
+            "iso": "PT",
+            "ad": {
+                "tr": "Portekiz",
+                "en": "Portugal"
+            },
+            "kod": "351",
+            "bayrak": "🇵🇹",
+            "on_ek": "",
+            "uzunluk": [
+                9
+            ],
+            "desen": "1693\\d{5}|(?:[26-9]\\d|30)\\d{7}",
+            "ornek": "912345678",
+            "sik": false
+        },
+        {
+            "iso": "PR",
+            "ad": {
+                "tr": "Porto Riko",
+                "en": "Puerto Rico"
+            },
+            "kod": "1",
+            "bayrak": "🇵🇷",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:[589]\\d\\d|787)\\d{7}",
+            "ornek": "7872345678",
+            "sik": false
+        },
+        {
+            "iso": "RE",
+            "ad": {
+                "tr": "Reunion",
+                "en": "Réunion"
+            },
+            "kod": "262",
+            "bayrak": "🇷🇪",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "709\\d{6}|(?:26|[689]\\d)\\d{7}",
+            "ornek": "692123456",
+            "sik": false
+        },
+        {
+            "iso": "RO",
+            "ad": {
+                "tr": "Romanya",
+                "en": "Romania"
+            },
+            "kod": "40",
+            "bayrak": "🇷🇴",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                9
+            ],
+            "desen": "(?:[2378]\\d|90)\\d{7}|[23]\\d{5}",
+            "ornek": "712034567",
+            "sik": false
+        },
+        {
+            "iso": "RW",
+            "ad": {
+                "tr": "Ruanda",
+                "en": "Rwanda"
+            },
+            "kod": "250",
+            "bayrak": "🇷🇼",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "(?:06|[27]\\d\\d|[89]00)\\d{6}",
+            "ornek": "720123456",
+            "sik": false
+        },
+        {
+            "iso": "BL",
+            "ad": {
+                "tr": "Saint Barthelemy",
+                "en": "St. Barthélemy"
+            },
+            "kod": "590",
+            "bayrak": "🇧🇱",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "7090\\d{5}|(?:[56]9|[89]\\d)\\d{7}",
+            "ornek": "690001234",
+            "sik": false
+        },
+        {
+            "iso": "SH",
+            "ad": {
+                "tr": "Saint Helena",
+                "en": "St. Helena"
+            },
+            "kod": "290",
+            "bayrak": "🇸🇭",
+            "on_ek": "",
+            "uzunluk": [
+                4,
+                5
+            ],
+            "desen": "(?:[2569]\\d|8)\\d{3}",
+            "ornek": "51234",
+            "sik": false
+        },
+        {
+            "iso": "KN",
+            "ad": {
+                "tr": "Saint Kitts ve Nevis",
+                "en": "St. Kitts & Nevis"
+            },
+            "kod": "1",
+            "bayrak": "🇰🇳",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:[58]\\d\\d|900)\\d{7}",
+            "ornek": "8697652917",
+            "sik": false
+        },
+        {
+            "iso": "LC",
+            "ad": {
+                "tr": "Saint Lucia",
+                "en": "St. Lucia"
+            },
+            "kod": "1",
+            "bayrak": "🇱🇨",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:[58]\\d\\d|758|900)\\d{7}",
+            "ornek": "7582845678",
+            "sik": false
+        },
+        {
+            "iso": "MF",
+            "ad": {
+                "tr": "Saint Martin",
+                "en": "St. Martin"
+            },
+            "kod": "590",
+            "bayrak": "🇲🇫",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "7090\\d{5}|(?:[56]9|[89]\\d)\\d{7}",
+            "ornek": "690001234",
+            "sik": false
+        },
+        {
+            "iso": "PM",
+            "ad": {
+                "tr": "Saint Pierre ve Miquelon",
+                "en": "St. Pierre & Miquelon"
+            },
+            "kod": "508",
+            "bayrak": "🇵🇲",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                9
+            ],
+            "desen": "[78]\\d{8}|[2-9]\\d{5}",
+            "ornek": "551234",
+            "sik": false
+        },
+        {
+            "iso": "VC",
+            "ad": {
+                "tr": "Saint Vincent ve Grenadinler",
+                "en": "St. Vincent & Grenadines"
+            },
+            "kod": "1",
+            "bayrak": "🇻🇨",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:[58]\\d\\d|784|900)\\d{7}",
+            "ornek": "7844301234",
+            "sik": false
+        },
+        {
+            "iso": "WS",
+            "ad": {
+                "tr": "Samoa",
+                "en": "Samoa"
+            },
+            "kod": "685",
+            "bayrak": "🇼🇸",
+            "on_ek": "",
+            "uzunluk": [
+                5,
+                6,
+                7,
+                10
+            ],
+            "desen": "(?:[2-6]|8\\d{5})\\d{4}|[78]\\d{6}|[68]\\d{5}",
+            "ornek": "7212345",
+            "sik": false
+        },
+        {
+            "iso": "SM",
+            "ad": {
+                "tr": "San Marino",
+                "en": "San Marino"
+            },
+            "kod": "378",
+            "bayrak": "🇸🇲",
+            "on_ek": "",
+            "uzunluk": [
+                8,
+                10
+            ],
+            "desen": "(?:0549|[5-7]\\d)\\d{6}",
+            "ornek": "66661212",
+            "sik": false
+        },
+        {
+            "iso": "ST",
+            "ad": {
+                "tr": "Sao Tome ve Principe",
+                "en": "São Tomé & Príncipe"
+            },
+            "kod": "239",
+            "bayrak": "🇸🇹",
+            "on_ek": "",
+            "uzunluk": [
+                7
+            ],
+            "desen": "(?:22|9\\d)\\d{5}",
+            "ornek": "9812345",
+            "sik": false
+        },
+        {
+            "iso": "SN",
+            "ad": {
+                "tr": "Senegal",
+                "en": "Senegal"
+            },
+            "kod": "221",
+            "bayrak": "🇸🇳",
+            "on_ek": "",
+            "uzunluk": [
+                9
+            ],
+            "desen": "(?:[378]\\d|93)\\d{7}",
+            "ornek": "701234567",
+            "sik": false
+        },
+        {
+            "iso": "SC",
+            "ad": {
+                "tr": "Seyşeller",
+                "en": "Seychelles"
+            },
+            "kod": "248",
+            "bayrak": "🇸🇨",
+            "on_ek": "",
+            "uzunluk": [
+                7
+            ],
+            "desen": "(?:[2489]\\d|64)\\d{5}",
+            "ornek": "2510123",
+            "sik": false
+        },
+        {
+            "iso": "RS",
+            "ad": {
+                "tr": "Sırbistan",
+                "en": "Serbia"
+            },
+            "kod": "381",
+            "bayrak": "🇷🇸",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+            ],
+            "desen": "38[02-9]\\d{6,9}|6\\d{7,9}|90\\d{4,8}|38\\d{5,6}|(?:7\\d\\d|800)\\d{3,9}|(?:[12]\\d|3[0-79])\\d{5,10}",
+            "ornek": "601234567",
+            "sik": false
+        },
+        {
+            "iso": "SL",
+            "ad": {
+                "tr": "Sierra Leone",
+                "en": "Sierra Leone"
+            },
+            "kod": "232",
+            "bayrak": "🇸🇱",
+            "on_ek": "0",
+            "uzunluk": [
+                8
+            ],
+            "desen": "(?:[237-9]\\d|66)\\d{6}",
+            "ornek": "25123456",
+            "sik": false
+        },
+        {
+            "iso": "SG",
+            "ad": {
+                "tr": "Singapur",
+                "en": "Singapore"
+            },
+            "kod": "65",
+            "bayrak": "🇸🇬",
+            "on_ek": "",
+            "uzunluk": [
+                8,
+                10,
+                11
+            ],
+            "desen": "(?:(?:1\\d|8)\\d\\d|7000)\\d{7}|[3689]\\d{7}",
+            "ornek": "81234567",
+            "sik": false
+        },
+        {
+            "iso": "SX",
+            "ad": {
+                "tr": "Sint Maarten",
+                "en": "Sint Maarten"
+            },
+            "kod": "1",
+            "bayrak": "🇸🇽",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "7215\\d{6}|(?:[58]\\d\\d|900)\\d{7}",
+            "ornek": "7215205678",
+            "sik": false
+        },
+        {
+            "iso": "SK",
+            "ad": {
+                "tr": "Slovakya",
+                "en": "Slovakia"
+            },
+            "kod": "421",
+            "bayrak": "🇸🇰",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                7,
+                9
+            ],
+            "desen": "[2-689]\\d{8}|[2-59]\\d{6}|[2-5]\\d{5}",
+            "ornek": "912123456",
+            "sik": false
+        },
+        {
+            "iso": "SI",
+            "ad": {
+                "tr": "Slovenya",
+                "en": "Slovenia"
+            },
+            "kod": "386",
+            "bayrak": "🇸🇮",
+            "on_ek": "0",
+            "uzunluk": [
+                5,
+                6,
+                7,
+                8
+            ],
+            "desen": "[1-7]\\d{7}|8\\d{4,7}|90\\d{4,6}",
+            "ornek": "31234567",
+            "sik": false
+        },
+        {
+            "iso": "SB",
+            "ad": {
+                "tr": "Solomon Adaları",
+                "en": "Solomon Islands"
+            },
+            "kod": "677",
+            "bayrak": "🇸🇧",
+            "on_ek": "",
+            "uzunluk": [
+                5,
+                7
+            ],
+            "desen": "[6-9]\\d{6}|[1-6]\\d{4}",
+            "ornek": "7421234",
+            "sik": false
+        },
+        {
+            "iso": "SO",
+            "ad": {
+                "tr": "Somali",
+                "en": "Somalia"
+            },
+            "kod": "252",
+            "bayrak": "🇸🇴",
+            "on_ek": "0",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9
+            ],
+            "desen": "[346-9]\\d{8}|[12679]\\d{7}|[1-5]\\d{6}|[1348]\\d{5}",
+            "ornek": "71123456",
+            "sik": false
+        },
+        {
+            "iso": "LK",
+            "ad": {
+                "tr": "Sri Lanka",
+                "en": "Sri Lanka"
+            },
+            "kod": "94",
+            "bayrak": "🇱🇰",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "[1-9]\\d{8}",
+            "ornek": "712345678",
+            "sik": false
+        },
+        {
+            "iso": "SD",
+            "ad": {
+                "tr": "Sudan",
+                "en": "Sudan"
+            },
+            "kod": "249",
+            "bayrak": "🇸🇩",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "[19]\\d{8}",
+            "ornek": "911231234",
+            "sik": false
+        },
+        {
+            "iso": "SR",
+            "ad": {
+                "tr": "Surinam",
+                "en": "Suriname"
+            },
+            "kod": "597",
+            "bayrak": "🇸🇷",
+            "on_ek": "",
+            "uzunluk": [
+                6,
+                7
+            ],
+            "desen": "(?:[2-5]|[6-9]\\d)\\d{5}",
+            "ornek": "7412345",
+            "sik": false
+        },
+        {
+            "iso": "SY",
+            "ad": {
+                "tr": "Suriye",
+                "en": "Syria"
+            },
+            "kod": "963",
+            "bayrak": "🇸🇾",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "[1-359]\\d{8}|[1-5]\\d{7}",
+            "ornek": "944567890",
+            "sik": false
+        },
+        {
+            "iso": "SA",
+            "ad": {
+                "tr": "Suudi Arabistan",
+                "en": "Saudi Arabia"
+            },
+            "kod": "966",
+            "bayrak": "🇸🇦",
+            "on_ek": "0",
+            "uzunluk": [
+                9,
+                10
+            ],
+            "desen": "(?:[15]\\d|800|92)\\d{7}",
+            "ornek": "512345678",
+            "sik": false
+        },
+        {
+            "iso": "SJ",
+            "ad": {
+                "tr": "Svalbard ve Jan Mayen",
+                "en": "Svalbard & Jan Mayen"
+            },
+            "kod": "47",
+            "bayrak": "🇸🇯",
+            "on_ek": "",
+            "uzunluk": [
+                5,
+                8
+            ],
+            "desen": "0\\d{4}|(?:[489]\\d|79)\\d{6}",
+            "ornek": "41234567",
+            "sik": false
+        },
+        {
+            "iso": "CL",
+            "ad": {
+                "tr": "Şili",
+                "en": "Chile"
+            },
+            "kod": "56",
+            "bayrak": "🇨🇱",
+            "on_ek": "",
+            "uzunluk": [
+                9,
+                10,
+                11
+            ],
+            "desen": "12300\\d{6}|6\\d{9,10}|[2-9]\\d{8}",
+            "ornek": "221234567",
+            "sik": false
+        },
+        {
+            "iso": "TJ",
+            "ad": {
+                "tr": "Tacikistan",
+                "en": "Tajikistan"
+            },
+            "kod": "992",
+            "bayrak": "🇹🇯",
+            "on_ek": "",
+            "uzunluk": [
+                9
+            ],
+            "desen": "(?:[0-57-9]\\d|66)\\d{7}",
+            "ornek": "917123456",
+            "sik": false
+        },
+        {
+            "iso": "TZ",
+            "ad": {
+                "tr": "Tanzanya",
+                "en": "Tanzania"
+            },
+            "kod": "255",
+            "bayrak": "🇹🇿",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "(?:[25-8]\\d|41|90)\\d{7}",
+            "ornek": "621234567",
+            "sik": false
+        },
+        {
+            "iso": "TH",
+            "ad": {
+                "tr": "Tayland",
+                "en": "Thailand"
+            },
+            "kod": "66",
+            "bayrak": "🇹🇭",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9,
+                10,
+                13
+            ],
+            "desen": "(?:001800|[2-57]|[689]\\d)\\d{7}|1\\d{7,9}",
+            "ornek": "812345678",
+            "sik": false
+        },
+        {
+            "iso": "TW",
+            "ad": {
+                "tr": "Tayvan",
+                "en": "Taiwan"
+            },
+            "kod": "886",
+            "bayrak": "🇹🇼",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                8,
+                9,
+                10,
+                11
+            ],
+            "desen": "[2-689]\\d{8}|7\\d{9,10}|[2-8]\\d{7}|2\\d{6}",
+            "ornek": "912345678",
+            "sik": false
+        },
+        {
+            "iso": "TG",
+            "ad": {
+                "tr": "Togo",
+                "en": "Togo"
+            },
+            "kod": "228",
+            "bayrak": "🇹🇬",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "[279]\\d{7}",
+            "ornek": "90112345",
+            "sik": false
+        },
+        {
+            "iso": "TK",
+            "ad": {
+                "tr": "Tokelau",
+                "en": "Tokelau"
+            },
+            "kod": "690",
+            "bayrak": "🇹🇰",
+            "on_ek": "",
+            "uzunluk": [
+                4,
+                5,
+                6,
+                7
+            ],
+            "desen": "[2-47]\\d{3,6}",
+            "ornek": "7290",
+            "sik": false
+        },
+        {
+            "iso": "TO",
+            "ad": {
+                "tr": "Tonga",
+                "en": "Tonga"
+            },
+            "kod": "676",
+            "bayrak": "🇹🇴",
+            "on_ek": "",
+            "uzunluk": [
+                5,
+                7
+            ],
+            "desen": "(?:0800|(?:[5-8]\\d\\d|999)\\d)\\d{3}|[2-8]\\d{4}",
+            "ornek": "7715123",
+            "sik": false
+        },
+        {
+            "iso": "TT",
+            "ad": {
+                "tr": "Trinidad ve Tobago",
+                "en": "Trinidad & Tobago"
+            },
+            "kod": "1",
+            "bayrak": "🇹🇹",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:[58]\\d\\d|900)\\d{7}",
+            "ornek": "8682911234",
+            "sik": false
+        },
+        {
+            "iso": "TA",
+            "ad": {
+                "tr": "Tristan da Cunha",
+                "en": "Tristan da Cunha"
+            },
+            "kod": "290",
+            "bayrak": "🇹🇦",
+            "on_ek": "",
+            "uzunluk": [
+                4
+            ],
+            "desen": "8\\d{3}",
+            "ornek": "8999",
+            "sik": false
+        },
+        {
+            "iso": "TN",
+            "ad": {
+                "tr": "Tunus",
+                "en": "Tunisia"
+            },
+            "kod": "216",
+            "bayrak": "🇹🇳",
+            "on_ek": "",
+            "uzunluk": [
+                8
+            ],
+            "desen": "[2-57-9]\\d{7}",
+            "ornek": "20123456",
+            "sik": false
+        },
+        {
+            "iso": "TC",
+            "ad": {
+                "tr": "Turks ve Caicos Adaları",
+                "en": "Turks & Caicos Islands"
+            },
+            "kod": "1",
+            "bayrak": "🇹🇨",
+            "on_ek": "1",
+            "uzunluk": [
+                10
+            ],
+            "desen": "(?:[58]\\d\\d|649|900)\\d{7}",
+            "ornek": "6492311234",
+            "sik": false
+        },
+        {
+            "iso": "TV",
+            "ad": {
+                "tr": "Tuvalu",
+                "en": "Tuvalu"
+            },
+            "kod": "688",
+            "bayrak": "🇹🇻",
+            "on_ek": "",
+            "uzunluk": [
+                5,
+                6,
+                7
+            ],
+            "desen": "(?:2|7\\d\\d|90)\\d{4}",
+            "ornek": "901234",
+            "sik": false
+        },
+        {
+            "iso": "TM",
+            "ad": {
+                "tr": "Türkmenistan",
+                "en": "Turkmenistan"
+            },
+            "kod": "993",
+            "bayrak": "🇹🇲",
+            "on_ek": "8",
+            "uzunluk": [
+                8
+            ],
+            "desen": "[1-7]\\d{7}",
+            "ornek": "66123456",
+            "sik": false
+        },
+        {
+            "iso": "UG",
+            "ad": {
+                "tr": "Uganda",
+                "en": "Uganda"
+            },
+            "kod": "256",
+            "bayrak": "🇺🇬",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "800\\d{6}|(?:[29]0|[347]\\d)\\d{7}",
+            "ornek": "712345678",
+            "sik": false
+        },
+        {
+            "iso": "UA",
+            "ad": {
+                "tr": "Ukrayna",
+                "en": "Ukraine"
+            },
+            "kod": "380",
+            "bayrak": "🇺🇦",
+            "on_ek": "0",
+            "uzunluk": [
+                9,
+                10
+            ],
+            "desen": "[89]\\d{9}|[3-9]\\d{8}",
+            "ornek": "501234567",
+            "sik": false
+        },
+        {
+            "iso": "OM",
+            "ad": {
+                "tr": "Umman",
+                "en": "Oman"
+            },
+            "kod": "968",
+            "bayrak": "🇴🇲",
+            "on_ek": "",
+            "uzunluk": [
+                7,
+                8,
+                9
+            ],
+            "desen": "(?:1505|[279]\\d{3}|500)\\d{4}|800\\d{5,6}",
+            "ornek": "92123456",
+            "sik": false
+        },
+        {
+            "iso": "UY",
+            "ad": {
+                "tr": "Uruguay",
+                "en": "Uruguay"
+            },
+            "kod": "598",
+            "bayrak": "🇺🇾",
+            "on_ek": "0",
+            "uzunluk": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+            ],
+            "desen": "0004\\d{2,9}|[1249]\\d{7}|2\\d{3,4}|(?:[49]\\d|80)\\d{5}",
+            "ornek": "94231234",
+            "sik": false
+        },
+        {
+            "iso": "JO",
+            "ad": {
+                "tr": "Ürdün",
+                "en": "Jordan"
+            },
+            "kod": "962",
+            "bayrak": "🇯🇴",
+            "on_ek": "0",
+            "uzunluk": [
+                8,
+                9
+            ],
+            "desen": "(?:(?:[2689]|7\\d)\\d|32|427|53)\\d{6}",
+            "ornek": "790123456",
+            "sik": false
+        },
+        {
+            "iso": "VU",
+            "ad": {
+                "tr": "Vanuatu",
+                "en": "Vanuatu"
+            },
+            "kod": "678",
+            "bayrak": "🇻🇺",
+            "on_ek": "",
+            "uzunluk": [
+                5,
+                7
+            ],
+            "desen": "[57-9]\\d{6}|(?:[238]\\d|48)\\d{3}",
+            "ornek": "5912345",
+            "sik": false
+        },
+        {
+            "iso": "VA",
+            "ad": {
+                "tr": "Vatikan",
+                "en": "Vatican City"
+            },
+            "kod": "39",
+            "bayrak": "🇻🇦",
+            "on_ek": "",
+            "uzunluk": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+            ],
+            "desen": "0\\d{5,10}|3[0-8]\\d{7,10}|55\\d{8}|8\\d{5}(?:\\d{2,4})?|(?:1\\d|39)\\d{7,8}",
+            "ornek": "3123456789",
+            "sik": false
+        },
+        {
+            "iso": "VE",
+            "ad": {
+                "tr": "Venezuela",
+                "en": "Venezuela"
+            },
+            "kod": "58",
+            "bayrak": "🇻🇪",
+            "on_ek": "0",
+            "uzunluk": [
+                10
+            ],
+            "desen": "[68]00\\d{7}|(?:[24]\\d|[59]0)\\d{8}",
+            "ornek": "4121234567",
+            "sik": false
+        },
+        {
+            "iso": "VN",
+            "ad": {
+                "tr": "Vietnam",
+                "en": "Vietnam"
+            },
+            "kod": "84",
+            "bayrak": "🇻🇳",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                8,
+                9,
+                10
+            ],
+            "desen": "[12]\\d{9}|[135-9]\\d{8}|[16]\\d{6,7}|7\\d{6}",
+            "ornek": "912345678",
+            "sik": false
+        },
+        {
+            "iso": "WF",
+            "ad": {
+                "tr": "Wallis ve Futuna",
+                "en": "Wallis & Futuna"
+            },
+            "kod": "681",
+            "bayrak": "🇼🇫",
+            "on_ek": "",
+            "uzunluk": [
+                6,
+                9
+            ],
+            "desen": "(?:40|72|8\\d{4})\\d{4}|[89]\\d{5}",
+            "ornek": "821234",
+            "sik": false
+        },
+        {
+            "iso": "YE",
+            "ad": {
+                "tr": "Yemen",
+                "en": "Yemen"
+            },
+            "kod": "967",
+            "bayrak": "🇾🇪",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                8,
+                9
+            ],
+            "desen": "(?:1|7\\d)\\d{7}|[1-7]\\d{6}",
+            "ornek": "712345678",
+            "sik": false
+        },
+        {
+            "iso": "NC",
+            "ad": {
+                "tr": "Yeni Kaledonya",
+                "en": "New Caledonia"
+            },
+            "kod": "687",
+            "bayrak": "🇳🇨",
+            "on_ek": "",
+            "uzunluk": [
+                6
+            ],
+            "desen": "(?:050|[2-57-9]\\d\\d)\\d{3}",
+            "ornek": "751234",
+            "sik": false
+        },
+        {
+            "iso": "NZ",
+            "ad": {
+                "tr": "Yeni Zelanda",
+                "en": "New Zealand"
+            },
+            "kod": "64",
+            "bayrak": "🇳🇿",
+            "on_ek": "0",
+            "uzunluk": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "desen": "[1289]\\d{9}|50\\d{5}(?:\\d{2,3})?|[27-9]\\d{7,8}|(?:[34]\\d|6[0-35-9])\\d{6}|8\\d{4,6}",
+            "ornek": "211234567",
+            "sik": false
+        },
+        {
+            "iso": "CV",
+            "ad": {
+                "tr": "Yeşil Burun",
+                "en": "Cape Verde"
+            },
+            "kod": "238",
+            "bayrak": "🇨🇻",
+            "on_ek": "",
+            "uzunluk": [
+                7
+            ],
+            "desen": "(?:[2-59]\\d\\d|800)\\d{4}",
+            "ornek": "9911234",
+            "sik": false
+        },
+        {
+            "iso": "GR",
+            "ad": {
+                "tr": "Yunanistan",
+                "en": "Greece"
+            },
+            "kod": "30",
+            "bayrak": "🇬🇷",
+            "on_ek": "",
+            "uzunluk": [
+                10,
+                11,
+                12
+            ],
+            "desen": "5005000\\d{3}|8\\d{9,11}|(?:[269]\\d|70)\\d{8}",
+            "ornek": "6912345678",
+            "sik": false
+        },
+        {
+            "iso": "ZM",
+            "ad": {
+                "tr": "Zambiya",
+                "en": "Zambia"
+            },
+            "kod": "260",
+            "bayrak": "🇿🇲",
+            "on_ek": "0",
+            "uzunluk": [
+                9
+            ],
+            "desen": "800\\d{6}|(?:21|[579]\\d|63)\\d{7}",
+            "ornek": "955123456",
+            "sik": false
+        },
+        {
+            "iso": "ZW",
+            "ad": {
+                "tr": "Zimbabve",
+                "en": "Zimbabwe"
+            },
+            "kod": "263",
+            "bayrak": "🇿🇼",
+            "on_ek": "0",
+            "uzunluk": [
+                7,
+                9,
+                10
+            ],
+            "desen": "8\\d{6}(?:\\d{3})?|[235-8]\\d{8}",
+            "ornek": "712345678",
+            "sik": false
+        }
+    ]
+}

@@ -1,0 +1,65 @@
+/* kaynak: DadaGastro@9911d7ed98:public/f5/yonetim-tarifler.css · uyarlama: başlık Sağlıklı Tarifler (`/yonetim/tarifler`); kurallar aynen, renkler Diet kitinin jetonlarından */
+/* ═══════════════════════════════════════════════════════════════════════
+   M06 · Sağlıklı Tarifler (`/yonetim/tarifler`; G Y06 Tarif Kütüphanesi) — sayfanın ekleri.
+   Kanon dosyaları değişmez; ölçüler kanonun jetonlarından.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Arama kutusu menü açıkken kaybolmaz ─────────────────────────────────
+   Kanon K22 geniş ekranda şeridi tek satırda tutar ve sığdırma yükünü arama
+   kutusuna verir; kutu 55px'e kadar iniyordu (1440, menü açık). Kutu artık
+   okunur genişlikte kalır, sığmayan süzgeçleri kitin "•••" menüsü alır. */
+@media (min-width:1100px){
+  .yetkili [data-tarif-liste] .suzgec-cubuk > .panel-arama{ min-width:240px; }
+}
+
+/* Tetik seçili değerin adını taşır; uzun ad şeridi taşırmaz, tamamı `title`da. */
+.yetkili [data-tarif-liste] .suzgec-dugme [data-rol="etiket"]{
+  max-width:12em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+/* Kitin adres notu ("… süzgeciyle açıldı · 12 kayıt") burada ikinci bir sonuç
+   söylerdi: liste sunucuda süzülür ve süzgeç şeritte görünür. Betik notu siler;
+   bu kural silinene kadar görünmesini önler. */
+.yetkili [data-tarif-liste] .suzgec-adres-notu{ display:none; }
+
+/* Sonuç sayısı — kanonun `.suzgec-sayac b` görünümü. */
+.yetkili [data-tarif-liste] .suzgec-sayac strong{
+  color:var(--murekkep); font-weight:var(--agirlik-ekstra);
+}
+
+/* ── "Daha fazla süzgeç" paneli ───────────────────────────────────────────
+   Öbekler alt alta, her öbeğin çipleri satıra sarar; kanonun açılır içi
+   tam genişlik çip kipi burada geri alınır. */
+.yetkili .suzgec-ek{ width:min(560px, calc(100vw - 32px)); max-height:70vh; }
+.yetkili .suzgec-ek-obek{
+  display:flex; flex-wrap:wrap; gap:var(--kit-bagli);
+  padding-bottom:var(--kit-satir);
+}
+.yetkili .suzgec-ek-obek + .suzgec-ek-obek{
+  border-top:var(--cizgi-1) solid var(--cizgi); padding-top:var(--kit-satir);
+}
+.yetkili .suzgec-ek-obek > .acilir-bas{ flex:0 0 100%; padding-left:0; padding-right:0; }
+.yetkili .suzgec-ek .cip.suzgec{ width:auto; }
+
+/* ── Sayaç kartı: sayı, süzülmüş listeyi açan bağdır ───────────────────── */
+.yetkili #hkKpi .sayi a{
+  color:var(--aksan-koyu); text-decoration:none; border-radius:var(--yuvarlak-md);
+}
+.yetkili #hkKpi .sayi a:hover,
+.yetkili #hkKpi .sayi a:focus-visible{
+  text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;
+}
+
+/* ── Satır önizlemesi ──────────────────────────────────────────────────────
+   Kare, kapak görseli ortalanıp kaplanır; görsel adresi `data-gorsel`de ve
+   arka planı sayfa betiği kurar. Görseli olmayan satırda sade yer tutucu. */
+.yetkili .tarif-hucre{ display:flex; align-items:center; gap:var(--kit-satir); min-width:0; }
+.yetkili .tarif-onizleme{
+  flex:none; width:40px; height:40px;
+  display:grid; place-items:center;
+  border-radius:var(--yuvarlak-md);
+  background-color:var(--zemin-2);
+  background-position:center; background-size:cover; background-repeat:no-repeat;
+  color:var(--metin-ucuncul); font-size:var(--yazi-14);
+}
+.yetkili .tarif-adsiz{ color:var(--metin-ikincil); font-style:italic; }

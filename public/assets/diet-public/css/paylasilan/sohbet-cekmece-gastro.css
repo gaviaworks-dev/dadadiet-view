@@ -1,0 +1,44 @@
+/* Canlı revize 2 · madde 4 (Beyar, 2026-10-25; bayrak `hizalama.r2.sohbet_cekmecesi`) — diyetisyen sohbet çekmecesi Gastro'nun
+   çekmece deseninde. Kaynak: DadaGastro `#msjPanel` (üye ekranları, ör. `turetilmis/uye/g-hesabim.blade.php`) ve kuralları
+   `public/kanon/gomulu/s-5388db24d4cd.css:6199-6209` (`.fpx-bos`), `:6357-6440` (`.msj-bas`/`.msj-tumu`/`.msj-mono`),
+   `:6512-6530` (`.msj-akis .fpx-bos`). Diet çekmecesi aynı kitten (`.sohbet-*`, `kanon-govde.css`); sapma yalnız şuralarda,
+   değerler Gastro'nun, jetonlar Diet'in:
+   1. Kişi yokken başlıkta avatar yok (Gastro `#msjBasAva hidden`); misafirde "DD" + gri durum noktası basılıyordu.
+   2. Boş durum akışın ortasında, kendi kartında: kâğıt zemin · 1 px çizgi · 16 px köşe · küçük gölge · 38/24 dolgu · 10 px
+      aralık; ikon 56 px DAİRE (kanonda 58 px kare), başlık 16.5/700, metin 14/500 1.65. Kanon kartı akışın tepesine, gri
+      zeminin üstüne çerçevesiz basıyordu.
+   3. Giriş çağrısı tam genişlik birincil düğme (ikonlu) + altında diyetisyen dizinine ikincil bağ.
+   4. Başlıktaki "tüm mesajlar" düğmesi marka renginde, üstüne gelince yıkama (Gastro `.msj-tumu`).
+   5. Avatar diyetisyenin profil görseli varsa görsel (yoksa/kırılırsa baş harfler — `resources/js/public.js` yedeği).
+   Kapsam `data-cekmece="gastro"` niteliği: kanon sınıfı (`class="sohbet-panel"`) olduğu gibi kalır (SohbetDrawerContractTest). */
+.sohbet-panel[data-cekmece="gastro"] .sohbet-mono[hidden] { display: none; }
+.sohbet-panel[data-cekmece="gastro"] .sohbet-mono > img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit;
+}
+.sohbet-panel[data-cekmece="gastro"] .sohbet-mono > [data-avatar-harf][hidden] { display: none; }
+
+.sohbet-panel[data-cekmece="gastro"] .sohbet-bas .dugme.ikon { color: var(--aksan-koyu); transition: border-color .2s, background-color .2s; }
+.sohbet-panel[data-cekmece="gastro"] .sohbet-bas .dugme.ikon:hover { border-color: var(--aksan-koyu); background: var(--aksan-yikama); }
+
+.sohbet-panel[data-cekmece="gastro"] .sohbet-akis > .bos-durum {
+  align-self: stretch; margin-block: auto; gap: 10px;
+  background: var(--kagit); border: 1px solid var(--cizgi); border-radius: var(--yuvarlak-lg); box-shadow: var(--golge-sm);
+  padding: 38px 24px;
+}
+.sohbet-panel[data-cekmece="gastro"] .sohbet-akis > .bos-durum .bos-ikon {
+  width: 56px; height: 56px; border-radius: 50%; font-size: 20px; margin: 0;
+}
+.sohbet-panel[data-cekmece="gastro"] .sohbet-akis > .bos-durum h4 {
+  margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; color: var(--murekkep);
+}
+.sohbet-panel[data-cekmece="gastro"] .sohbet-akis > .bos-durum p {
+  margin: 0; max-width: 56ch; font-size: 14px; font-weight: 500; line-height: 1.65; color: var(--metin-ikincil);
+}
+.sohbet-panel[data-cekmece="gastro"] .sohbet-cta { display: grid; gap: 12px; width: 100%; margin-top: 6px; justify-items: center; }
+.sohbet-panel[data-cekmece="gastro"] .sohbet-cta .dugme { width: 100%; justify-content: center; gap: 8px; }
+.sohbet-panel[data-cekmece="gastro"] .sohbet-cta-ikincil {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 13.5px; font-weight: 700; color: var(--aksan-koyu); text-decoration: none;
+}
+.sohbet-panel[data-cekmece="gastro"] .sohbet-cta-ikincil i { font-size: 11px; transition: transform .2s; }
+.sohbet-panel[data-cekmece="gastro"] .sohbet-cta-ikincil:hover i { transform: translateX(3px); }

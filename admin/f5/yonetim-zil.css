@@ -1,0 +1,8 @@
+/* eklendi: yönetim üst çubuğunun zili (canlı saha A-AY-01) — diyetisyen zilinin (`diyetisyen-zil.css`) yalnız açılır yüzey
+   kuralları: kanonun `.acilir-yuzey`i 44px'lik tetiğin genişliğini alırdı; dar ekranda üst çubuğun altına oturur; menü açıkken
+   kit ipucu susar. Renk, aralık ve kalem biçimi kanonun. */
+.yetkili #zilAcilir { width: 340px; }
+@media (max-width: 640px) {
+  .yetkili #zilAcilir { position: fixed; top: calc(64px + var(--bosluk-6)); left: var(--bosluk-16); right: var(--bosluk-16); width: auto; min-width: 0; }
+}
+html:has(.panel-ust [aria-expanded="true"]) .kit-ipucu{ opacity:0; visibility:hidden; }

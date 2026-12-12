@@ -1,0 +1,25 @@
+/* Üye formlarının seçim kutusu — Gastro'nun `.alan-secim`iyle hiza. D2 revize R-E1, Beyar 26 Eki · madde 2.
+ *
+ * Kaynak: Gastro Hesabım ve Çözüm Merkezi (g-hesabim.html?auth=1 · g-cozum-merkezi.html?auth=1, render edilmiş DOM ölçümü):
+ * seçim kutusu her yerde `.alan-secim` — kendi oku (`--secim-ok`, sağdan 15), oka yer açan sağ dolgu 40.
+ * Ölçülen kusur (Chromium getComputedStyle, 1440 ve 390):
+ *  · Hesabım (`.kart.panel` içi): kanonun panel kuralı `.kart.panel .alan-secim{padding:0 14px; background:var(--kagit)}`
+ *    (0,3,0) `.alan-secim`in sağ 40'ını ve — `background` kısayolu olduğu için — okunu da siliyordu: Dil ve Bölge'nin on
+ *    seçim kutusu düz metin kutusu gibi görünüyordu (Gastro: 0 40 0 14, ok sağdan 15).
+ *  · Sağlık dosyam ve Diyetisyenim › randevu: seçim kutusu donörün `select.alan-girdi`si — kanon ona ok çizmez, tarayıcının
+ *    yerel oku ve 15px sağ dolgu kalıyordu (Gastro: `.alan-secim`, 13/40/13/15, kendi oku).
+ * Kanon dosyaları bayt kilitli (UyePortalVarlikKapisiTest); düzeltme bu katmanda, kanonun kendi `.alan-secim` değerleriyle.
+ */
+.kart.panel .alan-secim,.form-duzen .alan-secim{
+  padding-right:40px;
+  background-image:var(--secim-ok); background-repeat:no-repeat; background-size:auto; background-position:right 15px center;
+}
+select.alan-girdi{
+  appearance:none; -webkit-appearance:none; cursor:pointer;
+  background-image:var(--secim-ok); background-repeat:no-repeat; background-size:auto;
+  background-position:right 15px center; padding-right:40px;
+}
+.kart.panel select.alan-girdi,.form-duzen select.alan-girdi{
+  padding-right:40px;
+  background-image:var(--secim-ok); background-repeat:no-repeat; background-size:auto; background-position:right 15px center;
+}

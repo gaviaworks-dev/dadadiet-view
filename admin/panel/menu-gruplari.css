@@ -1,0 +1,124 @@
+/* kaynak: DadaGastro@f38af276fe:public/kabuk/menu-gruplari.css · uyarlama: [data-marka="gastro"] kelime markası telafisi çıkarıldı */
+/* KENAR MENÜSÜ GRUPLARI — panel revize K7 (`App\Http\Middleware\MenuGruplari`).
+ *
+ * Kitte iç içe grup yok; donörü de yok. Başlık menü satırının kendisinden türetildi:
+ * kutu, yazı, renk, üzerine gelme ve odak değerleri kanonun `.panel-menu-link` kurallarının
+ * aynısı (`kanon/bilesenler.css` §75a `.panel-menu-link*`, `kanon/admin.css` "KABUK · ölçek
+ * dışı üç değer" ve "DAR KİP · yalnız ikon"). Başlık o sınıfı taşımaz: `panel.js`
+ * `.panel-menu-link` tıklamasında çekmeceyi kapatıyor, kit de ona ipucu ve "menüde ara"
+ * kaydı bağlıyor. Değerlerin hepsi kanon jetonu; yeni ölçü açılmadı.
+ *
+ * Üç kip (`menu-gruplari.js`):
+ *   geniş (>1100)         başlık tıklanınca grup yerinde açılır, kapanır
+ *   dar (`panel-katli`)   başlık yalnız ikon; üzerine gelince ya da odakla sağa uçan yüzey
+ *   çekmece (≤1100)       grup yerinde akordeon gibi açılır
+ */
+
+/* ── Başlık · menü satırının kutusu ──────────────────────────────────── */
+.yetkili .menu-grup-bas{
+  display:flex; align-items:center; gap:var(--bosluk-12);
+  width:100%; min-height:44px; padding:var(--kit-satir);
+  border:0; border-radius:var(--yuvarlak-md);
+  background:none; font:inherit; text-align:left; cursor:pointer;
+  font-size:var(--yazi-14); font-weight:var(--agirlik-govde);
+  color:var(--koyu-metin-78);
+  transition:var(--sure) var(--yumusama);
+}
+.yetkili .menu-grup-bas > i:first-child{ width:18px; flex:none; text-align:center; font-size:var(--yazi-14); }
+.yetkili .menu-grup-bas:hover{ background:var(--koyu-yikama); }
+.yetkili .menu-grup-bas:focus-visible{
+  outline:var(--odak-kalinlik) solid var(--odak-renk); outline-offset:calc(var(--odak-ofset) * -1);
+}
+.yetkili .menu-grup-ad{ flex:1; min-width:0; }
+.yetkili .menu-grup-ok{ flex:none; font-size:var(--yazi-11); transition:transform var(--sure) var(--yumusama); }
+.yetkili .menu-grup-bas[aria-expanded="true"] .menu-grup-ok{ transform:rotate(180deg); }
+
+/* Kapalı grubun sayaç toplamı — kanonun menü sayacı (`.panel-menu-link .sayac`). Açıkken
+   satırlar kendi sayısını gösterir. */
+.yetkili .menu-grup-toplam{
+  flex:none; min-width:20px; padding:0 var(--bosluk-6);
+  border-radius:var(--yuvarlak-hap);
+  background:var(--aksan-koyu); color:var(--kagit);
+  font-size:var(--yazi-11); font-weight:var(--agirlik-kalin);
+  line-height:20px; text-align:center;
+}
+.yetkili .menu-grup-bas[aria-expanded="true"] .menu-grup-toplam{ display:none; }
+
+/* Aktif sayfa kapalı bir grubun içindeyse başlık aktif satırın görünümünü alır
+   (`.panel-menu-link.aktif`): kullanıcı nerede olduğunu grubu açmadan görür. */
+.yetkili .menu-grup[data-aktif] > .menu-grup-bas[aria-expanded="false"]{
+  background:var(--aksan-koyu); color:var(--kagit); font-weight:var(--agirlik-kalin);
+}
+.yetkili .menu-grup[data-aktif] > .menu-grup-bas[aria-expanded="false"] .menu-grup-toplam{
+  background:var(--kagit); color:var(--aksan-koyu);
+}
+
+.yetkili .panel-menu .sayac[hidden],
+.yetkili .menu-grup-toplam[hidden]{ display:none; }
+
+/* ── Gövde · satırların kendisi, değişmeden; kılavuz çizgisi başlık ikonunun ekseninde ── */
+.yetkili .menu-grup-govde{
+  margin-left:calc(var(--kit-satir) + 9px);
+  padding-left:var(--kit-bagli);
+  border-left:var(--cizgi-1) solid var(--koyu-cizgi);
+}
+.yetkili .menu-grup-govde[hidden]{ display:none; }
+
+/* ── Dar kip · başlık yalnız ikon (kanonun `.yetkili.panel-katli .panel-menu-link` kuralı) ── */
+.yetkili.panel-katli .menu-grup-bas{
+  position:relative; justify-content:center; gap:0;
+  padding:var(--kit-satir) 0; font-size:0;
+}
+.yetkili.panel-katli .menu-grup-bas > i:first-child{ font-size:var(--yazi-15); }
+.yetkili.panel-katli .menu-grup-ok{ display:none; }
+.yetkili.panel-katli .menu-grup-toplam{
+  position:absolute; margin:0; transform:translate(14px,-12px);
+  font-size:var(--yazi-10); min-width:16px; line-height:16px;
+}
+.yetkili.panel-katli .menu-grup-govde{ margin-left:0; padding-left:0; border-left:0; }
+
+@media (min-width:1101px){
+  /* Dar kipte grup yerinde açılmaz; satırlar sağa uçan yüzeyde. */
+  .yetkili.panel-katli .menu-grup-govde{ display:none; }
+  .yetkili.panel-katli .menu-grup.ucuyor > .menu-grup-govde:not([hidden]){
+    display:block; position:fixed; z-index:calc(var(--kat-ray) + 4);
+    width:calc(var(--kit-menu-w) - 2 * var(--kit-satir));
+    padding:var(--kit-bagli);
+    border:var(--cizgi-1) solid var(--koyu-cizgi); border-radius:var(--yuvarlak-md);
+    background:var(--koyu-zemin); box-shadow:var(--golge-lg);
+  }
+  /* Yüzeyin başlığı kategori başlığının görünümünde (`.panel-menu-bolum`); ad başlık
+     düğmesinden okunur (`aria-labelledby`), üretilen metin ekran okuyucuya ikinci kez okunmaz. */
+  .yetkili.panel-katli .menu-grup.ucuyor > .menu-grup-govde::before{
+    content:attr(data-baslik) / ""; display:block;
+    padding:var(--kit-bagli) var(--kit-satir) var(--kit-atom);
+    font-size:var(--yazi-10-5); font-weight:var(--agirlik-kalin);
+    letter-spacing:var(--aralik-etiket); text-transform:uppercase;
+    color:var(--koyu-metin-42);
+  }
+  /* Uçan yüzeyde satırlar geniş kipteki gibi: ikon ve ad (kanonun dar kip kuralı geri alınır). */
+  .yetkili.panel-katli .menu-grup-govde .panel-menu-link{
+    justify-content:flex-start; gap:var(--bosluk-12);
+    padding:var(--kit-satir); font-size:var(--yazi-14);
+  }
+  .yetkili.panel-katli .menu-grup-govde .panel-menu-link > i{ font-size:var(--yazi-14); }
+  .yetkili.panel-katli .menu-grup-govde .panel-menu-link .sayac{
+    position:static; transform:none; margin-left:auto;
+    font-size:var(--yazi-11); min-width:20px; line-height:20px;
+  }
+  /* Dar kipte aktif sayfanın grubu her zaman işaretli: satırı yüzeyin içinde. */
+  .yetkili.panel-katli .menu-grup[data-aktif] > .menu-grup-bas{
+    background:var(--aksan-koyu); color:var(--kagit);
+  }
+  .yetkili.panel-katli .menu-grup-bas > .menu-grup-ad{ flex:none; }
+  .yetkili.panel-katli .menu-grup > .menu-grup-bas > .menu-grup-ok{
+    display:block; position:absolute; left:auto; right:var(--bosluk-4); top:50%;
+    font-size:var(--yazi-10); line-height:1;
+    transform:translateY(-50%) rotate(-90deg);
+    transition:none;
+  }
+  .yetkili.panel-katli .panel-menu-govde > .panel-menu-link > .sayac,
+  .yetkili.panel-katli .menu-grup > .menu-grup-bas > .menu-grup-toplam{
+    transform:translate(calc(var(--bosluk-14) * -1), calc(var(--bosluk-12) * -1));
+  }
+}

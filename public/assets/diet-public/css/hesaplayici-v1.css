@@ -1,0 +1,209 @@
+/* DadaDiet canlı hesaplayıcı şablonunun sayfa-kapsamlı Blade aktarımı. */
+.fk-field{margin:0 0 22px;padding:0;border:0;min-width:0}
+.fk-field:last-child{margin-bottom:0}
+.fk-label{display:flex;align-items:baseline;gap:7px;font-size:14px;font-weight:700;color:var(--slate);margin-bottom:9px}
+.fk-gender .fk-label{padding:0}
+.fk-label .req{color:var(--tomato);font-weight:700}
+.fk-label .opt{font-size:11.5px;color:var(--muted);font-weight:500}
+.fk-input,.fk-select{width:100%;font-family:inherit;font-size:14px;font-weight:500;color:var(--slate);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-md);padding:13px 15px;outline:none;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.fk-input:focus,.fk-select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,154,68,.12)}
+.fk-input[aria-invalid=true],.fk-select[aria-invalid=true]{border-color:var(--tomato)}
+.fk-select{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237E7E7E' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;padding-right:40px}
+.fk-grid{display:grid;gap:16px 18px}
+.fk-grid .fk-field{margin-bottom:0}
+.fk-grid.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fk-suffix{position:relative}
+.fk-suffix .fk-input{padding-right:64px}
+.fk-suffix>span{position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--muted);pointer-events:none}
+.fk-seg{display:flex;position:relative;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-md);padding:4px;gap:4px}
+.fk-seg input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.fk-seg label{flex:1;border:0;background:transparent;font-family:inherit;font-weight:700;font-size:14px;color:var(--muted);padding:11px 14px;border-radius:var(--radius-sm);cursor:pointer;transition:.2s var(--ease);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.fk-seg input:checked+label{background:var(--tomato-deep);color:#fff}
+.fk-seg input:focus-visible+label{outline:3px solid rgba(0,154,68,.28);outline-offset:1px}
+.fk-help{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:8px;line-height:1.5}
+.fk-help i{color:var(--green);font-size:12px;margin-top:2px;flex:none}
+.fk-error{font-size:12px;font-weight:600;color:var(--tomato-deep);margin-top:7px;line-height:1.4}
+.calc-secondary-fields{margin-top:18px}
+.calc-activity-field{margin-top:22px}
+.calc-formula{margin-top:16px}
+
+.calc-top{position:relative;padding-top:128px;background-size:cover;background-position:center}
+.calc-top.is-bki{background-image:linear-gradient(90deg,rgba(18,28,22,.94),rgba(20,32,25,.74)),url("../media/photo-1490645935967-10de6ba17061.avif")}
+.calc-top.is-bmh{background-image:linear-gradient(90deg,rgba(18,28,22,.94),rgba(20,32,25,.74)),url("../media/photo-1512621776951-a57141f2eefd.avif")}
+.calc-top .rd-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:18px 0 14px;font-size:13px;font-weight:500}
+.calc-top .rd-crumb,.calc-top .rd-crumb a{color:#bcd0c4}
+.calc-top .rd-crumb a:hover{color:#99d7b4}
+.calc-top .rd-crumb i{font-size:9px;color:rgba(255,255,255,.4)}
+.calc-top .rd-crumb b{color:#fff;font-weight:700;overflow-wrap:anywhere}
+.calc-head{padding:6px 0 26px}
+.calc-head .eyebrow{color:#99d7b4}
+.calc-head h1{font-size:38px;margin:13px 0 10px;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25);overflow-wrap:anywhere}
+.calc-head .lead{color:#e3ede7;text-shadow:0 1px 14px rgba(0,0,0,.3);font-weight:500;font-size:15.5px;max-width:560px;overflow-wrap:anywhere}
+.calc-top .wrap{position:relative;padding-bottom:30px}
+.calc-switch span.is-disabled{flex:none;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted);padding:9px 14px;border-radius:var(--radius-sm);white-space:nowrap;opacity:.55;cursor:not-allowed}
+.calc-switch span.is-disabled i{font-size:14px;color:var(--green)}
+
+.calc-main-section{background:var(--bg-white);padding-top:40px}
+.calc-layout{display:grid;grid-template-columns:1fr 1.02fr;gap:30px;align-items:start}
+.calc-card-box{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-xl);padding:30px;box-shadow:var(--sh-sm);min-width:0}
+.calc-card-box h2{font-size:19px;margin-bottom:4px}
+.calc-card-box .box-sub{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:24px}
+.calc-actions{display:flex;gap:12px;margin-top:26px}
+.btn-green{background:var(--tomato-deep);color:#fff;flex:1}
+.btn-green:hover{background:var(--green-deep);transform:translateY(-2px)}
+
+.res-box{background:linear-gradient(180deg,#EFF9F3,#E3F4EA);border:1px solid #c9ead8}
+.result-eyebrow{color:var(--green-deep)}
+.res-num-row{display:flex;align-items:flex-end;gap:16px;margin:14px 0 6px;min-width:0}
+.res-num{font-size:58px;font-weight:700;color:var(--slate);line-height:.9;letter-spacing:-.03em;overflow-wrap:anywhere;min-width:0}
+/* ONAYLANMIŞ SAPMA (Beyar kararı, 2026-09-12) — donörün SEÇİCİ HATASI taklit edilmiyor.
+   Donör `.res-num small{font-size:18px}` yazıyor ama markup'ında `<small>` `.res-num`un
+   İÇİNDE değil KARDEŞİ: `<span class="res-num">23.5</span><small>kg/m²</small>` (donörün
+   render edilmiş DOM'unda ölçüldü — `num.contains(small)` false). Yani donörün kuralı hiç
+   uygulanmıyor ve tarayıcı varsayılanına düşüyor: donörde `<small>` 13.33px.
+   Bizim seçicimiz (`.res-num-row small`) DOĞRU uygulanıyor ve 18px veriyor — yani donörden
+   daha doğru. Bedeli: on hesaplayıcı ekranının her birinde ~5 stil farkı, KALICI.
+   Kovalanmayacak; gerekçe docs/HANDOFF.md'de. */
+.res-num-row small{font-size:18px;color:var(--muted);font-weight:600}
+.res-cat{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:8px 14px;border-radius:var(--radius-sm);margin-bottom:6px;background:#E3F4EA;color:var(--green-deep);max-width:100%;overflow-wrap:anywhere}
+.res-desc{font-size:14px;color:var(--slate-2);font-weight:500;line-height:1.6;margin:14px 0 6px;overflow-wrap:anywhere}
+.result-empty{display:flex;align-items:center;gap:14px;min-height:176px;color:var(--muted);font-size:14px;font-weight:600;line-height:1.6}
+.result-empty i{width:48px;height:48px;border-radius:var(--radius-md);display:grid;place-items:center;flex:none;background:rgba(255,255,255,.72);color:var(--green-deep);font-size:20px}
+.calc-version{display:flex;align-items:center;gap:7px;margin-top:20px;padding-top:14px;border-top:1px solid #c9ead8;color:var(--muted);font-size:11.5px;font-weight:600;overflow-wrap:anywhere}
+.calc-version i{color:var(--green)}
+
+.gauge{margin-top:26px}
+.gauge-bar{position:relative;padding-top:26px}
+.gauge-track{display:flex;height:12px;border-radius:var(--radius-sm);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+.g-seg{height:100%}
+.g-seg.s1{background:#6aa9d8;width:14%}
+.g-seg.s2{background:var(--green);width:26%}
+.g-seg.s3{background:var(--tomato);width:20%}
+.g-seg.s4{background:var(--tomato-deep);width:40%}
+.gauge-needle{position:absolute;top:8px;left:34%;width:0;height:0;transform:translateX(-50%);z-index:2}
+.gauge-needle::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid var(--slate)}
+.gauge-needle::after{content:"";position:absolute;left:50%;top:9px;transform:translateX(-50%);width:3px;height:18px;background:var(--slate);border-radius:2px}
+.gauge-labels{display:flex;margin-top:12px}
+.gauge-labels span{font-size:10.5px;color:var(--muted);font-weight:600;text-align:center;line-height:1.3;overflow-wrap:anywhere}
+.gauge-labels span:nth-child(1){width:14%}.gauge-labels span:nth-child(2){width:26%}.gauge-labels span:nth-child(3){width:20%}.gauge-labels span:nth-child(4){width:40%}
+.gauge-scale{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:#b6b6b6;font-weight:600}
+/* Gezi 2026-10-04: eşik sayıları bant sınırının altında (left:%), eşit aralıkla değil — ibre ve bantlar zaten bu ölçekte. */
+.gauge-scale:has(span[style]){display:block;position:relative;height:13px}
+.gauge-scale span[style]{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.gauge-scale span[style]:first-child{transform:none}
+.gauge-scale span[style]:last-child{transform:translateX(-100%)}
+
+.bridge{display:flex;align-items:center;gap:16px;background:var(--paper);border:1px solid #c9ead8;border-radius:var(--radius-lg);padding:18px 20px;margin-top:22px;min-width:0}
+.bridge .br-ico{flex:none;width:46px;height:46px;border-radius:var(--radius-md);background:#E3F4EA;display:grid;place-items:center;color:var(--green);font-size:19px}
+.bridge .br-txt{min-width:0;overflow-wrap:anywhere}
+.bridge .br-txt b{font-size:14.5px;color:var(--slate);display:block}
+.bridge .br-txt span{font-size:12.5px;color:var(--muted);font-weight:500}
+.bridge .br-go{margin-left:auto;flex:none}
+
+.dd-sources{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.dd-sources h3{font-size:14px;font-weight:800;color:var(--slate);margin:0 0 10px}
+.dd-sources ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dd-sources li{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.dd-sources li i{color:var(--green);font-size:11px;margin-top:4px;flex:none}
+.dd-sources b{color:var(--slate-2);font-weight:700}
+.dd-src-portion,.dd-src-date{display:inline-block;margin-left:6px}.dd-src-date{opacity:.8}
+
+.calc-disclaimer-section{background:var(--bg-white);padding-top:40px}
+.calc-brief-disclaimer{margin-top:0}
+.calc-brief-disclaimer>.btn{margin-left:auto;flex:none}
+.reh-note{display:flex;gap:14px;align-items:flex-start;background:var(--tomato-tint);border:1px solid #bae4cc;border-radius:var(--radius-lg);padding:20px 22px;margin-top:22px}
+.reh-note>i{color:var(--tomato-deep);font-size:18px;margin-top:2px;flex:none}
+.reh-note p{font-size:14px;color:var(--slate-2);font-weight:500;line-height:1.6;overflow-wrap:anywhere}
+.reh-note-lg>div{flex:1;min-width:0}
+.reh-note-lg .btn{margin-top:14px;width:100%}
+
+@media(max-width:1024px){
+  .calc-layout{grid-template-columns:1fr;gap:24px}
+  .calc-head h1{font-size:30px}
+}
+@media(max-width:640px){
+  .calc-top{padding-top:74px}
+  .calc-card-box{padding:22px}
+  .res-num{font-size:46px}
+  .calc-head h1{font-size:25px}
+  .bridge{align-items:flex-start;flex-wrap:wrap}
+  .bridge .br-go,.calc-brief-disclaimer>.btn{width:100%;margin-left:0;justify-content:center}
+}
+@media(max-width:420px){
+  .fk-grid.c2{grid-template-columns:1fr}
+  .calc-actions{flex-direction:column}
+  .calc-actions .btn{width:100%;justify-content:center}
+  .res-num-row{gap:9px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn-green{transition:none}
+}
+
+/* ATOM 70 — donörün `ideal-kilo`/`gunluk-kalori` kb dili (VERBATIM,
+   hesaplayici__ideal-kilo.html satır 113-122'den) — aralık kartları
+   (alt sınır / ideal / üst sınır) için, önceden buraya taşınmamıştı. */
+.kcal-bands{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.kb{background:#fff;border:1px solid #c9ead8;border-radius:var(--radius-md);padding:13px 10px;text-align:center}
+.kb i{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.kb b{display:block;font-size:19px;color:var(--slate);letter-spacing:-.01em;line-height:1.1}
+.kb b small{font-size:11px;color:var(--muted);font-weight:600;margin-left:2px}
+.kb span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:4px}
+.kb.on{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,154,68,.12)}
+.kb.on i,.kb.on span{color:var(--green-deep)}
+@media(max-width:640px){.kcal-bands{gap:7px}.kb b{font-size:16px}}
+
+/* ATOM 73 — donörün `gunluk-kalori` aktivite seçici kutuları (VERBATIM,
+   hesaplayici__gunluk-kalori.html satır 112-126'dan) — önceden buraya
+   taşınmamıştı. Donörde `.qz-opt` JS'in eklediği bir `.sel` sınıfıyla
+   vurgulanıyordu (form elemanı değildi); burada gerçek bir radio grubu
+   olduğu için aynı görsel sonuç `input:checked+label` ile üretiliyor —
+   `.fk-seg`'in zaten bu dosyada kullandığı AYNI teknik (satır 21),
+   `.sel` sınıfı yerine. */
+.qz-opts{display:flex;flex-direction:column;gap:12px}
+.qz-opt{display:flex;align-items:center;gap:15px;width:100%;text-align:left;font-family:inherit;font-size:15px;font-weight:600;color:var(--slate);background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:16px 18px;cursor:pointer;transition:.18s var(--ease)}
+.qz-opt .dot{flex:none;width:22px;height:22px;border-radius:var(--radius-circle);border:2px solid #d4d4d4;display:grid;place-items:center;transition:.18s var(--ease)}
+.qz-opt .dot i{font-size:11px;color:#fff;opacity:0;transition:.15s}
+.qz-opt:hover{border-color:var(--green);background:#F4FBF7}
+.qz-opts input:checked+.qz-opt{border-color:var(--green);background:#E3F4EA}
+.qz-opts input:checked+.qz-opt .dot{background:var(--green);border-color:var(--green)}
+.qz-opts input:checked+.qz-opt .dot i{opacity:1}
+.qz-opts input:focus-visible+.qz-opt{outline:3px solid rgba(0,154,68,.28);outline-offset:1px}
+.qz-opt .qo-body{min-width:0;flex:1}
+.qz-opt .qo-body small{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+.qz-opt .qo-f{flex:none;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.qz-opts input:checked+.qz-opt .qo-f{color:var(--green-deep)}
+
+/* makro-dagilim — donörün bu sayfaya özel sonuç bileşeni (hesaplayici__makro-
+   dagilim.html satır içi <style>'ından VERBATIM). Önceki turda kanon `.kcal-
+   bands` ikamesi kullanılmıştı; gerçek bileşen taşındı, bkz. sonuc/makro-
+   dagilim.blade.php. */
+.macro-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.mc{background:var(--paper);border:1px solid #c9ead8;border-radius:var(--radius-lg);padding:16px 14px;text-align:center;min-width:0}
+.mc-ico{width:38px;height:38px;margin:0 auto 10px;border-radius:var(--radius-md);background:#E3F4EA;color:var(--green-deep);display:grid;place-items:center;font-size:16px}
+.mc-g{font-size:30px;font-weight:700;color:var(--slate);line-height:1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.mc-g small{font-size:14px;font-weight:600;color:var(--muted);margin-left:2px}
+.mc-lbl{display:block;font-size:13px;font-weight:700;color:var(--slate-2);margin-top:6px}
+.mc-basis{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:3px}
+.macro-bar{margin-top:22px}
+.mb-cap{font-size:12px;font-weight:700;color:var(--slate-2);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.mb-cap i{color:var(--green)}
+.mb-track{display:flex;height:14px;border-radius:var(--radius-sm);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+.mb-seg{height:100%}
+.mb-seg.s-pro{background:var(--green-deep)}
+.mb-seg.s-karb{background:var(--green)}
+.mb-seg.s-yag{background:#9bd4b5}
+.mb-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+.mb-legend span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.mb-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.mb-legend .d-pro{background:var(--green-deep)}
+.mb-legend .d-karb{background:var(--green)}
+.mb-legend .d-yag{background:#9bd4b5}
+@media(max-width:520px){.macro-cards{grid-template-columns:1fr}}
+
+/* gunluk-su — donörün bardak görseli (hesaplayici__gunluk-su.html satır içi
+   <style>'ından VERBATIM). Önceki turda 45 dakikalık adım sınırı içinde
+   basılmamıştı; gerçek `su_ml`den türetilen bardak sayısıyla eklendi. */
+.cup-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.cup-row i{font-size:21px;color:#6aa9d8}
+.cup-row i.half{opacity:.35}
+.cup-note{font-size:12px;color:var(--muted);font-weight:600;margin-top:9px}

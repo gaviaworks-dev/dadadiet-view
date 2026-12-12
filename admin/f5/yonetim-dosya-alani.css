@@ -1,0 +1,11 @@
+/* kaynak: DadaGastro@f38af276fe:public/f5/yonetim-dosya-alani.css · uyarlama: yok (yorum) */
+/* ORTAK DOSYA ALANI (G9 · 13) — `parcalar/yonetim/dosya-alani.blade.php`.
+   Bileşenin bütün görünümü kanondan gelir (`.birak-alani` · `.dosya-sec` · `.ayar-liste` · `.ayar-satir` · `.as-*`,
+   `kanon/bilesenler.css` ve `kanon/admin.css`). Burada yalnız gizleme var: kanonun `.birak-alani{display:flex}`
+   kuralı tarayıcının `[hidden]{display:none}`ını yeniyor; seçim yapılınca bırakma alanı, kaldırılınca seçili satır
+   gizlenemiyordu. */
+[data-dosya-alani] .birak-alani[hidden],
+[data-dosya-alani] .ayar-liste[hidden]{ display:none; }
+/* Dosya adı boşluksuz tek sözcük (ör. `e53537fd14ef0a5333ef.webp`): satırın en küçük genişliği adın tamamı oluyor ve
+   iki sütunlu ızgarada (`.kart-izgara.c2`) alan komşu sütunun altına taşıyordu (G ölçümü, 1440). Ad kırılabilir. */
+[data-dosya-alani] .as-metin b{ overflow-wrap:anywhere; }

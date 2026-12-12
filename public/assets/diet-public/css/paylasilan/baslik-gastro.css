@@ -1,0 +1,72 @@
+/* donör: http://127.0.0.1:8963/ (DadaGastro kopyası, canlı render — yalnız GET) · Gastro `public/kabuk/baslik-revize.css`
+   Revize 25 Eki (Beyar, madde 1): dil menüsü Gastro'daki kadar dar, genişliği içeriğe göre; TR/EN satırları Gastro gibi.
+   Ölçüldü (1440 · 390, Gastro ↔ Diet):
+     · 1440 açılır menü: Gastro 115 px (içerik kadar, `max-content`), Diet 196 px — `dd-kabuk.css`in donörden gelen
+       `min-width:196px`i. Gastro aynı kuralı `baslik-revize.css` ile `min-width:0; width:max-content`e çekiyor.
+     · Satır: Gastro 38 px (13px × 1.55 = 20.15 satır yüksekliği), Diet 34 px. Gastro'da yükseklik kabuğun
+       `button{font:inherit}` sıfırlamasından geliyor; Diet kabuğunda o sıfırlama yok, düğme tarayıcının `normal`inde kalıyordu.
+     · 390 çekmece: Gastro satırı 43 px (13.5px × 1.55) ve seçili dil açık marka tonunda; Diet 38 px ve seçili satır
+       zeminsizdi — `dd-kabuk.css` `.drawer-lang-list button.active{background:var(--fit-wash)}` diyor ama `--fit-wash`
+       Diet'te hiç tanımlı değil. Değer Gastro'nun formülüyle, Diet'in marka rengiyle (`#009A44` %12.8 + beyaz).
+   `dd-kabuk.css` ve `dd-shell.css` donör kopyası; düzenlenmez, burada ezilir. */
+
+.tb-lang .tb-lang-menu { min-width: 0; width: max-content; }
+/* Sayfanın hedef dilde karşılığı yoksa eklenen bilgi notu okunur kalsın (Gastro: en çok 172 px, orada sarılır). */
+.tb-lang .tb-lang-menu .tb-lang-note { max-width: 172px; box-sizing: border-box; }
+.tb-lang-menu button { line-height: 1.55; }
+
+.drawer-lang-list { --fit-wash: color-mix(in srgb, #009A44 12.8%, #fff); }
+.drawer-lang-list button { line-height: 1.55; }
+
+/* R-E2 madde 4 (2026-10-26): 390 çekmecenin "Dil" satırı Gastro'da 44 px dokunma hedefi (`portal-*.css`
+   `.drawer-lang-toggle{min-height:44px}`), Diet'te 24 px'ti — çekmece ayağı 145 ↔ 125 px, "Giriş Yap" 20 px aşağıda. */
+.drawer-lang-toggle { min-height: 44px; }
+
+/* deploy-2 R-F (Beyar, 26 Eki): mega menünün büyük kartı (`.mega-feat a.mf-fig` — Beslenme "Rehber", Programlar "Popüler",
+   reklamda HD-WEEK `a.mf-fig.rk-hafta`) hover'da yakınlaşmaz; Gastro'daki gibi yalnız bağın rengi markaya döner.
+   Yakınlaşma bir `transform` değildi: kabuğun `.nav a:hover{background:var(--tomato-tint)}` KISALTMASI (0,2,1) kartın
+   `.mf-fig{background-size:cover}`ını (0,1,0) `auto`ya sıfırlıyor, kapak doğal boyutunda basılıyordu (ölçüldü 1440:
+   background-size cover → auto, zemin rgb(221,242,230)). Aynı kartı `.nav a`nın `padding:9px 12px; white-space:nowrap`ı da
+   içeri itiyordu (başlık 12px içerden, sarılmadan). Gastro iki kuralı birebir: `public/varliklar/reference/shared/dm-kabuk.css`
+   551–552; canlı dadagastro.com hover: transform none · gölge yok · zemin saydam · `cover` · ortada · padding 0 · normal. */
+.nav a.mf-fig { white-space: normal; padding: 0px; font-size: inherit; }
+.nav a.mf-fig:hover { background-color: transparent; background-size: cover; background-position: center center; }
+
+/* deploy-2 R-F ek (26 Eki): mega menü "bul" kartının (`.mega-find` — bugün yalnız HD-DOLAP-SPON `.mega-find.rk-dolap-menu`)
+   Gastro taban kuralları Diet kabuğunda HİÇ yoktu: `reklam.css` (Gastro'yla bayt bayt aynı) yalnız zemini ve hover'ı boyar,
+   iskeleti kabuğa bırakır. Eksik olunca `.mf-body b`/`small` satır içi kalıyor (başlık ve açıklama yan yana, tek satır),
+   açıklama kartın sağından 20px taşıp "Memorial · Sponsorlu" rozetinin üstüne biniyordu; kartta margin-top/radius da yoktu
+   (ölçüldü 1440, e2e K1: açıklama x 1091→1328, kart sağı 1308; margin-top 0, radius 0). Gastro 1440 (canlı admin
+   yakalaması, tasks/reklam-donor/dom/anasayfa.html): kart 337.6×66, flex · padding 13/14 · gap 8 · margin-top 14 · radius 12,
+   başlık 1 satır, açıklama 1 satır, rozet logonun altında. Kurallar `dm-kabuk.css` 559–567 ve 585 birebir; Diet'te
+   `--tomato*` yeşil aileye çözülür. Reklam kartının kendi renkleri `reklam.css`te daha özgül seçicilerle kazanır. */
+.mega-find { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 13px 14px; border-radius: var(--radius-md); background: var(--tomato-tint); border: 1px solid rgba(0, 154, 68, 0.22); transition: .18s var(--ease); }
+.mega-find .mf-ico { flex: 0 0 auto; width: 38px; height: 38px; border-radius: var(--radius-sm); background: rgb(255, 255, 255); color: var(--tomato); display: grid; place-items: center; font-size: 16px; }
+.mega-find .mf-body { flex: 1 1 0%; min-width: 0px; }
+.mega-find .mf-body b { display: block; font-size: 14px; font-weight: 700; color: var(--tomato); line-height: 1.2; }
+.mega-find .mf-body small { display: block; font-size: 11.5px; color: var(--tomato); opacity: 0.78; font-weight: 500; margin-top: 2px; }
+.mega-find .mf-arr { flex: 0 0 auto; color: var(--tomato); font-size: 13px; transition: transform .2s var(--ease); }
+.mega-find:hover { background: var(--tomato); border-color: var(--tomato); }
+.mega-find:hover .mf-body b, .mega-find:hover .mf-body small, .mega-find:hover .mf-arr { color: rgb(255, 255, 255); opacity: 1; }
+.mega-find:hover .mf-arr { transform: translate(3px); }
+.mega-feat .mega-find:hover { background: var(--tomato); border-color: var(--tomato); }
+/* Tek sapma KALKTI (Beyar 26 Eki): açıklama Gastro gibi tek satıra sığacak biçimde kısaltıldı (`reklam.koridor.aciklama`,
+   beş dil); kart Gastro'nun 1+1 satır geometrisinde (66 px). Önceki sarma kuralı yorum olarak duruyor:
+   .nav .mega-find .mf-body { white-space: normal; } */
+
+/* Mega menü uzun dilde (Beyar, 27 Eki): RU "Programlar"ın öne çıkan kartı 96×60'a ezilip başlığı rozetin üstüne
+   biniyor, 89.6px kırpılıyordu. Kök kart değil, solundaki kategori ızgarası: `.mega-cats a` kabuğun
+   `.nav a{white-space:nowrap}`ını alıyor, ızgaraların izi de `1fr` (= `minmax(auto,1fr)`) olduğu için her sütun en uzun
+   satırının sarılmamış genişliğine açılıyor ve `2.2fr 1fr` ızgarası farkı öne çıkan sütundan kesiyordu (ölçüldü 1440,
+   canlı ve yerel aynı: kart TR 338 · EN 302 · DE 240 · ES 238 · RU 96 px). İzler `minmax(0,…)` olunca oran dilden
+   bağımsız TR'deki 793/338'e oturur, kategori satırları kendi sütununda sarılır; TR zaten sığdığı için değişmez.
+   Kart başlığı yine de sığmazsa kart sabit 16/10'da kırpmak yerine boyca uzar ve başlık rozetin altında kalır
+   (rozet: üstten 12 + 27 yükseklik). `overflow:clip` köşeyi `hidden` gibi keser ama kaydırma kabı kurmaz; böylece
+   `aspect-ratio`nun içerik kadar uzama hakkı (otomatik en küçük boy) geri gelir — `hidden`la kart 16/10'a kilitliydi.
+   Reklamın HD-WEEK kartı (`.rk-hafta`, içeriği mutlak konumlu) dışarıda. `dd-shell.css` / `dd-kabuk.css` donör
+   kopyası; burada ezilir. */
+.mega-grid { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); }
+.mega-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nav .mega-cats a { white-space: normal; }
+.mega-feat .mf-fig:not(.rk-hafta) { overflow: clip; }
+.mega-feat .mf-fig h4 { margin-top: 44px; }

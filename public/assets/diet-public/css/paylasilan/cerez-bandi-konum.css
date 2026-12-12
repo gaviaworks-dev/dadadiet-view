@@ -1,0 +1,46 @@
+/* 8-cerez (Beyar 13.11, 12.17: "çerez bandı soldaki Mentor ile sağdaki yukarı çık butonu arasında olacak, hizalı; Gastro'da öyle").
+   Çerez bandının YERİ: her düzen aynı dosyayı yükler (v2 `_belge`, eski `layouts.public` ve `layouts.uye`); bandın iç düzeni
+   kendi dosyalarında (v2 `ek-bilesenler.css`, eski `paylasilan/cerez-bandi.css`).
+
+   Ölçü (dadagastro.com canlı, 13.11, Playwright getBoundingClientRect, tasks/inbox-gorseller/2026-11-13-cerez-bandi/sonuc/gastro-*):
+     1440: bant 130–1310 (en çok 1180, ortalı, dip 24) · sağ alt "yukarı çık" 1364–1418 (sağ 22, 54×54, dip 22) → bant ile arası 54 ·
+           sol alt Mentör 16–72 (56) → bandın sol kenarına 58 (Mentör bant açıkken bandın 12 px üstüne kalkıyor)
+     1024 · 768 · 390: bant tam genişlik (100% − 48; ≤640'ta alt çubuğun üstünde), iki düğme bandın 12 px üstüne kalkıyor.
+   Kural:
+     >1024 px: bant iki köşe düğmesinin arasındaki koridorun ortasında. Koridor = sol (Mentör kenarı + eni + boşluk) ile sağ (başa dön
+       kenarı + eni + boşluk) arası; bant en çok Gastro'nun 1180'i, koridordan dar kalırsa ortalanır → sol ve sağ boşluk her genişlikte
+       EŞİT (1440'ta 56 / 56, Gastro'nun 58 / 54'ü). Boşluğun tabanı Gastro'nun düğme ↔ bant aralığı (12). Bant, Mentör ve başa dön aynı
+       alt çizgide (24). Düğmesi olmayan sayfada (404/410, kimlik ekranları) bant aynı yerde durur: koridor iki yanda ±2 px simetrik.
+     ≤1024 px: Gastro'nun kendisi gibi — bant tam genişlik, düğmeler bandın üstüne kalkar (mentor.js / kenar-dugmeler.js engel ölçüsü).
+   Görev 39 (13.11): Mentör >640'ta hep açık, 148 px etiketli hap (`mentor.css`, `ek-bilesenler.css`); koridorun sol payı bu enle
+   (16 + 148 + 12 = 176). Bant açıkken Mentör'ü ikona indiren kural kalktı. 1440'ta bant 176–1352 (1176), boşluklar 12 / 12. */
+:root{
+  --cerez-mentor-kenar:16px;   /* #dadaMentor left */
+  --cerez-mentor-en:148px;     /* Mentör etiketli açık hâli (>640, Görev 39) */
+  --cerez-basa-kenar:22px;     /* .basa-don / #msjFab right */
+  --cerez-basa-en:54px;        /* .basa-don / #msjFab 54×54 */
+  --cerez-bosluk:12px;         /* düğme ↔ bant, Gastro'nun aralığı */
+  --cerez-bant-azami:1180px;   /* Gastro bandının en çok eni */
+  --cerez-bant-dip:24px;       /* bant ve Mentör tabanı */
+  --cerez-sol:calc(var(--cerez-mentor-kenar) + var(--cerez-mentor-en) + var(--cerez-bosluk));
+  --cerez-sag:calc(var(--cerez-basa-kenar) + var(--cerez-basa-en) + var(--cerez-bosluk));
+}
+@media (min-width:1025px){
+  #cookieBanner.cookie-banner{
+    left:var(--cerez-sol);right:var(--cerez-sag);bottom:var(--cerez-bant-dip);margin:0 auto;
+    width:min(var(--cerez-bant-azami),calc(100% - var(--cerez-sol) - var(--cerez-sag)));
+  }
+  /* Bant açıkken sohbet düğmesi gizli (v2 `body.cerez-acik .yuzen-dugme`); başa dön onun yerine, bandın alt çizgisine iner. */
+  body:has(#cookieBanner.show) .basa-don{bottom:var(--cerez-bant-dip)}
+  /* Eski nesil düzende sohbet düğmesi bant açıkken de görünür (layouts.uye notu: kabul etmeyen üye sohbetten kesilmez) ve sağ altın
+     komşusu odur (başa dön 92'de, onun üstünde) → o da bandın alt çizgisine. */
+  body:has(#cookieBanner.show) #msjFab.msj-fab{bottom:var(--cerez-bant-dip)}
+  /* Eski düzende sohbet ≤1280'de bant açıkken gizlenir (`resources/js/public.js` `.msj-cerez`): başa dön dibe, bandın alt çizgisine iner */
+  body:has(#cookieBanner.show) .to-top{bottom:var(--cerez-bant-dip)}
+  body:has(#cookieBanner.show):has(#msjFab.msj-fab:not([hidden],.msj-cerez)) .to-top{bottom:calc(var(--cerez-bant-dip) + var(--cerez-basa-en) + 16px)}
+}
+/* ≤1024 eski nesil düzen: bant tam genişlik; başa dön (dip 92) bandın gerçek üst kenarının 12 px üstüne kalkar (v2'nin `--kenar-engel`
+   kuralı; ölçü `js/paylasilan/dip-engel.js` + `eski-kenar-engel.js`). Bant kapanınca kural düşer, düğme eski yerine döner. */
+@media (max-width:1024px){
+  body:has(#cookieBanner.show) .to-top{bottom:max(92px,calc(var(--kenar-engel,0px) + var(--cerez-bosluk)))}
+}

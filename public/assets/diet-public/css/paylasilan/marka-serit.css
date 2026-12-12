@@ -1,0 +1,85 @@
+/* =====================================================================
+   SİYAH ÜST BANDIN MARKA ŞERİDİ — TEK KAYNAK: DadaMentor Arayüz Dizini
+   https://gaviaworks-dev.github.io/DadaMentor/Dizin/
+   ---------------------------------------------------------------------
+   Beyar, 2026-09-16: "marka renkleri, aktif/pasif hâli, kilit ikonları ve
+   sırası Dizin ile birebir olsun. Şu an DadaFit koyu ve silik görünüyor."
+
+   Dizin dört markayı da "3/3 yüzey" olarak listeliyor ve her kartın
+   `--marka` değerini taşıyor:
+     DadaGastro  #DC3D17   DadaFit  #0093D0
+     DadaDiet    #009A44   DadaGourmet #742982
+
+   Bu dosya YALNIZ o dört tokeni düzeltir. `.bs-*` üçlüleri (--bs-c/--bs-bg/
+   --bs-bd/--bs-ic) zaten tokenden türüyor (dd-kabuk.css:371-377 ve 414-419),
+   dolayısıyla ikinci bir renk listesi tutulmuyor.
+
+   NEDEN AYRI DOSYA — `kanon/diet.css` bu dört değeri ZATEN doğru taşıyor
+   (satır 146-149, "v2 #E14827 idi" şerhiyle). Ama `paylasilan/dd-kabuk.css`
+   ÜRETİLEN bir dosya ve ilk satırında kabuk kökü seçicisine
+   (`.topbar,header,#drawer,…`) v2 nesli değerleri gömüyor:
+     --eko-gastro:#E14827  --eko-gourmet:#b14fc5
+     --eko-diet-rgb:59,183,126 (nane)  --eko-fit-rgb:0,157,79 (YEŞİL, mavi değil)
+   Eleman üzerinde tanımlı özel değişken, `:root`tan miras gelen değeri yükleme
+   sırasından bağımsız yener; bu yüzden üst bantta v2 renkleri kazanıyordu
+   (ölçüldü 2026-09-16, Chromium 1440: `.bs-gastro`nun --bs-c'si #E14827).
+   dd-kabuk.css üretilen dosya olduğu için elle düzeltilmez — düzeltme burada,
+   ondan SONRA bağlanan bu katmanda duruyor.
+   ===================================================================== */
+.topbar{
+  --eko-gastro:#DC3D17;   --eko-gastro-rgb:220,61,23;    /* Pantone 173 C */
+  --eko-fit:#0093D0;      --eko-fit-rgb:0,147,208;       /* Pantone 299 C */
+  --eko-diet:#009A44;     --eko-diet-rgb:0,154,68;       /* Pantone 355 C */
+  --eko-gourmet:#742982;  --eko-gourmet-rgb:116,41,130;  /* Pantone 259 C */
+}
+
+/* ---------------------------------------------------------------------
+   KİLİTLİ YÜZEYLER (DadaAkademi · DadaStore) — KANON: DadaGourmet anasayfası
+   Beyar, 2026-09-16: "Gourmet'te 'dada store' kilitli ama DOLU rozet olarak,
+   altın rengiyle görünüyor; Diet'te akademi ve store sadece soluk ikon.
+   Gourmet'teki hâli kanon kabul et."
+
+   Ölçüldü (127.0.0.1:8020, Chromium 1440, 2026-09-16). İki markup birebir aynı,
+   fark YALNIZ CSS'te ve yalnız ÜZERİNE GELME hâlinde:
+     Gourmet · dinlenme  → soluk ikon (bizimkiyle aynı)
+     Gourmet · üzerinde  → zemin rgb(154,105,0) · kenar aynı · ad 140px açılır ·
+                           kilit durur · imleç not-allowed  (= DOLU ALTIN ROZET)
+     Diet    · üzerinde  → hiçbir şey: dd-kabuk.css'teki üç `.is-soon:hover`
+                           kuralı zemini, kenarı ve ad açılışını geri alıyor.
+   Yani kilitli yüzey Diet'te KİMLİĞİNİ HİÇ göstermiyordu. Bu katman o üç kuralı
+   geri alır; dinlenme hâli değişmez (kilitli yüzey canlı markalardan daha
+   gürültülü olmaz), tıklama yine yok — öğeler `<span aria-disabled="true">`.
+
+   TEK SAPMA — METİN RENGİ. Gourmet rozetin üstünde metni ve ikonu
+   `rgba(233,226,214,.26)`da bırakıyor; altın zeminle karışımı rgb(175,137,56)
+   ve #9A6900 zemine karşı kontrastı ~1,3:1, yani marka adı okunmuyor. Beyar'ın
+   şartı "marka adıyla görünsün" olduğu için metin ve ikon kanonun kendi üzerine
+   gelme rengini (#fff) alıyor; kilit ikonu ayırt edilsin diye %72 beyazda kalır.
+   --------------------------------------------------------------------- */
+.bs-item.is-soon:hover,
+.bs-item.is-soon:focus-visible{
+  background:var(--bs-c);
+  border-color:var(--bs-c);
+  color:#fff;
+}
+.bs-item.is-soon:hover i,
+.bs-item.is-soon:focus-visible i{color:#fff}
+.bs-item.is-soon:hover .bs-name,
+.bs-item.is-soon:focus-visible .bs-name{max-width:140px;opacity:1;transform:none}
+.bs-item.is-soon:hover .sr-lock,
+.bs-item.is-soon:focus-visible .sr-lock{color:rgba(255,255,255,.72)}
+
+/* Kilitli kalır: imleç ve tıklanmazlık dinlenme hâlinden gelir, üzerine
+   gelmek onu değiştirmez. */
+.bs-item.is-soon{cursor:not-allowed}
+
+/* `is-disabled` hiçbir yerde kural taşımayan ölü bir sınıftı ve 2026-09-16'da
+   şeritten kalktı; eski bir sayfa basarsa kilitli aileyle aynı davransın. */
+.bs-item.is-disabled{color:rgba(233,226,214,.26);cursor:not-allowed;position:relative}
+.bs-item.is-disabled i{color:rgba(233,226,214,.26)}
+.bs-item.is-disabled:hover,
+.bs-item.is-disabled:focus-visible{background:var(--bs-c);border-color:var(--bs-c);color:#fff}
+.bs-item.is-disabled:hover i,
+.bs-item.is-disabled:focus-visible i{color:#fff}
+.bs-item.is-disabled:hover .bs-name,
+.bs-item.is-disabled:focus-visible .bs-name{max-width:140px;opacity:1;transform:none}

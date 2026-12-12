@@ -1,0 +1,21 @@
+/* donör: https://dadadiet.com/programini-bul (sayfanın kendi `.wz-*` dili — `programini-bul-v1.css`, donör kopyası düzenlenmez)
+   Revize 25 Eki (Beyar, madde 11) — Programını Bul katmanı, donör kopyasından sonra:
+     · Hedefin sunmadığı süre kartı gizli: `.wz-opt` esnek kutu olduğu için `[hidden]` niteliğini ezer, burada geri verilir;
+       sıra `order` ile (kilo hedefinde uzun süre önde).
+     · "Besin alerjim var" alerjen seçimi aynı `.wz-opt` kartıdır, onay kutusu olarak (`data-coklu`): kutu görünmez ama
+       klavyeyle odaklanır; seçili görünüm `.wz-opt.selected`in birebir aynısı, JS kapalıyken de (`:has(:checked)`).
+   Renkler Diet jetonları. */
+.wz-opts .wz-opt[hidden] { display: none; }
+.wz-sure-gerekce { max-width: none; margin: 16px 0 0; }
+
+.wz-alerjen { margin-top: 22px; }
+.wz-alerjen[hidden] { display: none; }
+.wz-alerjen .proc-head { margin-top: 0; }
+.wz-alerjen-not { margin: 0 0 12px; font-size: 13px; font-weight: 500; line-height: 1.55; color: var(--slate-2); }
+.wz-opts[data-coklu] .wz-opt { position: relative; cursor: pointer; }
+.wz-coklu-girdi { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.wz-opts[data-coklu] .wz-opt:has(.wz-coklu-girdi:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+.wz-opts[data-coklu] .wz-opt:has(.wz-coklu-girdi:checked) { border-color: var(--green); background: var(--tomato-tint); }
+.wz-opts[data-coklu] .wz-opt:has(.wz-coklu-girdi:checked) .wz-oico { background: var(--green); color: #fff; }
+.wz-opts[data-coklu] .wz-opt:has(.wz-coklu-girdi:checked) .wz-otick { background: var(--green); border-color: var(--green); }
+.wz-opts[data-coklu] .wz-opt:has(.wz-coklu-girdi:checked) .wz-otick i { transform: scale(1); }

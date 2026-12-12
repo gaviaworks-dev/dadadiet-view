@@ -1,0 +1,24 @@
+/* Eski kabuktaki iki üye sayfasının (/hesabim/destek-olustur, /hesabim/destek-taleplerim; `layouts.uye`) mobil ek katmanı. Düzen bağlamaz;
+   iki sayfa `@push('head')` ile bağlar (nesil karışmaz: öbür eski gövdeler ve EN sayfaları bayt bayt aynı).
+   v2 zincirindeki kararların aynısı (7e-mobil-alt, Beyar 11.11; kural kaynağı `css/v2/canli-ek.css` "Alt kabuk" ve `css/v2/mobil/sayfa.css`
+   "dokunma"); v2 dosyaları bu zincire bağlı olmadığı için iki sayfada Görüş Bildir rayı ve sekmesi 641–1024'te kalıyordu (768'de içeriğin
+   sağ kenarını örtüyor, ray × sekme binmesi). Donör Gourmet prototipi @07437c0 `prototip.css` "Dalga 2 mobil · kabuk" ve "dokunma".
+   · Görüş Bildir sekmesi + kenar şeritleri 641–1024'te gizli (≤640'ta zaten gizli; giriş çekmecede ve altbilgideki "Öneri ve Şikâyet"te).
+   · Kırıntı, başlık (logo, ikon düğmeleri 43) ve altbilgi bağları (sütun 36, kurumsal 34/20, yasal 19, imza 20) dokunmatikte 44 px vuruş:
+     görsel boy ve sıra aynı, satır aralığı/dolgu vuruş alanına çevrilir (v2 `canli-ek.css` altbilgi ve `mobil/kabuk.css` başlık kuralları). */
+@media (min-width:641px) and (max-width:1024px){.feedback-tab,.fb-rail,.edge-rail{display:none}}
+@media (max-width:640px),(pointer:coarse){
+  .kirinti a{padding-block:calc((44px - 1lh) / 2);margin-block:calc((1lh - 44px) / 2)}
+  .kirinti a.kirinti-ev{padding:17.5px;margin:-17.5px}
+  .header .brand{padding-block:calc((44px - 23.77px) / 2);margin-block:calc((23.77px - 44px) / 2)}
+  .header .head-actions :is(.icon-btn,button){min-width:44px;min-height:44px}
+  .footer .foot-col a{padding-block:calc((44px - 1lh) / 2);margin-bottom:0}
+  .footer .foot-corp a{padding-block:calc((44px - 1lh) / 2);min-width:44px;text-align:center}
+  .footer .foot-legal{row-gap:0}
+  .footer .foot-legal a{padding-block:calc((44px - 1lh) / 2)}
+  .footer .foot-sign{padding-block:calc((44px - 1lh) / 2);margin-block:calc((1lh - 44px) / 2)}
+  /* Üst siyah şerit (641+ dokunmatik): görünür boy aynı, saydam halka şeridin dikey ortasında 44 (v2 `mobil/kabuk.css`, Gourmet `prototip.css`) */
+  .topbar :is(.tb-left a,.bs-item,.tb-lang-btn){position:relative}
+  .topbar .bs-item{min-width:44px}
+  .topbar :is(.tb-left a,.bs-item,.tb-lang-btn)::after{content:"";position:absolute;left:min(0px,calc((100% - 44px) / 2));right:min(0px,calc((100% - 44px) / 2));top:50%;height:44px;transform:translateY(-50%)}
+}

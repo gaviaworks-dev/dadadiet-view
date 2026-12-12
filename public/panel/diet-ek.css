@@ -1,0 +1,584 @@
+/* kaynak: DadaGastro@f38af276fe:public/panel/gastro-ek.css · uyarlama: diet-ek.js'in jenerik alt kümesinin kuralları; ayrıca gastro-ek-a.css, gastro-ek-c.css, gastro-ek-d.css — her blok kendi damgasını taşır (panel plan §1.5) */
+
+/* kaynak: DadaGastro@f38af276fe:public/panel/gastro-ek.css#L20-84 · uyarlama: yok (P3-1 görsel alanı, medya kipi) */
+
+.yetkili .form-gorsel [data-gorsel="kutuphane"]{ pointer-events:auto; }
+
+
+.yetkili .form-gorsel .kirpma-sahne{ min-height:120px; }
+.yetkili .form-gorsel .kirpma-sahne img[hidden]{ display:none; }
+
+
+.yetkili .gorsel-maket{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:var(--kit-atom,4px);
+  padding:var(--kit-satir,8px);
+  text-align:center;
+  background:
+    repeating-linear-gradient(45deg,
+      var(--zemin) 0 10px, var(--kagit) 10px 20px);
+  color:var(--metin-ikincil);
+}
+.yetkili .gorsel-maket b{ font-size:var(--yazi-13-5); color:var(--murekkep); word-break:break-all; }
+.yetkili .gorsel-maket small{ font-size:var(--yazi-12); }
+.yetkili .gorsel-maket em{ font-size:var(--yazi-12); font-style:normal; opacity:.75; }
+
+.yetkili .kirpma-arac .gorsel-secili{
+  flex:1 1 auto; min-width:0;
+  font-size:var(--yazi-13); color:var(--metin-ikincil);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+
+.yetkili .medya-kapi{ width:min(720px,100%); }
+.yetkili .medya-izgara{
+  display:grid; gap:var(--kit-satir,8px);
+  grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  max-height:52vh; overflow:auto;
+  margin-bottom:var(--kit-bolum,16px);
+}
+.yetkili .medya-kart{
+  display:flex; flex-direction:column; gap:2px;
+  padding:var(--kit-satir,8px);
+  border:var(--cizgi-1) solid var(--cizgi);
+  border-radius:var(--yuvarlak-md);
+  background:var(--kagit); text-align:left; cursor:pointer;
+  font:inherit; color:inherit;
+}
+.yetkili .medya-kart:hover,
+.yetkili .medya-kart:focus-visible{ border-color:var(--aksan); }
+/* Y-33 (yön.): kullanılmayan görselin çöp / geri al / kalıcı sil düğmeleri kartın sağ üstünde; çöpteki kart soluk, seçilemez. */
+.yetkili .medya-kart-kap{ position:relative; display:flex; }
+.yetkili .medya-kart-kap > .medya-kart{ flex:1; min-width:0; }
+.yetkili .medya-kart-kap .medya-kart-eylem{ position:absolute; top:var(--kit-atom,4px); right:var(--kit-atom,4px); background:var(--kagit); }
+.yetkili .medya-kart-kap .medya-kart-eylem + .medya-kart-eylem{ right:calc(var(--kit-atom,4px) + 40px); }
+.yetkili .medya-kart-kap.copte > .medya-kart{ opacity:.5; cursor:not-allowed; }
+.yetkili .medya-onizleme{
+  display:grid; place-items:center;
+  aspect-ratio:16/9; margin-bottom:var(--kit-atom,4px);
+  border-radius:var(--yuvarlak-sm,6px);
+  background:var(--zemin); color:var(--metin-ikincil); font-size:var(--yazi-18);
+}
+.yetkili .medya-kart b{ font-size:var(--yazi-13); color:var(--murekkep); word-break:break-all; }
+.yetkili .medya-kart small{ font-size:var(--yazi-12); color:var(--metin-ikincil); }
+.yetkili .medya-kart em{ font-size:var(--yazi-12); font-style:normal; color:var(--metin-ikincil); opacity:.8; }
+
+
+@supports (grid-template-rows: subgrid){
+  .yetkili :is(.alan-izgara, .kart-izgara):has(> .alan) > .alan.form-gorsel,
+  .yetkili .alan-izgara > .alan.form-gorsel,
+  .yetkili .alan.kart-izgara > .alan.form-gorsel{
+    grid-template-rows:none;
+    grid-row:auto;
+  }
+}
+
+/* kaynak: DadaGastro@f38af276fe:public/panel/gastro-ek.css#L96-107 · uyarlama: yok (K21 kırpma penceresi tutamakları, süzgeç çipi aralığı) */
+
+.yetkili .kirpma-pencere .cropper-point{ width:10px; height:10px; }
+.yetkili .kirpma-pencere .cropper-point.point-n{ top:-5px; margin-left:-5px; }
+.yetkili .kirpma-pencere .cropper-point.point-s{ bottom:-5px; margin-left:-5px; }
+.yetkili .kirpma-pencere .cropper-point.point-e{ right:-5px; margin-top:-5px; }
+.yetkili .kirpma-pencere .cropper-point.point-w{ left:-5px; margin-top:-5px; }
+.yetkili .kirpma-pencere .cropper-point.point-ne{ top:-5px; right:-5px; }
+.yetkili .kirpma-pencere .cropper-point.point-nw{ top:-5px; left:-5px; }
+.yetkili .kirpma-pencere .cropper-point.point-sw{ bottom:-5px; left:-5px; }
+.yetkili .kirpma-pencere .cropper-point.point-se{ bottom:-5px; right:-5px; width:10px; height:10px; }
+
+
+.yetkili .acilir-yuzey .cip.suzgec:not([hidden]) ~ .cip.suzgec{ margin-top:var(--kit-bagli); }
+
+/* kaynak: DadaGastro@f38af276fe:public/panel/gastro-ek.css#L116-272 · uyarlama: yok (sekme şeridi ve taşması) */
+
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler){
+  display:flex; flex-wrap:nowrap; align-items:stretch; gap:var(--bosluk-8);
+  justify-content:flex-start; margin-inline:0; padding:0;
+  border:0; background:transparent;
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:auto;
+}
+.yetkili .kart > :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler){ padding:0 var(--kit-bolum); }
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler) > [role="tab"]{
+  position:static; flex:1 0 auto; min-width:max-content;
+  display:flex; align-items:center; gap:var(--bosluk-8);
+  min-height:calc(var(--bosluk-22) + var(--bosluk-10) + var(--cizgi-2));
+  padding:0 var(--bosluk-4) var(--bosluk-10) 0;
+  border:0; border-bottom:var(--cizgi-2) solid var(--cizgi); border-radius:0; background:transparent;
+  font-size:var(--yazi-12-5); font-weight:var(--agirlik-kalin); line-height:var(--satir-govde); letter-spacing:0;
+  color:var(--metin-ikincil); white-space:nowrap; cursor:pointer;
+}
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler) > [role="tab"]::after{ display:none; }
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler) > [role="tab"]:is([aria-selected="true"], .aktif){
+  color:var(--aksan-koyu); border-bottom-color:var(--aksan); font-weight:var(--agirlik-kalin);
+}
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler) > [role="tab"]:not([aria-selected="true"]):not(.aktif):hover{ color:var(--murekkep); }
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler) > [role="tab"]:focus-visible{
+  outline:var(--cizgi-2) solid var(--aksan); outline-offset:calc(-1 * var(--cizgi-2));
+}
+
+.yetkili .panel-sayfa [role="tablist"]:not(.dil-sekmeler) [role="tab"] .sekme-sayi{
+  display:inline; min-width:0; height:auto; padding:0; border-radius:0; background:transparent;
+  font-size:inherit; font-weight:var(--agirlik-orta); font-variant-numeric:tabular-nums;
+  color:var(--metin-ikincil);
+}
+.yetkili .panel-sayfa [role="tablist"]:not(.dil-sekmeler) [role="tab"]:is([aria-selected="true"], .aktif) .sekme-sayi{ color:var(--aksan-koyu); }
+
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler)::-webkit-scrollbar{ display:block; height:var(--bosluk-4); }
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler)::-webkit-scrollbar-thumb{ background:var(--cizgi); border-radius:var(--yuvarlak-daire); }
+
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler){
+  gap:var(--kit-satir); box-shadow:inset 0 calc(-1 * var(--cizgi-1)) 0 var(--cizgi); scrollbar-width:none;
+}
+
+.yetkili .kart:has(> .suzgec-cubuk) > :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler):nth-child(1 of :not([data-serit-ok])),
+.yetkili .kart:has(> .tablo-kap) > :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler):nth-child(1 of :not([data-serit-ok])){ padding-top:var(--kit-grup); }
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler) > [role="tab"]{
+  flex:0 0 auto; padding:0 0 var(--bosluk-10); border-bottom-color:transparent;
+}
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler)::-webkit-scrollbar{ display:none; }
+.yetkili .kart[data-sekme-karti] > :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler):nth-child(1 of :not([data-serit-ok])){ padding-top:var(--kit-grup); }
+.yetkili .kart[data-sekme-karti] > :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler){ -webkit-mask-image:none; mask-image:none; }
+.yetkili .kart[data-sekme-karti] > .sayfa-dugme[data-serit-ok]:is(:has(+ :is(.sekmeler, .form-sekmeler)[role="tablist"]), :has(+ [data-serit-ok] + :is(.sekmeler, .form-sekmeler)[role="tablist"])){
+  background:linear-gradient(var(--cizgi), var(--cizgi)) left bottom / 100% var(--cizgi-1) no-repeat, var(--kagit); border-color:transparent; box-shadow:none;
+}
+.yetkili .kart[data-sekme-karti] > .sayfa-dugme[data-serit-ok="sag"]:is(:has(+ :is(.sekmeler, .form-sekmeler)[role="tablist"]), :has(+ [data-serit-ok] + :is(.sekmeler, .form-sekmeler)[role="tablist"])){ border-radius:0 var(--yuvarlak-lg) 0 0; }
+.yetkili .kart[data-sekme-karti] > .sayfa-dugme[data-serit-ok="sol"]:is(:has(+ :is(.sekmeler, .form-sekmeler)[role="tablist"]), :has(+ [data-serit-ok] + :is(.sekmeler, .form-sekmeler)[role="tablist"])){ border-radius:var(--yuvarlak-lg) 0 0 0; }
+.yetkili .kart[data-sekme-karti] > .sayfa-dugme[data-serit-ok]:is(:has(+ :is(.sekmeler, .form-sekmeler)[role="tablist"]), :has(+ [data-serit-ok] + :is(.sekmeler, .form-sekmeler)[role="tablist"]))::before{
+  content:""; position:absolute; top:0; bottom:var(--cizgi-1); width:var(--kit-grup); pointer-events:none;
+}
+.yetkili .kart[data-sekme-karti] > .sayfa-dugme[data-serit-ok="sag"]:is(:has(+ :is(.sekmeler, .form-sekmeler)[role="tablist"]), :has(+ [data-serit-ok] + :is(.sekmeler, .form-sekmeler)[role="tablist"]))::before{ right:100%; background:linear-gradient(90deg, transparent, var(--kagit)); }
+.yetkili .kart[data-sekme-karti] > .sayfa-dugme[data-serit-ok="sol"]:is(:has(+ :is(.sekmeler, .form-sekmeler)[role="tablist"]), :has(+ [data-serit-ok] + :is(.sekmeler, .form-sekmeler)[role="tablist"]))::before{ left:100%; background:linear-gradient(270deg, transparent, var(--kagit)); }
+.yetkili .kart[data-sekme-karti] > :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler):has(~ .cipler[role="tablist"], ~ [role="tabpanel"]:not([hidden]) > .kart > .cipler[role="tablist"]:nth-child(1 of :not([data-serit-ok]))){ margin-bottom:0; }
+.yetkili :is(.kart[data-sekme-karti], .kart[data-sekme-karti] > [role="tabpanel"]:not([hidden]) > .kart) > .cipler.tek-satir[role="tablist"]{ padding-top:var(--kit-grup); padding-bottom:0; padding-inline:var(--kit-bolum); }
+.yetkili .kart[data-sekme-karti] > [role="tabpanel"]:not(.kart, .kart-govde, [hidden]),
+.yetkili .kart[data-sekme-karti] > [role="tabpanel"]:not([hidden]) > .kart{ display:contents; }
+.yetkili :is(.kart[data-sekme-karti], .kart[data-sekme-karti] > [role="tabpanel"]:not([hidden]) > .kart) > [role="tablist"] + .suzgec-cubuk{ margin-top:0; }
+.yetkili .kart[data-sekme-karti] > :is(.sekmeler, .form-sekmeler)[role="tablist"] + .kart-bas{ padding-top:0; }
+.yetkili .kart[data-sekme-karti] > [role="tablist"] + .kart-govde,
+.yetkili .kart[data-sekme-karti] > [role="tablist"] ~ .kart-govde[role="tabpanel"]{ padding-top:0; }
+.yetkili .kart[data-sekme-karti] > [role="tabpanel"]:not(.kart, .kart-govde) > :first-child,
+.yetkili .kart[data-sekme-karti] > [role="tabpanel"]:not(.kart, .kart-govde) > .kart:first-child > :first-child{ padding-top:0; margin-top:0; }
+.yetkili .kart[data-sekme-karti] > [role="tablist"] + .kart-govde > :first-child,
+.yetkili .kart[data-sekme-karti] > [role="tablist"] ~ .kart-govde[role="tabpanel"] > :first-child,
+.yetkili .kart[data-sekme-karti] > [role="tabpanel"] > .kart-govde:first-child > :first-child,
+.yetkili .kart[data-sekme-karti] > [role="tabpanel"] > .kart:first-child > .kart-govde:first-child > :first-child,
+.yetkili .kart[data-sekme-karti] > :is(.sekmeler, .form-sekmeler)[role="tablist"] + .kart-bas > :first-child,
+.yetkili .kart[data-sekme-karti] > [role="tabpanel"] > .kart:first-child > .kart-bas:first-child > :first-child{ margin-top:0; }
+.yetkili :is(.kart[data-sekme-karti], .kart[data-sekme-karti] > [role="tabpanel"]:not([hidden]) > .kart) > .sayfa-dugme[data-serit-ok]:is(:has(+ .cipler[role="tablist"]), :has(+ [data-serit-ok] + .cipler[role="tablist"])){
+  align-items:center; padding-top:var(--kit-grup); padding-bottom:0;
+}
+.yetkili :is(.kart[data-sekme-karti], .kart[data-sekme-karti] > [role="tabpanel"]:not([hidden]) > .kart) > .sayfa-dugme[data-serit-ok]:is(:has(+ .cipler[role="tablist"]), :has(+ [data-serit-ok] + .cipler[role="tablist"])) > i{ height:auto; }
+
+.yetkili .panel-sayfa .adim-serit[data-form-serit]:not([data-form-standart] *){
+  flex-wrap:nowrap; gap:var(--kit-satir); overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+  box-shadow:inset 0 calc(-1 * var(--cizgi-1)) 0 var(--cizgi); scrollbar-width:none;
+}
+.yetkili .panel-sayfa .adim-serit[data-form-serit]:not([data-form-standart] *)::-webkit-scrollbar{ display:none; }
+.yetkili .panel-sayfa .adim-serit[data-form-serit]:not([data-form-standart] *) > li{
+  flex:0 0 auto; min-width:max-content; white-space:nowrap; border-bottom-color:transparent;
+  min-height:calc(var(--bosluk-22) + var(--bosluk-10) + var(--cizgi-2));
+}
+.yetkili .panel-sayfa .adim-serit[data-form-serit]:not([data-form-standart] *) > li[aria-selected="true"]{ color:var(--aksan-koyu); border-bottom-color:var(--aksan); }
+.yetkili .panel-sayfa .adim-serit[data-form-serit]:not([data-form-standart] *) > li[role="tab"]{ cursor:pointer; }
+.yetkili .panel-sayfa .adim-serit[data-form-serit]:not([data-form-standart] *) > li[role="tab"]:not([aria-selected="true"]):hover{ color:var(--murekkep); }
+.yetkili .panel-sayfa .adim-serit[data-form-serit]:not([data-form-standart] *) > li[role="tab"]:focus-visible{ outline:var(--cizgi-2) solid var(--aksan); outline-offset:calc(-1 * var(--cizgi-2)); }
+
+
+.yetkili .panel-sayfa [data-form-standart] .adim-serit[role="tablist"],
+.yetkili .panel-sayfa .adim-serit[data-form-serit]:not([data-form-standart] *),
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler){ gap:var(--bosluk-30); }
+.yetkili .panel-sayfa [data-form-standart] .adim-serit[role="tablist"] > li,
+.yetkili .panel-sayfa .adim-serit[data-form-serit]:not([data-form-standart] *) > li,
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler) > [role="tab"]{
+  min-height:var(--bosluk-44); margin-bottom:0; font-size:var(--yazi-14); border-bottom-width:var(--cizgi-3);
+}
+.yetkili .panel-sayfa [data-form-standart] .adim-serit[role="tablist"] > li > span,
+.yetkili .panel-sayfa .adim-serit[data-form-serit]:not([data-form-standart] *) > li > span{
+  width:var(--bosluk-22); height:var(--bosluk-22); font-size:var(--yazi-11);
+}
+.yetkili .panel-sayfa :is(.sekmeler, .form-sekmeler)[role="tablist"]:not(.dil-sekmeler) > [role="tab"] i{ font-size:var(--yazi-11); }
+
+.yetkili [role="tablist"][data-serit-tasma="sag"]{
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--kit-agir)),#0000);
+          mask-image:linear-gradient(90deg,#000 calc(100% - var(--kit-agir)),#0000);
+}
+.yetkili [role="tablist"][data-serit-tasma="sol"]{
+  -webkit-mask-image:linear-gradient(90deg,#0000,#000 var(--kit-agir));
+          mask-image:linear-gradient(90deg,#0000,#000 var(--kit-agir));
+}
+.yetkili [role="tablist"][data-serit-tasma="sol sag"]{
+  -webkit-mask-image:linear-gradient(90deg,#0000,#000 var(--kit-agir),#000 calc(100% - var(--kit-agir)),#0000);
+          mask-image:linear-gradient(90deg,#0000,#000 var(--kit-agir),#000 calc(100% - var(--kit-agir)),#0000);
+}
+
+.yetkili [role="tablist"][data-serit-tasma]{ scroll-padding-inline:var(--kit-agir); }
+.yetkili [role="tablist"][data-serit-oklu]{ scroll-padding-inline:calc(var(--bosluk-44) + var(--kit-grup)); }
+.yetkili [role="tablist"][data-serit-oklu][data-serit-tasma="sag"]{
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--bosluk-44) - var(--kit-grup)),#0000 calc(100% - var(--bosluk-44)));
+          mask-image:linear-gradient(90deg,#000 calc(100% - var(--bosluk-44) - var(--kit-grup)),#0000 calc(100% - var(--bosluk-44)));
+}
+.yetkili [role="tablist"][data-serit-oklu][data-serit-tasma="sol"]{
+  -webkit-mask-image:linear-gradient(90deg,#0000 var(--bosluk-44),#000 calc(var(--bosluk-44) + var(--kit-grup)));
+          mask-image:linear-gradient(90deg,#0000 var(--bosluk-44),#000 calc(var(--bosluk-44) + var(--kit-grup)));
+}
+.yetkili [role="tablist"][data-serit-oklu][data-serit-tasma="sol sag"]{
+  -webkit-mask-image:linear-gradient(90deg,#0000 var(--bosluk-44),#000 calc(var(--bosluk-44) + var(--kit-grup)),#000 calc(100% - var(--bosluk-44) - var(--kit-grup)),#0000 calc(100% - var(--bosluk-44)));
+          mask-image:linear-gradient(90deg,#0000 var(--bosluk-44),#000 calc(var(--bosluk-44) + var(--kit-grup)),#000 calc(100% - var(--bosluk-44) - var(--kit-grup)),#0000 calc(100% - var(--bosluk-44)));
+}
+.yetkili [role="tablist"][data-serit-surukleniyor]{ cursor:grabbing; user-select:none; }
+.yetkili [role="tablist"][data-serit-surukleniyor] > *{ cursor:grabbing; }
+.yetkili .sayfa-dugme[data-serit-ok]{
+  position:absolute; z-index:1; top:anchor(top); bottom:anchor(bottom);
+  width:var(--bosluk-44); min-width:0; height:auto; margin:0; padding:0;
+}
+.yetkili .sayfa-dugme[data-serit-ok="sol"]{ left:anchor(left); }
+.yetkili .sayfa-dugme[data-serit-ok="sag"]{ right:anchor(right); }
+.yetkili .sayfa-dugme[data-serit-ok][hidden]{ display:none; }
+.yetkili .sayfa-dugme[data-serit-ok]{ align-items:flex-end; padding-bottom:calc(var(--bosluk-10) + var(--cizgi-3) - var(--cizgi-1)); }
+.yetkili .sayfa-dugme[data-serit-ok] > i{ display:inline-flex; align-items:center; height:calc(var(--bosluk-44) - var(--bosluk-10) - var(--cizgi-3)); }
+.yetkili [role="tablist"][data-serit-no="1"]{ anchor-name:--serit-1; } .yetkili [data-serit-ok][data-serit-no="1"]{ position-anchor:--serit-1; }
+.yetkili [role="tablist"][data-serit-no="2"]{ anchor-name:--serit-2; } .yetkili [data-serit-ok][data-serit-no="2"]{ position-anchor:--serit-2; }
+.yetkili [role="tablist"][data-serit-no="3"]{ anchor-name:--serit-3; } .yetkili [data-serit-ok][data-serit-no="3"]{ position-anchor:--serit-3; }
+.yetkili [role="tablist"][data-serit-no="4"]{ anchor-name:--serit-4; } .yetkili [data-serit-ok][data-serit-no="4"]{ position-anchor:--serit-4; }
+.yetkili [role="tablist"][data-serit-no="5"]{ anchor-name:--serit-5; } .yetkili [data-serit-ok][data-serit-no="5"]{ position-anchor:--serit-5; }
+.yetkili [role="tablist"][data-serit-no="6"]{ anchor-name:--serit-6; } .yetkili [data-serit-ok][data-serit-no="6"]{ position-anchor:--serit-6; }
+.yetkili [role="tablist"][data-serit-no="7"]{ anchor-name:--serit-7; } .yetkili [data-serit-ok][data-serit-no="7"]{ position-anchor:--serit-7; }
+.yetkili [role="tablist"][data-serit-no="8"]{ anchor-name:--serit-8; } .yetkili [data-serit-ok][data-serit-no="8"]{ position-anchor:--serit-8; }
+.yetkili [role="tablist"][data-serit-no="9"]{ anchor-name:--serit-9; } .yetkili [data-serit-ok][data-serit-no="9"]{ position-anchor:--serit-9; }
+.yetkili [role="tablist"][data-serit-no="10"]{ anchor-name:--serit-10; } .yetkili [data-serit-ok][data-serit-no="10"]{ position-anchor:--serit-10; }
+.yetkili [role="tablist"][data-serit-no="11"]{ anchor-name:--serit-11; } .yetkili [data-serit-ok][data-serit-no="11"]{ position-anchor:--serit-11; }
+.yetkili [role="tablist"][data-serit-no="12"]{ anchor-name:--serit-12; } .yetkili [data-serit-ok][data-serit-no="12"]{ position-anchor:--serit-12; }
+
+/* kaynak: DadaGastro@f38af276fe:public/panel/gastro-ek-a.css#L10-53 · uyarlama: yok (KÖ-A1 galeri) */
+
+.yetkili .g-izgara{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+  gap:var(--kit-grup);
+  margin-top:var(--kit-grup);
+}
+.yetkili .g-izgara:empty{ display:none; }
+
+.yetkili .g-kart{
+  position:relative;
+  border:var(--cizgi-1) solid var(--cizgi);
+  border-radius:var(--yuvarlak-md);
+  background:var(--kagit);
+  overflow:hidden;
+  cursor:grab;
+}
+.yetkili .g-kart.surukleniyor{ opacity:.45; cursor:grabbing; }
+.yetkili .g-kart-gorsel{
+  display:block; aspect-ratio:4/3;
+  background:var(--zemin) center/cover no-repeat;
+}
+.yetkili .g-kart-ad{
+  display:block;
+  padding:var(--kit-bagli) var(--kit-satir);
+  font-size:var(--yazi-13); color:var(--metin-ikincil);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+.yetkili .g-kart-sil{
+  position:absolute; top:var(--kit-bagli); right:var(--kit-bagli);
+  width:28px; height:28px; min-width:0; padding:0;
+  border-radius:var(--yuvarlak-daire);
+  background:var(--murekkep); color:var(--kagit);
+  border:var(--cizgi-1) solid var(--murekkep);
+}
+.yetkili .g-kart-sil:hover{ background:var(--hata); border-color:var(--hata); color:var(--kagit); }
+.yetkili .g-kapak-rozet{
+  position:absolute; top:var(--kit-bagli); left:var(--kit-bagli);
+  padding:2px var(--kit-bagli);
+  border-radius:var(--yuvarlak-sm);
+  background:var(--aksan-koyu); color:var(--kagit);
+  font-size:var(--yazi-13); font-weight:700; line-height:1.6;
+}
+.yetkili .birak-alani.uzerinde{ border-color:var(--aksan-koyu); background:var(--zemin); }
+
+/* kaynak: DadaGastro@f38af276fe:public/panel/gastro-ek-c.css#L28-31 · uyarlama: yok (KÖ-C4 koşullu alan) */
+
+.yetkili [data-kosul]:not([hidden]){
+  border-left:2px solid var(--aksan-yikama);
+  padding-left:var(--kit-satir);
+}
+
+/* kaynak: DadaGastro@f38af276fe:public/panel/gastro-ek-d.css#L39-120 · uyarlama: yok (aranabilir açılır liste; süzgeç yüzeyi) */
+
+.yetkili .acilir-yuzey[data-aranabilir-yuzey]:not(.suzgec-tasma-yuzey *) { min-width: max(100%, 220px); }
+.yetkili .acilir-yuzey[data-aranabilir-yuzey]:not([hidden]) { display: flex; flex-direction: column; overflow: hidden; }
+.yetkili [data-aranabilir-yuzey] > .acilir-arama { flex: 0 0 auto; }
+.yetkili [data-aranabilir-yuzey] > [role="listbox"] { overflow-y: auto; min-height: 0; }
+.yetkili [data-aranabilir-yuzey] .acilir-kalem[data-etkin] {
+  outline: var(--odak-kalinlik) solid var(--odak-renk); outline-offset: calc(var(--odak-ofset) * -1);
+}
+
+
+.yetkili .acilir-yuzey[data-aranabilir-kuruldu]:not(.suzgec-tasma-yuzey *) { min-width: max(100%, 220px); }
+.yetkili .acilir-yuzey[data-aranabilir-kuruldu] > .acilir-arama { position: sticky; top: 0; z-index: 1; background: var(--kagit); }
+.yetkili .acilir-yuzey[data-aranabilir-kuruldu] .cip[data-etkin] {
+  outline: var(--odak-kalinlik) solid var(--odak-renk); outline-offset: var(--odak-ofset);
+}
+.yetkili .acilir-yuzey[data-aranabilir-kuruldu] label[data-etkin] {
+  outline: var(--odak-kalinlik) solid var(--odak-renk); outline-offset: calc(var(--odak-ofset) * -1);
+}
+
+
+.yetkili .acilir-yuzey.suzgec:not(.suzgec-tasma-yuzey *) {
+  --sz-kenar: var(--kit-bagli);
+  --sz-ic: var(--bosluk-11);
+  min-width: max(100%, 220px);
+  padding: 0 var(--sz-kenar) var(--sz-kenar);
+}
+.yetkili .acilir-yuzey.suzgec:has(> .suzgec-ek-obek):not(.suzgec-tasma-yuzey *) {
+  --sz-kenar: var(--kit-grup);
+  --sz-ic: 0px;
+}
+.yetkili .acilir-yuzey.suzgec:not(.suzgec-tasma-yuzey *) > .acilir-bas {
+  position: sticky; top: 0; z-index: 2;
+  box-sizing: border-box; height: var(--bosluk-40);
+  margin: 0 calc(var(--sz-kenar) * -1);
+  padding: 0 calc(var(--sz-kenar) + var(--sz-ic));
+  background: var(--kagit);
+}
+.yetkili .acilir-yuzey.suzgec:not([data-aranabilir-kuruldu]):not(.suzgec-tasma-yuzey *) > .acilir-bas {
+  border-bottom: var(--cizgi-1) solid var(--cizgi);
+  margin-bottom: var(--kit-bagli);
+}
+.yetkili .acilir-yuzey.suzgec[data-aranabilir-kuruldu]:not(.suzgec-tasma-yuzey *) > .acilir-arama {
+  top: var(--bosluk-40); z-index: 2;
+  box-sizing: border-box; height: var(--bosluk-44);
+  width: calc(100% + var(--sz-kenar) * 2);
+  margin: 0 calc(var(--sz-kenar) * -1) var(--kit-bagli);
+  padding: 0 calc(var(--sz-kenar) + var(--sz-ic));
+  border: 0; border-bottom: var(--cizgi-1) solid var(--cizgi); border-radius: 0;
+}
+.yetkili .acilir-yuzey.suzgec[data-aranabilir-kuruldu]:not(:has(> .acilir-bas)):not(.suzgec-tasma-yuzey *) > .acilir-arama { top: 0; }
+
+.yetkili .acilir-yuzey.suzgec:not(:has(> .suzgec-ek-obek)) > .cip.suzgec {
+  min-height: var(--bosluk-44);
+  padding: var(--bosluk-8) var(--bosluk-11);
+  gap: var(--bosluk-11);
+  border: 0; border-radius: var(--yuvarlak-sm);
+  background: none; color: var(--murekkep-yumusak);
+  font-size: var(--yazi-13-5); font-weight: var(--agirlik-govde);
+  white-space: normal; overflow-wrap: anywhere;
+}
+.yetkili .acilir-yuzey.suzgec:not(:has(> .suzgec-ek-obek)) > .cip.suzgec:not([hidden]) ~ .cip.suzgec { margin-top: var(--bosluk-2); }
+.yetkili .acilir-yuzey.suzgec:not(:has(> .suzgec-ek-obek)) > .cip.suzgec:hover { background: var(--zemin); color: var(--murekkep); }
+.yetkili .acilir-yuzey.suzgec:not(:has(> .suzgec-ek-obek)) > .cip.suzgec[data-etkin] { background: var(--zemin); }
+.yetkili .acilir-yuzey.suzgec:not(:has(> .suzgec-ek-obek)) > .cip.suzgec:is(.aktif, [aria-selected="true"], [aria-pressed="true"]) {
+  background: var(--aksan-yikama); color: var(--aksan-koyu); font-weight: var(--agirlik-govde);
+}
+.yetkili .acilir-yuzey.suzgec:not(:has(> .suzgec-ek-obek)) > .cip.suzgec:is([data-etkin], :focus-visible) {
+  outline: var(--odak-kalinlik) solid var(--odak-renk); outline-offset: calc(var(--odak-ofset) * -1);
+}
+.yetkili .acilir-yuzey.suzgec:not(:has(> .suzgec-ek-obek)) > .cip.suzgec::after {
+  content: ""; flex: none; margin-left: auto;
+  width: var(--bosluk-5); height: var(--bosluk-10);
+  border: solid transparent; border-width: 0 var(--cizgi-2) var(--cizgi-2) 0;
+  transform: translateY(calc(var(--cizgi-2) * -1)) rotate(45deg);
+}
+.yetkili .acilir-yuzey.suzgec:not(:has(> .suzgec-ek-obek)) > .cip.suzgec:is(.aktif, [aria-selected="true"], [aria-pressed="true"])::after { border-color: currentColor; }
+.yetkili .acilir-yuzey.suzgec:not(:has(> .suzgec-ek-obek)) > .cip.suzgec.ozel-son:not([hidden]) { margin-bottom: calc(var(--kit-bagli) * 2 + var(--cizgi-1)); }
+.yetkili .acilir-yuzey.suzgec:not(:has(> .suzgec-ek-obek)) > .cip.suzgec.ozel-son::before {
+  content: ""; position: absolute; left: 0; right: 0; top: auto;
+  bottom: calc((var(--kit-bagli) + var(--cizgi-1)) * -1);
+  height: var(--cizgi-1); transform: none; background: var(--cizgi); pointer-events: none;
+}
+::highlight(suzgec-eslesme) { color: var(--aksan); text-decoration-line: underline; text-decoration-thickness: var(--cizgi-2); }
+
+/* kaynak: DadaGastro@f38af276fe:public/panel/gastro-ek-d.css#L139 · uyarlama: yok ("•••" içi süzgeç açılırı) */
+
+.yetkili .suzgec-tasma-yuzey { left: auto; }
+
+/* kaynak: DadaGastro@f38af276fe:public/panel/gastro-ek-d.css#L149-154 · uyarlama: yok (açılır yerleşimi; sunucu süzgeç şeridi notu) */
+
+.yetkili .suzgec-cubuk:has(.acilir-yuzey.kistir:not([hidden])) { position: relative; }
+.yetkili .suzgec-cubuk :has(> .acilir-yuzey.kistir:not([hidden])) { position: static; }
+.yetkili .acilir-yuzey.kistir { top: auto; right: auto; left: 0; max-width: 100%; margin-top: var(--bosluk-6); }
+
+
+.yetkili .suzgec-adres-notu { flex-wrap: wrap; }
+
+/* kaynak: DadaGastro@f38af276fe:public/panel/gastro-ek-d.css#L162-168 · uyarlama: yok (KÖ-D6 arama kutusu koruması) */
+
+@media (min-width: 1100px) {
+  .yetkili .suzgec-cubuk.arama-korunur { flex-wrap: wrap; }
+  .yetkili .suzgec-cubuk.arama-korunur > .sag { order: 1; }
+  .yetkili .suzgec-cubuk.arama-korunur > .suzgec-alt { order: 2; }
+  .yetkili .suzgec-cubuk.arama-korunur > div:not([class]) > .alan-secim { flex: 0 0 auto; width: auto; }
+  .yetkili .suzgec-cubuk.arama-korunur > div:not([class]) > .suzgec-alt { order: 2; }
+}
+
+/* eklendi: pasif (F etiketli) menü satırı — karar "MENÜ", components/admin/kenar-menu. Kitte ve donörde pasif satır yok;
+   değerler eski resources/css/admin.css'in `.panel-menu-link.gelecek` ve `.faz-etiketi` kuralları, renkler kit jetonu. */
+.yetkili .panel-menu-link.gelecek{ cursor:not-allowed; opacity:.72; }
+.yetkili .panel-menu-link.gelecek:hover{ background:none; }
+.yetkili .panel-menu-link .faz-etiketi{ margin-left:auto; flex:none; font-size:var(--yazi-10-5); color:var(--koyu-metin-42); }
+.yetkili.panel-katli .panel-menu-link .faz-etiketi{ display:none; }
+
+/* eklendi: atlama bağlantısı — layouts/admin (erişilebilirlik; kitte ve donörde yok). Değerler eski
+   resources/css/admin.css'in `.atlama-baglantisi` kuralı. */
+.atlama-baglantisi{ position:fixed; z-index:999; top:8px; left:8px; transform:translateY(-150%); background:#fff; color:#111; padding:10px; }
+.atlama-baglantisi:focus{ transform:none; }
+
+/* kaynak: DadaGastro@abce20980b:public/panel/gastro-ek.css#L275-284,L293 · uyarlama: yok (hizalama H0 · P11 "PanelDurumlari tonları": olumlu durum yeşili — G, Beyar 29 Eyl: yalnız gerçek olumlu durum `basari`; `App\Yonetim\Servisler\PanelDurumlari` rozet ve hap ailelerinin `basari` tonu, sayaç kartının "Eksik yok." satırı `.kpi-degisim.iyi`. `.alan-ozet.iyi/.bilgi` D'de `/f5/yonetim-kayit-donusu.css`te) */
+.yetkili{
+  --basari: var(--marka-basari, #1c7a4e);
+  --basari-yikama: var(--marka-basari-yikama, #eaf7f0);
+  --basari-cizgi: var(--marka-basari-cizgi, #cdeadd);
+}
+.yetkili .durum-hapi.basari{ background:var(--basari-yikama); color:var(--basari); }
+.yetkili .durum-hapi.ikonlu.basari,
+.yetkili .durum-hapi.kucuk-ikonlu.basari{ border-color:var(--basari-cizgi); }
+.yetkili .rozet.basari{ background:var(--basari-yikama); color:var(--basari); border-color:var(--basari-cizgi); }
+.yetkili .kpi-degisim.iyi{ color:var(--basari); }
+
+/* kaynak: DadaGastro@956acb363b:public/panel/gastro-ek.css#L110-113 · uyarlama: yok (Log kartı ve Log tablosundaki bağlar markanın koyu aksan renginde; revize 24 Eki madde 1/12) */
+.yetkili [data-log-karti] .tablo td a,
+.yetkili #lgTablo td a:not(.ikon-dugme){ color:var(--aksan-koyu); }
+.yetkili [data-log-karti] .tablo td a:hover,
+.yetkili #lgTablo td a:not(.ikon-dugme):hover{ text-decoration:underline; text-underline-offset:2px; }
+
+/* kaynak: DadaGastro@a05b8619d7:public/panel/gastro-ek-d.css#L171 · uyarlama: kapsam `[data-panel="yonetim"]` (panelde sınıfsız bağlantı — tablo hücresi, açıklama, durum satırı — tarayıcı mavisi yerine marka aksanı; :where ile özgüllük sıfır, bileşen kuralları ezer; yalnız /yonetim — kabuk Diyetisyen Paneli ile ortak) */
+:where(.yetkili[data-panel="yonetim"] a[href]) { color: var(--aksan-koyu); }
+
+/* kaynak: DadaGastro@a444447a74:public/panel/gastro-ek-b.css#L44-48 · uyarlama: kapsam `[data-panel="yonetim"]` (şeritte seçici kutular daralmaz — "Cihaz: '" diye kesilmek yerine kitin taşma menüsüne (•••) iner; menüdeki seçici tam genişlik; yalnız /yonetim — kabuk Diyetisyen Paneli ile ortak) */
+@media (min-width: 1100px) {
+  .yetkili[data-panel="yonetim"] .suzgec-cubuk > .alan:not(:has(input[type=search])) { flex: 0 0 auto; }
+}
+
+.yetkili[data-panel="yonetim"] .suzgec-tasma-yuzey .alan-secim { min-width: max-content; }
+
+/* kaynak: DadaGastro@956acb363b:public/kanon/admin.css#L707-709 (K13 ≤1100 yığılı düzenle çakışan kural) · uyarlama: dar ekranda tavan kalkar — kanonun `.panel-sayfa:has(.form-eylem) .form-yan` tavanı (100vh − çubuk) K13'ün `max-height:none`ını özgüllükle eziyordu; yığılı düzende yan sütun sayfayla akar, dipteki yan kart düğmeleri sabit işlem çubuğunun altında kalıp dokunulamıyordu (yönetim ve diyetisyen formları; 2. sekme ölçtü, 390: yan sütun 664 px). Kanon kopyası bayt kilitli (KanonHashKapisiTest) ve K salt okunur: düzeltme iki panelin ortak ek katmanında; K'ye taşınması kanon sahibine not. */
+@media (max-width:1100px){
+  .yetkili .panel-sayfa:has(.form-eylem) .form-yan{ max-height:none; }
+}
+
+/* kaynak: DadaGastro@956acb363b:public/kanon/bilesenler.css#L478-486 (`.alan-etiket` + `.istege-bagli` eki) · uyarlama: donör formlarının birim/dil eki `.acilir-kalem` sınıfıyla basılıyor ("Günlük kalori — kcal"); o sınıf kitte açılır menü satırıdır (`display:flex; width:100%; min-height:44px`) ve etiketin içinde satırı kırıyor, dar sütunda ek ve "isteğe bağlı" üst üste biniyordu (2. sekme bulgusu, yönetim program kurgusu). Etiket içindeyken ek, `.istege-bagli` gibi satır içi ikincil metindir. */
+.yetkili .alan-etiket > .acilir-kalem{
+  display:inline; width:auto; min-height:0; padding:0; border-radius:0; cursor:inherit;
+  font-size:var(--yazi-11-5); font-weight:var(--agirlik-govde); color:var(--metin-ikincil); white-space:nowrap;
+}
+.yetkili .alan-etiket > .acilir-kalem:hover{ background:none; color:var(--metin-ikincil); }
+.yetkili .alan-etiket{ flex-wrap:wrap; row-gap:0; }
+.yetkili .alan-etiket > .istege-bagli{ white-space:nowrap; }
+
+/* eklendi (R1-ÇEVİRİ-PANEL B1): dil rayı beş dil + "· Taslak" işaretiyle form kartına sığmıyor; kitin rayı (`.sekmeler`)
+   kaydırma çubuğunu gizleyerek yatay taşıyordu ve son dil ("Rusça · Taslak") kartın dışında kalıyordu (1440'ta ölçüldü).
+   G'nin rayı dört dil, işaretsiz — sığıyor. Ray ikinci satıra kırılır; kit dosyası değişmez. */
+.yetkili .dil-sekmeler{ flex-wrap:wrap; overflow-x:visible; }
+
+/* kaynak: DadaGastro@f38af276fe:public/kanon/bilesenler.css#L10515-10554 · uyarlama: yalnız ≤640 (site taraması taşma satırları). Kitin `.yetkili .panel-bas{flex-wrap:nowrap}` + başlık bloğu `flex:1 1 0` kararı 1440'ta ölçüldü ("şerit SARMAZ, ikinciller •••'e iner"); dar ekranda ikinciller zaten •••'te, ama birincil düğme şeritte kalıp başlık bloğunu 64–92px'e sıkıştırıyordu — kırılamayan tek sözcük kutusundan taşıyordu (390: /yonetim/hesaplayicilar h1 +36, /diyetisyen-paneli/bildirimler h1 +54 ve p +38; donör admin-hesaplayicilar.html'de de aynı +36). Dar ekranda kanonun kendi `.panel-bas` tabanı döner: sarar, başlık bloğu içerik genişliğiyle satırı alır, eylem satırı alt satırda kanonun `margin-left:auto`suyla sağa yaslı. Kit kopyası bayt kilitli (KanonHashKapisiTest): düzeltme iki panelin ortak ek katmanında. */
+@media (max-width:640px){
+  .yetkili .panel-bas{ flex-wrap:wrap; }
+  .yetkili .panel-bas > :first-child{ flex-basis:auto; }
+}
+
+/* eklendi (Beyar 6b, yönetim sayfa başı): kitin `.yetkili .panel-bas` kararı (sol blok `flex:1 1 0` + `max-width:60ch`, şerit
+   `nowrap`) başlık ile açıklamayı TEK sütunda tutuyor; şeritte 4–5 düğme olunca sütun düğmelerin kalan payına iniyordu —
+   ölçüldü: /yonetim/besinler açıklaması 1440'ta 164px · 10 satır, 1280'de 4px · 29 satır; /yonetim/kac-kalori 1280'de 13 satır.
+   Kitin ••• ölçümü (admin-kit.js §1b) bunu yakalamıyor: sol bloğun SIKIŞMIŞ genişliğini ölçtüğü için şerit "sığıyor" görünüyor.
+   Yeni düzen (G yönetim sayfa başıyla aynı sıra: başlık + eylemler üstte, açıklama altta): sol blok `display:contents` ile
+   açılır, h1 · eylem şeridi · açıklama `.panel-bas`ın doğrudan flex öğeleri olur. Üst satır başlık + şerit (şerit kitin
+   `margin-left:auto`suyla sağa yaslı); başlıkla sığmazsa şerit bütün olarak alt satıra sarar, yine sağa yaslı. Açıklama
+   `flex-basis:100%` ile en altta tam genişlik — kitin `66ch` sınırı kalkar, uzun metin ~2 satıra iner. DOM sırası değişmez
+   (h1 → açıklama → düğmeler; ekran okuyucu ve sekme sırası aynı). Yalnız yönetim (`data-panel="yonetim"`) ve yalnız
+   kitin `div{h1,p}` kalıbında (`:has(> h1)`); başka yapılı sayfa başları kitin kararında kalır. Kit kopyası bayt kilitli
+   (KanonHashKapisiTest): düzeltme ortak ek katmanında, Blade'lere dokunulmadı. */
+.yetkili[data-panel="yonetim"] .panel-bas:has(> div:first-child > h1){ flex-wrap:wrap; align-items:center; row-gap:var(--kit-bagli); }
+.yetkili[data-panel="yonetim"] .panel-bas > div:first-child:not(.eylem-satiri):has(> h1){ display:contents; }
+.yetkili[data-panel="yonetim"] .panel-bas > div:first-child:has(> h1) > *{ flex:0 0 100%; order:-1; min-width:0; }
+.yetkili[data-panel="yonetim"] .panel-bas > div:first-child:has(> h1) > h1{ flex:1 1 auto; order:0; }
+.yetkili[data-panel="yonetim"] .panel-bas > div:first-child:has(> h1) > h1 ~ *{ order:2; max-width:none; }
+.yetkili[data-panel="yonetim"] .panel-bas:has(> div:first-child > h1) > .eylem-satiri{ order:1; }
+
+/* kaynak: DadaGastro@956acb363b:resources/views/turetilmis/admin/admin-ayarlar.blade.php (Ayarlar: `.panel-sayfa` içinde kartlar
+   tam genişlik, sekmeler tek satırda, alanlar `.alan-izgara.c2`) · uyarlama (Beyar 11.11 madde 19): kitin `.form-duzen` ızgarası
+   (`admin.css` §form, `minmax(0,1fr) var(--kit-yan-w)`) yan sütunu HER formda ayırıyor; yan kartı olmayan formda (Ayarlar,
+   Menü & Navigasyon, Komisyon ayarları, Üye künyesi, onay incelemeleri…) 320px'lik boş sütun kalıyor, ana kart daralıp sekme
+   şeridi oka taşıyordu (1440'ta ölçüldü: Ayarlar kartı 708px, 9 sekmenin 7'si görünür). Yan sütun yoksa ızgara tek sütun:
+   kart sayfa genişliğinde, sekmelerin hepsi geniş ekranda görünür (kaydırma yalnız sığmayan dar ekranda, kitin şerit okları).
+   Yan kartlı formlar değişmez. Yalnız yönetim; kit kopyası bayt kilitli (KanonHashKapisiTest). */
+.yetkili[data-panel="yonetim"] .form-duzen:not(:has(> .form-yan)){ grid-template-columns:minmax(0,1fr); }
+
+/* kaynak: DadaGastro@9c7ce22275:public/f5/yonetim-ansiklopedi-form.js#L60-90 · uyarlama: Gastro'nun kararı ("dar ekranda uzun ad `.tur-rozeti`den taşar; ortak CSS'e dokunulmaz, ad sığdığı yere kadar kısalır ve '…' alır, tam ad rozetin `title`ında") JS ölçümüyle yapılıyor çünkü Gastro'da kök ve ad tek metin düğümü; Diet'te ad ayrı bir `<span>` eki olduğu için kitin kendi çip adı kalıbıyla (`.cip.cs-ikonlu > span`, admin.css V-12b: "ad ikinci bilgidir, ikon birinci") CSS'le kısalır, tam ad Blade'de `title`da. Ölçüldü 390: /yonetim/program-bul/oneriler/duzenle "Kart · Günlük Kalori İhtiyacı hesaplayıcısı" rozetten +113, ekranın dışına +55 taşıyordu. */
+.yetkili .adim-govde > .tur-rozeti > span{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+
+/* eklendi: tasma2 (site taraması 3) — kanon §12 künye ızgarasının dar ekran kuralı `.kunye.belge`ye de. Kanon `.kunye`yi
+   ≤640'ta tek sütuna indirir (`bilesenler.css` §12), ama kimlik ızgarası kipi `.kunye.belge{repeat(3,…)}` o kuraldan SONRA
+   ve daha özgül yazıldığı için dar ekranda da üç sütunda kalıyordu (G kanonunda da aynı): 390'da hücre 101px, etiket
+   sütunu 69px, büyük harfli `dt` kutusundan taşıyordu — ölçüldü /yonetim/uyeler/35 "Kullanıcı adı" +11, /yonetim/
+   siparisler/22 "Başlangıç" +16, /diyetisyen-paneli/danisanlar/{id} EN "Relationship" +34. Dar ekranda kanonun kendi
+   tabanı döner (tek sütun); 640 üstü değişmez. Kit kopyası bayt kilitli: düzeltme iki panelin ortak ek katmanında. */
+@media (max-width:640px){
+  .yetkili .kunye.belge{ grid-template-columns:1fr; }
+}
+
+/* eklendi (d7-sistem, Beyar 11.11 madde 20a/d): Sistem Durumu › Bağlantılar — satırda yapılandırmanın özeti, uzun teknik
+   döküm kitin `.kademe-kapali` açılırında ("Ayrıntıyı göster" hücrede; "Uçları göster" API satırının altındaki tam genişlik
+   satırda). Uç dökümü: modül başlığı (`.tablo-grup th` ölçüsü) + yöntem rozeti ve adres satırı, geniş ekranda sütunlara
+   dağılır; iç içe `<table>` yerine ARIA tablo (kitin sütun disiplini iç tabloyu da sayardı). API satırı ile altındaki satır
+   tek kayıt gibi okunur (ara çizgi yok); kanonun "son hücre sağa yaslı" kuralı tam genişlik hücrede geçersiz.
+   Gastro'nun Sistem Durumu'nda uç dökümü yok; yalnız bu ekran. */
+.yetkili .sd-ayrinti{ margin-top:var(--bosluk-8); }
+.yetkili .sd-ayrinti-liste{ margin:0; padding:0 0 var(--bosluk-8) var(--bosluk-16); display:grid; gap:var(--bosluk-4); }
+.yetkili .tablo tr:has(+ tr.sd-uclar-satir) > td{ border-bottom-color:transparent; }
+.yetkili .tablo.panel tr.sd-uclar-satir > td{ padding-top:0; text-align:left; }
+.yetkili .tablo tbody tr.sd-uclar-satir:hover{ background:none; }
+.yetkili .sd-uclar-ic{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap:0 var(--bosluk-24); padding-bottom:var(--bosluk-8);
+}
+.yetkili .sd-uc-bas{
+  margin:var(--bosluk-12) 0 var(--bosluk-4);
+  font-size:var(--yazi-11-5); font-weight:var(--agirlik-ekstra);
+  letter-spacing:var(--aralik-versal-3); text-transform:uppercase; color:var(--murekkep);
+}
+.yetkili .tablo.panel td .sd-uc-bas small{
+  display:inline; margin:0 0 0 var(--bosluk-6);
+  text-transform:none; letter-spacing:0; font-weight:var(--agirlik-orta); color:var(--murekkep-yumusak);
+}
+.yetkili .sd-uc-tablo [role="row"]{
+  display:grid; grid-template-columns:8.5rem minmax(0, 1fr); gap:var(--bosluk-8); align-items:center;
+  padding:var(--bosluk-4) 0; border-top:var(--cizgi-1) solid var(--cizgi);
+}
+.yetkili .sd-uc-tablo .sd-uc-yontem{ display:flex; flex-wrap:wrap; gap:var(--bosluk-4); }
+.yetkili .sd-uc-tablo code{ overflow-wrap:anywhere; }
+/* Döküm tablonun kendiliğinden genişliğine katılmaz; hücrenin genişliğini alır. Dar ekranda tablo kabında yatay kayar
+   (ölçüldü 390: kap 308, tablo 702 — kitin bütün sütunları); döküm kaydırmayla kaçmasın diye kabın görünen genişliğinde
+   ve solda yapışık durur, yöntem sütunu daralır, rozetler alt alta sarar. */
+.yetkili .tablo tr.sd-uclar-satir > td > .sd-ayrinti{ width:0; min-width:100%; }
+@media (max-width:640px){
+  .yetkili .tablo tr.sd-uclar-satir > td > .sd-ayrinti{ position:sticky; left:var(--bosluk-22); width:calc(100vw - 7.5rem); min-width:0; }
+  .yetkili .sd-uc-tablo [role="row"]{ grid-template-columns:4.5rem minmax(0, 1fr); }
+}
+
+/* eklendi (7e-mobil-alt tur2, Beyar/lider 11.11): eski panel düzeninin (hakediş defteri kapalıyken Kazançlarım; yönetim) dar ekran ve
+   dokunmatik katmanı. v2 panel düzenindeki `css/v2/mobil/panel.css` kurallarının eski zincirdeki eşi (nesil karışmaz: iki zincir ayrı
+   dosya). 1) Kapalı çekmecede ekran dışı menü/ray görünmez (ekran dışı odak ve ray × menü binmesi). 2) Gourmet prototipi @07437c0
+   `isletme-panel.css` panel dokunma bloğu (kit ikon düğmesi, segment 44) + Diet panel kalemleri + "içeriğe atla" bağı. */
+@media (max-width:1100px){
+  .yetkili:not(.panel-acik) .panel-menu{visibility:hidden;transition:transform var(--sure,.2s) var(--yumusama,ease),visibility 0s linear var(--sure,.2s)}
+  .yetkili.panel-acik .panel-menu{visibility:visible;transition:transform var(--sure,.2s) var(--yumusama,ease),visibility 0s}
+}
+@media (max-width:900px){
+  .yetkili:not(.panel-acik) .panel-ray{visibility:hidden;transition:transform var(--sure,.2s) var(--yumusama,ease),visibility 0s linear var(--sure,.2s)}
+  .yetkili.panel-acik .panel-ray{visibility:visible;transition:transform var(--sure,.2s) var(--yumusama,ease),visibility 0s}
+}
+@media (pointer:coarse){
+  .yetkili{--kit-dokunma-h:44px}
+  .yetkili .segment button,.yetkili .segment.kucuk button{min-height:44px;min-width:44px}
+  .yetkili .gun-menu-dugme{min-height:44px}
+  .yetkili .hedef-gun>.plan-mini-dugme{width:44px;height:44px}
+  .yetkili .takvim-izgara.sik .takvim-slot{min-height:44px;height:44px}
+  .yetkili .panel-marka{padding-block:calc((44px - 1lh) / 2);margin-block:calc((1lh - 44px) / 2)}
+  /* Eski panel düzeninin "içeriğe atla" bağı (odakta görünür; 41) */
+  .atlama-baglantisi{min-height:44px;display:inline-flex;align-items:center}
+}
+
+/* 7f-kopuk K-83: marka rayının yakında ikonları pasif görünür (v2 kabuğu canli-ek.css ile aynı kural); ipucu hover'da kalsın diye
+   `.kilitli`nin pointer-events:none'ı kullanılmaz. */
+.panel-ray-ikon[data-yakinda]{opacity:.45;cursor:default}
+.panel-ray-ikon[data-yakinda]:hover{background:transparent}

@@ -1,0 +1,62 @@
+/* kaynak: DadaGastro@f38af276fe:public/f5/yonetim-izin.css · uyarlama: Gastro plan ve donör anıştırmaları çıktı; bölüm satırı kanonun son sütun sağa yaslamasından çıkar */
+/* ═══════════════════════════════════════════════════════════════════════
+   PANEL GRUP FORMU · İZİN MATRİSİ (panel planı M22 · eklendi: donörde yok)
+   ───────────────────────────────────────────────────────────────────────
+   Tablo kanonun `.tablo-kap.gomulu > .tablo.panel`i (satır adı `b` +
+   `small`, boş hücre "—"). Burada yalnız
+   kanonda karşılığı olmayan üç şey yazılı:
+     1 · kutu hücreleri ortalı ve dokunma payı 44px (kanonun `.tablo .sec
+         label`ı ile aynı ölçü). `.sec` sınıfı KULLANILMAZ: `panel.js` onu
+         satır seçimi sayar (başlıktaki kutu bütün `.sec` kutularını çevirir,
+         satır `secili` boyanır).
+     2 · bölüm satırı (menünün dört başlığı) sayfa zemininde.
+     3 · 390'da tablo yatay kayar; taşan kenar solar (kanonun sekme şeridi
+         maskesi, `admin.css` §sekmeler). Solma yalnız devamı olan yanda:
+         kaydırılmamış tabloda modül adları solmasın.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+[data-izin-matris] input[type=checkbox]{
+  width:18px; height:18px; flex:none; margin:0;
+  accent-color:var(--aksan); cursor:pointer;
+}
+[data-izin-matris] input[type=checkbox]:disabled{ cursor:default; }
+[data-izin-matris] input[type=checkbox]:focus-visible{
+  outline:var(--odak-kalinlik) solid var(--odak-renk); outline-offset:var(--odak-ofset);
+}
+
+/* 1 · temel eylem sütunları ortalı, kutunun dokunma payı 44px */
+[data-izin-matris] th[data-izin-sutun]:not([data-izin-sutun="ozel"]),
+[data-izin-matris] td[data-izin-hucre]:not([data-izin-hucre="ozel"]){
+  text-align:center; white-space:nowrap;
+}
+[data-izin-matris] td[data-izin-hucre]:not([data-izin-hucre="ozel"]) label{
+  display:inline-grid; place-items:center; min-width:44px; min-height:44px; cursor:pointer;
+}
+[data-izin-matris] thead label,
+[data-izin-matris] tbody td:first-child label{
+  display:inline-flex; align-items:center; gap:var(--bosluk-8); cursor:pointer; white-space:nowrap;
+}
+[data-izin-matris] tbody td:first-child{ white-space:nowrap; }
+
+/* Özel sütunu: izinler alt alta, adı kutunun yanında */
+[data-izin-matris] td[data-izin-hucre="ozel"] label{
+  display:flex; align-items:center; gap:var(--bosluk-8);
+  min-height:32px; white-space:nowrap; cursor:pointer;
+}
+
+/* 2 · bölüm satırı. Tek hücre hem ilk hem son çocuk: kanonun son sütun (İşlem) sağa yaslamasını almaz. */
+[data-izin-matris] tr[data-izin-bolum-bas] > td:last-child{ background:var(--zemin); text-align:left; }
+
+/* 3 · taşan kenar solar */
+[data-izin-kap][data-solma-sag]{
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),#0000 100%);
+          mask-image:linear-gradient(90deg,#000 calc(100% - 24px),#0000 100%);
+}
+[data-izin-kap][data-solma-sol]{
+  -webkit-mask-image:linear-gradient(90deg,#0000 0,#000 24px);
+          mask-image:linear-gradient(90deg,#0000 0,#000 24px);
+}
+[data-izin-kap][data-solma-sol][data-solma-sag]{
+  -webkit-mask-image:linear-gradient(90deg,#0000 0,#000 24px,#000 calc(100% - 24px),#0000 100%);
+          mask-image:linear-gradient(90deg,#0000 0,#000 24px,#000 calc(100% - 24px),#0000 100%);
+}

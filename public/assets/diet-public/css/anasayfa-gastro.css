@@ -1,0 +1,105 @@
+/* donör: http://127.0.0.1:8963/ (DadaGastro kopyası ana sayfa, canlı render — yalnız GET)
+   Revize 25 Eki (Beyar) — ana sayfa bölümlerinin Gastro katmanı. Kabuktan SONRA, yalnız ana sayfada bağlanır; `anasayfa.css`
+   (donör kopyası) düzenlenmez, burada ezilir. Renkler Diet jetonları.
+
+   Madde 2 · Beslenme Rehberi tek satır. Gastro "Popüler tarifler" satırı (`.grid-4.row-track.drag-scroll#recTrack`):
+   başlıkta "Tamamını gör" + `.row-nav` okları, kartlar tek satırda kayar. Ölçüldü (Gastro): 1440 flex · 26 boşluk · kart
+   274 px · dolgu 6/2/10 (kabuğun `.row-track`ı, Diet `dd-shell.css`te birebir aynı); ≤640 `.grid-4` dalı: 14 boşluk, kart
+   `80vw` en çok 310 px, üst pay 22. Diet ızgarası 1440'ta iki satıra, 390'da altı kartı alt alta (2198 px) diziyordu. */
+@media (max-width: 640px) {
+  #nutTrack.row-track {
+    gap: 14px; margin-top: 22px; padding-bottom: 6px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  #nutTrack.row-track > * { flex: 0 0 auto; width: 80vw; max-width: 310px; scroll-snap-align: start; }
+}
+
+/* Madde 3 · Diyetisyenler kartının avatarı. Gastro "Tarifin ustaları" (`.chef-av` + `parcalar/topluluk/avatar-ic`): görsel
+   daireyi `object-fit:cover` ile doldurur; görsel yoksa (ya da kırılırsa) baş harf daireyi doldurur — Gastro `portal.css`
+   `.chef-av span{position:absolute;inset:0;…;background:var(--cream);color:var(--tomato-deep)}` (kalınlık `sef-avatar.css` ile 700), harf boyu
+   Gastro'nun oranında (38 / 96 → 50 px dairede 20). Diet'in 50 px halkası ve çizgisi (donör) yerinde kalır; önceki hâl
+   görselsiz profilde boş halka basıyordu. */
+.diet-doc .av { position: relative; overflow: hidden; background: var(--cream); }
+.diet-doc .av > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.diet-doc .av > span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: inherit;
+  background: var(--cream); color: var(--tomato-deep); font-size: 20px; font-weight: 700; line-height: 1;
+}
+.diet-doc .av > span[hidden] { display: none; }
+
+/* Madde 5 · "Dışarıda Ne Yesem" bölümü Dada Gourmet'nin renginde: bölümün verisi Gourmet mekanlarından gelir ve mekan
+   bağları Gourmet'ye gider (`App\Disarida\Servisler\GourmetAdresi`). Renkler UYDURULMADI — Gourmet'nin kendi tema
+   değişkenleri, aynı adlarla (Gourmet `public/assets/gourmet-public/css/gourmet.css` `:root`: `--tomato:#742982`
+   (Pantone 259 C) · `--tomato-dark` / `--tomato-deep:#5f226b` · `--tomato-tint:#ECE2EE`), yalnız bu bölüm kapsamında.
+   Bölümün yeşil kalan yerleri (Diet `anasayfa.css`: `.sec-green .eyebrow` `--green-deep`, kart çizgisi `#e2efe8`, ikon
+   zemini `#E3F4EA`, ok `--green`) Gourmet'nin aynı rollerdeki jetonuna bağlanır; etiket Gourmet'deki gibi
+   `color:var(--tomato)` + çizgisi `currentColor`. Gastro ana sayfasında başka markaya ait bölüm yok (ölçüldü). */
+#shSecDisarida { --tomato: #742982; --tomato-dark: #5f226b; --tomato-deep: #5f226b; --tomato-tint: #ECE2EE; }
+#shSecDisarida .eyebrow { color: var(--tomato); }
+#shSecDisarida .eyebrow::before { background: currentColor; }
+#shSecDisarida .calc-card { border-color: var(--tomato-tint); }
+#shSecDisarida .calc-card:hover { border-color: var(--tomato); }
+#shSecDisarida .calc-ico { background: var(--tomato-tint); }
+#shSecDisarida .calc-ico i { color: var(--tomato-deep); }
+#shSecDisarida .calc-card .go { color: var(--tomato); }
+#shSecDisarida .see-all:hover { border-color: var(--tomato); color: var(--tomato); }
+
+/* Madde 8 · "Sağlıklı Tarifler" rayı (`#shSecTarif`). Gastro ana sayfasının tarif satırı (`.grid-4.row-track.drag-scroll#recTrack`):
+   1440'ta 274 px kart, kabuğun `.row-track`ı; ≤640 Gastro `.grid-4` dalı — madde 2'deki `#nutTrack` ile aynı ölçü.
+   Kart ayağındaki "Klasik hali Dada Gastro'da" bağı Dada Gastro'nun renginde: renkler UYDURULMADI — Gastro'nun kendi tema
+   değişkenleri, aynı adlarla (gastro-mysql `public/varliklar/build/assets/portal-DQfW7by7.css` `:root`: `--tomato:#DC3D17`
+   (Pantone 173 C, kanon `markalar/gastro.css`) · `--tomato-dark:#BA3413` · `--tomato-deep:#9C2B10` · `--tomato-tint:#FBE6E1`),
+   yalnız bağın kapsamında (madde 5'teki Gourmet deseni). Bağ kartın tam yüzey bağının üstünde (`a.r-author` gibi). */
+@media (max-width: 640px) {
+  #tarifTrack.row-track {
+    gap: 14px; margin-top: 22px; padding-bottom: 6px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  #tarifTrack.row-track > * { flex: 0 0 auto; width: 80vw; max-width: 310px; scroll-snap-align: start; }
+}
+.r-klasik { --tomato: #DC3D17; --tomato-dark: #BA3413; --tomato-deep: #9C2B10; --tomato-tint: #FBE6E1; justify-content: flex-start; }
+.r-klasik a {
+  position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 7px; min-width: 0;
+  font-size: 12.5px; font-weight: 700; color: var(--tomato); text-decoration: none;
+}
+.r-klasik a > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.r-klasik a > i:first-child {
+  flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--tomato-tint); color: var(--tomato-deep); font-size: 11px;
+}
+.r-klasik a > i:last-child { flex: none; font-size: 10.5px; }
+.r-klasik a:hover, .r-klasik a:focus-visible { color: var(--tomato-dark); }
+
+/* Canlı revize 2 · madde 2 (Beyar, 2026-10-25; bayrak `hizalama.r2.disarida_sehir_kartlari`). "Dışarıda Ne Yesem" şehir
+   kartları Dada Gourmet'nin görselli, mekan sayılı kart şeridi: Gourmet `public/assets/gourmet-public/css/anasayfa.css:168-178`
+   (`.cat-track` / `.cat-card` / `.cat-thumb` / `::after` / `b` / `span`) birebir, yalnız bu bölüm kapsamında; renkler bölümün
+   Gourmet jetonları (madde 5). Gourmet ana sayfasında şehir bölümü yok (ölçüldü) — en yakın desen bu konsept şeridi.
+   Sapma (Beyar: "kartlar ızgarayı doldursun"): ≥641 px'te şerit kaymaz, altı kart satırı eşit sütunlarla doldurur (1440'ta
+   kutu ~183 px kare; önceki üç kart satırın sağında ~95 px boşluk bırakıyordu); ≤1024 üç sütun; ≤640 Gourmet'nin kendi
+   kayan şeridi (150 px kare). Görseli olmayan ilde kutu Gourmet yıkamasında boş basılır (`.cat-thumb--bos`: Diet içerik
+   kartı boş durumunun deseni — açık gradyan + %42 saydam çizgi ikon), karartma gradyanı ona uygulanmaz. */
+#shSecDisarida .cat-track{display:flex;gap:16px;overflow-x:auto;scroll-behavior:smooth;padding:6px 2px 10px;scrollbar-width:none}
+#shSecDisarida .cat-track::-webkit-scrollbar{display:none}
+#shSecDisarida .cat-card{flex:none;width:150px;text-align:center;cursor:pointer;color:inherit;text-decoration:none}
+#shSecDisarida .cat-thumb{
+  width:150px;height:150px;border-radius:var(--radius-lg);background-size:cover;background-position:center;position:relative;
+  box-shadow:var(--sh-sm);transition:.3s var(--ease);overflow:hidden;border:1px solid var(--line);
+}
+#shSecDisarida .cat-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(33,30,22,.55));}
+#shSecDisarida .cat-card:hover .cat-thumb{transform:translateY(-6px)}
+#shSecDisarida .cat-card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:13px;font-size:15px;font-weight:700;color:var(--slate);line-height:1.25;min-height:2.5em}
+#shSecDisarida .cat-card span{font-size:12.5px;color:var(--muted);font-weight:500}
+#shSecDisarida .cat-card:hover b{color:var(--tomato)}
+#shSecDisarida .cat-thumb--bos{display:grid;place-items:center;background:linear-gradient(145deg,var(--tomato-tint),#fff 78%);border-color:var(--tomato-tint)}
+#shSecDisarida .cat-thumb--bos::after{content:none}
+#shSecDisarida .cat-thumb--bos i{font-size:40px;color:var(--tomato);opacity:.42}
+@media (min-width:641px){
+  #shSecDisarida .cat-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible}
+  #shSecDisarida .cat-card{width:auto;min-width:0}
+  #shSecDisarida .cat-thumb{width:100%;height:auto;aspect-ratio:1/1}
+}
+@media (min-width:641px) and (max-width:1024px){
+  #shSecDisarida .cat-track{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* Şehir adı tek satır: Gourmet'nin iki satırlık yer ayırması (konsept adları uzun) burada sayıyla ad arasında boşluk açıyordu. */
+#shSecDisarida .cat-card b{min-height:0;margin-bottom:3px}

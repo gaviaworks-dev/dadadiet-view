@@ -1,0 +1,110 @@
+/* =====================================================================================================================================
+   MOBİL · SAYFA İÇİ — TEK KAYNAK (Deploy-7e P3, F5/F7). Kanon: Gourmet prototipi @07437c0 (`assets/css/prototip.css:74-91,164-235`,
+   `assets/css/gourmet-sapma.css:594-602`) + Diet kanon sınıfları (`bilesenler.css` `.cipler`, `.sekmeler`, `.segment`, `.tablo-kap`,
+   `.bos-durum`). Sayfa sayfa yama yok: kurallar sınıf düzeyinde; kabuk (başlık, çekmece, altbilgi, alt nav, yüzen düğmeler) P1/P2'nin
+   dosyalarında. Bölümler: serit · suzgec · form · tablo · bos · kap · dokunma.
+   Zincirde `canli-ek.css`ten SONRA bağlanır (`layouts/v2/_belge.blade.php`); eşit özgüllükte sıra bu dosyayı kazandırır.
+   ===================================================================================================================================== */
+
+/* ---- serit: çip / sekme / segment şeritleri — yatay kaydırma, yaslanma, kenar solması ----------------------------------------------
+   Gourmet `.ev-filter` (`etkinlikler.css`) + `[data-scroll-fade]` (`prototip.css:74-91`): şerit sarmaz, kayar, kalem başa yaslanır
+   (`scroll-snap-type:x proximity`), taşan kenar maskeyle solar. Sınıfları `js/v2/yatay-kaydir.js` koyar (`kaydir-sag`/`kaydir-sol`). */
+:is(.cipler.serit,.cipler.tek-satir,.sekmeler){scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+:is(.cipler.serit,.cipler.tek-satir,.sekmeler)>*{scroll-snap-align:start}
+:is(.cipler.serit,.cipler.tek-satir,.sekmeler,.segment,.tablo-kap).kaydir-sag{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)}
+:is(.cipler.serit,.cipler.tek-satir,.sekmeler,.segment,.tablo-kap).kaydir-sol{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent)}
+:is(.cipler.serit,.cipler.tek-satir,.sekmeler,.segment,.tablo-kap).kaydir-sol.kaydir-sag{-webkit-mask-image:linear-gradient(to right,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to right,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+/* Sekme rayı: kanonun kendi ölçüsüyle 56px (Gourmet `.sekmeler[data-scroll-fade]`) — kalem dolgusu geniş, 26px yarım harfi gizlemiyor */
+.sekmeler.kaydir-sag{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
+.sekmeler.kaydir-sol{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 56px),transparent)}
+.sekmeler.kaydir-sol.kaydir-sag{-webkit-mask-image:linear-gradient(to right,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+/* Taşmayan segment kaydırılmaz (kanon `.segment` inline-flex); dar ekranda taşarsa kayar, sayfayı taşırmaz */
+@media (max-width:640px){
+  .segment{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .segment::-webkit-scrollbar{display:none}
+  .segment>button{flex:none}
+}
+
+/* ---- suzgec: alttan açılan süzgeç sayfası (`.suzme-sutun` Diyetisyenler, `.filtre-panel` Dışarıda Ne Yesem) --------------------------
+   Denetleyici `js/v2/mobil/suzgec.js` (aç/kapa, odak, Tab, Esc, perde). Gourmet `#lstSide` (`gourmet-sapma.css:594-602`):
+   boy alt çubuk/çerez kalkışı (`--bc-lift`) ve başlık düşülerek sınırlanır, tepe başlığın 12px altında kalır; geçiş .34s.
+   Açıkken kök kilidi ve alt nav/yüzen düğme gizleme P1'de (`html.dd-kilit`, `html.dd-suzgec-acik` → `css/v2/mobil/kabuk.css`). */
+@media (max-width:1024px){
+  :is(.suzme-sutun,.filtre-panel){max-height:min(82vh,calc(100dvh - var(--bc-lift,0px) - var(--kabuk-h) - 12px))}
+  .filtre-panel{transition:transform .34s var(--yumusama),visibility .34s}
+}
+@media (prefers-reduced-motion:reduce){:is(.suzme-sutun,.filtre-panel){transition:none}}
+
+/* ---- form: dokunmatikte iOS büyütmesi olmasın (16px), kaydırıcı vuruşu 44 ------------------------------------------------------------
+   Kanon ≤640'ta `.alan-girdi`, `.alan-secim`, `.alan-metin`, arama kutuları 16px (`ek-bilesenler.css:1035`); tablet dokunmatikte
+   (641–1024, `pointer:coarse`) 14px kalıyordu (besin kütüphanesi ve ana arama). Gourmet: alan 16px, `input[type=range]` 44 (`prototip.css:177`). */
+@media (pointer:coarse){
+  :is(.alan-girdi,.alan-secim,.alan-metin,.durum-arama input,.arama-kutu input,.liste-arama input,.filtre-ara input,input[type=search]){font-size:var(--yazi-16)}
+}
+@media (max-width:640px),(pointer:coarse){
+  input[type=range]{min-height:44px}
+}
+
+/* ---- tablo: kaydırma kabı — karta dönüşmez (Gourmet `.cmp-wrap`), kenar solması `serit` bloğunda; kaydırırken sayfa geri gitmesin -- */
+.tablo-kap{overscroll-behavior-x:contain}
+
+/* ---- bos: boş durum telefonda — dolgu 40/24 → 32/16 (kap 16 içinde kart 358; ikon 58 → 52, metin satırı ~36 karakter) ---------------- */
+@media (max-width:640px){
+  .bos-durum{padding:var(--bosluk-32) var(--bosluk-16)}
+  .bos-durum.kart-ici{padding:var(--bosluk-36) var(--bosluk-16)}
+  .bos-ikon{width:52px;height:52px;margin-bottom:var(--bosluk-14)}
+}
+
+/* ---- kap: public tablet yan boşluğu 24 (Gourmet `.wrap{padding:0 24px}` ≤1024) · üye ve diyetisyen paneli 32 kalır --------------------
+   KARAR (MOBIL-ANALIZ F5a): yalnız public içerik (`#pageMain`); üye düzeni `body.is-auth`, panel `body.yetkili`. */
+@media (min-width:641px) and (max-width:1024px){
+  body:not(.is-auth):not(.yetkili) #pageMain{--kap-yan:24px}
+}
+
+/* ---- dokunma: sayfa hedefleri ≥44 (Gourmet `prototip.css:164-235` deseni; telefon ve dokunmatik işaretçi) ---------------------------
+   Görsel boy mümkünse korunur, yalnız vuruş alanı büyür: metinli düğme/çip/sekme yükseklik 44; metin bağı dolgu + eksi kenar boşluğu;
+   ikon düğme kutusu 44. Paragraf içi bağlar muaf. */
+@media (max-width:640px),(pointer:coarse){
+  /* Çip, sekme, segment (Gourmet `a.chip,button.chip,.dt` 44): kanon `.sekme` ve `.cip.suzgec` zaten 44; dar kipler (38/36/30) aynı boya
+     çıkar. Kural her kipin KENDİ özgüllüğüyle yazılır (tek `:is()` en yüksek özgüllüğü alıp 48'lik porsiyon segmentini 44'e indirirdi). */
+  a.cip,button.cip{min-height:44px}
+  .cipler.serit .cip,.cipler.tek-satir>.cip{min-height:44px}
+  .sekmeler .sekme,.sekmeler.tam-serit .sekme{min-height:44px}
+  .segment button,.segment.kucuk button{min-height:44px}
+  /* Sayfalama: kanon masaüstünde 44, ≤640'ta 40'a iniyordu */
+  .sayfa-dugme{min-width:44px;height:44px}
+  /* Süzgeç sayfası: tetik, sıralama, kapat, temizle, seçenek satırı, "daha", aktif süzgeç çipi */
+  .suzme-ac,.filtre-ac,.sira-dugme,.suzme-cip{min-height:44px}
+  .suzme-kapat,.filtre-kapat{width:44px;height:44px}
+  .suzme-satir,.filtre-satir{min-height:44px;padding-block:0}
+  :is(.suzme-temizle,.filtre-temizle,.suzme-daha,.filtre-daha){padding-block:calc((44px - 1lh) / 2);margin-block:calc((1lh - 44px) / 2)}
+  /* Metin bağları (Gourmet `.see-all`, `.kirinti a` kalıbı): dolgu ile vuruş 44, eksi kenar boşluğu yerleşimi korur.
+     Kırıntı ev ikonu (10×9) 17,5 dolgu + eksi pay. Tıbbi bilgilendirme şeridinin "Kaynak" bağı, kart altı "vurgu" bağları */
+  :is(.kirinti a,.tibbi-serit .ts-kaynak,.vurgu-baglanti,.alt-not>a){padding-block:calc((44px - 1lh) / 2);margin-block:calc((1lh - 44px) / 2)}
+  .kirinti a.kirinti-ev{padding:17.5px;margin:-17.5px}
+  /* Ana sayfa "Nasıl çalışır" adım yolu bağları (40/20) ve durum ekranlarının "sık gidilenler" bağları (38) */
+  .adim-yol li>a,.durum-sik a{min-height:44px}
+  /* İkon düğmeler: bildirim satırı eylemleri 38 → 44; avatar düzenle rozeti (34 daire) görsel aynı, saydam pay */
+  .bs-islem{min-width:44px;min-height:44px}
+  .kimlik-avatar-duzenle::after{content:"";position:absolute;inset:-5px;border-radius:50%}
+  /* ---- 7e-mobil-alt tur2 (lider 17.50, P3'ün açık kalanı + panel): 360–1024 taramasında 44 altında kalan sayfa hedefleri ---- */
+  /* Yasal metin içindekiler ve bağ listeleri (38; çok satırlı kalem dolguyla büyür) */
+  .baglanti-liste a{padding-block:calc((44px - 1lh) / 2)}
+  /* Onay satırı metnindeki bağlar (Kayıt "Kullanım Koşulları", "KVKK Aydınlatma Metni"; teklif formu): satır içi, dolgu vuruş alanını
+     büyütür, satır aralığı aynı. Onay kutusunun kendisi etiketiyle 44 (etiket muaf) */
+  /* Satır içi bağın kutusu satır yüksekliğinden değil yazı yüksekliğinden (≈1em) ölçülür: dolgu (44 − 1em) / 2 + 1 */
+  .onay-kutusu a{padding-block:calc((44px - 1em) / 2 + 1px)}
+  /* Ayar satırı / kart altı / alt not / eylem notu cümlelerindeki sınıfsız bağlar (Hesabım, Paketler, Günlük Takibim) ve yasal metin
+     gövdesindeki bağ listeleri (ilgili metinler; paragraf içi bağlar muaf kalır) */
+  :is(.as-metin,.kart-alt,.alt-not,.eylem-notu) a:not([class]),.okuma li>a{padding-block:calc((44px - 1em) / 2 + 1px)}
+  /* Avatar düzenle rozeti: üstteki `::after` payı 3 px çerçevenin içinden ölçülüyordu (38 px); çerçeve dahil 44 */
+  .kimlik-avatar-duzenle::after{inset:-8px}
+  /* Metin düğmeleri (Akıllı Tabak "Gramajı kendim gireyim", plan oluşturucu "Kalem ekle", "Makro hedefini değiştir") */
+  :is(button.metin-bag,.sonraki-bag,details.plan-acilir>summary){padding-block:calc((44px - 1lh) / 2);margin-block:calc((1lh - 44px) / 2)}
+  /* İkon düğmeleri 40/36 → 44: satır kapatma, yer değiştir, adet artır/azalt, ana sayfa ray okları */
+  .kapat-dugme,.ray-ok{width:44px;height:44px}
+  .adet button{width:44px;height:44px}
+  .adet input{min-height:44px}
+  /* Kendi özgüllüğüyle 38/36/32'ye inen segment kipleri (liste sıralama, dönem, müsaitlik biçimi) */
+  .liste-satir>.segment button,.kart.donemli .segment button,.kural-izgara .segment button{min-height:44px}
+}

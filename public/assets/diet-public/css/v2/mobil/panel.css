@@ -1,0 +1,50 @@
+/* Diyetisyen paneli mobil katmanı (7e-mobil-alt tur2, lider 17.50). v2 panel düzeni (`layouts/v2/diyetisyen`) bağlar; eski panel / yönetim
+   düzeninin (`layouts/admin`: hakediş defteri kapalıyken Kazançlarım vb.) eşi `public/panel/diet-ek.css` sonunda (nesil karışmaz). Kanon kit dosyalarına (`kanon/admin.css`,
+   `bilesenler.css`) dokunulmaz; yalnız dar ekran ve dokunmatik kurallar.
+   1) Çekmece (≤1100 menü, ≤900 ray): kapalıyken ekran dışına ötelenen menü ve ray görünür ve odaklanabilir kalıyordu (sekme sırası ekran
+      dışındaki 12 bağda geziyordu; tarayıcı ikisini ekran dışında üst üste ölçüyordu: 13 sayfa × 360–768 `aside.panel-ray × #panelMenu`).
+      Kapalıyken `visibility:hidden` (Gourmet çekmecesinin `inert` karşılığı); açılışta hemen görünür, kapanışta öteleme bitince gizlenir.
+   2) Dokunma hedefi ≥44: Gourmet prototipi @07437c0 `assets/css/isletme-panel.css` "Dalga 2 mobil · panel dokunma hedefleri" (K199 ile
+      kit ikon düğmesi ve segment Diet prototipinin 36'sına döndü, bkz. 3) + Diet paneline özgü kalemler (müsaitlik gün menüsü 40,
+      sık ızgara boş saat 28, plan hedef şeridi mini düğme 24, çekmece marka bağı 20). Fare kipinde (masaüstü) ölçü aynı. */
+@media (max-width:1100px){
+  .yetkili:not(.panel-acik) .panel-menu{visibility:hidden;transition:transform var(--sure,.2s) var(--yumusama,ease),visibility 0s linear var(--sure,.2s)}
+  .yetkili.panel-acik .panel-menu{visibility:visible;transition:transform var(--sure,.2s) var(--yumusama,ease),visibility 0s}
+}
+@media (max-width:900px){
+  .yetkili:not(.panel-acik) .panel-ray{visibility:hidden;transition:transform var(--sure,.2s) var(--yumusama,ease),visibility 0s linear var(--sure,.2s)}
+  .yetkili.panel-acik .panel-ray{visibility:visible;transition:transform var(--sure,.2s) var(--yumusama,ease),visibility 0s}
+}
+@media (pointer:coarse){
+  .yetkili .gun-menu-dugme{min-height:44px}
+  .yetkili .hedef-gun>.plan-mini-dugme{width:44px;height:44px}
+  .yetkili .takvim-izgara.sik .takvim-slot{min-height:44px;height:44px}
+  .yetkili .panel-marka{padding-block:calc((44px - 1lh) / 2);margin-block:calc((1lh - 44px) / 2)}
+  /* Eski panel düzeninin "içeriğe atla" bağı (odakta görünür; 41) */
+  .atlama-baglantisi{min-height:44px;display:inline-flex;align-items:center}
+}
+/* 3) K199 (Beyar 12.11: "canlıdaki arayüz prototipin birebir aynısı"; lider kararı: panel içinde prototip ölçüsü, public sitenin 44 px mobil
+      katmanı değişmez). Prototip @e22f726 diyetisyen panelinde 390 px'te (fare ve dokunmatik) ölçüldü (`olcum/deploy7f/7f-panel/olc-k199.mjs`):
+      segment düğmesi 36 (küçük 30), tablo satırı ikon düğmesi 36 (`--kit-dokunma-h` kitin 36'sı), boş durum dolgusu 48 / 24 ve ikonu 40;
+      başlık ikon düğmesi ve sayfalama düğmesi prototipte de 44 (dokunulmaz). Ortak `mobil/sayfa.css`in ≤640 / dokunmatik segment 44 ve
+      boş durum 32-36 / 16 + 52 kuralı panelde geri alınır; tek kural, yalnız `body.yetkili` (diyetisyen paneli düzeni). Masaüstü değerleri aynı. */
+@media (max-width:640px),(pointer:coarse){
+  .yetkili .segment button{min-height:36px;min-width:auto}
+  .yetkili .segment.kucuk button{min-height:30px}
+  .yetkili .liste-satir>.segment button{min-height:38px}
+  .yetkili .kart.donemli .segment button{min-height:32px}
+  .yetkili .bos-durum,.yetkili .bos-durum.kart-ici{padding:var(--kit-blok) var(--kit-bolum)}
+  .yetkili .bos-ikon{width:40px;height:40px;margin-bottom:var(--kit-grup)}
+  /* 7f-panel-2 (K199 ölçümü, 390 fare + dokunmatik: Mesajlar, Beslenme Planları, plan oluşturucu, Hizmet Paketlerim, Müsaitlik, Profilim):
+     `mobil/sayfa.css`in "dokunma" bölümünden panelde kalan kalemler prototipin kendi ölçüsüne döner (`ek-bilesenler.css`): çip 38
+     (en küçük yükseklik yok), pencere/çekmece kapat 40, adet düğmesi 36 ve girdisi, metin düğmesi / "sonraki" bağı / plan açılır
+     başlığı dolgusuz (prototip 20 px satır). Kenar boşlukları prototipin kurallarıyla geri yazılır (`.sonraki-bag` üstte 4, öğün
+     hücresinde 0; açık `plan-acilir` başlığı altta 12). */
+  .yetkili a.cip,.yetkili button.cip,.yetkili .cipler.serit .cip,.yetkili .cipler.tek-satir>.cip{min-height:auto}
+  .yetkili .kapat-dugme{width:40px;height:40px}
+  .yetkili .adet button{width:36px;height:36px}
+  .yetkili .adet input{min-height:0}
+  .yetkili :is(button.metin-bag,.sonraki-bag,details.plan-acilir>summary){padding-block:0;margin-block:0}
+  .yetkili .sonraki-bag:not(.gun-ogun-alt>.sonraki-bag){margin-top:var(--bosluk-4)}
+  .yetkili details.plan-acilir[open]>summary{margin-bottom:var(--bosluk-12)}
+}

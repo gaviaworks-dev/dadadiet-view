@@ -1,0 +1,314 @@
+/* donör: https://gaviaworks-dev.github.io/DadaMentor/Diet/diyetisyenler.html (satır içi <style>)
+   (2026-09-12, 20356 B, md5 c6d27adbdbeb8d56b4ec76831052cdfa — bayt kopyası)
+   TEK DEĞİŞİKLİK: `.lst-top` arka plan görselinin yolu bizim ağacımıza çevrildi
+   (`varliklar/_dis/images.unsplash.com/…` → `../media/…`); görsel zaten
+   public/assets/diet-public/media/photo-1490645935967-10de6ba17061.avif'te var.
+   191 seçici, url() dışında donörle birebir (lead ölçümüyle doğrulandı: 191=191).
+   Önceki sürüm bu bloğun BİR NESİL ESKİ/elle değiştirilmiş bir kopyasıydı (ör.
+   `.dz-card{cursor:default}`, `.fct-row .ft{overflow-wrap:anywhere}` donörün kendi
+   `cursor:pointer`/ellipsis kararlarından sapmıştı) — bu tur donörle değiştirildi.
+   Dosyanın SONUNDA (donörde YOK, "EK" başlığı altında) bizim `is-disabled-facet`/
+   `facet-note` kurallarımız duruyor: donörün "Cinsiyet" faseti devre dışı değil,
+   bizim backend'imizde cinsiyet verisi/filtresi hiç yok — blade bu faseti dürüstçe
+   `disabled` bırakıyor (diyetisyenler.blade.php), stilini de kendi eklediğimiz bu
+   dört kural veriyor. Donör sadakati bozulmadı: 191 kuralın TAMAMI donörden. */
+
+/* ===== SAYFA CSS — kabuk CSS'i assets/css/dd-shell.css'te ===== */
+/* T5 STICKY FIX (faz6, page-local): kok overflow-x hidden body-yi scroll-container yapip position:sticky panelleri kiriyor; clip yatayi keser ama overflow-y visible kalir -> sticky calisir. */
+html,body{overflow-x:clip}
+
+/* ============ F12a — DİYETİSYEN DİZİN ============ */
+/* ---- hero (lst-top koyu overlay — liste hero dili MİRAS, landing ata) ---- */
+.lst-top{
+  position:relative;padding-top:128px;
+  background-image:linear-gradient(90deg,rgba(18,28,22,.94),rgba(20,32,25,.74)),
+    url('../media/photo-1490645935967-10de6ba17061.avif');
+  background-size:cover;background-position:center;
+}
+.lst-top .wrap{position:relative}
+.lst-top .rd-crumb{color:#bcd0c4}
+.lst-top .rd-crumb a{color:#bcd0c4}
+.lst-top .rd-crumb a:hover{color:#99d7b4}
+.lst-top .rd-crumb i{color:rgba(255,255,255,.4)}
+.lst-top .rd-crumb b{color:#fff}
+.lst-hero .eyebrow{color:#99d7b4}
+.lst-hero .eyebrow::before{background:var(--green)}
+.rd-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:18px 0 14px;font-size:13px;font-weight:500;color:var(--muted)}
+.rd-crumb a{color:var(--muted);transition:.18s}
+.rd-crumb a:hover{color:var(--green)}
+.rd-crumb i{font-size:9px;color:#c7c7c7}
+.rd-crumb b{color:var(--slate);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.lst-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:44px;align-items:end;padding:10px 0 42px}
+.lst-hero h1{color:#fff;font-size:44px;margin:14px 0 12px;letter-spacing:-.03em;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.lst-hero h1 .accent{color:#7fcca1;white-space:nowrap}
+.lst-hero .lead{color:#e7edf1;font-weight:500;font-size:15.5px;max-width:560px;text-shadow:0 1px 14px rgba(0,0,0,.3)}
+/* hero → sihirbaz köprüsü CTA (açık mint kart, koyu hero üstünde) */
+.lst-stats{display:flex;flex-direction:column;gap:16px;padding-left:38px;border-left:1px solid rgba(255,255,255,.18)}
+.lst-stats .st b{display:block;font-size:29px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.1}
+.lst-stats .st span{font-size:12.5px;color:#aebcc6;font-weight:500}
+@media(max-width:1024px){
+  .lst-hero{grid-template-columns:1fr;align-items:start;gap:22px;padding-bottom:32px}
+  .lst-stats{flex-direction:row;gap:34px;padding-left:0;border-left:none;padding-top:18px;border-top:1px solid rgba(255,255,255,.18)}
+}
+
+/* ---- yerleşim: facet sidebar + sonuç kolonu ---- */
+.lst-sec{padding:38px 0 74px;background:var(--bg-cream)}
+.lst-layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:30px;align-items:start}
+.lst-main{min-width:0}
+
+/* ---- FACET PANELİ (tarif-liste dili MİRAS — facet dili) ---- */
+.lst-side{position:sticky;top:130px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:6px 20px 14px;max-height:calc(100vh - 154px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.fil-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;border-bottom:1px solid var(--line)}
+.fil-top h3{font-size:17px;display:inline-flex;align-items:center;gap:9px}
+.fil-top h3 i{color:var(--green);font-size:15px}
+.fil-clear{background:none;border:none;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;transition:.18s}
+.fil-clear:hover{color:var(--green)}
+.fct{border-bottom:1px solid var(--line)}
+.fct:last-child{border-bottom:none}
+.fct-head{display:flex;align-items:center;gap:9px;width:100%;background:none;border:none;font-family:inherit;font-size:14.5px;font-weight:700;color:var(--slate);padding:15px 0;cursor:pointer;text-align:left}
+.fct-head .fct-dot{display:none;flex:none;min-width:19px;height:19px;padding:0 5px;border-radius:var(--radius-circle);background:var(--tomato-deep);color:#fff;font-size:10.5px;font-weight:700;align-items:center;justify-content:center}
+.fct.has-active .fct-dot{display:inline-flex}
+.fct-head .fct-car{margin-left:auto;font-size:11px;color:var(--muted);transition:transform .25s var(--ease)}
+.fct.open .fct-head .fct-car{transform:rotate(180deg)}
+/* Ayraçtan önce nefes — ölçüldü: son kalem ile `.fct` alt çizgisi arasında
+   yalnız 15-21px vardı ve çizgi içeriğe yapışık okunuyordu (Beyar, 2026-08-24).
+   22px sitede zaten kullanılan bir değer (banner binişi, şerit üstü boşluk);
+   yeni bir ölçü ÜRETİLMEDİ. */
+.fct-body{display:none;padding:0 0 22px}
+.fct.open .fct-body{display:block;animation:fadeUp .25s var(--ease)}
+.fct-row{position:relative;display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;font-size:14px;font-weight:500;color:var(--slate-2);transition:color .15s}
+.fct-row input{position:absolute;opacity:0;pointer-events:none}
+.cbx{flex:none;width:20px;height:20px;border-radius:var(--radius-sm);border:1.5px solid #d8d8d8;background:var(--paper);display:grid;place-items:center;transition:.18s var(--ease)}
+.cbx::after{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;font-size:10px;color:#fff;transform:scale(0);transition:transform .15s var(--ease)}
+.fct-row input:checked ~ .cbx{background:var(--green);border-color:var(--green)}
+.fct-row input:checked ~ .cbx::after{transform:scale(1)}
+.fct-row:hover{color:var(--green)}
+.fct-row:hover .cbx{border-color:var(--green)}
+.fct-row input:checked ~ .ft{color:var(--slate);font-weight:700}
+/* Lead 22.11 (Fable kesik metin): süzgeç etiketi kesilmez, sarar — DE/RU/ES uzun uzmanlık adları ("Ernährung von Kindern & Jugendlichen")
+   üç noktayla kesiliyordu. Donörün ellipsis kararından tek sapma; v2 `.suzme-ad` (ek-bilesenler.css) aynı kural, bütün dillerde. */
+.fct-row .ft{min-width:0;overflow-wrap:break-word}
+.fct-row .fcnt{margin-left:auto;flex:none;font-size:12px;color:var(--muted);font-weight:500}
+.fct-row input:checked ~ .fcnt{color:var(--green);font-weight:700}
+/* doğrulama satırı yeşil (sağlık/doğrulama dili) */
+.fct-row.verify input:checked ~ .cbx{background:var(--green);border-color:var(--green)}
+.fct-row.verify input:checked ~ .ft{color:var(--green-deep)}
+.fct-row.verify input:checked ~ .fcnt{color:var(--green-deep)}
+.fct-row.verify .vchk{color:var(--green);font-size:12px;margin-right:2px}
+.fct-more{background:none;border:none;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--green);cursor:pointer;padding:7px 0 0 30px;display:inline-flex;align-items:center;gap:7px}
+.fct-more i{font-size:10px;transition:transform .25s var(--ease)}
+.fct.more-open .fct-more i{transform:rotate(180deg)}
+.fct-row.xtra{display:none}
+.fct.more-open .fct-row.xtra{display:flex}
+.sheet-head,.sheet-foot{display:none}
+
+/* ---- SONUÇ KOLONU BAR ---- */
+/* .lst-bar tabanı dd-shell.css'te — kac-kalori-v1 de aynı şeridi kullanıyor */
+.lst-sum{font-size:15px;color:var(--muted);font-weight:500;min-width:0}
+.lst-sum b{color:var(--slate);font-weight:700;font-size:17px}
+.lst-sum .q{color:var(--green);font-weight:700}
+.lst-tools{display:flex;align-items:center;gap:10px;flex:none}
+.sort-dd{position:relative}
+.sort-btn{display:inline-flex;align-items:center;gap:9px;font-family:inherit;font-weight:700;font-size:13.5px;color:var(--slate);padding:11px 16px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--paper);cursor:pointer;transition:.2s var(--ease);white-space:nowrap}
+.sort-btn i.fa-arrow-down-wide-short{color:var(--green);font-size:13px}
+.sort-btn .sb-car{font-size:10px;color:var(--muted);transition:transform .2s var(--ease)}
+.sort-btn:hover{border-color:var(--green);color:var(--green)}
+.sort-dd.open .sort-btn .sb-car{transform:rotate(180deg)}
+.sort-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:212px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--sh-md);padding:6px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s var(--ease);z-index:40}
+.sort-dd.open .sort-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.sort-menu a,.sort-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;font-family:inherit;color:var(--ink);font-size:13.5px;font-weight:500;padding:10px 11px;border-radius:var(--radius-sm);cursor:pointer;transition:.16s var(--ease);white-space:nowrap}
+.sort-menu a i,.sort-menu button i{width:16px;text-align:center;color:var(--green);font-size:13px}
+.sort-menu a:hover,.sort-menu button:hover{background:#E3F4EA;color:var(--green)}
+.sort-menu a.active,.sort-menu button.active{color:var(--green);font-weight:700}
+.sort-menu a.active::after,.sort-menu button.active::after{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;margin-left:auto;font-size:11px}
+.btn-filter{display:none;align-items:center;gap:9px;font-family:inherit;font-weight:700;font-size:13.5px;color:#fff;background:var(--tomato-deep);border:1px solid var(--tomato-deep);border-radius:var(--radius-md);padding:11px 16px;cursor:pointer;transition:.2s var(--ease);white-space:nowrap}
+.btn-filter:hover{background:var(--green-deep)}
+.btn-filter .fb-count{min-width:19px;height:19px;padding:0 5px;border-radius:var(--radius-circle);background:#fff;color:var(--green);font-size:11px;font-weight:700;display:grid;place-items:center}
+.btn-filter .fb-count[hidden]{display:none}
+
+/* ---- aktif filtre chip'leri ---- */
+.fchips{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:16px}
+.fchips[hidden]{display:none}
+.fchip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--green);background:#E3F4EA;border:1px solid rgba(0,154,68,.25);padding:8px 12px;border-radius:var(--radius-sm);cursor:pointer;transition:.18s var(--ease)}
+.fchip i.fa-magnifying-glass{font-size:11px;opacity:.75}
+.fchip .x{display:grid;place-items:center;width:16px;height:16px;border-radius:var(--radius-circle);font-size:10px;transition:.15s}
+.fchip:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.fchips-clear{background:none;border:none;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;padding:8px 4px;transition:.18s;text-decoration:underline;text-underline-offset:3px}
+.fchips-clear:hover{color:var(--green)}
+
+/* ---- UZMAN KARTI (.dz-card — R9 v2: SİMETRİK MERKEZLİ kompozisyon, sıfırdan)
+   Eski yan-yana düzen avatarı taşkın kimlik kolonuna göre ortalayıp "avatar altı
+   boşluk" + asimetri üretiyordu. Yeni dikey eksen: avatar üstte ortalı → ad → ünvan
+   → puan, hepsi merkez hizalı; hairline; merkezli etiket+meta; hairline; tam-genişlik
+   CTA foot. Tek dikey simetri ekseni; tüm boşluklar merkeze hizalı. */
+.dz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.dz-card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;transition:.3s var(--ease);cursor:pointer;display:flex;flex-direction:column;text-align:center}
+.dz-card:hover{transform:translateY(-6px);border-color:#dcdcdc;box-shadow:var(--sh-sm)}
+.dz-ribbon{position:absolute;top:0;left:0;display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.03em;color:#fff;background:var(--tomato-deep);padding:6px 12px;border-radius:0 0 var(--radius-md) 0;z-index:2;box-shadow:0 4px 12px rgba(0,154,68,.3)}
+.dz-ribbon.green{background:var(--tomato-deep)}
+.dz-save{position:absolute;top:13px;right:13px;width:34px;height:34px;border-radius:var(--radius-circle);background:var(--bg);border:1px solid var(--line);color:var(--slate-2);cursor:pointer;display:grid;place-items:center;font-size:13.5px;transition:.2s var(--ease);z-index:2}
+.dz-save:hover{border-color:var(--green);color:var(--green)}
+.dz-save.saved{background:var(--tomato-deep);border-color:var(--tomato-deep);color:#fff}
+
+/* ZON 1 — HEADER (merkezli dikey eksen): avatar → ad✓ → ünvan → puan */
+.dz-top{display:flex;flex-direction:column;align-items:center;gap:12px;padding:34px 20px 20px}
+.dz-ava{position:relative;width:72px;height:72px;border-radius:var(--radius-circle);background-size:cover;background-position:center;border:3px solid #fff;box-shadow:0 4px 14px rgba(33,30,22,.12)}
+.dz-on{position:absolute;right:3px;bottom:3px;width:15px;height:15px;border-radius:var(--radius-circle);background:var(--green);border:2.5px solid #fff}
+.dz-id{min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:5px}
+.dz-id h3{font-size:17px;line-height:1.25;display:flex;align-items:center;justify-content:center;gap:7px;letter-spacing:-.01em;transition:color .2s var(--ease);max-width:100%}
+.dz-id h3 .dz-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dz-card:hover .dz-id h3{color:var(--green)}
+.dz-verify{display:inline-flex;align-items:center;font-size:0;line-height:1;color:var(--green-deep);flex:none}
+.dz-verify i{font-size:14px}
+.dz-title{font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.35;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dz-rate{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--slate);white-space:nowrap;margin-top:1px}
+.dz-rate i{color:var(--yellow);font-size:12px}
+.dz-rate span{color:var(--muted);font-weight:500;font-size:12px}
+.dz-rate.dz-rate-empty{font-weight:500;color:var(--muted)}
+
+/* ZON 2 — GÖVDE (merkezli): etiketler ortada, meta ortada — hairline ile ayrılır */
+.dz-tags{display:flex;flex-wrap:nowrap;justify-content:center;gap:7px;padding:var(--bosluk-18, 18px) var(--bosluk-18, 18px);border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.dz-tags::-webkit-scrollbar{display:none}
+.dz-tag{flex:none;font-size:11.5px;font-weight:500;color:var(--slate-2);background:var(--bg);border:1px solid var(--line);padding:6px 12px;border-radius:var(--radius-sm);white-space:nowrap}
+.dz-tags .dz-tag:nth-child(n+3){display:none}
+.dz-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:8px 18px 20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);font-weight:500}
+.dz-meta span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dz-meta span+span{margin-left:11px;padding-left:11px;border-left:1px solid var(--line)}
+.dz-meta span:nth-child(n+3){display:none}
+.dz-meta i{font-size:12px;color:var(--green)}
+
+/* ZON 3 — FOOT (merkezli): fiyat satırı + tam-genişlik CTA — hairline ile ayrılır */
+/* dz-foot: kocaman "Profili Gör" butonu → minimal ortalı metin-link (Faz3 #23; kart zaten tıklanabilir) */
+.dz-foot{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:9px;padding:15px 18px 16px;border-top:1px solid var(--line);background:var(--bg-cream)}
+.dz-price{display:flex;justify-content:center;align-items:baseline;gap:6px;font-size:12.5px;color:var(--muted);font-weight:500}
+.dz-price b{font-size:16px;color:var(--slate);font-weight:700}
+.dz-go{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:700;color:var(--green)}
+.dz-go i{font-size:11px;transition:transform .2s var(--ease)}
+.dz-card:hover .dz-go i{transform:translateX(3px)}
+
+/* ---- BOŞ DURUM + SAYFALAMA + mobil sheet (tarif-liste MİRAS) ---- */
+.lst-empty{display:none;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:78px 30px;margin-top:24px}
+.lst-empty.show{display:block;animation:fadeUp .35s var(--ease)}
+.le-ico{width:76px;height:76px;border-radius:var(--radius-lg);background:#E3F4EA;color:var(--green);display:grid;place-items:center;font-size:30px;margin:0 auto 20px}
+.lst-empty h3{font-size:23px;margin-bottom:9px}
+.lst-empty p{font-size:14.5px;color:var(--muted);font-weight:500;max-width:420px;margin:0 auto 24px;line-height:1.6}
+.sheet-overlay{position:fixed;inset:0;background:rgba(20,18,12,.5);z-index:93;opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.sheet-overlay.open{opacity:1;pointer-events:auto}
+
+/* ===================== TABLET (≤1024px) ===================== */
+@media(max-width:1024px){
+  .lst-layout{display:block}
+  .btn-filter{display:inline-flex}
+  .lst-hero>div{min-width:0}
+  .lst-side{
+    position:fixed;left:0;right:0;bottom:0;top:auto;z-index:94;
+    max-height:82vh;border-radius:var(--radius-xl) var(--radius-xl) 0 0;border:none;
+    box-shadow:0 -18px 50px rgba(33,30,22,.2);padding:0 20px;
+    transform:translateY(105%);transition:transform .34s var(--ease);
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  .lst-side.open{transform:translateY(0)}
+  .fil-top{display:none}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 14px;border-bottom:1px solid var(--line);flex:none}
+  .sheet-head h3{font-size:18px;display:inline-flex;align-items:center;gap:10px}
+  .sheet-head h3 i{color:var(--green);font-size:15px}
+  .sheet-head .sh-right{display:flex;align-items:center;gap:8px}
+  .sheet-head .fil-clear{font-size:12.5px;padding:8px 10px}
+  .sheet-close{width:40px;height:40px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--paper);color:var(--slate);font-size:16px;cursor:pointer;display:grid;place-items:center;transition:.2s var(--ease)}
+  .sheet-close:hover{border-color:var(--green);color:var(--green)}
+  .sheet-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:10px}
+  .sheet-foot{display:block;flex:none;padding:14px 0 calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--paper)}
+  .sheet-foot .btn{width:100%}
+  .dz-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ===================== MOBİL (≤640px) ===================== */
+@media(max-width:640px){
+  .lst-top{padding-top:82px}
+  .rd-crumb{padding:14px 0 10px;font-size:13px}
+  .rd-crumb b{max-width:170px}
+  .lst-hero{padding:2px 0 26px}
+  .lst-hero h1{font-size:29px}
+  .lst-hero .lead{font-size:14.5px}
+  .lst-hero>div{min-width:0}
+  /* istatistik şeridi mobilde kapalı — banner ilk ekranı yemesin. "320 uzman"
+     verisi .lst-sum'da tekrar ediyor ve şerit yalnız koyu hero için
+     renklendiği için taşınamaz. (6. tur kararı.)
+     Yanındaki "Popüler:" çip satırı 9. turda tamamen kaldırıldı: dekoratifti,
+     JS bağlı değildi ve aynı dört değer Filtrele panelinde zaten var —
+     banner içinde çip/kategori satırı bırakılmıyor.) */
+  .lst-stats{display:none}
+  .lst-sec{padding:24px 0 50px}
+  .lst-bar{align-items:flex-start}
+  .lst-sum{font-size:13.5px}
+  .lst-sum b{font-size:15px}
+  .sort-btn{padding:10px 12px;font-size:12.5px}
+  .sort-btn .sb-lbl{display:none}
+  .btn-filter{padding:10px 13px;font-size:12.5px}
+  .fchips{margin-top:13px;gap:7px}
+  .fchip{font-size:12px;padding:7px 10px}
+  .dz-grid{grid-template-columns:1fr;gap:14px;margin-top:18px}
+  .dz-meta span+span{margin-left:9px;padding-left:9px}
+}
+
+/* sağlık-renk: dizin gövde CTA'ları yeşil (filtre uygula + boş-durum temizle) — marka btn-primary override */
+#sheetApply.btn-primary,.lst-empty .btn-primary{background:var(--green);border-color:var(--green)}
+#sheetApply.btn-primary:hover,.lst-empty .btn-primary:hover{background:var(--green-deep);border-color:var(--green-deep)}
+/* saglik-renk: aktif "Saglik" nav linki yesil (saglik ailesi) — chrome override, sadece bu link */
+.nav a.active[href="saglik-hub-v1.html"]{color:var(--green)}
+.nav a.active[href="saglik-hub-v1.html"]::after{background:var(--green)}
+
+/* saglik-dropdown: scoped health chrome */
+/* diğer dropdown/mega aktif-item (turuncu kanon, underline gizli) */
+.dropdown:not(.dropdown-health) a.active{background:var(--tomato-tint)}
+.dropdown a.active::after,.mega-cats a.active::after{display:none}
+.mega-cats a.active{background:var(--tomato-tint)}
+.nav a[href="saglik-hub-v1.html"]:hover{color:var(--green);background:rgba(0,154,68,.10)}
+
+/* ===== A4 GÜVEN KATMANI: doğrulama notu + tıbbi şerit ===== */
+.dz-vnote{display:flex;align-items:flex-start;gap:9px;margin:14px 0 4px;font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.55}
+.dz-vnote i{color:var(--tomato-deep);font-size:13px;margin-top:2px;flex:none}
+.pf-disclaimer{background:var(--tomato-tint);border-top:1px solid rgba(0,154,68,.25)}
+.pf-disclaimer .wrap{display:flex;gap:14px;align-items:flex-start;padding-top:22px;padding-bottom:22px}
+.pf-disclaimer i{color:var(--tomato-deep);font-size:17px;margin-top:2px;flex:none}
+.pf-disclaimer p{font-size:13.5px;color:var(--slate-2);font-weight:500;line-height:1.65;max-width:960px}
+.pf-disclaimer b{color:var(--slate);font-weight:700}
+
+/* ===== EK (donörde YOK — bizim kararımız) =====
+   "Cinsiyet" faseti: bizde cinsiyet verisi/filtresi hiç yok (bkz.
+   diyetisyenler.blade.php'nin is-disabled-facet bloğu) — donörün kendi
+   Cinsiyet faseti ETKİNDİR (ölçüldü: her iki seçenek de gerçek checkbox,
+   fcnt hep 0 — kendi maketinde de boş), biz onu dürüstçe disabled
+   gösteriyoruz; bu dört kural o disabled görünümü için gerekli, 191'lik
+   donör sayımının PARÇASI değil. */
+.is-disabled-facet{opacity:.72}
+.is-disabled-facet .fct-head,.is-disabled-facet .fct-row{cursor:not-allowed}
+.is-disabled-facet .fct-row:hover{color:var(--slate-2)}
+.facet-note{display:block;padding:6px 0 0 30px;color:var(--muted);font-size:11.5px;line-height:1.45}
+
+/* Sayfa sonu tıbbi şerit (Beyar, 2026-09-14): metin sola yaslı ve sayfa genişliğine yayılır —
+   donörün 960px sınırı kalktı (bilinçli sapma), ortalama geri alındı. /diyetisyen/{slug} ile aynı. */
+.pf-disclaimer p{flex:1 1 auto;max-width:none;text-align:start}
+
+/* A9 (YH-3b, Beyar EK 4, 2026-10-24) — süzgeç sütunu Gastro /tarifler kanonunda: masaüstünde sayfayla AKAR, mobilde alttan
+   çekmece kendi gövdesinde kayar. Ölçüldü (gastro-mysql `public/revize/p1/tarifler.css` "J" kuralı + canlı dadagastro.com/tarifler
+   @1440: `.lst-side` static, 3207px, iç kaydırma yok). Eski hâl: sticky top:130 + max-height calc(100vh - 154px) + iç kaydırma —
+   @1440×900 /diyetisyenler sütunu 746px'te 956px'lik içeriği, /disarida-ne-yesem 1511px'i kırpıyordu; altına ancak sayfa sonunda
+   (sticky bırakınca) ulaşılıyordu. Diet /tarifler zaten bu kuralı taşıyor (tarif/r-tarifler.css). ≤1024 çekmece aynen kalır. */
+@media(min-width:1025px){
+  .lst-side{position:static;max-height:none;overflow:visible}
+}
+
+/* Lead 22.11 (DÜŞÜK, TR dışı diller): süzgeçteki ad/şehir/uzmanlık arama kutusu (`.fct-body .fi`) bu dosyada hiç stil almıyordu —
+   tarayıcının çıplak kutusu, ~150 px genişlik, yer tutucu kesik ("z. B. Elif, Istanbul, Spc"). TR v2'nin kutusu (`.alan-girdi`:
+   v2/bilesenler.css + ek-bilesenler.css yükseklik ve ≤640 yazı ölçüsü) aynı jetonlarla (kanon/tokenlar.css) birebir verildi. */
+.fct-body .fi{
+  width:100%;min-height:44px;height:44px;
+  font-family:inherit;font-size:var(--yazi-14);font-weight:var(--agirlik-govde);color:var(--murekkep);
+  background:var(--zemin);border:var(--cizgi-1) solid var(--cizgi);border-radius:var(--yuvarlak-md);
+  padding:0 var(--bosluk-15);outline:none;
+  transition:border-color var(--sure) var(--yumusama),box-shadow var(--sure) var(--yumusama);
+}
+.fct-body .fi::placeholder{color:var(--yer-tutucu)}
+.fct-body .fi:focus{border-color:var(--aksan);box-shadow:var(--golge-halka)}
+@media(max-width:640px){.fct-body .fi{font-size:var(--yazi-16)}}

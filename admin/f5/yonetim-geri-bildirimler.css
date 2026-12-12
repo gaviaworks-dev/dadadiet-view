@@ -1,0 +1,29 @@
+/* kaynak: DadaGastro@956acb363b:public/f5/yonetim-geri-bildirimler.css · uyarlama: yok (D jetonları aynı adlarla tokenlar.css'te); D'de `.gba-marka` (teklif) basılmaz */
+/* Yönetim › Geri Bildirimler — liste ve ayrıntı (Beyar 3 Eki, teklif kayıtları).
+   Liste: "Tür · sayfa" bağı satırın başlığıdır, panelin liste bağı kalıbında (Destek Talepleri `#dkTablo td b a`): mürekkep
+   rengi, kalın, üstüne gelince/odakta alt çizgi — tarayıcının varsayılan mavi/mor bağı değil. Gönderenin e-postası
+   okunur boyda (gri `small` değil), `mailto:` bağı.
+   Ayrıntı: iletişim bloğu en üstte — ad soyad, marka, e-posta (aç + kopyala), telefon (ara). Kimlik ve e-posta yalnız
+   `hassas.eposta`, telefon yalnız `hassas.telefon` izniyle basılır (görünüm sorar). */
+.yetkili .tablo td[data-kolon="1"] b a{ color:inherit; text-decoration:none; }
+.yetkili .tablo td[data-kolon="1"] b a:hover,
+.yetkili .tablo td[data-kolon="1"] b a:focus-visible{
+  text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px;
+}
+.yetkili .tablo td .gb-eposta{
+  display:block; margin-top:2px; font-size:14px; line-height:1.45; font-weight:600;
+  color:var(--murekkep); text-decoration:none; overflow-wrap:anywhere;
+}
+.yetkili .tablo td .gb-eposta:hover,
+.yetkili .tablo td .gb-eposta:focus-visible{ text-decoration:underline; text-underline-offset:3px; }
+
+.yetkili .gba-iletisim .gba-kisi{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin:0 0 14px; }
+.yetkili .gba-iletisim .gba-ad{ font-size:20px; line-height:1.3; font-weight:700; color:var(--murekkep); }
+.yetkili .gba-iletisim .gba-marka{ font-size:15px; font-weight:600; color:var(--murekkep-yumusak); }
+.yetkili .gba-iletisim .gba-kanallar{ display:flex; flex-direction:column; gap:10px; }
+.yetkili .gba-iletisim .gba-kanal{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:16px; font-weight:600; }
+.yetkili .gba-iletisim .gba-kanal > i{ width:18px; color:var(--metin-ikincil); text-align:center; }
+.yetkili .gba-iletisim .gba-kanal a{ color:var(--aksan-koyu); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+/* D7 17a (Beyar 11.11): satırın tamamı ayrıntıyı açar; kitin satır vurgusu üstüne yalnız imleç. Ayrıntıdaki kullanıcı bağlantısı düz metin. */
+.yetkili tr[data-gb-ayrinti]{ cursor:pointer; }
+.yetkili .gba-duz-bag{ overflow-wrap:anywhere; font-weight:600; }

@@ -1,0 +1,54 @@
+/* kaynak: DadaGastro@905288b7b2:public/f5/yonetim-reklam-nokta.css · uyarlama: klinik koridoru görseli çerçevesi eklendi (G'nin dolap görselinin yerinde) */
+/* NOKTA DÜZENLEYİCİSİ (Faz 5a · N2) — `resources/views/parcalar/yonetim/nokta-duzenleyici.blade.php`.
+   Kanonda görsel üstü nokta kalıbı yok (eklendi). Çerçeveler sitedeki oranlarla çizilir
+   (`App\Servisler\Reklam\Nokta\NoktaBaglami::CERCEVELER` ile aynı sayılar): tarif sahnesi masaüstü 902×480,
+   mobil 358×480; dolap her genişlikte 4:3. Noktanın görünüşü sitenin bileşeninden gelir (`/reklam/nokta.css`);
+   burada yalnız düzenleyiciye özgü hâller (seçili, sürüklenen, kırpım dışı) ve yerleşim var. Renk, boşluk ve
+   yarıçap kitin değişkenlerinden. */
+.nd { display: flex; flex-direction: column; gap: var(--kit-grup); }
+.nd-arac { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--kit-bagli); }
+.nd-arac .alan-yardim { flex: 1 1 280px; margin: 0; }
+.nd-cerceveler { display: flex; flex-direction: column; gap: var(--kit-grup); }
+.nd-cerceve { display: flex; flex-direction: column; gap: var(--kit-atom); min-width: 0; margin: 0; }
+.nd-cerceve figcaption { font-size: var(--yazi-13); font-weight: var(--agirlik-kalin); color: var(--murekkep); }
+.nd-cerceve figcaption small { font-weight: var(--agirlik-govde); color: var(--metin-ikincil); }
+.nd-cerceve--mobil { width: 100%; max-width: 358px; }
+.nd-kap {
+  position: relative; width: 100%; overflow: hidden;
+  border: 1px solid var(--cizgi); border-radius: var(--yuvarlak-md); background: var(--zemin);
+}
+.nd-cerceve--dolap .nd-kap { aspect-ratio: 4 / 3; }
+/* Diet: klinik koridoru görseli (G'nin dolap görselinin yerinde; `NoktaBaglami::CERCEVELER`). */
+.nd-cerceve--klinik_koridor.nd-cerceve--masaustu .nd-kap { aspect-ratio: 16 / 9; }
+.nd-cerceve--klinik_koridor.nd-cerceve--mobil .nd-kap { aspect-ratio: 9 / 16; }
+.nd-cerceve--tarif_kapagi.nd-cerceve--masaustu .nd-kap { aspect-ratio: 902 / 480; }
+.nd-cerceve--tarif_kapagi.nd-cerceve--mobil .nd-kap { aspect-ratio: 358 / 480; }
+.nd-kap[data-nd-cerceve="masaustu"] { cursor: crosshair; }
+.nd[data-nd-salt-okunur] .nd-kap,
+.nd.nd-onizleme .nd-kap { cursor: default; }
+.nd-bos {
+  position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; margin: 0; padding: var(--kit-grup);
+  text-align: center; font-size: var(--yazi-13); color: var(--metin-ikincil); pointer-events: none;
+}
+.nd-bos[hidden] { display: none; }
+
+/* Düzenleme kipindeki nokta: tutulup sürüklenir; seçili olan halkalı, kırpım dışında kalan kesik çizgili. */
+.nd [data-rk-nk-kip="duzenleme"] .rk-nk-nokta > summary { cursor: grab; touch-action: none; }
+.nd [data-rk-nk-kip="duzenleme"] .rk-nk-nokta.nd-surukleniyor > summary { cursor: grabbing; }
+.nd .rk-nk-nokta.nd-secili { z-index: 2; }
+.nd .rk-nk-nokta.nd-secili .rk-nk-benek { outline: 3px solid var(--murekkep); outline-offset: 3px; }
+.nd .rk-nk-nokta.rk-nk-disarida .rk-nk-benek { border-style: dashed; opacity: .75; }
+
+.nd-liste-kap { display: flex; flex-direction: column; gap: var(--kit-atom); }
+.nd-liste { display: flex; flex-wrap: wrap; gap: var(--kit-atom); margin: 0; padding: 0; list-style: none; }
+.nd-liste .dugme[aria-pressed="true"] { border-color: var(--murekkep); color: var(--murekkep); }
+
+.nd-alan-kap { display: flex; flex-direction: column; gap: var(--kit-bagli); }
+.nd-alanlar { display: flex; flex-direction: column; gap: var(--kit-bagli); min-width: 0; margin: 0; padding: 0; border: 0; }
+.nd-alanlar[hidden],
+.nd-urun[hidden],
+.nd-urun-alanlari[hidden] { display: none; }
+.nd-alanlar-bas { padding: 0; font-size: var(--yazi-14); color: var(--murekkep); }
+.nd-alanlar-bas span { font-size: var(--yazi-12); color: var(--metin-ikincil); }
+.nd-urun,
+.nd-urun-alanlari { display: flex; flex-direction: column; gap: var(--kit-bagli); }

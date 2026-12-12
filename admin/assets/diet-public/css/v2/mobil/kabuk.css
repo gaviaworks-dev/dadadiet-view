@@ -1,0 +1,56 @@
+/* donör: https://gaviaworks-dev.github.io/dadagourmet-prototip/ @07437c0 — `assets/css/prototip.css` "Dalga 2 mobil · kabuk" (36-61) +
+   "Dalga 2 mobil · dokunma" (164-237) + `assets/g/kabuk/cekmece-alt-menu.css`; Diet teması (renkler Diet token'larından).
+   Deploy-7e F1 · F2 · F7 (P1 mobil-kabuk-üst): mobil başlık + yan menü + katman denetleyicisinin TEK stil kaynağı. Davranış
+   `js/v2/mobil/katman.js` (kilit, odak, Tab tuzağı, işaretçi kipi) ve `js/v2/ortak.js` "Üst kabuk" bloğu (başlık kaydırma, çekmece aç/kapa).
+   Masaüstü (≥1025, fare) bu dosyadan etkilenmez: her kural ya kök sınıfı (betik koyar), ya ≤1024 / ≤640 / dokunmatik sorgusu altında. */
+
+/* ==== Katman kilidi ==== Çekmece, süzgeç sayfası, Görüş Bildir ve giriş kapısı açıkken arka plan kaymaz. Gövde değil kök kilitlenir
+   (Gourmet `html.dg-kilit`): kabuk `overflow-x:clip` kullandığı için gövdeye yazılan kilit görüntü alanına geçmiyor. Sınıfı katman.js koyar. */
+html.dd-kilit{overflow:hidden}
+/* Alttan süzgeç sayfası açıkken yüzen kabuk öğeleri çekilir (Gourmet `gourmet-sapma.css:594`: alt çubuk, başa dön, Görüş Bildir sekmesi).
+   Çekmece açıkken çekilmez: karartma (95) ve çekmece (96) hepsinin üstünde (Gourmet ölçüsü: alt çubuk 90, Mentör 94 karartmanın altında). */
+html.dd-suzgec-acik :is(.bottom-nav,#dadaMentor,#msjFab,.basa-don,.feedback-tab,.fb-rail,.edge-rail){visibility:hidden;opacity:0;pointer-events:none}
+
+/* ==== Programatik odak halkası ==== Betikle odak alan hedef (`tabindex=-1`: içeriğe atla hedefi, pencere başlıkları) fareyle/dokunmayla
+   gelince halkasız, klavyeyle kanon halkası. İşaretçi kipinde (`dd-isaretci`, katman.js) yazı alanı dışındaki odakta çerçeve yok:
+   çekmece açılınca kapat düğmesine giden odak dahil. Tab ya da ok tuşu sınıfı kaldırır, klavye halkası geri gelir. */
+:where([tabindex="-1"]):focus:not(:focus-visible){outline:none}
+:where([tabindex="-1"]):focus-visible{outline:var(--odak-kalinlik,3px) solid var(--odak-renk,var(--tomato));outline-offset:var(--odak-ofset,2px)}
+html.dd-isaretci :focus:not(input,textarea,select,[contenteditable]){outline:none!important}
+
+/* ==== Çekmece alt menüsü (dokunmatik) ==== Kabuk kuralı `.d-toggle:hover` dokunmadan sonra yapışık kalır: alt menü kapandığı hâlde ok
+   vurgulu kalıyordu. Yalnız dokunmatikte kapalı okun vurgusu nötrlenir, vurgu alt menü AÇIKKEN verilir; masaüstü ve klavye halkası aynı */
+@media (hover:none){
+  #drawer .d-item:not(.open)>.d-row>.d-toggle:hover{background:none;color:var(--muted)}
+  #drawer .d-item.open>.d-row>.d-toggle{background:var(--fit-wash)}
+}
+
+/* ==== Üye hesap bloğu ==== Çekmecede gruplu, her zaman açık hesap kalemleri (`.d-acct-block`) ve ayakta kimlik satırı (`.drawer-acct`).
+   Kanon bunları `body.is-auth` ile açıyor; o sınıf yalnız üye düzeninde basılıyor. Diet sunucusu bloğu yalnız oturum varken basar ve
+   kökte `data-oturum` taşır: public düzende (ana sayfa, listeler) de aynı blok görünür */
+html[data-oturum] .d-acct-block{display:block}
+html[data-oturum] .drawer-acct{display:flex}
+/* Telefonda (≤640) başlıktaki avatar menüsü çekmeceye devredilir (Gourmet `dm-kabuk.css:279`: üye başlığında Ara + Menü; hesap kalemleri
+   çekmecenin hesap bloğunda). Diet'te zil kalır (`ek-bilesenler.css` "Diet kabuğunda … zil her genişlikte kalır" kararı). 72px yüksek avatar
+   kutusu 360'ta burgerin vuruş alanını kesiyordu (ölçüm `olcum/deploy7e/7e-mobil-ust/`) */
+@media (max-width:640px){html[data-oturum="1"] .header .acct-wrap{display:none}}
+
+/* ==== Dokunma hedefi ≥44px (kabuk) ==== Telefon ve dokunmatik işaretçi. Görsel boy korunur, yalnız vuruş alanı büyür (Gourmet `PC:164-237`) */
+@media (max-width:640px),(pointer:coarse){
+  /* Başlık ve çekmece logosu (Diet kelime logosu 23.77 / 18.82 px yüksek bağ): dolgu + eksi kenar boşluğu */
+  .header .brand{padding-block:calc((44px - 23.77px) / 2);margin-block:calc((23.77px - 44px) / 2)}
+  .drawer-brand{padding-block:calc((44px - 18.82px) / 2);margin-block:calc((18.82px - 44px) / 2)}
+  /* Başlık ikonları (Ara, Bildirimler, Menü; ≤640 kutusu `ek-bilesenler.css` "Kabuk başlık düğmeleri") ve çekmece kapat (42): 44 */
+  :is(.drawer-close,.header .icon-btn){min-width:44px;min-height:44px}
+  .header .btn-login{min-height:44px}
+  /* Üye başlığındaki hesap düğmesi (641–1024 dokunmatik, 43; 7e-mobil-alt tur2) */
+  .header .acct-btn{min-height:44px}
+  .drawer-lang-toggle{min-height:44px}
+  /* Çekmece ayağı (üye): Bildirimler · Çıkış satır içi kalır; en kısa bağ 44px'e tamamlanır, yazı yerinde */
+  .drawer .da-links a{min-width:44px;padding-block:calc((44px - 1lh) / 2);margin-block:calc((1lh - 44px) / 2)}
+  /* Üst siyah şerit (641–1024 dokunmatik; ≤640 gizli): şerit 40px; marka kalemleri, besin sayacı ve dil 19–27px. Görünür boy aynı,
+     saydam halka şeridin dikey ortasında 44px */
+  .topbar :is(.tb-left a,.bs-item,.tb-lang-btn){position:relative}
+  .topbar .bs-item{min-width:44px}
+  .topbar :is(.tb-left a,.bs-item,.tb-lang-btn)::after{content:"";position:absolute;left:min(0px,calc((100% - 44px) / 2));right:min(0px,calc((100% - 44px) / 2));top:50%;height:44px;transform:translateY(-50%)}
+}

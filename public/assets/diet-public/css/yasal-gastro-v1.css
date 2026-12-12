@@ -1,0 +1,161 @@
+/* donör: https://dadagastro.com/yasal/kullanim-kosullari (Beyar 2026-09-14: yasal iskelet Gastro kanonu, palet Diet)
+   Gastro'nun dokuz yasal ekranı (/yasal, aydinlatma, cerez, gizlilik, icerik-telif,
+   kullanim-kosullari, kvkk, sorumluluk-reddi, topluluk-kurallari) 1440 ve 390'da Chromium'la
+   açıldı; <main> altındaki her elemana uyan kural CSSOM'dan toplandı. Kaynak dosyalar:
+     · /varliklar/reference/yasal/yasal.css            → aşağıdaki "yasal.css" bölümü, kural kural
+     · /varliklar/build/assets/tokens-*.css            → .rd-crumb, .prose*, p/strong/b satırları
+     · /varliklar/reference/shared/dm-hero.css         → body[data-fit-hero-kind="yasal"] satırları
+   Tek dönüşümler:
+     1) Palet — Gastro'nun sabit domates/sıcak tonları Diet'in koyu-bant tonlarına
+        (Diet'in kendi koyu bantları .dl-top/.nb-top/.ol-top ile aynı değerler):
+          gradyan rgba(28,25,18,.93)→rgba(18,28,22,.94) · rgba(33,30,22,.72)→rgba(20,32,25,.74)
+          kırıntı #c9c3b8→#bcd0c4 · kırıntı hover #ea8b74→#99d7b4 · eyebrow #f1b1a2→#99d7b4
+        Token'lı renkler (--tomato, --tomato-tint, --line, --slate-2 …) olduğu gibi kaldı;
+        Diet kabuğu onları kendi yeşiliyle tanımlıyor (--tomato #009A44).
+     2) Görsel yolu bizim ağacımıza (aynı unsplash görseli, ../media/).
+     3) --sp-N boşluk token'ları sayılarına açıldı (Diet kabuğu tanımlamıyor: 8/12/16/24px).
+     3b) `.prose__body p`'deki `text-align:justify` bu dosyada yok — bkz. o kuralın notu.
+     4) Gastro'nun <body data-fit-hero-kind="yasal"> seçicileri .below-header.lg-top'a
+        bağlandı — Diet'in <body>'si o özniteliği taşımıyor.
+     5) "Diet kabuğu çakışmaları" bölümü: dd-shell/kanon-govde `body[data-banner="detay"]`
+        bandı 560/617/726px'e zorluyor, dm-diet-b (bu dosyadan SONRA yüklenir) .lg-top
+        padding'ini ve h1 boyunu Diet bant ölçüsüne çekiyor. Gastro değerleri özgüllükle geri
+        yazıldı; değerlerin kendisi yukarıdaki kurallarla aynı.
+   Parallax (.px-band/.px-clip/.px-media/.px-veil) Gastro'da parallax.js'in çalışma anında
+   eklediği katmandır, yasal iskeletin parçası değil; Diet kabuğunda o modül yok, bant
+   Gastro'nun JS öncesi arka planıyla (aşağıdaki .lg-top) basılır. */
+
+/* ---- tokens.css — kırıntı ---- */
+.rd-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.86rem;color:var(--muted);margin-bottom:12px}
+.rd-crumb a{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.rd-crumb a:hover{color:var(--tomato)}
+.rd-crumb b{color:var(--slate-2);font-weight:800}
+
+/* ---- tokens.css — kalın yüz ----
+   Gastro `strong, b`yi GilroyBd ile basıyor ve yüzü tokens.css'te Gilroy-ExtraBold'a bağlıyor. Diet'in
+   public kabuğunda bu @font-face yalnız kanon/diet-kabuk.css'te (bu rotalarda bağlı değil); yüz yüklenmeyince
+   kalın metin yedek fonta düşüyor ve liste satırları Gastro'dan 1px kısa kalıyordu (künye, 2026-09-14 ölçüldü). */
+@font-face{font-family:GilroyBd;src:url("../fonts/Gilroy-ExtraBold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+/* ---- tokens.css — uzun-form gövde ---- */
+:where(.lg-top,.lg-sec) :is(strong,b){font-weight:700;font-family:GilroyBd,Gilroy,system-ui,sans-serif}
+:where(.lg-sec) p{line-height:var(--lh-body)}
+.prose{max-width:74ch}
+.prose h1{margin-bottom:8px}
+.prose__meta{color:var(--muted);font-size:.88rem;margin-bottom:24px}
+.prose__body{color:var(--slate-2);line-height:1.7}
+/* Gastro burada `text-align:justify` da basıyor; Diet'te iki yana yaslı gövde yalnız kurumsal-yasal-hiza.css'te
+   (`.prose__body > p`) — bilimsel-kaynaklar bu dosyayı alıp sola yaslı kalır (.ai/rules/css.md). */
+.prose__body p{margin-bottom:16px;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+.prose__body h2{font-size:26px;margin-bottom:14px}
+.prose__body h3{font-size:18px;margin:30px 0 10px}
+.prose__body strong{color:var(--ink);font-weight:700}
+.prose__body a.inline{color:var(--tomato-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.prose__body ul{margin:0 0 14px;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.prose__body ul li{position:relative;padding-left:22px;font-size:14.5px;color:var(--slate-2);font-weight:500;line-height:1.65}
+.prose__body ul li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:var(--radius-circle);background:var(--tomato)}
+
+/* ---- dm-hero.css — yasal bant ---- */
+.below-header.lg-top{display:flex;flex-direction:column}
+.below-header.lg-top>.wrap{flex:1 1 auto;display:flex;flex-direction:column;min-width:0;width:100%}
+.below-header.lg-top>.wrap>[class*="crumb"]:first-child+*{margin-top:auto}
+.below-header.lg-top>.wrap>[class*="crumb"]{padding-top:0;padding-bottom:0;font-size:13px}
+
+/* ============ yasal.css ============ */
+/* ---- üst bant ---- */
+.lg-top{position:relative;padding-top:128px;background-image:linear-gradient(90deg,rgba(18,28,22,.94),rgba(20,32,25,.74)),url("../media/photo-1414235077428-338989a2e8c0.avif");background-size:cover;background-position:center}
+.lg-top .wrap{position:relative}
+.lg-top .rd-crumb,.lg-top .rd-crumb a{color:#bcd0c4}
+.lg-top .rd-crumb a:hover{color:#99d7b4}
+.lg-top .rd-crumb i{color:rgba(255,255,255,.4)}
+.lg-top .rd-crumb b{color:#fff}
+.lg-top .eyebrow{color:#99d7b4}
+.lg-top h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.lg-top .lead{color:#e7edf1;text-shadow:0 1px 14px rgba(0,0,0,.3)}
+.lg-top .lg-update{color:#cdd8e0}
+.lg-top .lg-update b{color:#fff!important}
+.lg-head{padding:14px 0 26px}
+.lg-head h1{font-size:34px;letter-spacing:-.03em;margin:14px 0 10px}
+.lg-update{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:500}
+.lg-update i{color:var(--tomato);font-size:12px}
+
+/* ---- yerleşim: sol sticky dizin + sağ uzun-form metin ---- */
+.lg-sec{padding:38px 0 74px;background:var(--bg-cream)}
+.lg-layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:30px;align-items:start}
+.lg-side{position:sticky;top:130px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:8px;max-height:calc(100vh - 154px);overflow-y:auto;scrollbar-width:thin}
+.lg-side h3{display:flex;align-items:center;gap:9px;font-size:14px;padding:14px 14px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.lg-side h3 i{color:var(--tomato);font-size:13px}
+.lg-menu{display:flex;flex-direction:column;gap:2px}
+.lg-menu a{display:flex;align-items:center;gap:11px;font-size:13.5px;font-weight:500;color:var(--slate-2);padding:11px 13px;border-radius:var(--radius-md);transition:.18s var(--ease);line-height:1.3}
+.lg-menu a i{width:17px;text-align:center;color:var(--muted);font-size:13px;flex:none;transition:.18s}
+.lg-menu a:hover{background:var(--tomato-tint);color:var(--tomato)}
+.lg-menu a:hover i{color:var(--tomato)}
+.lg-menu a.active{background:var(--tomato);color:#fff;font-weight:700}
+.lg-menu a.active i{color:#fff}
+
+/* ---- metin gövdesi ---- */
+.lg-main{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--sh-sm);padding:38px 42px}
+.lg-main .prose{max-width:none}
+
+/* ---- içindekiler kutusu ---- */
+.lg-toc{background:var(--bg-cream);border:1px solid var(--line);border-radius:var(--radius-md);padding:18px 22px;margin-bottom:28px}
+.lg-toc b{display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:11px}
+.lg-toc b i{color:var(--tomato)}
+.lg-toc ol{list-style:none;counter-reset:toc;display:flex;flex-direction:column;gap:2px}
+.lg-toc li{counter-increment:toc}
+.lg-toc a{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:500;color:var(--slate-2);padding:6px 2px;transition:.16s}
+.lg-toc a::before{content:counter(toc)".";flex:none;font-weight:700;color:var(--tomato);font-size:12.5px}
+.lg-toc a:hover{color:var(--tomato)}
+
+/* ---- tanım satırları ---- */
+.lg-defs{border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;margin:0 0 16px}
+.lg-defs .dr{display:grid;grid-template-columns:190px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.lg-defs .dr:last-child{border-bottom:none}
+.lg-defs .dr>span{padding:12px 16px;font-size:13.5px;font-weight:700;color:var(--slate);background:var(--bg)}
+.lg-defs .dr>div{padding:12px 16px;font-size:13.5px;font-weight:500;color:var(--slate-2);line-height:1.6}
+/* metin sonu bandı */
+.lg-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.lg-foot .muted{font-size:12.5px}
+.lg-foot .lg-nav{display:flex;gap:9px}
+.lg-foot .lg-nav a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--slate);border:1px solid var(--line);background:var(--paper);border-radius:var(--radius-md);padding:10px 15px;transition:.2s var(--ease)}
+.lg-foot .lg-nav a:hover{border-color:var(--tomato);color:var(--tomato)}
+
+/* ===== HUB (index) — .lg-main içinde grup başlıkları ===== */
+.lg-group{margin-bottom:26px}
+.lg-group:last-child{margin-bottom:0}
+.lg-group h3{display:flex;align-items:center;gap:9px;font-size:14px;padding:14px 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.lg-group h3 i{color:var(--tomato);font-size:13px}
+
+/* ===== TABLET (≤1024px) ===== */
+@media (max-width:1024px){
+  .lg-layout{grid-template-columns:1fr}
+  .lg-side{position:static;max-height:none;overflow:visible}
+  .lg-menu{flex-direction:row;flex-wrap:wrap;gap:7px;padding:4px 6px 8px}
+  .lg-menu a{border:1px solid var(--line);background:var(--bg);padding:9px 13px;border-radius:var(--radius-sm);font-size:12.5px}
+  .lg-menu a.active{border-color:var(--tomato)}
+  .lg-main{padding:28px 26px}
+}
+/* ===== MOBİL (≤640px) ===== */
+@media (max-width:640px){
+  .lg-top{padding-top:74px}
+  .lg-head h1{font-size:25px}
+  .lg-sec{padding:22px 0 50px}
+  .lg-main{padding:22px 18px}
+  .lg-foot{flex-direction:column;align-items:flex-start}
+}
+
+/* ============ Diet kabuğu çakışmaları — Gastro değerleri geri yazılır ============ */
+body[data-banner] #pageMain>section.lg-top{min-height:0;justify-content:normal}
+/* A10.5 (2026-10-24): canlı Gastro yeniden ölçüldü — yasal bant bugün 333.8 (1440) / 269.7 (390; `/yasal` 285.2):
+   alt dolgu 22 ve `.lg-head` 14/0/26 (kaynak yasal.css 6/0/30 yazıyor, canlıda paylaşılan katman eziyor). Eski 308/244
+   ölçüsü Gastro'nun 2026-09-14 hâliydi. */
+.below-header.lg-top{padding-top:128px;padding-bottom:22px}
+.lg-top .lg-head h1{font-size:34px}
+@media (max-width:640px){
+  .below-header.lg-top{padding-top:74px}
+  .lg-top .lg-head h1{font-size:25px}
+}
+
+/* Panel denetimi B8: panelden yürürlüğe giren gövdenin çapaları — Blade gövdesindeki satır içi scroll-margin-top:130px
+   (arındırıcı başlıkta style tutmaz) burada; içindekiler bağı başlığı sabit başlığın altına bırakır. */
+.prose__body h2[id],.prose__body h3[id]{scroll-margin-top:130px}

@@ -1,0 +1,10 @@
+/* kaynak: DadaGastro@905288b7b2:public/f5/yonetim-reklam-veren.css · uyarlama: birebir */
+/* Reklam verenler · kanonda olmayan üç küçük parça (eklendi). Renkler ve ölçüler kanonun jetonlarından. */
+
+/* Liste: logo hücresi kanonun `.kisi-hucre`si; avatarın içi logo olunca kırpılmaz, beyaz zeminde durur. */
+.kisi-avatar.rv-logo { border-radius: var(--yuvarlak-md); background: var(--kagit); border: 1px solid var(--cizgi); }
+.kisi-avatar.rv-logo img { object-fit: contain; padding: 4px; }
+
+/* Yan kart: markanın kampanyaları. */
+.rv-kampanyalar { margin: var(--bosluk-8) 0 0; padding: 0; list-style: none; display: grid; gap: var(--bosluk-8); }
+.rv-kampanyalar li { display: flex; align-items: center; justify-content: space-between; gap: var(--bosluk-8); }

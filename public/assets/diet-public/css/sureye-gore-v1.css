@@ -1,0 +1,5 @@
+/* Kaynak: canlı https://dadadiet.com/sureye-gore satır içi <style> bloğu (2026-09-14, yalnız GET).
+   Canlının kendi yorumu: "program-bul-v1.html'in <style> bloğu BİREBİR kopyalandı". Ölçüldü: iki sayfanın
+   <style> bloğu yorumlar dışında yalnız hero görselinde ayrışıyor — bu sayfa `programini-bul-v1.css`'i
+   bağlar, burada yalnız o fark durur. Görsel yerel `media/` kopyası. */
+.wzp-top{background-image:linear-gradient(90deg,rgba(18,28,22,.94),rgba(20,32,25,.74)),url("../media/photo-1512621776951-a57141f2eefd.avif")}

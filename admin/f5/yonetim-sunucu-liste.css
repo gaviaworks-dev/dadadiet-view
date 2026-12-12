@@ -1,0 +1,65 @@
+/* kaynak: DadaGastro@abce20980b:public/f5/yonetim-puf-noktalari.css · uyarlama: kök `[data-sunucu-liste]` (G `[data-puf-liste]`), sayaç ızgarası `[data-sayac-kartlari]` (G `#tsKpi`), satır sınıfları `.liste-hucre` · `.liste-onizleme` · `.liste-adsiz` (G `.puf-*`); planlı püf bağı kuralı (Görevler) D'de karşılığı olmadığı için taşınmadı */
+/* ═══════════════════════════════════════════════════════════════════════
+   Sunucu listesi (`App\Yonetim\Servisler\Liste\SunucuListesi`) — sayfanın ekleri.
+   Kanon dosyaları değişmez, ölçüler kanonun jetonlarından.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Arama kutusu menü açıkken kaybolmaz ─────────────────────────────────
+   Kanon K22 geniş ekranda şeridi tek satırda tutar ve sığdırma yükünü arama
+   kutusuna verir. Kutu okunur genişlikte kalır, sığmayan süzgeçleri kitin
+   "•••" menüsü alır. */
+@media (min-width:1100px){
+  .yetkili [data-sunucu-liste] .suzgec-cubuk > .panel-arama{ min-width:240px; }
+}
+
+/* Tetik seçili değerin adını taşır; uzun ad şeridi taşırmaz, tamamı `title`da. */
+.yetkili [data-sunucu-liste] .suzgec-dugme [data-rol="etiket"]{
+  max-width:12em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+/* Kitin adres notu ("… süzgeciyle açıldı · 12 kayıt · Süzgeci kaldır") burada
+   ikinci bir sonuç söylerdi: liste sunucuda süzülür ve süzgeç şeritte görünür.
+   Betik notu siler; bu kural silinene kadar görünmesini önler. */
+.yetkili [data-sunucu-liste] .suzgec-adres-notu{ display:none; }
+
+/* Sonuç sayısı — kanonun `.suzgec-sayac b` görünümü. */
+.yetkili [data-sunucu-liste] .suzgec-sayac strong{
+  color:var(--murekkep); font-weight:var(--agirlik-ekstra);
+}
+
+/* ── "Daha fazla süzgeç" paneli ───────────────────────────────────────────
+   Öbekler alt alta, her öbeğin çipleri satıra sarar; kanonun açılır içi
+   tam genişlik çip kipi burada geri alınır. */
+.yetkili .suzgec-ek{ width:min(560px, calc(100vw - 32px)); max-height:70vh; }
+.yetkili .suzgec-ek-obek{
+  display:flex; flex-wrap:wrap; gap:var(--kit-bagli);
+  padding-bottom:var(--kit-satir);
+}
+.yetkili .suzgec-ek-obek + .suzgec-ek-obek{
+  border-top:var(--cizgi-1) solid var(--cizgi); padding-top:var(--kit-satir);
+}
+.yetkili .suzgec-ek-obek > .acilir-bas{ flex:0 0 100%; padding-left:0; padding-right:0; }
+.yetkili .suzgec-ek .cip.suzgec{ width:auto; }
+
+/* ── Sayaç kartı: sayı, süzülmüş listeyi açan bağdır ───────────────────── */
+.yetkili [data-sayac-kartlari] .sayi a{
+  color:var(--aksan-koyu); text-decoration:none; border-radius:var(--yuvarlak-md);
+}
+.yetkili [data-sayac-kartlari] .sayi a:hover,
+.yetkili [data-sayac-kartlari] .sayi a:focus-visible{
+  text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;
+}
+
+/* ── Satır önizlemesi ──────────────────────────────────────────────────────
+   Kare, kapak görseli ortalanıp kaplanır; görsel adresi `data-gorsel`de ve
+   arka planı sayfa betiği kurar. Görseli olmayan satırda sade yer tutucu. */
+.yetkili .liste-hucre{ display:flex; align-items:center; gap:var(--kit-satir); min-width:0; }
+.yetkili .liste-onizleme{
+  flex:none; width:40px; height:40px;
+  display:grid; place-items:center;
+  border-radius:var(--yuvarlak-md);
+  background-color:var(--zemin-2);
+  background-position:center; background-size:cover; background-repeat:no-repeat;
+  color:var(--metin-ucuncul); font-size:var(--yazi-14);
+}
+.yetkili .liste-adsiz{ color:var(--metin-ikincil); font-style:italic; }

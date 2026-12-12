@@ -1,0 +1,11 @@
+/* eklendi: tasma2 (site taraması 3, 2026-10-25) — kanon §9 `.ayar-satir`ın metin sütununa dar sütun kuralı.
+
+   Kanon satırı `as-ikon · as-metin (flex:1; min-width:0) · sağ kalem` diye kurar; ≤640'ta satır sarabilir ama
+   `.as-metin` küçülebildiği için sağ kalem alta inmez, metin sütunu daralır. Kırılamayan uzun sözcük o zaman
+   kutudan taşar — ölçüldü 390: /de/konto/gesundheitsakte "Lebensmittelallergien und -unverträglichkeiten" ve
+   "… Nahrungsergänzungsmittel" 118px'lik sütundan 19 ve 55px taşıyordu (TR metin sığıyor; donör yalnız TR).
+   Kanonun dar sütundaki metin kuralı (`.alan-dosya-ad`, `.okuma-notu`; tasma'nın /diyetisyen/{slug} düzeltmesi
+   `.zebra .as-metin span`): kırılamayan sözcük satır kırar, satırın yerleşimi kanondaki gibi kalır. Sığan metne
+   etkisi yok. */
+.as-metin b,
+.as-metin span{ overflow-wrap:anywhere; }

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr" data-kok="../../" data-bugun="2026-12-12" data-oturum="1" class="kit-ipucu-js"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="Shl4zMFSJ9HSjGJ4XjjC2JmI4eDnhSim75UhA8wn">
+<title>Beslenme Planları · Dada Diet</title>
+
+<link rel="icon" href="../../favicon.ico">
+
+<meta name="panel-bildirim" content="[]">
+<link rel="stylesheet" href="../../assets/diet-public/fontawesome/css/all.min.css?v=c84e8169">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/taban.css?v=52b7d9a5">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/tokenlar.css?v=9e3033b0">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/diet.css?v=663c4c57">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/bilesenler.css?v=8fda7f12">
+<link rel="stylesheet" href="../../kanon/admin.css?v=2850d2d501e6">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/ek-bilesenler.css?v=656ece41">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/canli-ek.css?v=81eb1f90">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/mobil/kabuk.css?v=73fa82f9">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/mobil/sayfa.css?v=2cf583d6">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/mobil/panel.css?v=f6d6f2b8">
+<script src="../../assets/diet-public/js/v2/panel/panel.js?v=5e5baee4" defer=""></script>
+<script src="../../assets/diet-public/js/v2/panel/kit-adres-eki.js?v=2cd90593" defer=""></script>
+<script src="../../assets/diet-public/js/v2/panel/kit-gorsel-muaf.js?v=ec039f05" defer=""></script>
+<script src="../../kanon/admin-kit.js?v=1672eb532e45" defer=""></script>
+<script src="../../assets/diet-public/js/v2/canli.js?v=0e8a18f7" defer=""></script>
+<script src="../../assets/diet-public/js/v2/ortak.js?v=b382964a" defer=""></script>
+<script src="../../assets/diet-public/js/v2/mobil/katman.js?v=f05b355d" defer=""></script>
+<script src="../../assets/diet-public/js/v2/yatay-kaydir.js?v=fc72437e" defer=""></script>
+<script src="../../assets/diet-public/js/v2/mobil/suzgec.js?v=39cb1f3e" defer=""></script>
+<script src="../../assets/diet-public/js/v2/sayfa/panel-a-ortak-canli.js?v=42a762f1" data-arama-ucu="../arama/" defer=""></script>
+<script src="../../assets/diet-public/js/v2/sayfa/panel-b-planlar-canli.js?v=e6ea7315" defer=""></script>
+<script id="browser-logger-active">
+(function() {
+    const ENDPOINT = 'http://127.0.0.1:8812/_boost/browser-logs';
+    const logQueue = [];
+    let flushTimeout = null;
+    const captureTypes = ["error","warning","info","log","debug","table"];
+
+    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
+
+    // Store original console methods
+    const originalConsole = {
+        log: console.log,
+        debug: console.debug,
+        info: console.info,
+        error: console.error,
+        warn: console.warn,
+        table: console.table
+    };
+
+    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
+    function toSafeValue(value, seen) {
+        if (value === null || typeof value !== 'object') {
+            return value;
+        }
+        if (value instanceof Error) {
+            return { name: value.name, message: value.message, stack: value.stack };
+        }
+        // Date has no own enumerable keys, so the walk below would collapse it to {}.
+        if (value instanceof Date) {
+            return value.toISOString();
+        }
+        if (seen.has(value)) {
+            return '[Circular]';
+        }
+        seen.add(value);
+        if (Array.isArray(value)) {
+            return value.map((item) => toSafeValue(item, seen));
+        }
+        const plain = {};
+        for (const key of Object.keys(value)) {
+            if (key === 'toJSON') continue;
+            try {
+                plain[key] = toSafeValue(value[key], seen);
+            } catch (e) {
+                plain[key] = '[Unreadable]';
+            }
+        }
+        return plain;
+    }
+
+    // Helper to safely stringify values
+    function safeStringify(obj) {
+        return JSON.stringify(toSafeValue(obj, new WeakSet()));
+    }
+
+    // Normalize log type for consistency (e.g., 'warn' to 'warning')
+    function normalizeType(type) {
+        return type === 'warn' ? 'warning' : type;
+    }
+
+    // Determine if a log type should be captured based on configured levels
+    function shouldCapture(type) {
+        return captureTypes.includes(normalizeType(type));
+    }
+
+    // Batch and send logs
+    function flushLogs() {
+        if (logQueue.length === 0) return;
+
+        const batch = logQueue.splice(0, logQueue.length);
+
+        fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ logs: batch })
+        }).catch(err => {
+            // Silently fail to avoid infinite loops
+            originalConsole.error('Failed to send logs:', err);
+        });
+    }
+
+    // Debounced flush (100ms)
+    function scheduleFlush() {
+        if (flushTimeout) clearTimeout(flushTimeout);
+        flushTimeout = setTimeout(flushLogs, 100);
+    }
+
+    // Intercept console methods
+    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
+        console[method] = function(...args) {
+            // Call original method
+            originalConsole[method].apply(console, args);
+
+            // Capture log data
+            try {
+                if (!shouldCapture(method)) {
+                    return;
+                }
+
+                logQueue.push({
+                    type: method,
+                    timestamp: new Date().toISOString(),
+                    data: args.map(arg => {
+                        try {
+                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
+                        } catch (e) {
+                            return String(arg);
+                        }
+                    }),
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            } catch (e) {
+                // Fail silently
+            }
+        };
+    });
+
+    // Global error handlers for uncaught errors
+    const originalOnError = window.onerror;
+    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
+        try {
+            if (shouldCapture('error')) {
+                logQueue.push({
+                    type: 'uncaught_error',
+                    timestamp: new Date().toISOString(),
+                    data: [{
+                        message: errorMsg,
+                        filename: url,
+                        lineno: lineNumber,
+                        colno: colNumber,
+                        error: error ? {
+                            name: error.name,
+                            message: error.message,
+                            stack: error.stack
+                        } : null
+                    }],
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            }
+
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Call original handler if it exists
+        if (originalOnError && typeof originalOnError === 'function') {
+            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
+        }
+
+        // Let the error continue to propagate
+        return false;
+    }
+    window.addEventListener('error', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'window_error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: event.message,
+                    filename: event.filename,
+                    lineno: event.lineno,
+                    colno: event.colno,
+                    error: event.error ? {
+                        name: event.error.name,
+                        message: event.error.message,
+                        stack: event.error.stack
+                    } : null
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the error continue to propagate
+        return false;
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: 'Unhandled Promise Rejection',
+                    reason: toSafeValue(event.reason, new WeakSet())
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the rejection continue to propagate
+        return false;
+    });
+
+    // Flush on page unload
+    window.addEventListener('beforeunload', () => {
+        if (logQueue.length > 0) {
+            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
+        }
+    });
+})();
+</script>
+</head>
+<body class="yetkili" data-marka="diet">
+<a class="atlama-baglantisi" href="#ana-icerik">Ana içeriğe geç</a>
+<aside class="panel-ray" aria-label="Marka rayı"><a class="panel-ray-ikon" data-eko="fit" aria-label="DadaFit, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaFit" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaFit"><i class="fa-solid fa-dumbbell"></i></a><a class="panel-ray-ikon" data-eko="gastro" aria-label="DadaGastro, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGastro" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGastro"><i class="fa-solid fa-utensils"></i></a><a class="panel-ray-ikon aktif" href="../" data-eko="diet" aria-label="Dada Diet" aria-current="true" data-ipucu="Panele geç · Dada Diet" data-ipucu-eylem="Panele geç" data-ipucu-nesne="Dada Diet"><i class="fa-solid fa-heart-pulse"></i></a><a class="panel-ray-ikon" data-eko="gourmet" aria-label="DadaGourmet, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGourmet" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGourmet"><i class="fa-solid fa-map-location-dot"></i></a><div class="panel-ray-alt"></div></aside>
+<nav class="panel-menu" id="panelMenu" aria-label="Modüller"><div class="panel-menu-bas"><a class="panel-marka" href="../" aria-label="Dada Diet diyetisyen paneli"><span class="yalniz-okuyucu">Dada Diet · Diyetisyen paneli</span></a></div><button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt" data-ipucu-eylem="Daralt" data-ipucu-nesne="Menü" data-ipucu="Daralt · Menü"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><div class="panel-menu-govde"><div class="panel-menu-bolum">Danışan İşleri</div><a class="panel-menu-link" href="../" data-ipucu="Git · Genel Bakış" data-ipucu-eylem="Git" data-ipucu-nesne="Genel Bakış"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a><a class="panel-menu-link" href="../randevular/" data-ipucu="Git · Takvim &amp; Randevular" data-ipucu-eylem="Git" data-ipucu-nesne="Takvim &amp; Randevular"><i class="fa-solid fa-calendar-check"></i>Takvim &amp; Randevular</a><a class="panel-menu-link" href="../danisanlar/" data-ipucu="Git · Danışanlarım" data-ipucu-eylem="Git" data-ipucu-nesne="Danışanlarım"><i class="fa-solid fa-users"></i>Danışanlarım<span class="sayac">1</span></a><a class="panel-menu-link aktif" aria-current="page" href="./" data-ipucu="Git · Beslenme Planları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Planları"><i class="fa-solid fa-clipboard-list"></i>Beslenme Planları</a><a class="panel-menu-link" href="../mesajlar/" data-ipucu="Git · Mesajlar" data-ipucu-eylem="Git" data-ipucu-nesne="Mesajlar"><i class="fa-solid fa-comments"></i>Mesajlar</a> <div class="panel-menu-bolum">Profil ve Hizmet</div><a class="panel-menu-link" href="../profilim/" data-ipucu="Git · Profilim" data-ipucu-eylem="Git" data-ipucu-nesne="Profilim"><i class="fa-solid fa-id-badge"></i>Profilim</a><a class="panel-menu-link" href="../hizmet-paketleri/" data-ipucu="Git · Hizmet Paketlerim" data-ipucu-eylem="Git" data-ipucu-nesne="Hizmet Paketlerim"><i class="fa-solid fa-box-open"></i>Hizmet Paketlerim</a><a class="panel-menu-link" href="../musaitlik/" data-ipucu="Git · Müsaitlik" data-ipucu-eylem="Git" data-ipucu-nesne="Müsaitlik"><i class="fa-solid fa-clock"></i>Müsaitlik</a><a class="panel-menu-link" href="../kazanclar/" data-ipucu="Git · Kazançlarım" data-ipucu-eylem="Git" data-ipucu-nesne="Kazançlarım"><i class="fa-solid fa-wallet"></i>Kazançlarım</a> </div><div class="panel-menu-alt"><a class="panel-menu-link" href="../../diyetisyen/dyt-elif-sahin/" data-ipucu="Görüntüle · Profilim" data-ipucu-eylem="Görüntüle" data-ipucu-nesne="Profilim"><i class="fa-solid fa-eye"></i>Profilimi görüntüle</a><a class="panel-menu-link" href="../../" data-ipucu="Gör · Site" data-ipucu-eylem="Gör" data-ipucu-nesne="Site"><i class="fa-solid fa-arrow-up-right-from-square"></i>Siteyi gör</a></div></nav>
+<header class="panel-ust"><button class="panel-ust-dugme panel-ac" type="button" aria-expanded="false" aria-controls="panelMenu" aria-label="Modül menüsünü aç" data-ipucu-eylem="Aç" data-ipucu-nesne="Modül menüsü" data-ipucu="Aç · Modül menüsü"><i class="fa-solid fa-bars" aria-hidden="true"></i></button><div class="panel-arama"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" class="panel-arama-girdi" placeholder="Danışan, randevu veya plan ara" autocomplete="off" aria-label="Panelde ara" data-panel-arama="" data-mesaj-kisa="Aramak için en az iki harf yaz." data-mesaj-bos="Eşleşen kayıt yok" data-mesaj-hata="Arama şu anda yapılamadı. Yeniden dene."><div class="acilir-yuzey" hidden="" role="listbox" aria-label="Arama sonuçları"></div></div><div class="panel-ust-sag"><a class="panel-ust-dugme" href="../bildirimler/" aria-label="Bildirimler, 19 okunmamış" data-panel-zil="" data-ipucu-eylem="Git" data-ipucu-nesne="Bildirimler, 19 okunmamış" data-ipucu="Git · Bildirimler, 19 okunmamış"><i class="fa-solid fa-bell"></i><span class="benek" aria-hidden="true"></span></a>
+<div class="acilir-kap"><button class="panel-ust-ben" type="button" aria-expanded="false" aria-controls="hesapAcilir"><span class="kisi-avatar" aria-hidden="true">EŞ</span><span><span class="ad">Elif Şahin</span><span class="rol">Diyetisyen</span></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="acilir-yuzey saga" id="hesapAcilir" role="menu" aria-label="Hesap" hidden=""><div class="acilir-bas">Elif Şahin</div><a class="acilir-kalem" href="../profilim/" role="menuitem"><i class="fa-solid fa-id-badge"></i>Profilim</a><a class="acilir-kalem" href="../hesap-ayarlari/" role="menuitem"><i class="fa-solid fa-sliders"></i>Hesap ayarları</a><a class="acilir-kalem" href="../../" role="menuitem" data-cikis="" data-cikis-url="../../cikis/"><i class="fa-solid fa-right-from-bracket"></i>Çıkış yap</a></div></div>
+</div></header>
+<main class="panel-govde" id="ana-icerik" tabindex="-1"><div class="panel-sayfa"><div class="panel-bas">
+  <div>
+    <h1>Beslenme Planları</h1>
+    <p>Danışanlarına kurduğun haftalık planlar. Taslağı kur, danışanına gönder; danışan planı Beslenme Planım ekranında görür ve PDF olarak indirir.</p>
+  </div>
+  <div class="eylem-satiri">
+    <a class="dugme birincil" href="./yeni/"><i class="fa-solid fa-plus" aria-hidden="true"></i> Yeni plan</a>
+  <div class="eylem-tasma" hidden=""><button type="button" class="ikon-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="tasma-2g02m" aria-label="Diğer eylemler" data-ipucu-eylem="Aç" data-ipucu-nesne="Diğer eylemler" data-ipucu="Aç · Diğer eylemler"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button><div class="eylem-tasma-yuzey" id="tasma-2g02m" hidden=""></div></div></div>
+</div>
+
+<div class="sekmeler" role="tablist" aria-label="Plan durumları" id="planSekmeler">
+  <a class="sekme" href="./?sekme=tumu" role="tab" id="t-tumu" aria-controls="planPano" aria-selected="false" data-sekme="tumu" tabindex="-1"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Tümü <span class="sekme-sayi" data-say="tumu">3</span></a>
+  <a class="sekme aktif" href="./?suz%5Bdurum%5D=aktif" role="tab" id="t-aktif" aria-controls="planPano" aria-selected="true" data-sekme="aktif" tabindex="0"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Aktif <span class="sekme-sayi" data-say="aktif">2</span></a>
+  <a class="sekme" href="./?suz%5Bdurum%5D=taslak" role="tab" id="t-taslak" aria-controls="planPano" aria-selected="false" data-sekme="taslak" tabindex="-1"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i> Taslak <span class="sekme-sayi" data-say="taslak">1</span></a>
+  <a class="sekme" href="./?suz%5Bdurum%5D=arsiv" role="tab" id="t-arsiv" aria-controls="planPano" aria-selected="false" data-sekme="arsiv" tabindex="-1"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Arşiv <span class="sekme-sayi" data-say="arsiv">0</span></a>
+  <a class="sekme" href="./?suz%5Bdurum%5D=sablon" role="tab" id="t-sablon" aria-controls="planPano" aria-selected="false" data-sekme="sablon" tabindex="-1"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Şablonlar <span class="sekme-sayi" data-say="sablon">0</span></a>
+  <a class="sekme" href="./?sekme=recete" role="tab" id="t-recete" aria-controls="planPano" aria-selected="false" data-sekme="recete" tabindex="-1"><i class="fa-solid fa-book-bookmark" aria-hidden="true"></i> Reçetelerim <span class="sekme-sayi" data-say="recete">0</span></a>
+</div>
+
+<section id="planPano" role="tabpanel" aria-label="Plan listesi">
+  <div class="kart panel" id="liste">
+    <form class="suzgec-cubuk" method="get" action="./" role="search" data-plan-arama="">
+      <input type="hidden" name="suz[durum]" value="aktif">      <div class="panel-arama">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <label class="yalniz-okuyucu" for="planAra">Plan ya da danışan ara</label>
+        <input class="panel-arama-girdi" type="search" id="planAra" name="q" value="" placeholder="Plan ya da danışan adı ara" autocomplete="off">
+      </div>
+      <div class="suzgec-tasma" hidden=""><button type="button" class="suzgec-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="suztasma-2qtbh" aria-label="Daha fazla süzgeç" data-ipucu-eylem="Aç" data-ipucu-nesne="Daha fazla süzgeç" data-ipucu="Aç · Daha fazla süzgeç"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span class="sayi" data-sayi=""></span></button><div class="acilir-yuzey suzgec-tasma-yuzey" id="suztasma-2qtbh" role="group" aria-label="Daha fazla süzgeç" hidden=""></div></div><div class="sag"><span class="suzgec-sayac"><b id="planSayac">2</b> kayıt</span></div>
+    </form>
+    <div class="kart-govde bosluksuz" id="tabloGovde"><div class="tablo-kap gomulu">
+      <table class="tablo panel dar-yigin" data-kolon-disiplin="1">
+        <caption class="yalniz-okuyucu">Beslenme planları</caption>
+        <thead><tr>
+          <th class="sirali" scope="col" data-siralanabilir="1" data-taban-sira=""><button type="button" data-ipucu="Sırala · artan, azalan, varsayılan">Plan</button></th>
+          <th class="sirali" scope="col" data-siralanabilir="1" data-taban-sira=""><button type="button" data-ipucu="Sırala · artan, azalan, varsayılan">Danışan</button></th>
+          <th class="sirali" scope="col" data-siralanabilir="1" data-taban-sira=""><button type="button" data-ipucu="Sırala · artan, azalan, varsayılan">Son güncelleme</button></th>
+          <th class="sirali" scope="col" data-siralanabilir="1" data-taban-sira=""><button type="button" data-ipucu="Sırala · artan, azalan, varsayılan">Durum</button></th>
+          <th class="eylem" scope="col">İşlem</th>
+        </tr></thead>
+        <tbody id="planSatirlar">
+<tr data-id="12573b01-e864-44d6-980c-838345c50cf0"><td><a href="./12573b01-e864-44d6-980c-838345c50cf0/"><b>Akdeniz Tipi Haftalık Plan (örnek)</b></a><small>Hedef 1.800 kcal · ort. 987 kcal</small><small><span class="gun-serit" role="img" aria-label="Hedefteki gün 0 / 7"><i class="sapma"></i><i class="sapma"></i><i class="sapma"></i><i class="sapma"></i><i class="sapma"></i><i class="sapma"></i><i class="sapma"></i></span> 0/7 gün hedefte</small></td><td data-etiket="Danışan"><a class="kisi-hucre" href="../danisanlar/2940dc1e-64a8-46ec-91f3-17cb93224668/"><span class="kisi-avatar" aria-hidden="true">DÜ</span><span class="kisi-bilgi"><span class="kisi-ad">Dada Üye</span></span></a></td><td data-etiket="Son güncelleme"><span hidden="">2026-10-24 </span>24.10.2026</td><td data-etiket="Durum"><span class="durum-hapi cozulen">Gönderildi</span><a class="sonraki-bag" href="../randevular/?yeni=1&danisan=2940dc1e-64a8-46ec-91f3-17cb93224668" data-randevu-ac="" data-danisan="2940dc1e-64a8-46ec-91f3-17cb93224668">Kontrol randevusu <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></td><td class="eylem"><span class="satir-eylem"><a class="ikon-dugme" href="./12573b01-e864-44d6-980c-838345c50cf0/" aria-label="Akdeniz Tipi Haftalık Plan (örnek) düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Akdeniz Tipi Haftalık Plan (örnek)" data-ipucu="Düzenle · Akdeniz Tipi Haftalık Plan (örnek)"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme" type="submit" form="plKopya-12573b01-e864-44d6-980c-838345c50cf0" aria-label="Akdeniz Tipi Haftalık Plan (örnek) kopyala" data-ipucu-eylem="Kopyala" data-ipucu-nesne="Akdeniz Tipi Haftalık Plan (örnek)" data-ipucu="Kopyala · Akdeniz Tipi Haftalık Plan (örnek)"><i class="fa-solid fa-copy" aria-hidden="true"></i></button><a class="ikon-dugme" href="./12573b01-e864-44d6-980c-838345c50cf0/pdf/" target="_blank" rel="noopener" aria-label="Akdeniz Tipi Haftalık Plan (örnek) PDF indir" data-ipucu-eylem="İndir" data-ipucu-nesne="Akdeniz Tipi Haftalık Plan (örnek) PDF" data-ipucu="İndir · Akdeniz Tipi Haftalık Plan (örnek) PDF"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></a><button class="ikon-dugme" type="submit" form="plArsiv-12573b01-e864-44d6-980c-838345c50cf0" aria-label="Akdeniz Tipi Haftalık Plan (örnek) arşivle" data-onay-baslik="Plan arşivlensin mi?" data-onay-metin="“Akdeniz Tipi Haftalık Plan (örnek)” arşive taşınır, danışanın ekranından kalkar; yeniden gönderirsen geri gelir." data-onay-dugme="Arşivle" data-ipucu-eylem="Arşivle" data-ipucu-nesne="Akdeniz Tipi Haftalık Plan (örnek)" data-ipucu="Arşivle · Akdeniz Tipi Haftalık Plan (örnek)"><i class="fa-solid fa-box-archive" aria-hidden="true"></i></button> </span></td></tr>
+<tr data-id="b358b8f2-e403-4cd3-8c7e-bb64f2883ed9"><td><a href="./b358b8f2-e403-4cd3-8c7e-bb64f2883ed9/"><b>Dengeli Başlangıç Planı (örnek)</b></a><small>Hedef 1.600 kcal · ort. 746 kcal</small><small><span class="gun-serit" role="img" aria-label="Hedefteki gün 0 / 7"><i class="sapma"></i><i class="sapma"></i><i class="sapma"></i><i class="sapma"></i><i class="sapma"></i><i class="sapma"></i><i class="sapma"></i></span> 0/7 gün hedefte</small></td><td data-etiket="Danışan"><a class="kisi-hucre" href="../danisanlar/132edf67-f1d9-4c18-85be-32fc48b3947d/"><span class="kisi-avatar" aria-hidden="true">AD</span><span class="kisi-bilgi"><span class="kisi-ad">Ayşe Demir (örnek)</span></span></a></td><td data-etiket="Son güncelleme"><span hidden="">2026-10-24 </span>24.10.2026</td><td data-etiket="Durum"><span class="durum-hapi cozulen">Gönderildi</span><a class="sonraki-bag" href="../randevular/?yeni=1&danisan=132edf67-f1d9-4c18-85be-32fc48b3947d" data-randevu-ac="" data-danisan="132edf67-f1d9-4c18-85be-32fc48b3947d">Kontrol randevusu <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></td><td class="eylem"><span class="satir-eylem"><a class="ikon-dugme" href="./b358b8f2-e403-4cd3-8c7e-bb64f2883ed9/" aria-label="Dengeli Başlangıç Planı (örnek) düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Dengeli Başlangıç Planı (örnek)" data-ipucu="Düzenle · Dengeli Başlangıç Planı (örnek)"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme" type="submit" form="plKopya-b358b8f2-e403-4cd3-8c7e-bb64f2883ed9" aria-label="Dengeli Başlangıç Planı (örnek) kopyala" data-ipucu-eylem="Kopyala" data-ipucu-nesne="Dengeli Başlangıç Planı (örnek)" data-ipucu="Kopyala · Dengeli Başlangıç Planı (örnek)"><i class="fa-solid fa-copy" aria-hidden="true"></i></button><a class="ikon-dugme" href="./b358b8f2-e403-4cd3-8c7e-bb64f2883ed9/pdf/" target="_blank" rel="noopener" aria-label="Dengeli Başlangıç Planı (örnek) PDF indir" data-ipucu-eylem="İndir" data-ipucu-nesne="Dengeli Başlangıç Planı (örnek) PDF" data-ipucu="İndir · Dengeli Başlangıç Planı (örnek) PDF"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></a><button class="ikon-dugme" type="submit" form="plArsiv-b358b8f2-e403-4cd3-8c7e-bb64f2883ed9" aria-label="Dengeli Başlangıç Planı (örnek) arşivle" data-onay-baslik="Plan arşivlensin mi?" data-onay-metin="“Dengeli Başlangıç Planı (örnek)” arşive taşınır, danışanın ekranından kalkar; yeniden gönderirsen geri gelir." data-onay-dugme="Arşivle" data-ipucu-eylem="Arşivle" data-ipucu-nesne="Dengeli Başlangıç Planı (örnek)" data-ipucu="Arşivle · Dengeli Başlangıç Planı (örnek)"><i class="fa-solid fa-box-archive" aria-hidden="true"></i></button> </span></td></tr>
+        </tbody>
+      </table>
+    </div></div>
+    <div class="kart-govde" id="sablonGovde" hidden=""><div class="secenek-izgara-kart" id="sablonKartlar"></div></div>
+    <div class="kart-govde" id="receteGovde" hidden="">
+      <div class="bilgi-notu"><i class="fa-solid fa-lock" aria-hidden="true"></i><p><b>Reçetelerin yalnız sana görünür.</b> Plan oluşturucuda bir öğüne eklerken <b>Yeni Tarif</b> ile yazarsın. Danışanın reçeteyi yalnız ona gönderdiğin plandaki öğün kalemi olarak görür.</p></div>
+      <div class="secenek-izgara-kart" id="receteKartlar"></div>
+    </div>
+    <div class="bos-durum kart-ici" id="planBos" hidden="">
+      <span class="bos-ikon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span>
+      <h3 id="planBosBaslik">Bu sekmede plan yok</h3>
+      <p id="planBosMetin">Yeni plan oluşturabilir, plan oluşturucudan şablon kaydedebilirsin.</p>
+      <a class="dugme hayalet" href="./yeni/"><i class="fa-solid fa-plus" aria-hidden="true"></i> Plan oluştur</a>
+    </div>
+      </div>
+</section>
+</div></main>
+<div hidden="">
+<form id="plKopya-12573b01-e864-44d6-980c-838345c50cf0" method="post" action="./12573b01-e864-44d6-980c-838345c50cf0/kopyala/"><input type="hidden" name="_token" value="Shl4zMFSJ9HSjGJ4XjjC2JmI4eDnhSim75UhA8wn" autocomplete="off"></form>
+<form id="plArsiv-12573b01-e864-44d6-980c-838345c50cf0" method="post" action="./12573b01-e864-44d6-980c-838345c50cf0/arsivle/"><input type="hidden" name="_token" value="Shl4zMFSJ9HSjGJ4XjjC2JmI4eDnhSim75UhA8wn" autocomplete="off"><input type="hidden" name="donus" value="liste"></form><form id="plKopya-b358b8f2-e403-4cd3-8c7e-bb64f2883ed9" method="post" action="./b358b8f2-e403-4cd3-8c7e-bb64f2883ed9/kopyala/"><input type="hidden" name="_token" value="Shl4zMFSJ9HSjGJ4XjjC2JmI4eDnhSim75UhA8wn" autocomplete="off"></form>
+<form id="plArsiv-b358b8f2-e403-4cd3-8c7e-bb64f2883ed9" method="post" action="./b358b8f2-e403-4cd3-8c7e-bb64f2883ed9/arsivle/"><input type="hidden" name="_token" value="Shl4zMFSJ9HSjGJ4XjjC2JmI4eDnhSim75UhA8wn" autocomplete="off"><input type="hidden" name="donus" value="liste"></form></div>
+
+
+</body></html>

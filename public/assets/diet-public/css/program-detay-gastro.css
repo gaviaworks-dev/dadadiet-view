@@ -1,0 +1,13 @@
+/* donör: http://127.0.0.1:8963/mutfaga-giris/kurs-testi/sonuc (DadaGastro kopyası, canlı render — yalnız GET)
+   Revize 25 Eki (Beyar, madde 9) — program detayının alt eylem satırı. Kaynak: gastro-mysql
+   `public/varliklar/reference/mutfaga-giris/kurs-testi.css` `.cq-acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}`
+   + ≤640 `.cq-acts .btn{width:100%}`; ikincil düğme Gastro `.crs-btn-sec` (kağıt zemin, `--line` çerçeve, `--slate` yazı) —
+   Diet kabuğunda aynı görünüm `.btn-ghost` (dd-kabuk.css), hover'da Gastro gibi marka rengi. Satır not kutusunun altında,
+   içeriğin sol hizasında (Gastro'da ortalı sonuç kartının içinde ortalı). Renkler Diet jetonları. */
+.pd-acts { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.pd-acts > form { display: flex; margin: 0; }
+.pd-acts .btn { min-height: 44px; justify-content: center; }
+.pd-acts .btn-ghost:hover { border-color: var(--tomato); color: var(--tomato); }
+@media (max-width: 640px) {
+  .pd-acts > form, .pd-acts .btn { width: 100%; }
+}

@@ -1,0 +1,70 @@
+/* kaynak: DadaGastro@956acb363b:public/f5/yonetim-onay-inceleme.css · uyarlama: Diet inceleme ekranlarının (`diyetisyenler/basvuru`, `icerik-onaylari/incele`) kullandığı kurallar — video ve önizleme kabı yok; G'nin `tarif-revizyon-inceleme.css`inden sayfa kabı, künye etiketi ve `.revizyon-oge` tanım listesi bu dosyanın ikinci bloğunda; renkler Diet jetonları (`--marka`) */
+/* ═══════════════════════════════════════════════════════════════════════
+   İnceleme ekranları — ekler. Düzen kitin form iskeletinden (`.form-duzen` ·
+   `.form-ana` · `.form-yan`, `admin.css` K13). Burada yalnız donörün
+   (`Gastro/admin/admin-sefler-basvuru.html`) satır içi stilleri ve yan
+   sütundaki karar düğmelerinin dizilişi durur. Kanon dosyaları değişmez.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Sayfa başındaki kişi satırı — donörde
+   `style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"`. */
+.yetkili .onay-inceleme-kimlik{ display:flex; align-items:center; gap:var(--bosluk-14); flex-wrap:wrap; }
+.yetkili .onay-inceleme-kimlik > div{ min-width:0; }
+
+/* Yan sütun kartları — donörde `style="box-shadow:none"`. */
+.yetkili .form-yan.revizyon-karar > .kart{ box-shadow:none; }
+
+/* Karar düğmeleri 320px'lik yan sütunda alt alta ve tam genişlik. */
+.yetkili .onay-inceleme-eylemleri{
+  display:flex; flex-direction:column; gap:var(--kit-bagli); margin-top:var(--kit-grup);
+}
+.yetkili .onay-inceleme-eylemleri .dugme{ justify-content:center; width:100%; }
+
+/* Karara bağlanmış gönderimin kilit notu. */
+.yetkili .form-yan .revizyon-salt-okuma{
+  display:flex; align-items:flex-start; gap:var(--kit-bagli); margin:0; color:var(--metin-ikincil);
+}
+
+/* Yan sütun sayfayla birlikte akar: iç kaydırma yok, karar düğmeleri ayrı bir kaydırmanın altında kalmaz. */
+.yetkili .revizyon-inceleme .form-yan.revizyon-karar{ position:static; max-height:none; overflow:visible; }
+
+/* Dar ekranda sıra başlık → Karar → içerik: yan sütunun kutusu kalkar, Karar kartı en üste çıkar. */
+@media (max-width:1100px){
+  .yetkili .revizyon-inceleme .form-duzen > .form-yan.revizyon-karar{ display:contents; }
+  .yetkili .revizyon-inceleme .form-yan.revizyon-karar > [data-karar-karti]{ order:-1; }
+}
+
+/* Gönderen kartı: kişi satırı listenin ilk satırı gibi durur; alt düğme tam genişlik. */
+.yetkili [data-onay-gonderen] .kisi-hucre + .ayar-liste{ margin-top:var(--kit-grup); border-top:var(--cizgi-1) solid var(--cizgi); }
+.yetkili [data-onay-gonderen] > .kart-alt > .dugme{ justify-content:center; width:100%; margin-left:0; }
+
+/* Kontrol listesi: otomatik satırlar ile elle işaretlenenler arasında grup aralığı (İçerik Onayları tarif incelemesi). */
+.yetkili [data-kontrol-listesi] .seo-denetim{ margin-top:0; }
+.yetkili [data-kontrol-listesi] .onay-satirlari{ margin-top:var(--kit-grup); padding-top:var(--kit-grup); border-top:var(--cizgi-1) solid var(--cizgi); }
+
+/* kaynak: DadaGastro@956acb363b:public/f5/tarif-revizyon-inceleme.css · uyarlama: yalnız sayfa kabı, künye etiketi, `.revizyon-oge` tanım listesi ve yetki notu; vurgu rengi Diet'in `--marka`sı */
+.revizyon-inceleme {
+  --revizyon-vurgu: var(--marka, #009a44);
+  --revizyon-cizgi: var(--renk-cizgi, #e4e7ec);
+  padding-bottom: var(--bosluk-32, 2rem);
+}
+
+.revizyon-inceleme .panel-bas { align-items: flex-start; }
+.revizyon-inceleme .panel-bas h1 { max-width: 28ch; }
+.revizyon-kunye {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--revizyon-vurgu);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.revizyon-oge { min-width: 0; }
+.revizyon-oge dl { margin: 0; }
+.revizyon-oge dl > div { border-top: 1px solid var(--revizyon-cizgi); display: grid; gap: .6rem; grid-template-columns: minmax(6rem, .4fr) minmax(0, 1fr); padding: .55rem 0; }
+.revizyon-oge dt { color: var(--renk-metin-ikincil, #667085); font-size: .78rem; font-weight: 700; }
+.revizyon-oge dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.revizyon-karar textarea { min-height: 7rem; resize: vertical; }
+.revizyon-yetki { align-items: center; color: var(--renk-metin-ikincil, #667085); display: inline-flex; gap: .45rem; margin: 0; }

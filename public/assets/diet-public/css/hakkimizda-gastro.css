@@ -1,0 +1,45 @@
+/* donör: http://127.0.0.1:8963/hakkimizda (DadaGastro kopyası, canlı render — yalnız GET) · Gastro
+   `public/varliklar/reference/hakkimizda/hakkimizda.css`. Revize 25 Eki (Beyar, madde 4). `kurumsal-v1.css` donör kopyası;
+   düzenlenmez, ondan SONRA bağlanan bu katmanda ezilir. Renkler Diet jetonları (`--tomato*` Diet'te yeşil aile).
+
+   4a · "Hangi araçları bulursun?" düz madde listesi yerine Gastro Hakkımızda'nın bağlantılı kart deseni (`.legal-grid >
+   a.legal-card`: 36 px ikon kutusu · kalın ad · kısa açıklama · ok). Gastro ızgarası tam genişlikte 3 sütun, ≤1024'te 2;
+   bu kartlar hikâye sütununun içinde (1440'ta 702 px) durduğu için orada Gastro'nun 2 sütunlu dalı kullanılır. */
+.legal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.legal-card {
+  display: flex; align-items: flex-start; gap: 13px; background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius-md); box-shadow: var(--sh-sm); padding: 16px 17px; text-decoration: none; color: inherit;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
+}
+.legal-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border-color: rgba(0, 154, 68, .35); }
+.legal-card .lc-ico {
+  flex: none; width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--tomato-tint); color: var(--tomato);
+  display: grid; place-items: center; font-size: 14px; margin-top: 1px;
+}
+.legal-card .lc-body { flex: 1; min-width: 0; display: block; }
+.legal-card .lc-body b { display: block; font-size: 14px; font-weight: 700; color: var(--slate); line-height: 1.35; }
+.legal-card .lc-body span { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 3px; line-height: 1.45; }
+.legal-card .lc-arr { flex: none; color: var(--muted); font-size: 12px; margin-top: 3px; transition: transform .2s var(--ease), color .2s var(--ease); }
+.legal-card:hover .lc-arr { color: var(--tomato); transform: translateX(3px); }
+#hikaye .arac-kartlari { grid-template-columns: repeat(2, 1fr); margin: 6px 0 22px; }
+@media (max-width: 1024px) { .legal-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .legal-grid, #hikaye .arac-kartlari { grid-template-columns: 1fr; } }
+
+/* 4b · Kart ikonları Gastro'nun kutusunda: `.val-card .vi` 50 × 50 · 20 px ikon · 16 px alt pay; `.bridge-card .bi`
+   52 × 52 · 21 px ikon · başlığa 13 px (Gastro kartı `flex` + `gap:13px`). Diet'te ikon başlığın içinde satır içiydi
+   (Dayanağımız: 14 px ikon, başlıkla aynı satırda) ve donörün kutusu 44 px'ti. */
+/* Hiza da Gastro'nun: ikonun kart köşesine uzaklığı kart dolgusundan gelir (Gastro `.val-card` 26, `.bridge-card` 28; donör 24/22). */
+.val-card { padding: 26px; }
+.bridge-card { padding: 28px; }
+.val-card .vi { width: 50px; height: 50px; border-radius: var(--radius-md); font-size: 20px; margin-bottom: 16px; }
+.bridge-card .bi { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--radius-md); font-size: 21px; margin-bottom: 13px; }
+
+/* 4c · "Ne bulursun" alanları tek satır: Gastro ana sayfa satır izi (`.row-track` kabukta birebir; ≤640 Gastro `.grid-4`
+   dalı: 14 boşluk, kart 80vw en çok 310). */
+@media (max-width: 640px) {
+  #alanTrack.row-track {
+    gap: 14px; margin-top: 22px; padding-bottom: 6px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  #alanTrack.row-track > * { flex: 0 0 auto; width: 80vw; max-width: 310px; scroll-snap-align: start; }
+}

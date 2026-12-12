@@ -1,0 +1,153 @@
+/* kaynak: DadaGastro@956acb363b:public/f5/yonetim-raporlar.css · uyarlama: yok */
+/* ═══════════════════════════════════════════════════════════════════════
+   Raporlar (`/yonetim/raporlar`) — sayfanın ekleri.
+   Kanon dosyaları değişmez; ölçüler kanonun jetonlarından.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Sekme panelinde ızgaradan sonra gelen kart ───────────────────────────
+   Kitin bölüm boşluğu (`admin.css` K17: `.panel-sayfa > :is(.kart-izgara,
+   .alan-izgara) + .kart` → `--kit-bolum`) yalnız sayfanın doğrudan
+   çocuklarına yazılı. Planlı raporlar sekmesinde sayaç ızgarası ile
+   "Planlı gönderim" kartı sekme panelinin içinde duruyor ve kart ızgaraya
+   yapışıyordu (0px). Referans: Log Kayıtları, sayaç ızgarası → liste
+   kartı 24px. */
+.yetkili .panel-sayfa > [role="tabpanel"] > :is(.kart-izgara, .alan-izgara) + .kart{
+  margin-top:var(--kit-bolum);
+}
+
+/* ── Sekme kartının altındaki kartlar ─────────────────────────────────────
+   Sekme satırı ana kartın içinde (Beyar, 2 Eki: tek montaj kuralı); sekmenin
+   öbür kartları kartın altındaki `data-anlik-ek` kabında. Kap boşsa sayfanın
+   bölüm boşluğunu (`.panel-sayfa > * + *`) boşuna almasın diye basılmaz. */
+.yetkili [data-anlik-ek]:not(:has(> *)){ display:none; }
+
+/* ── Tarih aralığı kutusu ─────────────────────────────────────────────────
+   Kutu tarayıcının varsayılan girdi genişliğinde kalıyordu (198px, yazı
+   alanı 166px). "gg.aa.yyyy - gg.aa.yyyy" en geniş rakamlarla 176px, yer
+   tutucu 178px tutuyor; ikinci yıl kesiliyordu. `ch` kutunun kendi
+   yazısıyla ölçeklenir: 24ch kutuda 182px yazı alanı bırakır. */
+.yetkili .suzgec-cubuk [data-tarih="aralik"]{ min-width:24ch; }
+
+/* ── Süzgeç çubuğunda tek hiza (RT · R8) ──────────────────────────────────
+   Raporların süzgeçleri `.alan.dar` kabında; panelin form kuralı
+   (`.panel-sayfa .alan` alt pay `--kit-grup`) çubukta da işliyordu. Çubuk
+   esnek ve dikeyde ortalı: alt paylı kutular 8px yukarıda, paysız "Daha
+   fazla süzgeç" düğmesi 8,5px aşağıda kalıyordu; çubuk 77 yerine 94px.
+   Pay 0: öbür liste ekranlarının çubuğu gibi (kutu 44, çubuk 77). Yazı
+   kutuları (tarih aralığı, "Yol içerir") kitin dolgusuyla 45px'ti; dikey
+   dolgu 0, boyu kitin 44'lük asgarisi (`admin.css` `.suzgec-cubuk
+   .alan-girdi`). */
+.yetkili .suzgec-cubuk > .alan{ margin:0; }
+.yetkili .suzgec-cubuk > .alan > .alan-girdi{ padding-block:0; }
+
+/* ── Hücre içi pay çubuğu (plan §4.5 "eklendi") ───────────────────────────
+   Kırılım tablolarında sayının altında satırın paydaki yeri. SVG; dolu
+   dikdörtgenin genişliği özniteliktir (satır içi stil yok). Renkler kitin
+   çizgi ve aksan jetonlarından. */
+.yetkili .tablo .rp-pay{
+  display:block; width:100%; min-width:var(--bosluk-48); height:var(--bosluk-4);
+  margin-top:var(--bosluk-4);
+}
+.yetkili .tablo .rp-pay-zemin{ fill:var(--cizgi); }
+.yetkili .tablo .rp-pay-dolu{ fill:var(--aksan); }
+
+/* ── Grafikler (plan §4.3, §4.5 "eklendi", §7.2) ──────────────────────────
+   Donörde grafik yok. Eğilim: sunucuda çizilen SVG; çizgi kalınlığı ve kesik
+   deseni ölçekten bağımsız (`vector-effect`), dikey ölçek ve eksen yazıları
+   HTML (SVG yazısı `preserveAspectRatio:none` ile yamulur). Seri renkleri
+   kitin aksan ve ikincil metin jetonları; önceki dönem aynı renkte kesik.
+   Sütun: kanonun `.grafik-hafta`sı (§71); kolonun yüksekliğini sayfa verir
+   (kaynak `.fp-col` 150px), çubuğun oranı `data-oran`dan betikle.
+   Saat grafiği (lead kararı, 390'da 24 kolon): kabı 720px'ten darsa değerler
+   gizlenir ve saat etiketi üç saatte bir basılır (`visibility`: satırlar
+   hizalı kalır); tam değer kolonun adında ve ipucunda. Kolon 10px'in altına
+   inmez; sığmazsa grafik kendi kabında yatay kayar. */
+.yetkili .rp-grafik{ margin:0; }
+.yetkili .rp-grafik figcaption{ margin-top:var(--bosluk-8); font-size:var(--yazi-12-5); color:var(--metin-ikincil); }
+.yetkili .rp-egilim{ position:relative; height:200px; margin:var(--bosluk-8) 0 0 var(--bosluk-40); }
+.yetkili .rp-egilim svg{ display:block; width:100%; height:100%; overflow:visible; }
+.yetkili .rp-egilim-izgara{ stroke:var(--cizgi); stroke-width:1; vector-effect:non-scaling-stroke; }
+.yetkili .rp-egilim-cizgi{ fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.yetkili .rp-egilim-cizgi.seri-1{ stroke:var(--aksan); }
+.yetkili .rp-egilim-cizgi.seri-2{ stroke:var(--metin-ikincil); }
+.yetkili .rp-egilim-cizgi.onceki{ stroke-dasharray:6 4; stroke-linecap:butt; }
+.yetkili .rp-egilim-olcek{
+  position:absolute; right:100%; padding-right:var(--bosluk-8); transform:translateY(-50%);
+  font-size:var(--yazi-11); color:var(--metin-ikincil); white-space:nowrap;
+}
+.yetkili .rp-egilim-olcek.ust{ top:0; }
+.yetkili .rp-egilim-olcek.orta{ top:50%; }
+.yetkili .rp-egilim-olcek.alt{ top:100%; }
+.yetkili .rp-egilim-eksen{
+  display:flex; justify-content:space-between; margin:var(--bosluk-6) 0 0 var(--bosluk-40);
+  font-size:var(--yazi-11); color:var(--metin-ikincil);
+}
+.yetkili .rp-egilim-lejant{
+  display:flex; flex-wrap:wrap; gap:var(--bosluk-8) var(--bosluk-16); margin:var(--bosluk-12) 0 0; padding:0;
+  list-style:none; font-size:var(--yazi-12-5); color:var(--metin-ikincil);
+}
+.yetkili .rp-egilim-lejant li{ display:flex; align-items:center; gap:var(--bosluk-6); }
+.yetkili .rp-egilim-lejant svg{ width:var(--bosluk-24); height:var(--bosluk-4); overflow:visible; }
+.yetkili .rp-grafik + .kademe-kapali{ margin-top:var(--bosluk-12); }
+.yetkili .rp-grafik-kap{ overflow-x:auto; container-type:inline-size; }
+.yetkili .rp-grafik-kap .grafik-hafta{ gap:var(--bosluk-4); min-width:min-content; }
+.yetkili .rp-grafik-kap .grafik-kolon{ height:150px; min-width:var(--bosluk-10); }
+.yetkili .rp-grafik-kap :is(.grafik-deger, .grafik-etiket){ white-space:nowrap; }
+/* Çubuk tabana oturur (RAPORLAR-DENETIM b12, A8): kanonun `align-self:stretch`i yalnız yüksekliği `auto` olan
+   çubukta gerilir; betik yüksekliği `data-oran`dan yüzde olarak yazınca çubuk alanın ÜSTÜNE yapışıyor ve
+   aşağı sarkıyordu (ölçüldü 8969, 1440: 37 ziyaretli saat 0 çubuğu tepeden 96px aşağı iniyordu). */
+.yetkili .rp-grafik-kap .grafik-cubuk{ align-self:end; }
+@container (max-width: 719px){
+  .yetkili .rp-saat{ gap:var(--bosluk-2); }
+  .yetkili .rp-saat .grafik-deger{ visibility:hidden; }
+  .yetkili .rp-saat .grafik-kolon:not(:nth-child(3n+1)) .grafik-etiket{ visibility:hidden; }
+}
+
+/* ── Sayaçların tanım ipucu (plan §4.6) ───────────────────────────────────
+   Genel bakış sayaçları kitin ipucu yüzeyini taşır (`data-ipucu`); balon
+   klavye odağında da açılır, kart bu yüzden odaklanabilir. Odak halkası
+   kitin odak jetonlarıyla (`.sayfa-dugme:focus-visible` kalıbı). */
+.yetkili .kart.kpi[data-ipucu]:focus-visible{
+  outline:var(--odak-kalinlik) solid var(--odak-renk); outline-offset:var(--odak-ofset);
+}
+
+/* Değişim yönü (Beyar'ın 1. kararı, 29 Eyl): iyi değişim K-R1'in yeşili
+   (`--basari`, `public/panel/gastro-ek.css`), kötü kitin kırmızısında kalır.
+   Sayaç kartları ve Sayfalar tablosundaki `small.kpi-degisim`; ikon metnin
+   rengini alır. Dosya yalnız Raporlar'da yüklenir; başka ekranlar değişmez. */
+.yetkili .kpi-degisim.iyi{ color:var(--basari); }
+
+/* ── "Dışa aktar" penceresi (RAPORLAR-DENETIM A2) ──────────────────────────
+   Kutu ve kalem kitin seçim kapısından (`admin.css` · `.onay-kapi`,
+   `.secim-kapi .secenek`). Burada yalnız kitte olmayan hâller durur:
+   iki adımın içeriği 440px'lik onay kutusuna sığmıyor (9 tür, 10 bölüm,
+   süzgeç özeti, biçim), kutu genişler ve kendi içinde kayar
+   (Moderasyon karar penceresinin kalıbı, `yonetim-moderasyon-gorsel.css`).
+   Bölüm listesi salt okunur: kalem bağ ya da düğme değil, kursör ve
+   üzerine gelme hâli taşımaz. Kutucuk ve radyo kalemin içinde, sağda. */
+.yetkili .rp-disa-kapisi .onay-kapi{ width:min(600px,100%); max-height:calc(100dvh - 2 * var(--kit-bolum)); overflow-y:auto; }
+.yetkili .rp-disa-kapisi .secenekler{ margin-bottom:var(--kit-grup); }
+.yetkili .rp-disa-kapisi .secenek{ line-height:normal; }
+.yetkili .rp-disa-kapisi .secenek > span{ min-width:0; }
+.yetkili .rp-disa-kapisi .secenek small{ text-align:right; }
+.yetkili .rp-disa-kapisi .secenek:disabled{ cursor:not-allowed; opacity:.6; }
+.yetkili .rp-disa-kapisi .secenek:disabled:hover{ border-color:var(--cizgi); background:var(--kagit); }
+.yetkili .rp-disa-kapisi .rp-bolumler div.secenek{ cursor:default; }
+.yetkili .rp-disa-kapisi .rp-bolumler div.secenek:hover{ border-color:var(--cizgi); background:var(--kagit); }
+.yetkili .rp-disa-kapisi .rp-bolumler [data-dolu="0"] > span{ color:var(--metin-ikincil); }
+.yetkili .rp-disa-kapisi .secenek em{ font-style:normal; color:var(--metin-ikincil); font-weight:var(--agirlik-govde); }
+.yetkili .rp-disa-kapisi .secenek input{ flex:none; width:18px; height:18px; margin:0; accent-color:var(--aksan); }
+.yetkili .rp-disa-kapisi .secenek:has(input:checked){ border-color:var(--aksan); background:var(--aksan-yikama); }
+.yetkili .rp-disa-kapisi .secenek:has(input:focus-visible){ outline:var(--odak-kalinlik) solid var(--odak-renk); outline-offset:2px; }
+.yetkili .rp-disa-kapisi .rp-disa-alt{ margin:0 0 var(--kit-bagli); color:var(--murekkep); }
+.yetkili .rp-disa-kapisi .bilgi-notu{ margin-bottom:var(--kit-grup); }
+.yetkili .rp-disa-kapisi .bilgi-notu p{ margin:0; }
+.yetkili .rp-disa-kapisi .alan{ margin-bottom:var(--kit-grup); }
+.yetkili .rp-disa-kapisi [data-rp-disa-adim="2"][aria-busy="true"]{ opacity:.6; pointer-events:none; }
+@media (max-width:560px){
+  .yetkili .rp-disa-kapisi .secenek{ display:grid; grid-template-columns:18px minmax(0,1fr) auto; column-gap:var(--kit-satir); row-gap:2px; }
+  .yetkili .rp-disa-kapisi .secenek > i{ grid-row:1 / span 2; }
+  .yetkili .rp-disa-kapisi .secenek > span{ grid-column:2; }
+  .yetkili .rp-disa-kapisi .secenek > small{ grid-column:2; margin-left:0; text-align:left; }
+  .yetkili .rp-disa-kapisi .secenek > input{ grid-column:3; grid-row:1 / span 2; }
+}

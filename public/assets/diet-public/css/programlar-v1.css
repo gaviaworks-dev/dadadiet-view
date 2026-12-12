@@ -1,0 +1,119 @@
+/* ===== SAYFA CSS — kabuk CSS'i assets/css/dd-shell.css'te ===== */
+/* T5 STICKY FIX (faz6, page-local): kok overflow-x hidden body-yi scroll-container yapip position:sticky panelleri kiriyor; clip yatayi keser ama overflow-y visible kalir -> sticky calisir. */
+html,body{overflow-x:clip}
+
+/* =====================================================================
+   F10 — DİYET LİSTELERİ (research m6) · landing hero + program kartları
+   Takip araçları = app işi → web'de TANITIM dili
+   ===================================================================== */
+
+/* ---- HERO: koyu band (liste hero dili) — yeşil sağlık aksanı ---- */
+.dl-top{
+  position:relative;padding-top:112px;
+  background-image:linear-gradient(90deg,rgba(18,28,22,.94),rgba(20,32,25,.74)),
+    url('../media/photo-1512621776951-a57141f2eefd.avif');
+  background-size:cover;background-position:center;
+}
+
+.dl-top .wrap{position:relative}
+.dl-top .rd-crumb{color:#bcd0c4}
+.dl-top .rd-crumb a{color:#bcd0c4}
+.dl-top .rd-crumb a:hover{color:#99d7b4}
+.dl-top .rd-crumb i{color:rgba(255,255,255,.4)}
+.dl-top .rd-crumb b{color:#fff}
+.rd-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:18px 0 14px;font-size:13px;font-weight:500}
+.rd-crumb i{font-size:9px}
+/* Hero kuralları canlıdan (https://dadadiet.com/programlar satır içi <style>, 2026-09-14): sağ sütun `auto`,
+   h1 44px (≤640 29px), vurgu kırılmaz, istatistik etiketi satır içi. Renkler Diet paletinde kaldı. */
+.dl-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:44px;align-items:end;padding:10px 0 44px}
+.dl-hero .eyebrow{color:#99d7b4}
+.dl-hero .eyebrow::before{background:var(--green)}
+.dl-hero h1{color:#fff;font-size:44px;margin:14px 0 12px;letter-spacing:-.03em;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.dl-hero h1 .accent{color:#7fcca1;white-space:nowrap}
+.dl-hero .lead{color:#e3ede7;font-weight:500;font-size:15.5px;max-width:560px;text-shadow:0 1px 14px rgba(0,0,0,.3)}
+.dl-stats{display:flex;flex-direction:column;gap:16px;padding-left:38px;border-left:1px solid rgba(255,255,255,.18)}
+.dl-stats .st b{display:block;font-size:29px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.1}
+.dl-stats .st span{font-size:12.5px;color:#9fb7a8;font-weight:500}
+
+/* ---- SEKME ŞERİDİ (2026-09-14, Beyar) — eski `.dl-filter` bandı (hero'ya yapışık, sticky, tam
+   genişlik) ve `.dl-fbar/.dl-fchip/.dl-fsay` çipleri kalktı; şerit beyaz bölümün içinde. Renk ve
+   bileşen /besin-kutuphanesi'nin `.pf-tabs` kuralları (besin-kutuphanesi-liste-v1.css) BİREBİR;
+   yerleşim ve ölçü `paylasilan/sekme-seridi.css` (DadaGastro). ---- */
+.pf-tabs{display:inline-flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.pf-tabs::-webkit-scrollbar{display:none}
+.pf-tabs .dt{font-family:inherit;font-weight:700;font-size:13.5px;color:var(--muted);background:transparent;border:none;border-radius:var(--radius-sm);padding:11px 22px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s var(--ease);white-space:nowrap;flex:none}
+.pf-tabs .dt:hover{color:var(--green-deep)}
+.pf-tabs .dt.active{background:var(--tomato-deep);color:#fff}
+.pf-tabs .dt .cnt{font-size:11px;font-weight:700;opacity:.6}
+.pf-tabs .dt.active .cnt{opacity:.85}
+/* /besin-kutuphanesi ile aynı tuzak: `paylasilan/dd-kabuk.css` `.pf-tabs .dt.active{background:var(--fit)}`
+   basıyor, `--fit` Diet'te tanımsız → aktif sekme şeffaf kalırdı. */
+#programListe .pf-tabs .dt{text-align:start}
+#programListe .pf-tabs .dt.active{background:var(--tomato-deep)}
+
+/* ---- PROGRAM KARTLARI ---- */
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.prog-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:.3s var(--ease)}
+.prog-card{text-decoration:none;color:inherit}
+.prog-card:hover{transform:translateY(-6px);border-color:#dcdcdc;box-shadow:var(--sh-md)}
+.prog-media{position:relative;height:185px;background-size:cover;background-position:center}
+.prog-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,30,22,0) 50%,rgba(20,18,12,.55))}
+.prog-cat{position:absolute;top:13px;left:13px;z-index:2;background:rgba(255,255,255,.94);color:var(--slate);font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:var(--radius-sm);letter-spacing:.02em}
+.prog-cat.green{background:var(--tomato-deep);color:#fff}
+/* Kategori etiketi ikonlu (Beyar, 2026-09-14 — canlıda ikon yok, bilinçli sapma); ikon–metin aralığı yanındaki
+   `.prog-dur` ile aynı 6px. */
+.prog-cat{display:inline-flex;align-items:center;gap:6px}
+.prog-dur{position:absolute;bottom:13px;left:13px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:rgba(20,18,12,.72);color:#fff;font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:var(--radius-sm);backdrop-filter:blur(4px)}
+.prog-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.prog-body h3{font-size:19px;margin-bottom:9px;letter-spacing:-.01em}
+.prog-card:hover .prog-body h3{color:var(--green-deep)}
+.prog-body p{font-size:13.5px;color:var(--muted);font-weight:500;line-height:1.55;margin-bottom:16px}
+.prog-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.prog-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--slate-2);background:#E3F4EA;border:1px solid #c9ead8;padding:6px 11px;border-radius:var(--radius-sm)}
+.prog-tag i{color:var(--green);font-size:11px}
+.prog-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.prog-foot .meals{font-size:12.5px;color:var(--muted);font-weight:500}
+.prog-foot .go{display:inline-flex;align-items:center;gap:7px;color:var(--green-deep);font-weight:700;font-size:13.5px}
+.prog-card:hover .prog-foot .go i{transform:translateX(3px)}
+.prog-foot .go i{transition:.2s var(--ease)}
+/* Öğün satırı veriden gelir; veri yoksa `.meals` HİÇ basılmaz (Beyar kararı
+   2026-09-16). `space-between` tek çocukla "İncele"yi sola çekerdi. */
+.prog-foot > .go:only-child{margin-left:auto}
+
+/* ---- responsive ---- */
+@media(max-width:1024px){
+  .dl-hero{grid-template-columns:1fr;align-items:start;gap:22px;padding-bottom:34px}
+  .dl-stats{flex-direction:row;gap:34px;padding-left:0;border-left:none;padding-top:18px;border-top:1px solid rgba(255,255,255,.18)}
+  .prog-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .dl-hero h1{font-size:29px}
+  .dl-hero .lead{font-size:14.5px}
+  .dl-stats{gap:12px}
+  .dl-stats .st{flex:1}
+  .dl-stats .st b{font-size:20px}
+  .prog-grid{grid-template-columns:1fr;gap:18px}
+}
+
+/* saglik-dropdown: scoped health chrome */
+/* diğer dropdown/mega aktif-item (turuncu kanon, underline gizli) */
+.dropdown:not(.dropdown-health) a.active{background:var(--tomato-tint)}
+.dropdown a.active::after,.mega-cats a.active::after{display:none}
+.mega-cats a.active{background:var(--tomato-tint)}
+.nav a[href="saglik-hub-v1.html"]:hover{color:var(--green);background:rgba(0,154,68,.10)}
+
+/* ---- SAYFALAMA (KOL 1, 2026-08-15 — lead devri, "sessiz kesme" kusuru).
+   Bu sayfa `$programs->links()`i HİÇ çağırmıyordu: controller `paginate(12)`
+   yapıyor ama görünüm hiçbir sayfa bağlantısı basmıyordu — 12'den sonraki
+   programlara ULAŞILAMIYORDU (görünüm tutarsızlığı değil, sessiz kesme;
+   KOL 8'in SearchController'da bulduğuyla aynı sınıf). Kural transferi kaynağı:
+   `resources/views/diet/dietitians/index.blade.php:212-219`
+   (diyetisyen-dizin-v1.css'ten BİREBİR — .pagi/.pg/.pg-dots/.pagi-note),
+   Diet'in tek kanonik sayfalama deseni (`diet/_p/pagination.blade.php`). ---- */
+.reh-note{display:flex;gap:14px;align-items:flex-start;margin-top:30px;background:var(--tomato-tint);border:1px solid #bae4cc;border-radius:var(--radius-lg);padding:18px 20px}
+.reh-note>i{color:var(--tomato-deep);font-size:18px;margin-top:2px;flex:none}
+.reh-note p{font-size:14px;color:var(--slate-2);font-weight:500;line-height:1.6}
+.reh-note p a{color:var(--tomato-deep);font-weight:700}
+.reh-note p a:hover{text-decoration:underline}
+.reh-note-lg{margin-top:26px;padding:24px 26px}
+.reh-note-lg .btn{margin-top:14px}

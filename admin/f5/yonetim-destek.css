@@ -1,0 +1,35 @@
+/* kaynak: DadaGastro@abce20980b:public/f5/yonetim-destek.css · uyarlama: yok */
+/* ═══════════════════════════════════════════════════════════════════════
+   Destek Talepleri (`/yonetim/destek`) — sayfanın ekleri.
+   Kanon dosyaları değişmez; ölçüler kanonun jetonlarından.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Kuyruk tablosu ────────────────────────────────────────────────────────
+   Talep başlığı satırın bağıdır; altındaki künye satırı ve "SLA aşıldı"
+   rozeti hücrede ikinci satırda durur. */
+.yetkili #dkTablo td b a{ color:inherit; text-decoration:none; }
+.yetkili #dkTablo td b a:hover,
+.yetkili #dkTablo td b a:focus-visible{
+  text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px;
+}
+.yetkili #dkTablo td small{
+  display:block; margin-top:var(--kit-atom);
+  color:var(--metin-ikincil); font-size:var(--yazi-12-5);
+}
+.yetkili #dkTablo td[data-kolon="5"],
+.yetkili #dkTablo td[data-kolon="4"]{ white-space:nowrap; }
+
+/* ── Süzgeç tetiği seçili değerin adını taşır ──────────────────────────────
+   Uzun konu adı şeridi taşırmaz; tamamı açılırda okunur. */
+.yetkili #dkKuyruk .suzgec-dugme [data-rol="etiket"]{
+  max-width:14em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+
+/* Kitin adres notu ("… süzgeciyle açıldı") burada ikinci bir sonuç söylerdi:
+   liste sunucuda süzülür. Betik notu siler; bu kural silinene kadar gizler. */
+.yetkili #dkKuyruk .suzgec-adres-notu{ display:none; }
+
+/* Sonuç sayısı — kanonun `.suzgec-sayac b` görünümü. */
+.yetkili #dkKuyruk .suzgec-sayac strong{
+  color:var(--murekkep); font-weight:var(--agirlik-ekstra);
+}

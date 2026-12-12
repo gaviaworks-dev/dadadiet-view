@@ -1,0 +1,17 @@
+/* donör: http://127.0.0.1:8963/ (DadaGastro kopyası, çerez bandı — canlı render, yalnız GET)
+   Revize 25 Eki (Beyar, madde 12) — çerez bandı Gastro'yla birebir. Bandın temel kuralları Diet kabuğunda zaten Gastro'nunkiyle
+   aynı (`dd-shell.css` `.cookie-banner` … `.btn-cookie-*` = Gastro `portal-*.css`); bu katman Gastro'nun düzeltme katmanını
+   taşır — kaynak gastro-mysql `public/kabuk/cerez-bandi.css` (kurallar birebir) — ve ölçülen tek farkı kapatır: Gastro'da
+   düğmeler gövdenin satır yüksekliğini (1.55) alıyor, 45 px; Diet'te `line-height:normal`, 40 px. Renkler Diet'in kendi teması
+   (kabul: Diet birincil düğme yeşili, ikon zemini `--tomato-tint`). Ölçüldü 1440 · 390 (tasks/revize-251025). */
+#cookieBanner .cookie-inner { gap: 32px; }
+#cookieBanner .cookie-text { flex: 1 1 auto; min-width: 0; }
+#cookieBanner .cookie-text p { max-width: none; }
+#cookieBanner .btn-cookie-reject, #cookieBanner .btn-cookie-accept { line-height: 1.55; }
+
+@media (max-width: 640px) {
+  /* İkon yazının içine yüzer: ilk satırlar ikonun yanından, kalanı bandın tam genişliğinde akar; düğmeler altta aynı genişlikte. */
+  #cookieBanner .cookie-inner { gap: 13px; }
+  #cookieBanner .cookie-text { display: block; }
+  #cookieBanner .cookie-ico { float: left; width: 36px; height: 36px; margin: 2px 12px 2px 0; font-size: 16px; }
+}

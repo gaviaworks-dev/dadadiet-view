@@ -1,0 +1,81 @@
+/* kaynak: DadaGastro@abce20980b:public/f5/yonetim-destek-talep.css · uyarlama: adres D'nin (`/yonetim/destek/{talep}`) */
+/* ═══════════════════════════════════════════════════════════════════════
+   Destek talebi (`/yonetim/destek/{talep}`) — sayfanın ekleri.
+   Kanon dosyaları değişmez; ölçüler kanonun jetonlarından.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Yazışma akışı ─────────────────────────────────────────────────────────
+   Kap kanonun akış kartı (`.kart.akis .akis-satir`: kişi · ileti · zaman).
+   Her ileti e-posta gibi kendi başlığını taşır; taraf zeminden de okunur:
+   üyenin iletisi sade, ekibin yanıtı marka yıkamalı, iç not uyarı yıkamalı. */
+.yetkili #dtAkis .dt-mesaj{ grid-template-columns:auto minmax(0, 1fr) auto; }
+.yetkili #dtAkis .dt-mesaj.destek{ background:var(--aksan-yikama-5); }
+.yetkili #dtAkis .dt-mesaj.ic-not{ background:var(--uyari-yikama); }
+.yetkili #dtAkis .dt-mesaj > time{
+  color:var(--metin-ikincil); font-size:var(--yazi-12-5);
+  line-height:var(--satir-orta); text-align:right; white-space:nowrap;
+}
+.yetkili #dtAkis .dt-mesaj > time span{ display:block; }
+.yetkili #dtAkis .dt-mesaj-govde{ min-width:0; }
+.yetkili #dtAkis .dt-mesaj-bas{
+  display:flex; flex-wrap:wrap; align-items:center; gap:var(--kit-bagli);
+  margin:0 0 var(--kit-atom);
+}
+.yetkili #dtAkis .dt-mesaj-bas b{ color:var(--murekkep); font-size:var(--yazi-14-5); }
+/* Üyenin yazdığı satır sonları korunur; uzun bağ satırı taşırmaz. */
+.yetkili #dtAkis .dt-mesaj-metin{
+  color:var(--murekkep); font-size:var(--yazi-14); line-height:var(--satir-govde);
+  white-space:pre-line; overflow-wrap:anywhere;
+}
+.yetkili #dtAkis .dt-ek{
+  display:inline-flex; align-items:center; gap:var(--kit-bagli);
+  margin-top:var(--kit-satir); padding:var(--kit-atom) var(--kit-satir);
+  border:var(--cizgi-1) solid var(--cizgi); border-radius:var(--yuvarlak-md);
+  background:var(--kagit); color:var(--murekkep);
+  font-size:var(--yazi-13); text-decoration:none;
+}
+.yetkili #dtAkis .dt-ek:hover,
+.yetkili #dtAkis .dt-ek:focus-visible{ border-color:var(--aksan); background:var(--aksan-yikama); }
+.yetkili #dtAkis .dt-ek small{ color:var(--metin-ikincil); }
+
+/* Dar ekranda zaman ileti başlığının altına iner. */
+@media (max-width:600px){
+  .yetkili #dtAkis .dt-mesaj{ grid-template-columns:auto minmax(0, 1fr); }
+  .yetkili #dtAkis .dt-mesaj > time{ grid-column:2; justify-self:start; text-align:left; }
+  .yetkili #dtAkis .dt-mesaj > time span{ display:inline; }
+}
+
+/* ── Yanıt kutusu — akışın son satırı ──────────────────────────────────────
+   Kanonun `.akis-satir > :last-child{justify-self:end}` kuralı kutuyu
+   içeriği kadar daraltıp sağa iterdi; yanıt alanı satırın tamamını alır. */
+.yetkili #dtAkis .dt-yanit{
+  grid-template-columns:auto minmax(0, 1fr);
+  background:var(--zemin-yumusak);
+}
+.yetkili #dtAkis .dt-yanit > .dt-yanit-govde{
+  justify-self:stretch; min-width:0;
+  display:flex; flex-direction:column; gap:var(--kit-satir);
+}
+.yetkili #dtAkis .dt-yanit .alan{ margin:0; }
+.yetkili #dtAkis .dt-tur{ margin:0; padding:0; border:0; min-width:0; }
+.yetkili #dtAkis .dt-tur .ayar-liste{
+  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--kit-satir);
+}
+.yetkili #dtAkis .dt-tur .ayar-satir{
+  padding:var(--kit-satir);
+  border:var(--cizgi-1) solid var(--cizgi); border-radius:var(--yuvarlak-md);
+  background:var(--kagit);
+}
+.yetkili #dtAkis .dt-tur .ayar-satir:has(input:checked){
+  border-color:var(--aksan); background:var(--aksan-yikama);
+}
+.yetkili #dtAkis .dt-tur .ayar-satir:has(input:disabled){ cursor:not-allowed; color:var(--metin-pasif); }
+.yetkili #dtAkis .dt-yanit-eylem{ display:flex; justify-content:flex-end; }
+@media (max-width:700px){
+  .yetkili #dtAkis .dt-tur .ayar-liste{ grid-template-columns:1fr; }
+}
+
+/* ── Yan sütun ─────────────────────────────────────────────────────────────
+   Kart ayaklarının düğmesi sağda. Bu sayfada sabit alt çubuk yok: yanıtın
+   düğmesi yanıt kutusunda, durum ve atama kendi kartlarında. */
+.yetkili #dtVeri .form-yan .kart-alt{ display:flex; justify-content:flex-end; gap:var(--kit-satir); }

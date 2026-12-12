@@ -1,0 +1,25 @@
+/* Görev 12 (12.11, Beyar) — kart içi eylem düğmesi, ESKİ NESİL üye gövdesi (`layouts.uye`: EN/DE/ES/RU üye alanı).
+ *
+ * Tek ölçü kaynağı prototip `assets/css/ek-bilesenler.css` @3c2f552 → `css/v2/ek-bilesenler.css` (TR v2 üye alanı + diyetisyen paneli).
+ * Eski nesil gövde kanon + `paylasilan/*` yükler, v2 dosyasını yüklemez: kural orada hiç eşleşmiyordu, kanonun `.dugme`si kazanıyordu
+ * (44px, 14,5px, 14/26 dolgu; Deploy-8 doğrulama C-B1). v2 dosyasının tamamını yüklemek eski nesil işaretlemesine ~1 900 satır
+ * yabancı kural basar; burada yalnız aynı parça var. Belirteçler ve kural satırları v2 dosyasıyla BAYT BAYT aynı
+ * (KartDugmeBoyutuTest denetler) — ölçü değişirse önce prototip, sonra v2, sonra bu kopya.
+ * Yazı header menü öğesinden (15px) küçük; görünen kutu 36, dokunmatik ve ≤640'ta dokunma alanı 40. */
+:root{
+  --rol-kart-dugme-boyut:var(--yazi-13);
+  --rol-kart-dugme-dolgu:var(--bosluk-8) var(--bosluk-14);
+  --rol-kart-dugme-aralik:var(--bosluk-7);
+  --rol-kart-dugme-ikon:12px;
+  --rol-kart-dugme-yukseklik:36px;
+  --rol-kart-dugme-dokunma:40px;
+}
+
+/* Kapsam (v2 ile aynı): kart içindeki eylem düğmesi. Dışarıda kalanlar: ikon düğmesi, tablo satırı düğmesi (`.satir`), koyu bant
+   düğmesi (`.cam`), formun ana gönder düğmesi ve yapışkan form çubuğu (`.alan-gonder`, `.form-eylem`), arama satırı. */
+:is(.is-auth,.yetkili) .kart .dugme:not(.ikon,.satir,.cam):not(:is(.alan-gonder,.form-eylem,.arama-satir,.durum-arama) *){
+  font-size:var(--rol-kart-dugme-boyut);padding:var(--rol-kart-dugme-dolgu);gap:var(--rol-kart-dugme-aralik);min-height:var(--rol-kart-dugme-yukseklik)}
+:is(.is-auth,.yetkili) .kart .dugme:not(.ikon,.satir,.cam):not(:is(.alan-gonder,.form-eylem,.arama-satir,.durum-arama) *)>:is(i,svg){font-size:var(--rol-kart-dugme-ikon)}
+@media (max-width:640px),(pointer:coarse){
+  :is(.is-auth,.yetkili) .kart .dugme:not(.ikon,.satir,.cam):not(:is(.alan-gonder,.form-eylem,.arama-satir,.durum-arama) *){min-height:var(--rol-kart-dugme-dokunma)}
+}

@@ -1,0 +1,464 @@
+/* =====================================================================
+   KANON — HERO / BANNER DÜZENİ  ·  TEK KAYNAK  ·  DadaDiet
+   ---------------------------------------------------------------------
+   Beyar, 2026-09-14 (revize partisi 5): "bannerların tutarlılığı, gastro
+   ve fit kanon". Bu dosya YALNIZ YERLEŞİM ve ÖLÇÜ taşır; renk, zemin,
+   görsel ve tipografi ailesi sayfa CSS'inde Diet paletinde kalır.
+
+   Kardeş markalardaki karşılığı:
+     DadaFit   https://dadafit.com.tr/kanon/hero.css  (aynı sözleşme, aynı
+               "ayrı dosya, en son bağlanır" kuralı)
+     DadaGastro  reference/puf-noktalari/puf-noktalari.css `.lst-top`
+               ailesi + build/portal.css `.eyebrow`/`.wrap`
+   İkisi de tek tek ölçüldü (@1440×1000 ve @390×844, her görünüm AYRI
+   Chromium context — .ai/rules/scripts.md).
+
+   ── SÖZLEŞME (iki markanın ORTAK düzeni) ─────────────────────────────
+     · Ekmek kırıntısı HER ZAMAN sol üstte, bandın başlangıcından SABİT
+       ofsette: bandın kendi üst dolgusu (128px @1440 · 96px @390).
+       İki kolonun DIŞINDA, onların üstünde ayrı bir satır. Kendi dikey
+       dolgusunu TAŞIMAZ (taşırsa kutu doğru yerde durur ama yazı kayar).
+     · Sol kolon: üst etiket (çizgi + ikon + küçük başlık) → H1 → açıklama.
+       Sola yaslı; ortalanmış hero yok.
+     · Sayaç bloğu SAĞDA, dikey, ALTA hizalı, sol kolonla arası 44px,
+       dikey ayraçlı (1px rgba(255,255,255,.18) + 38px sol dolgu),
+       kalemler arası 16px.
+     · ≤1024: tek kolon; sayaçlar sol kolonun ALTINA düşer, yatay sıraya
+       döner, ayraç dikeyden yataya çevrilir.
+
+   ── ÖLÇÜLEN KANON DEĞERLERİ ──────────────────────────────────────────
+     eksen                     Gastro          Fit          bu dosya
+     kap genişliği             1240 / 32-16    1240 / 32-16  (Diet zaten)
+     kırıntı ofseti @1440      128             128           128
+     kırıntı ofseti @390       74              96            96  (Diet zaten)
+     kolon arası               44              44            44
+     sayaç ayracı              38px + 1px      38px + 1px    38px + 1px
+     sayaç kalem arası         16              16            16
+     sayaç sayısı (b)          29/700/1.1      29/700/1.1    29/700/1.1
+     sayaç etiketi (span)      12.5/500        12.5/500      12.5/500
+     dar sayaç sayısı (b)      20–29           20            20
+     dar satır ayracı          border-top 18px border-top 18 border-top 18
+
+   ── A10.5 (Beyar, 2026-10-24): "Gastro'ya 1:1" — iki eski sapma KAPANDI ──
+     · H1 42 → 44 (≤640: 25 → 29) ve kırıntı @390 96 → 74 (liste ailesi):
+       Gastro canlı ölçüsü, aşağıdaki 0 numaralı blok. Ölçüm tablosu:
+       tasks/temizlik/ux-banner-olcum.md.
+   ── BİLİNÇLİ SAPMALAR ────────────────────────────────────────────────
+     · `.lead{max-width:560px}` — Diet'te 560/566.37/580/600/620/680/
+       kısıtsız YEDİ ayrı değer yürürlükteydi (ölçüldü @1440). Tek değere
+       indirildi; değer kanonun kendi ölçüsüdür (Gastro liste ailesi 560).
+       ⚠ İlk yazımda 620 seçmiştim (Diet'in en kalabalık hero ailesinin
+       kendi değeri); lead parti 5 kanon kararında 560 dedi ve haklı —
+       "ölçü kanondan" şartı Diet'in yürürlükteki değerini değil kardeş
+       markanınkini bağlar.
+     · Profil kimlik bandı (`.pf-top`, diyetisyen detay) bu dosyanın
+       kapsamı DIŞINDA: Fit kanonu da onu ayrı bileşen sayıp listeye
+       almıyor (kendi ofseti 112px, 5 sayfada tutarlı). Aynı şekilde
+       `<body data-banner>` taşımayan bantlar (`.arama-hero` · `.giris-hero`
+       · `/yasal`+`/yasal/*` `.lg-top`) hiç kapsanmıyor; üçünün de kırıntısı
+       zaten bandının kendi üst dolgusunda (128/74) ve `/yasal`ın 308/244
+       bant ölçüsü parti 3'te onaylanmış bir karar.
+     · Makale hero'sunun güven satırı (`.reh-arthero` içindeki
+       `.reh-htrust`, rehber/ipucu detayları) DIŞARIDA: o bandın sağ
+       kolonunda zaten yazar kartı var, şerit `.reh-artmain`in içinde
+       satır olarak duruyor. Ayrı bileşen; kurcalanmadı.
+     · Sihirbaz bandı (`.wzp-top`, 3 sayfa) ORTALI değil SOLA yaslandı —
+       aşağıda 5 numaralı blok, ölçümüyle.
+
+   ⚠ Sayfa CSS'lerinden SONRA bağlanır (layouts/public.blade.php'de
+     `paylasilan/dm-diet-t5d-p.css`ten sonra). Seçiciler dd-shell.css'in
+     zaten kurduğu yapısal çapaya asılıdır: banner = `#pageMain`in ilk
+     eleman çocuğu, `<body data-banner>` taşıyan sayfalarda.
+   ===================================================================== */
+
+/* ── 0 · BANT KUTUSU = GASTRO (A10.5, Beyar 2026-10-24) ───────────────
+   Ölçüldü (canlı dadagastro.com, 1440 · 1024 · 768 · 641 · 640 · 390 ·
+   360, ayrı context): Gastro'nun `dm-hero.css`i bant boyunu TÜRE göre
+   sabitler ve MEDYA SORGUSU TAŞIMAZ —
+       liste   min-height 552 · padding 128/22 (≤640: 74/22)
+       detay   min-height 504 · padding 128/0 + wrap alt 22 (≤640 de 128)
+       yasal   min-height yok · padding 128/22 (≤640: 74/22) → 333.8/269.7
+   Gastro'nun sihirbazı (`/bugun-ne-pisirsem`) LİSTE ailesinde; Diet'in üç
+   bul-akışı ve "Bana Uygun Olanı Bul" (`data-banner="sihirbaz"`) en yakın
+   aileye, listeye gider. Diet'te aynı eksen sayfa CSS'lerinden altı ayrı
+   alt dolgu (0/20/34/36/46/50) ve üç kademeli bir yükseklik tablosu
+   (dd-shell.css: 544/607/587 · 560/617/726 · 434/427/455) taşıyordu.
+   dd-shell.css donör kopyası olduğu için ORADA değil burada ezilir.
+   Detayın "0 + wrap alt 22"si burada bant alt dolgusu 22 olarak yazılır:
+   `.wrap` bandı doldurup içeriği kendi içinde ortaladığı için geometri
+   aynıdır (bant kutusu, kırıntı ve içerik y'si birebir).
+   `.lg-top` (yasal iskelet) HARİÇ: o bandın ölçüsü `yasal-gastro-v1.css`
+   kuyruğunda, kendi Gastro ölçüsüyle. Kutular border-box (ölçüldü: bant
+   h = min-height). */
+body[data-banner] #pageMain>:first-child:not(.lg-top){
+  min-height:552px;
+  padding-top:128px;padding-bottom:22px;
+}
+body[data-banner="detay"] #pageMain>:first-child:not(.lg-top){
+  min-height:504px;
+}
+@media (max-width:640px){
+  body[data-banner]:not([data-banner="detay"]) #pageMain>:first-child:not(.lg-top){
+    padding-top:74px;
+  }
+}
+
+/* ── 1 · KIRINTI: BANDIN ÜST DOLGU ÇİZGİSİNE RAPTİYELİ ───────────────
+   Kök neden (ölçüldü 2026-09-14, 21 sayfa @1440): dd-shell.css
+   `body[data-banner] #pageMain>:first-child{justify-content:center}`
+   ile `.wrap`ı dikeyde ortalıyor. Kırıntı `.wrap`ın içinde olduğu için
+   sayfanın içerik uzunluğuyla birlikte aşağı kayıyordu: ölçülen y
+   141.9 (diyetisyen-ol) … 225.0 (iletisim), 21 sayfada 11 ayrı değer.
+   Çözüm kardeş markanın kendi mekanizması: bandın ortalaması KORUNUR
+   (Diet'in kendi kararı), `.wrap` bandın içeriğini doldurur ve kırıntı
+   `.wrap`ın üst kenarına raptiyelenir → y her sayfada 128 / 96.
+   `left` YAZILMAZ: yazılırsa kutu `.wrap`ın yatay dolgusunu kaybeder ve
+   132 → 100'e kayar (Fit'te ölçülmüş hata). */
+body[data-banner] #pageMain>:first-child{
+  justify-content:flex-start;
+}
+/* ⚠ (2026-09-14 notu, A10.5'te KAPANDI) Burada `padding-bottom` yazılmıyordu:
+   46px yasal bandı 307.8 → 355.7 yapıyordu. Bant kutusu artık 0 numaralı
+   blokta Gastro'nun 22'siyle yazılıyor ve `.lg-top` oradan hariç; yasal
+   bandın ölçüsü (Gastro bugün 333.8/269.7) `yasal-gastro-v1.css`te. */
+body[data-banner] #pageMain>:first-child>.wrap{
+  position:relative;
+  flex:1 1 auto;
+  /* Kırıntı satırının yeri AYRILIR. Mutlak kutu `.wrap`ın DOLGU kutusuna
+     göre konumlandığı için bu dolgu kırıntıyı kaydırmaz; yalnız altındaki
+     içeriğin ona tırmanmasını engeller. 32px = 20px kırıntı satırı +
+     Gastro'nun kırıntıya verdiği 12px alt boşluk.
+     Ölçülen kusur: /diyetisyenler @390 içerik banda sığmıyor (481.4 >
+     427.5) ve `justify-content:center` taşmayı İKİ UÇTAN birden veriyor;
+     üst etiket kırıntının 12.4px üstüne biniyordu. */
+  padding-top:32px;
+}
+/* `.wrap` bandın içerik kutusunu doldurur; içeriği kendi içinde ortalanır.
+   ⚠ İKİ AYRI DURUM (ölçüldü): dört sayfada (`/beslenme` · `/ipuclari` ·
+   `/kac-kalori` · `/puflar`) `.wrap`ın KENDİSİ iki kolonlu ızgaradır
+   (`:has(> .reh-htrust)` — beslenme-merkezi-v1.css vd.) ve sayaç şeridi
+   onun sağ sütunudur. Oraya `display:flex` yazmak ızgarayı çökertiyor;
+   ilk denemede tam bunu yaptım ve kırıntı x=132'den 1216.6'ya, H1 132'den
+   582.6'ya kaydı. Izgara olan `.wrap` `align-content` ile ortalanır,
+   kalanı sütun flex ile. */
+body[data-banner] #pageMain>:first-child>.wrap:not(:has(> .reh-htrust)){
+  display:flex;flex-direction:column;align-items:stretch;
+  justify-content:center;
+  /* `safe`: içerik banda sığmazsa ortalama BAŞA döner, taşma yalnız alta
+     gider. Desteklemeyen tarayıcı bu satırı atar ve üstteki `center`
+     yürürlükte kalır. */
+  justify-content:safe center;
+}
+/* ── 1b · IZGARA OLAN `.wrap`: KIRINTI BANDA RAPTİYELENİR ────────────
+   Dört sayfa (`/beslenme` · `/ipuclari` · `/kac-kalori` · `/puflar`) ve
+   makro-rehberi ailesi `.wrap`ı 6 satırlı ızgara yapar; 2. satır `1fr`
+   ile kırıntıyı yukarı, içeriği aşağı iter ve sayaç şeridi `grid-row:
+   2/-1 · align-self:end` ile metin kolonunun ALTINA hizalanır.
+   Bu ızgarayı KURCALAMIYORUZ — denendi ve ölçüldü: `.wrap`ı bandı
+   doldurmaya zorlayınca `1fr` 254.4px'e şişiyor (üst etiket 307→382),
+   satırları `auto`ya çevirince de şeridin kendi boyu satırlara dağılıp
+   sayaç alt kenarı açıklamanın 39px altına düşüyordu (hizalama bozuluyor).
+   Bu ailede kırıntı `.wrap`a değil BANDA raptiyelenir; `.wrap` dd-shell'in
+   kendi dikey ortalamasında kalır.
+   `left` bandın kendi kutusuna göre yazılır: kap 1240px ve ortalı olduğu
+   için sol iç kenar = 50% − 620px + `.wrap` yatay dolgusu (32/24/16 —
+   dd-shell.css:104/1140/1158). `max()` kap genişliği daraldığında dolguya
+   düşürür. */
+body[data-banner] #pageMain>:first-child:has(> .wrap > .reh-htrust){
+  position:relative;
+  justify-content:center;
+}
+body[data-banner] #pageMain>:first-child:has(> .wrap > .reh-htrust)>.wrap{
+  position:static;
+  flex:0 1 auto;
+  padding-top:0;
+}
+body[data-banner] #pageMain>:first-child:has(> .wrap > .reh-htrust)>.wrap>.rd-crumb{
+  top:128px;
+  left:max(32px, calc(50% - 588px));
+}
+@media (max-width:1024px){
+  body[data-banner] #pageMain>:first-child:has(> .wrap > .reh-htrust)>.wrap>.rd-crumb{
+    left:max(24px, calc(50% - 596px));
+  }
+}
+@media (max-width:640px){
+  /* A10.5: bant üst dolgusu ≤640'ta liste 74 / detay 128 (0 numaralı blok) */
+  body[data-banner] #pageMain>:first-child:has(> .wrap > .reh-htrust)>.wrap>.rd-crumb{
+    top:74px;
+    left:max(16px, calc(50% - 604px));
+  }
+  body[data-banner="detay"] #pageMain>:first-child:has(> .wrap > .reh-htrust)>.wrap>.rd-crumb{
+    top:128px;
+  }
+}
+
+/* ── 1c · `.wrap > .reh-htrust` AİLESİ TEK DÜZENE ALINIR ─────────────
+   Ölçüldü 2026-09-14: dokuz sayfanın `.wrap` çocuk dizisi BİREBİR aynı
+   (`nav.rd-crumb | span.eyebrow | h1 | p.lead | div.reh-htrust`) ama
+   düzen ikiye ayrılıyordu, çünkü ızgara kuralı yalnız dört sayfanın
+   kendi CSS'inde var (`beslenme-merkezi-v1` · `beslenme-ipuclari-v1` ·
+   `kac-kalori-v1` · `diyet-puf-noktalari-v1`):
+     ızgara + sağda dikey şerit   /beslenme /makro-rehberi /ipuclari
+                                  /kac-kalori /puflar
+     düz blok + altta yatay satır /sayfa/nasil-calisir /sayfa/editoryal-
+                                  ve-bilimsel-kurul /sayfa/reklam-ve-marka-
+                                  is-birlikleri /sayfa/sponsorlar-ve-
+                                  partnerler /sayfa/uzmanla-calisma-rehberi
+   Aynı markup'ın iki düzeni tutarsızlığın ta kendisi; kanon (Gastro
+   `.lst-hero`/`.lst-stats` · Fit `.lib-row`/`.lib-stats`) sağda dikey
+   şeridi söylüyor. Izgara buraya, tek kaynağa taşındı ve dokuzuna birden
+   iniyor. Satır şablonu kaynak dosyaların kendi şablonudur (2. satır
+   `1fr`: kırıntı üstte, içerik altta); `.wrap` gerilmediği için `1fr`
+   çökük kalır ve şerit metin kolonuyla alttan hizalanır (altFark 0). */
+body[data-banner] #pageMain>:first-child>.wrap:has(> .reh-htrust){
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto 1fr auto auto auto auto;
+  column-gap:44px;
+  align-items:end;
+}
+body[data-banner] #pageMain>:first-child>.wrap:has(> .reh-htrust)>:not(.reh-htrust){ grid-column:1; }
+body[data-banner] #pageMain>:first-child>.wrap:has(> .reh-htrust)>.eyebrow{ grid-row:3; }
+body[data-banner] #pageMain>:first-child>.wrap:has(> .reh-htrust)>h1{ grid-row:4; }
+body[data-banner] #pageMain>:first-child>.wrap:has(> .reh-htrust)>.lead{ grid-row:5; }
+body[data-banner] #pageMain>:first-child>.wrap:has(> .reh-htrust)>.chips{ grid-row:6; }
+body[data-banner] #pageMain>:first-child>.wrap>.reh-htrust{
+  grid-column:2;grid-row:2/-1;align-self:end;
+  display:flex;flex-direction:column;
+  gap:16px;margin-top:0;
+  padding-left:38px;
+  border-left:1px solid rgba(255,255,255,.18);
+  border-top:0;padding-top:0;
+}
+body[data-banner] #pageMain>:first-child>.wrap>.rd-crumb{
+  position:absolute;top:0;
+  /* `grid-area:auto` ŞART: ızgara olan `.wrap`larda (dört rehber sayfası)
+     kırıntının `grid-row:1` ataması duruyorsa mutlak kutunun kapsayıcı
+     bloğu ızgara KUTUSU değil o GRID ALANI olur (CSS Grid §9.1) ve
+     `top:0` satırın tepesine düşer. Ölçüldü: position=absolute, top=0px,
+     y yine 232. Yerleşimi `auto`ya çevirince kapsayıcı blok ızgaranın
+     dolgu kenarına döner ve y=128 olur. */
+  grid-area:auto;
+  width:auto;max-width:100%;
+  /* `left` YAZILMAZ (Fit kanonunun ölçülmüş hatası): flex olan `.wrap`ta
+     `left:auto` kutuyu yatayda statik konumunda, yani kolonun kendi sol
+     kenarında tutar (x=132 / 16). Yalnız ızgara olan `.wrap`ta bu konum
+     kaybolur — orası aşağıda ayrıca telafi edilir. */
+  padding-top:0;padding-bottom:0;
+  margin-top:0;margin-bottom:0;
+}
+
+/* ── 2 · İKİ KOLONLU SATIR: sol kolon esner, sayaçlar sağda, ALTA hizalı ── */
+body[data-banner] #pageMain>:first-child :is(.lst-hero,.dl-hero,.tst-hero,.tst-banner-row){
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:44px;
+  align-items:end;
+}
+body[data-banner] #pageMain>:first-child :is(.lh-main,.dl-main,.tst-head,.nb-head){
+  min-width:0;
+}
+
+/* ── 3 · SAYAÇ ŞERİDİ: dikey, ayraçlı, alta hizalı ───────────────────── */
+/* ⚠ `display:flex` aynı zamanda BİR KUSURU KAPATIYOR, kasıtlı: ölçüldü,
+   `/diyetisyenler` `.lst-stats` @390'da `display:none` idi (üç `.st` ile
+   birlikte). Kanon hiçbir ölçüde sayaç gizlemiyor — Gastro da Fit de
+   390'da şeridi metnin ALTINA indirip gösteriyor. Bu satır silinirse
+   şerit o sayfada yeniden kaybolur. */
+body[data-banner] #pageMain>:first-child :is(.lst-stats,.dl-stats,.tst-stats,.nb-stats,.tb-stats){
+  display:flex;flex-direction:column;
+  align-self:end;align-items:flex-start;
+  gap:16px;
+  margin-top:0;
+  padding-left:38px;
+  border-left:1px solid rgba(255,255,255,.18);
+}
+body[data-banner] #pageMain>:first-child :is(.lst-stats,.dl-stats,.tst-stats,.nb-stats,.tb-stats) :is(.st,.tst-stat,.dl-stat,.lst-stat,.nb-stat,.tb-stat){
+  display:block;
+}
+/* Sayı ve etiketin TİP ÖLÇEĞİ. Diet'te iki ayrı ölçek yürürlükteydi
+   (ölçüldü @1440): 29/700 + 12.5/500 (programlar · diyetisyenler ·
+   kurumsal · hesaplayıcılar · /beslenme) ve 26/800 + 11.5/600 (/testler ·
+   test detay · /ipuclari · /kac-kalori · /puflar). Kanon değeri birincisi:
+   Gastro `.lst-stats .st b` 29/700 · `span` 12.5/500, Fit `.lib-stat b`
+   29/700 · `span` 12.5/500 — iki marka burada birebir aynı.
+   `.reh-htrust` (rehber ailesinin şeridi) farklı bir markup taşıyor
+   (`span > i + b + metin`); markup'a dokunulmadı, yalnız ölçek eşitlendi. */
+body[data-banner] #pageMain>:first-child :is(.lst-stats,.dl-stats,.tst-stats,.nb-stats,.tb-stats) b,
+body[data-banner] #pageMain>:first-child>.wrap>.reh-htrust b{
+  font-size:29px;font-weight:700;line-height:1.1;letter-spacing:-.02em;
+}
+body[data-banner] #pageMain>:first-child :is(.lst-stats,.dl-stats,.tst-stats,.nb-stats,.tb-stats) :is(.st,.tst-stat,.dl-stat,.lst-stat,.nb-stat,.tb-stat)>b{
+  display:block;
+}
+body[data-banner] #pageMain>:first-child :is(.lst-stats,.dl-stats,.tst-stats,.nb-stats,.tb-stats) :is(.st,.tst-stat,.dl-stat,.lst-stat,.nb-stat,.tb-stat)>span,
+body[data-banner] #pageMain>:first-child>.wrap>.reh-htrust>span{
+  font-size:12.5px;font-weight:500;letter-spacing:normal;text-transform:none;
+}
+body[data-banner] #pageMain>:first-child :is(.lst-stats,.dl-stats,.tst-stats,.nb-stats,.tb-stats) :is(.st,.tst-stat,.dl-stat,.lst-stat,.nb-stat,.tb-stat)>span{
+  display:block;margin-top:6px;line-height:1.55;
+}
+/* içi boş kalem satırda hayalet boşluk bırakmasın (Fit kanonu) */
+body[data-banner] #pageMain>:first-child :is(.lst-stats,.dl-stats,.tst-stats,.nb-stats,.tb-stats) :is(.st,.tst-stat,.dl-stat,.lst-stat,.nb-stat,.tb-stat):empty{
+  display:none;
+}
+
+/* ── 4 · SOL KOLON: üst etiket → H1 → açıklama, sola yaslı ───────────── */
+body[data-banner] #pageMain>:first-child .eyebrow{
+  justify-content:flex-start;
+}
+/* `.lg-top` hariç (A10.5): yasal iskeletin başlık payı Gastro'nun 14/10'u; 12 bandı +1.9px büyütüyordu (ölçüldü). */
+body[data-banner] #pageMain>:first-child:not(.lg-top) h1{
+  margin:14px 0 12px;
+}
+/* A10.5: başlık ölçeği Gastro'nun (`.lst-hero h1` 44/1.12/-.03em; ≤640 29 —
+   641–1024 arasında da 44, ölçüldü @1024/@768). Yasal bant kendi 34/25'inde. */
+body[data-banner] #pageMain>:first-child:not(.lg-top) h1{
+  font-size:44px;line-height:1.12;letter-spacing:-.03em;
+}
+body[data-banner] #pageMain>:first-child .lead{
+  max-width:560px;
+  margin-left:0;margin-right:0;
+}
+
+/* ── 5 · SİHİRBAZ BANDI (.wzp-top · 3 sayfa) SOLA YASLANIR ───────────
+   Ölçüldü @1440: `.wzp-hero{text-align:center;max-width:700px;margin:0
+   auto}` ile üst etiket x=599–643, H1 x=370, açıklama x=430 — kırıntı
+   ise x=132. Kanonda ortalanmış hero YOK (Gastro 9, Fit 8 hero sayfası
+   tek tek bakıldı); band ailesinin kalanıyla aynı sol çizgiye alındı. */
+body[data-banner] #pageMain>:first-child .wzp-hero{
+  max-width:none;margin-left:0;margin-right:0;
+  text-align:start;
+}
+body[data-banner] #pageMain>:first-child .wzp-hero .eyebrow{
+  justify-content:flex-start;
+}
+body[data-banner] #pageMain>:first-child .wzp-hero .lead{
+  margin-left:0;margin-right:0;
+}
+body[data-banner] #pageMain>:first-child .wzp-trust{
+  justify-content:flex-start;
+}
+
+/* ── 5b · SİHİRBAZ PANELİ: KART BANDIN DİKİŞİNE YAPIŞMAZ (A10.3) ──────
+   Beyar A10.3 (2026-10-24): `/programini-bul` sihirbaz kartı bant altı
+   satırına yapışık. Ölçüldü: dört sihirbaz sayfasında (`/programini-bul`
+   · `/sureye-gore` · `/diyetisyen-bul` · `/bana-uygun-olani-bul`) beyaz
+   panel `.wz-sec` üst dolgusu 6px (≤640: 2px) — kart panelin üst kenarından
+   6/2px aşağıda başlıyor. Gastro karşılığı `/bugun-ne-pisirsem` `.bnp-body`
+   34px (≤640: 22px); Diet'in kalan bant+panel sayfaları zaten o aralıkta
+   (lst-sec 38/24 · pf-tabs paneli 36 · ol-sec 36/24 · test detay 40).
+   Sayfa CSS'leri (programini-bul-v1 vd.) donör kopyası olduğundan değer
+   bu ortak katmanda ezilir. */
+body[data-banner] #pageMain>:first-child + .wz-sec{
+  padding-top:34px;
+}
+@media (max-width:640px){
+  body[data-banner] #pageMain>:first-child + .wz-sec{
+    padding-top:22px;
+  }
+}
+
+/* ── 5c · REKLAM KABI PANEL OLDUĞUNDA KÖŞE YARIÇAPI KORUNUR (D2-rc) ────
+   Beyar (2026-10-26): yönetici görünümünde bant altındaki beyaz panelin
+   üst köşe yuvarlaklığı kayboluyor. K1'de bandın ardındaki ilk kardeş
+   `x-reklam.diet-kap`ın `.rk-content-section`ıdır; panel kuralı
+   (dd-shell `#pageMain > :first-child + *`: -22px biniş, 22px yarıçap,
+   gölge) ona doğru uygulanıyor, ama ilk çocuğu `.rk-yayilim-bant`
+   (`.wrap`, reklam.css'te düz beyaz zemin) köşesiz boyanıyor. 1440'ta
+   kap 1176px ortalı olduğundan köşeye ulaşmıyor; dar ekranda tam
+   genişlik ve kare köşeleri panelin yuvarlağını örtüyordu (ölçüldü
+   @390: `/diyetisyenler` ve `/program/{slug}`, panelin köşe dışı
+   noktası bant değil panel). Gastro'nun ziyaretçi görünümü (`/tarifler`
+   `.lst-sec` -22/22, gölge 0 -12px 32px) iki genişlikte de yuvarlak;
+   ilk çocuk panelin yarıçapını devralır. reklam.css Gastro kopyasıdır,
+   ona dokunulmaz. */
+#pageMain>:first-child:not(.sec) + .rk-content-section>:first-child{
+  border-top-left-radius:inherit;border-top-right-radius:inherit;
+}
+
+/* ── ≤1024 · TEK KOLON; SAYAÇLAR ALTA DÜŞER, YATAY SIRAYA DÖNER ─────── */
+@media (max-width:1024px){
+  body[data-banner] #pageMain>:first-child :is(.lst-hero,.dl-hero,.tst-hero,.tst-banner-row){
+    grid-template-columns:minmax(0,1fr);
+    align-items:start;
+    gap:22px;
+  }
+  body[data-banner] #pageMain>:first-child :is(.lst-stats,.dl-stats,.tst-stats,.nb-stats,.tb-stats){
+    flex-direction:row;flex-wrap:wrap;
+    align-self:start;
+    column-gap:34px;row-gap:14px;
+    padding-left:0;padding-top:18px;
+    border-left:0;border-top:1px solid rgba(255,255,255,.18);
+  }
+  /* Rehber ailesinin şeridi kendi dosyalarında 900px'te düşüyordu; ailenin
+     kalanı 1024'te düşüyor. Kanon bir kırılma noktası tanıyor (Fit ≤1024),
+     şerit oraya alındı. */
+  body[data-banner] #pageMain>:first-child>.wrap:has(> .reh-htrust){
+    grid-template-columns:minmax(0,1fr);
+    /* Satır şablonu da sıfırlanır, yoksa `grid-row:auto` olan şerit
+       boşalmış 1. satıra (kırıntı raptiyelendi) yerleşip BAŞLIĞIN
+       ÜSTÜNE çıkıyor — ölçüldü @1024: şerit y=260.5, açıklamanın
+       115.6px üstünde. Kaynak dosyalar aynı sıfırlamayı 900px'te
+       yapıyor (beslenme-merkezi-v1.css:142). */
+    grid-template-rows:none;
+  }
+  /* 1c'deki açık satır atamaları da geri alınır — `> *` seçicisi onları
+     ezemiyor (özgüllük düşük) ve şerit boşalan 1. satıra tırmanıp
+     BAŞLIĞIN ÜSTÜNE çıkıyordu (ölçüldü @1024: şerit y=266, üst etiket
+     y=305). */
+  body[data-banner] #pageMain>:first-child>.wrap:has(> .reh-htrust)>*,
+  body[data-banner] #pageMain>:first-child>.wrap:has(> .reh-htrust)>.eyebrow,
+  body[data-banner] #pageMain>:first-child>.wrap:has(> .reh-htrust)>h1,
+  body[data-banner] #pageMain>:first-child>.wrap:has(> .reh-htrust)>.lead,
+  body[data-banner] #pageMain>:first-child>.wrap:has(> .reh-htrust)>.chips{
+    grid-row:auto;
+  }
+  body[data-banner] #pageMain>:first-child>.wrap>.reh-htrust{
+    grid-column:1;grid-row:auto;
+    flex-direction:row;flex-wrap:wrap;
+    align-self:start;
+    column-gap:34px;row-gap:14px;
+    margin-top:22px;
+    padding-left:0;padding-top:18px;
+    border-left:0;border-top:1px solid rgba(255,255,255,.18);
+  }
+}
+
+/* ── ≤640 ───────────────────────────────────────────────────────────── */
+@media (max-width:640px){
+  body[data-banner] #pageMain>:first-child :is(.lst-stats,.dl-stats,.tst-stats,.nb-stats,.tb-stats){
+    column-gap:20px;row-gap:12px;
+  }
+  body[data-banner] #pageMain>:first-child>.wrap>.reh-htrust{
+    column-gap:20px;row-gap:12px;
+  }
+  body[data-banner] #pageMain>:first-child :is(.lst-stats,.dl-stats,.tst-stats,.nb-stats,.tb-stats) b,
+  body[data-banner] #pageMain>:first-child>.wrap>.reh-htrust b{
+    font-size:20px;
+  }
+  /* A10.5: Gastro ≤640 başlık 29 · açıklama 14.5/1.55 */
+  body[data-banner] #pageMain>:first-child:not(.lg-top) h1{
+    font-size:29px;
+  }
+  body[data-banner] #pageMain>:first-child .lead{
+    font-size:14.5px;line-height:1.55;
+  }
+}
+
+/* ── 6 · BANTSIZ KURUMSAL GÖVDE (A10.5, 2026-10-24) ──────────────────
+   `sayfa/_genel` ve `sayfa/_sss` koyu bant basmaz; layouts/public onlara
+   `data-banner`/`data-hero` vermez ve başlığı beyaz (`kabuk-basi`) basar.
+   Açık zeminde başlayan `main.sec` sabit başlığın ALTINDA kalıyordu
+   (`.sec` 74/44 üst dolgu < başlık 113/63; ölçüldü: kırıntı başlığın
+   arkasında). Kırıntı metni Çözüm Merkezi / Hesabım kimlik bandıyla aynı
+   çizgiye alınır: başlık alt kenarı 113 (≤640: 63) + kırıntı payı 18. */
+body:not([data-banner]) #pageMain>main.sec:first-child{
+  padding-top:131px;
+}
+@media (max-width:640px){
+  body:not([data-banner]) #pageMain>main.sec:first-child{
+    padding-top:81px;
+  }
+}

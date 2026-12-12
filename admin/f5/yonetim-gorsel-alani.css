@@ -1,0 +1,86 @@
+/* kaynak: DadaGastro@f38af276fe:public/f5/yonetim-gorsel-alani.css · uyarlama: yok (yorumlar) */
+/* ═══════════════════════════════════════════════════════════════════════
+   ORTAK GÖRSEL ALANI (Y02-b, Beyar) — `parcalar/yonetim/gorsel-alani.blade.php`.
+   ───────────────────────────────────────────────────────────────────────
+   Kanonun K20 tekil görsel yükleme bileşeni (`.form-gorsel` · `.gorsel-onizleme` ·
+   `.kirpma-sahne`) olduğu gibi durur; bu dosya yalnız kanonda karşılığı olmayanı
+   ekler. Bileşen bu dosyayı kendisi yükler (`@once`). Her kural `[data-gorsel-alani]`a
+   — kırpma penceresi için `.kirpma-pencere`ye — bağlı; renk, ölçü ve süre kanon
+   tokenlarından, yeni renk ya da ölçü açılmadı.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* 1 · ÖNİZLEME — görsel tam genişlikte; dikey görsel formu uzatmasın diye yükseklik
+   sınırlı, kırpılmadan (`contain`) ortalanır. (Y02'de `yonetim-sayfa-form.css` §3.) */
+.yetkili [data-gorsel-alani] .kirpma-sahne img{
+  max-height:280px; object-fit:contain;
+}
+
+/* 2 · eklendi: GÖRSELİN KENDİSİ DÜĞME — tıklamak, Enter ve Space dosya seçer. Tarayıcının
+   düğme kutusu sıfırlanır; görsel kanonun sahnesini önceki gibi doldurur. Odak halkası
+   içeride: sahne `overflow:hidden`, dışa taşan halka kesilirdi. */
+.yetkili [data-gorsel-alani] .gorsel-sec{
+  position:relative; display:block; width:100%;
+  padding:0; border:0; background:none; color:inherit; font:inherit;
+  cursor:pointer;
+}
+.yetkili [data-gorsel-alani] .gorsel-sec:focus-visible{
+  outline:var(--odak-kalinlik) solid var(--odak-renk); outline-offset:calc(var(--odak-ofset) * -1);
+}
+
+/* 3 · eklendi: "DEĞİŞTİR" KATMANI — koyu yarı saydam örtü, ortada yazı. Yalnız gerçek
+   imleçte (`hover: hover`), klavye odağında ve üstüne dosya sürüklenirken görünür;
+   dokunmatik ekranda kalıcı katman yok, dokunmak doğrudan seçiciyi açar. */
+.yetkili [data-gorsel-alani] .gorsel-katman{
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center; gap:var(--kit-bagli);
+  background:color-mix(in srgb, var(--murekkep) 55%, transparent);
+  color:var(--kagit); font-size:var(--yazi-14); font-weight:var(--agirlik-kalin);
+  opacity:0; transition:opacity var(--sure) var(--yumusama);
+  pointer-events:none;
+}
+@media (hover: hover){
+  .yetkili [data-gorsel-alani] .gorsel-sec:hover .gorsel-katman{ opacity:1; }
+}
+.yetkili [data-gorsel-alani] .gorsel-sec:focus-visible .gorsel-katman,
+.yetkili [data-gorsel-alani].surukleniyor .gorsel-katman{ opacity:1; }
+
+/* 4 · eklendi: ÇARPI — sağ üst köşede kanonun `.ikon-dugme`si; görselin üstünde okunsun
+   diye kâğıt zeminli daire. Yalnız görsel varsayılandan farklıyken görünür (sürücü
+   `hidden`ı yönetir). */
+.yetkili [data-gorsel-alani] .gorsel-sil{
+  position:absolute; top:var(--kit-bagli); right:var(--kit-bagli); z-index:1;
+  width:var(--kit-dokunma-h, 36px); height:var(--kit-dokunma-h, 36px);
+  border-radius:var(--yuvarlak-daire);
+  background:var(--kagit); color:var(--murekkep); box-shadow:var(--golge-sm);
+}
+.yetkili [data-gorsel-alani] .gorsel-sil:hover{ background:var(--kagit); color:var(--hata); }
+
+/* 5 · eklendi: BİLGİ SATIRI — görselin hemen altında, kitin yardım metni ölçüsüyle
+   (`.alan-yardim`); hata aynı satırda kitin hata rengiyle. */
+.yetkili [data-gorsel-alani] .gorsel-durum.hata{ color:var(--hata); }
+
+/* 6 · KIRPMA PENCERESİ TUTAMAÇLARI (Beyar: "public tarif ekle'deki kırpma gibi olsun").
+   eklendi: G public penceresinin kuralları (G `public/gastro/gorsel-kirp.css` 16–21), kitin
+   `--marka`sıyla (Diet'te marka rengi). Pencere `<body>`e eklenir; bu dosya
+   yalnız bileşeni basan sayfada yüklendiği için başka ekrana geçmez. Çerçeve dışı karartma
+   Cropper'ın kendi `.cropper-modal`ıdır; açılış çerçevesi sahnenin kenarından tutamaç payı
+   kadar içeride durduğu için o şeritte görünür (sürücü, K1).
+   Çentiğin tutma alanı parmak için büyür, görünen çentik aynı kalır. */
+.kirpma-pencere .cropper-view-box{ outline-color:var(--marka); }
+.kirpma-pencere .cropper-line{ background-color:var(--marka); }
+.kirpma-pencere .cropper-point{ background-color:var(--marka); opacity:.9; }
+.kirpma-pencere .cropper-point::after{ content:""; position:absolute; inset:-12px; }
+
+/* 7 · PENCERE ÖLÇÜSÜ (G9 · 16 · Beyar, 2 Eki: "En fazla 880–960 px genişlik, kırpma alanı yaklaşık 60vh,
+   hedef oran ve ölçü yazısı görünsün, 390'da tam ekran."). K1'in "~90vw × 85vh" kuralının (1 Eki) yerine geçer:
+   1440'ta pencere 1296×765 idi, Beyar "çok büyük" dedi. Pencere en çok 920 px; kırpma alanı (kanonun `.kirpma-govde`si)
+   60vh, pencere perdeye sığmazsa yalnız o küçülür (`flex-shrink`, kanonun `min-height:0`ı) — başlık ve ayak hep
+   görünür, düğmeler altta. Cropper sahneyi açılışta ölçtüğü için kutu bu alana oranla en büyük oturur (sürücü, K1).
+   Dar ekranda (≤640) pencere tam ekran: perde dolgusuz, köşesiz; alan kalan yüksekliği doldurur. */
+.yetkili .kirpma-pencere{ width:min(920px, 100%); max-height:100%; }
+.yetkili .kirpma-pencere .kirpma-govde{ flex:0 1 60vh; }
+@media (max-width: 640px){
+  .yetkili .kirpma-perde{ padding:0; }
+  .yetkili .kirpma-pencere{ width:100%; height:100%; border-radius:0; padding:var(--kit-grup); gap:var(--kit-satir); }
+  .yetkili .kirpma-pencere .kirpma-govde{ flex:1 1 auto; }
+}

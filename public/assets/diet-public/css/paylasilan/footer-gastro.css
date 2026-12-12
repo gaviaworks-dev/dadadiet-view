@@ -1,0 +1,58 @@
+/* donör: https://dadagastro.com/ (footer, canlı render — yalnız GET)
+   A10.6 (Beyar, 2026-10-24): footer'ın tipografisi, sütun başlıkları ve boşlukları Gastro'yla aynı; renkler Diet paletinde.
+   Kaynak Gastro kuralları (gastro-mysql, salt okuma): public/varliklar/build/assets/portal-*.css "footer" bloğu
+   (`.foot-grid` · `.foot-col` · `.foot-tag` · `.foot-app*` · `.foot-corp` · `.foot-sign`). Diet'in kabuğu (dd-shell.css,
+   donör kopyası — düzenlenmez) aynı kanonun eski hâlini taşıyor; bu dosya yalnız ayrışan değerleri Gastro'ya çeker.
+   Ölçüldü (1440, canlı Gastro ↔ yerel Diet, önce): sütunlar 288.5/180.3×3/234.5 ↔ 287.6/191.7×3/201.3; başlıktan ilk
+   bağa 41.3 ↔ 59.2 (dd-shell'in köprü kuralı `.footer .foot-col h5{padding-bottom:18px}`); marka cümlesi 32ch/20 ↔
+   34ch/18; uygulama başlığı 13 ↔ 12, metni 1.55/34ch/16 ↔ 1.6/—/18; kurumsal şerit ayraçlı 14 ↔ ayraçsız 26; imza
+   inline-flex 9 ↔ satır içi. Kelime markası (27.73px) zaten Gastro'nunkiyle aynı harf boyunda: Gastro'nun 33.8px'i
+   "gastro"nun g kuyruğunu da taşıyor. */
+
+/* ── ızgara: Gastro oranları; uzun bağ alt satıra kırılır ── */
+@media (min-width: 1025px) { .foot-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr 1.3fr; } }
+.foot-col a { white-space: normal; }
+
+/* ── sütun başlığı: 15/700, alt pay 18 (köprü dolgusu sıfır) ── */
+.footer .foot-col h5 { padding-bottom: 0; }
+
+/* ── marka sütunu: cümle 32ch · 20 alt pay; sosyal ikonlar 42×42 · 11 ara (kural dd-shell'de, Gastro'yla aynı) ── */
+.foot-brand .foot-tag { max-width: 32ch; margin: 0 0 20px; }
+.foot-soc a[aria-disabled="true"] { cursor: default; }
+.footer.orange .foot-soc a[aria-disabled="true"]:hover { background: rgba(255,255,255,.14); color: #fff; transform: none; }
+
+/* ── uygulama sütunu ── */
+.foot-app h5 { margin-bottom: 13px; }
+.foot-app-lead { line-height: 1.55; max-width: 34ch; margin-bottom: 16px; }
+.foot-app-stores { gap: 11px; }
+.foot-app-store { max-width: 170px; padding: 10px 16px; }
+/* Mağaza bağı (adres yönetimden/env'den doluysa `a.foot-app-store`): klavye odağı fareyle aynı yükselişi alır, beyaz halka
+   koyu ve turuncu zeminde görünür. Hover kuralı dd-shell'de (donör kopyası, düzenlenmez). */
+a.foot-app-store:focus-visible { background: rgba(255,255,255,.14); transform: translateY(-2px); outline: 2px solid #fff; outline-offset: 2px; }
+.footer.orange a.foot-app-store:focus-visible { background: rgba(255,255,255,.22); }
+
+/* ── kurumsal şerit: bağlar ince dikey ayraçla, 14 ara (yasal şeridin kalıbı) ── */
+.foot-corp { gap: 10px 14px; font-size: 13px; font-weight: 600; }
+.foot-corp .sep { width: 1px; height: 12px; background: rgba(255,255,255,.28); flex: none; }
+
+/* ── alt satır: imza ── */
+.foot-sign { display: inline-flex; align-items: center; gap: 9px; }
+
+@media (max-width: 1024px) {
+  .foot-app { grid-column: 1 / -1; }
+  .foot-corp { gap: 8px 12px; padding: 20px 0; }
+}
+
+/* ── dar ekran (≤640): Gastro'da sütunlar açık durur — akordiyon, sütun çizgileri ve elden verilen 30'lar yok; ızgara
+   30 ara; kurumsal şerit iki kolon, ayraçsız. Ölçüldü (390, önce): ızgara satır arası 0 ↔ 30, sütun başlığı 46.5 (düğme
+   15/15) ↔ 23.3 + 18, kurumsal şerit akış 8/12 ↔ ızgara 2/18 · bağ 7/0. ── */
+@media (max-width: 640px) {
+  .foot-grid { row-gap: 30px; }
+  .foot-brand { margin-bottom: 0; }
+  .foot-app { margin-top: 0; }
+  .foot-col, .foot-col:first-of-type { border-top: 0; border-bottom: 0; }
+  .foot-col h5 { margin-bottom: 18px; }
+  .foot-corp { display: grid; grid-template-columns: 1fr 1fr; justify-content: stretch; gap: 2px 18px; padding: 20px 0; }
+  .foot-corp .sep { display: none; }
+  .foot-corp a { white-space: normal; padding: 7px 0; }
+}

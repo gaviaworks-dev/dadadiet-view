@@ -1,0 +1,26 @@
+/* kaynak: DadaGastro@905288b7b2:public/f5/yonetim-reklam-onizle.css · uyarlama: birebir */
+/* REKLAM & SPONSORLUK · "Önizle" penceresi (Beyar 3 Eki). Kap, başlık, künye satırları ve düğmeler kanonun önizleme
+   penceresinden (`kanon/admin.css` `.onay-ortu` · `.onay-kapi` · `.kit-onizleme`); burada yalnız uzun kayıt için
+   eklenenler: pencere ekran yüksekliğini aşmaz, gövde kendi içinde kayar, başlık ve düğmeler yerinde kalır (1440 · 390).
+   Sayfa arkada kaymaz. Etiket sütunu dar ekranda daralır. */
+.yetkili .rk-onizle .onay-kapi{width:min(520px,100%);max-height:calc(100dvh - 2 * var(--kit-bolum));display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden}
+.yetkili .rk-onizle .onay-kapi h2{display:flex;align-items:baseline;gap:var(--kit-bagli);overflow-wrap:anywhere}
+.yetkili .rk-onizle .kit-onizleme-govde{overflow:auto;overscroll-behavior:contain;min-height:0}
+.yetkili .rk-onizle .kit-onizleme-govde > .satir-kunye > *{min-width:0}
+.yetkili .rk-onizle .kit-onizleme-govde > .satir-kunye > small{overflow-wrap:anywhere}
+.yetkili .rk-onizle .kit-onizleme-govde > .satir-kunye > b .rozet{vertical-align:baseline}
+.yetkili .rk-onizle .eylem-satiri{display:flex;flex-wrap:wrap}
+html.rk-onizle-acik{overflow:hidden}
+/* 7f-kopuk K-68: kreatifin alan önizlemesi — sayfa çerçevesi (1440 · 390) içinde alanın kutusu, görsel kutuya sığar. */
+.yetkili .rk-alan-onizleme{display:grid;gap:var(--kit-grup);margin-top:var(--kit-grup)}
+.yetkili .rk-alan-cerceve{margin:0;display:grid;gap:var(--kit-atom)}
+.yetkili .rk-alan-cerceve figcaption{display:flex;flex-wrap:wrap;gap:var(--kit-atom) var(--kit-bagli);align-items:baseline;font-size:var(--yazi-12)}
+.yetkili .rk-alan-cerceve figcaption small{color:var(--metin-ikincil)}
+.yetkili .rk-alan-sahne{border:1px solid var(--cizgi);border-radius:var(--yuvarlak-md);background:var(--zemin);padding:var(--kit-bagli) 0;display:flex;justify-content:center}
+.yetkili .rk-alan-cerceve[data-cerceve="390"] .rk-alan-sahne{width:min(195px,100%);margin-inline:auto}
+.yetkili .rk-alan-kutu{display:flex;align-items:center;justify-content:center;background:var(--kagit);outline:1px dashed var(--cizgi-1);overflow:hidden}
+.yetkili .rk-alan-kutu .rk-onizleme{width:100%;height:100%;object-fit:contain;border-radius:0}
+@media (max-width:640px){
+  .yetkili .rk-onizle .kit-onizleme-govde > .satir-kunye{grid-template-columns:96px minmax(0,1fr)}
+  .yetkili .rk-onizle .eylem-satiri > *{flex:1 1 0;justify-content:center}
+}

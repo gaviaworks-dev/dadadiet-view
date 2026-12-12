@@ -1,0 +1,49 @@
+/* TASLAK DİL VE YÖNETİCİ ÖNİZLEME İŞARETLERİ (D2-rd, Beyar 26 Eki) — dil seçicisindeki "Taslak" rozeti
+   (`components/public/dil-menusu`, `cekmece-dil-menusu`), taslak dilin sayfasındaki not (`components/public/dil-taslak-notu`)
+   ve ziyaretçiye kapalı kaydın önizleme notu (`components/public/onizleme-notu`, m.4). Yalnız işaret basılan yanıta
+   (yönetici görünümü) bağlanır; ziyaretçi ve üye bu dosyayı hiç çağırmaz.
+   Renk dili reklam önizleme şeridinin (`/reklam/onizleme-secici.css` → kanon `.uyari-serit`): zemin marka %12.1 yıkama,
+   çizgi %25, ikon ve rozet metni %84.6 koyu. Belirteçler o dosyadaki gibi kökte bağlanır: işaret her sayfada aynı çizer,
+   sayfanın marka belirtecine kaymaz. */
+[data-dil-taslak], [data-dil-taslak-notu], [data-onizleme-notu] {
+  --marka: #DC3D17;
+  --aksan-yikama-2: color-mix(in srgb, var(--marka) 12.1%, #fff);
+  --aksan-cizgi-3: color-mix(in srgb, var(--marka) 25%, transparent);
+  --aksan-koyu: color-mix(in srgb, var(--marka) 84.6%, #000);
+}
+
+/* Rozet — kanon `.rozet` (bilesenler.css "5 · ROZET") değerleri birebir, renkler şeridin. Seçicinin `button span` ve
+   `button.active span` kurallarını (dd-kabuk.css, 0-2-2) geçmek için kap adıyla. */
+.tb-lang-menu .rozet[data-dil-taslak], .drawer-lang-list .rozet[data-dil-taslak] {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .02em; line-height: 1.3;
+  padding: 4px 12px; border-radius: 8px; border: 1px solid var(--aksan-cizgi-3);
+  background: var(--aksan-yikama-2); color: var(--aksan-koyu);
+  margin-left: auto; white-space: nowrap;
+}
+/* Seçili taslak dilde onay işareti rozetin ardında; iki `margin-left:auto` boşluğu bölmesin. */
+.tb-lang-menu button:has(> [data-dil-taslak]).active::after,
+.drawer-lang-list button:has(> [data-dil-taslak]).active::after { margin-left: 0; }
+
+/* Not — kanon `.uyari-serit` ve reklam önizleme şeridinin yerleşimi birebir: public üst çubuk ve başlık `position:fixed`,
+   şerit akışta `<main>`in önünde durur, başlığın hemen altına kaydırılır (`top`); altındaki içerik yalnız şeridin boyu
+   kadar iner. */
+.uyari-serit:is([data-dil-taslak-notu], [data-onizleme-notu]) {
+  background: var(--aksan-yikama-2); border-top: 1px solid var(--aksan-cizgi-3);
+  position: relative; top: 113px; z-index: 59;
+}
+:is([data-dil-taslak-notu], [data-onizleme-notu]) > .kap {
+  max-width: 1240px; margin: 0 auto;
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 22px 32px;
+}
+:is([data-dil-taslak-notu], [data-onizleme-notu]) > .kap > i { font-size: 17px; color: var(--aksan-koyu); margin-top: 2px; flex: none; }
+:is([data-dil-taslak-notu], [data-onizleme-notu]) p {
+  font-size: 13.5px; font-weight: 500; line-height: 1.65; max-width: 960px;
+  text-align: left; text-align-last: auto; margin: 0; color: #211E16;
+}
+:is([data-dil-taslak-notu], [data-onizleme-notu]) p a { color: var(--aksan-koyu); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 640px) {
+  .uyari-serit:is([data-dil-taslak-notu], [data-onizleme-notu]) { top: 63px; }
+  :is([data-dil-taslak-notu], [data-onizleme-notu]) > .kap { padding: 22px 16px; }
+}

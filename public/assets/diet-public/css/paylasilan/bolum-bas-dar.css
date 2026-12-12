@@ -1,0 +1,18 @@
+/* eklendi: tasma (site taraması, 2026-10-25) — kanon §18 `.bolum-bas`ın DAR EKRAN dalına araç kalemi.
+
+   Kanon bölüm başlığını `minmax(0,1fr) auto` ızgarasında kurar: h2 birinci sütunda, `.bolum-araclar` ikinci
+   sütunda yan yana. ≤640 dalı (`fit-shell.css:1255-1259` karşılığı) yalnız puntoyu ve aralığı küçültür; araç
+   kalemi yerinde kalır. Dar ekranda araçtaki tek düğme 171–232px yer kaplıyor ve başlığı 112–126px'lik bir
+   sütuna sıkıştırıyordu — ölçüldü 390, üye girişli: /hesabim/diyetisyenim "Kiminle çalışıyorsun" kutusundan
+   9px taşıyordu (donör d-diyetisyenim.html'de de aynı +9), /hesabim/beslenme-planim "Akdeniz Tipi Haftalık Plan
+   (örnek)" 119px'te dört satıra kırılıyordu. Gastro'nun üye alanı bu bileşeni araçla kullanmıyor.
+
+   Kanonun öteki başlık bileşenlerindeki kural (`.panel-bas`, `.ayar-satir` ≤640: "satır sarınca sağ kalem alt
+   satıra iner, sağa yaslı kalır"): başlık iki sütunu birden alır, araç kalemi açıklamanın altına iner ve sağda
+   durur; aralık kanonun bu kırılımdaki sütun aralığı (14). Satırı yazılmaz (`auto`): sayfa ızgaraya ek satır
+   koymuşsa (beslenme-planim plan kaynağı `grid-row:4`) araç ilk boş satıra, onun altına iner. 640 üstünde
+   hiçbir şey değişmez. */
+@media (max-width:640px){
+  .bolum-bas h2{ grid-column:1/-1; }
+  .bolum-bas .bolum-araclar{ grid-row:auto; grid-column:1/-1; justify-self:end; margin-top:var(--bosluk-14); }
+}

@@ -1,0 +1,13 @@
+/* donör: https://gaviaworks-dev.github.io/DadaMentor/Diet/uzmanla-calisma-rehberi.html
+   Donörün bağladığı beslenme-ipucu-detay-v1.css `.reh-article` için yalnız max-width tanımlıyor;
+   ara başlık/paragraf ritmi yok. Beyar kararı B (2026-09-14): okuma kolonu kuralları
+   `puf-detay-v1.css` satır 131-134 ve ≤640 bloğundaki iki satırdan BAYT BAYT kopyalandı.
+   Sapma — HANDOFF sapmalar tablosunda. `ul` madde işareti kuralı kaynakta yok, yazılmadı. */
+.reh-article{max-width:860px}
+.reh-article>.lead{font-size:17px;color:var(--slate-2);font-weight:500;line-height:1.85;margin-bottom:24px}
+.reh-article h2{font-size:27px;margin:42px 0 16px;letter-spacing:-.015em}
+.reh-article>p{font-size:17px;color:var(--slate-2);font-weight:500;line-height:1.85;margin-bottom:24px;text-align:start;-webkit-hyphens:auto;hyphens:auto}
+@media(max-width:640px){
+  .reh-article h2{font-size:23px}
+  .reh-article>p,.reh-article>.lead{font-size:16px;line-height:1.8}
+}

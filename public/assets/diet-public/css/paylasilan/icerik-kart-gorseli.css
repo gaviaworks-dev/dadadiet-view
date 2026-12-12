@@ -1,0 +1,39 @@
+/* ==========================================================================
+   İÇERİK KARTI GÖRSELİ — A6 (YH-3b, Beyar 2026-10-24)
+   "İpuçları + blog/rehber: görselli kart + detayda kapak … görselsiz kartta Gastro'nun yer tutucu davranışı."
+
+   Kart görseli kaydın kapağıdır (`RehberKartKapaklari`, kapak `kapak_medya_id` → medya kütüphanesi). Kapaksız kart
+   Gastro'nun boş kart kalıbını basar: gastro-mysql `public/varliklar/reference/puf-noktalari/puf-noktalari.css`
+   `.puf-fig.puf-fig--empty` — marka renginde yumuşak radyal ışık + krem degrade + ortada %42 opak çizgi ikon (buhar
+   tüten kâse). Renkler Diet paletinde (`--tomato*` Diet'te yeşil aileye çözülür; ikon çizgisi #009A44).
+   Eski hâl: satır içi `background:linear-gradient(135deg,var(--tomato-tint),var(--paper))` — ikon yok; rehber
+   merkezinin `.hub-media`sı yeşil zemin + koyu alt perde, "kırık görsel" gibi okunuyordu.
+   Bağlandığı yerler: beslenme/aile-liste (ipuçları · püf · kaç kalori), beslenme/index (rehber merkezi kartları),
+   beslenme/show (benzer yazılar bandı); görsel altyapısı turu (1. sekme, Beyar 2026-10-24 "görsel gereken hiçbir yer
+   görselsiz kalmasın"): testler (liste kartı, test kapağı `.tcv-media`, ana sayfa test kartları), programlar (liste ve
+   Programını Bul kartı `.prog-media`, hesaplayıcı önerisi, test sonucu önerisi, ana sayfa program kartları).
+   ========================================================================== */
+
+/* İpuçları listesi A6'dan beri püf kartı ızgarasını kullanır; ızgara ölçüsü öteki iki ailenin sayfa CSS'inden birebir
+   (diyet-puf-noktalari-v1.css / kac-kalori-v1.css `.pufl-grid`). */
+.pufl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:1024px){
+  .pufl-grid{grid-template-columns:1fr}
+}
+
+.puf-fig.puf-fig--empty{background:
+  radial-gradient(120% 100% at 20% 14%,rgba(0,154,68,.16),transparent 55%),
+  linear-gradient(135deg,var(--cream) 0%,var(--paper) 100%)}
+.puf-fig.puf-fig--empty::after{content:"";position:absolute;left:34px;top:50%;transform:translateY(-50%);width:44px;height:44px;opacity:.42;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke%3D%22%23009A44%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2033h46a23%2023%200%200%201-46%200z%22%2F%3E%3Cpath%20d%3D%22M5%2033h54%22%2F%3E%3Cpath%20d%3D%22M25%2021c-3-4%203-6%200-10%22%2F%3E%3Cpath%20d%3D%22M32%2019c-3-4%203-6%200-10%22%2F%3E%3Cpath%20d%3D%22M39%2021c-3-4%203-6%200-10%22%2F%3E%3C%2Fsvg%3E")}
+@media (max-width:640px){
+  /* dd-shell ≤640'ta görsel sütunu 112px'e iner; ikon o sütunun ortasında kalır. */
+  .puf-fig.puf-fig--empty::after{left:24px;width:36px;height:36px}
+}
+
+/* Dikey kart (`.hub-card > .hub-media`), test kapağı (`.tcv-media`) ve program kartı (`.prog-media`; hoş geldin akışının
+   kendi `.ob-yer-tutucu`su hariç): aynı yer tutucu, ikon görsel alanının ortasında; dolu kartın alt perdesi (`::after`
+   koyu degrade) boş kartta basılmaz. */
+.hub-media:not([style]),.tcv-media:not([style]),.prog-media:not([style]):not(.ob-yer-tutucu){background:
+  radial-gradient(120% 100% at 20% 14%,rgba(0,154,68,.16),transparent 55%),
+  linear-gradient(135deg,var(--cream) 0%,var(--paper) 100%)}
+.hub-media:not([style])::after,.tcv-media:not([style])::after,.prog-media:not([style]):not(.ob-yer-tutucu)::after{content:"";position:absolute;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;opacity:.42;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke%3D%22%23009A44%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2033h46a23%2023%200%200%201-46%200z%22%2F%3E%3Cpath%20d%3D%22M5%2033h54%22%2F%3E%3Cpath%20d%3D%22M25%2021c-3-4%203-6%200-10%22%2F%3E%3Cpath%20d%3D%22M32%2019c-3-4%203-6%200-10%22%2F%3E%3Cpath%20d%3D%22M39%2021c-3-4%203-6%200-10%22%2F%3E%3C%2Fsvg%3E")}

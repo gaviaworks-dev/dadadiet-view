@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" content="HiYEO8UvepxCD5uYQMUK4tJRMWkk3jFZeYbuiJZX"><title>Dada Diet Yönetim · Giriş Yap</title>
+<link rel="stylesheet" href="../../kanon/tokenlar.css?v=fb3b665f089b"><link rel="stylesheet" href="../../kanon/markalar/diet.css?v=7db0225b1005"><link rel="stylesheet" href="../../assets/diet-admin/fontawesome/css/all.min.css"><link rel="stylesheet" href="../../assets/diet-admin/css/panel-giris.css">
+<script id="browser-logger-active">
+(function() {
+    const ENDPOINT = 'http://127.0.0.1:8812/_boost/browser-logs';
+    const logQueue = [];
+    let flushTimeout = null;
+    const captureTypes = ["error","warning","info","log","debug","table"];
+
+    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
+
+    // Store original console methods
+    const originalConsole = {
+        log: console.log,
+        debug: console.debug,
+        info: console.info,
+        error: console.error,
+        warn: console.warn,
+        table: console.table
+    };
+
+    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
+    function toSafeValue(value, seen) {
+        if (value === null || typeof value !== 'object') {
+            return value;
+        }
+        if (value instanceof Error) {
+            return { name: value.name, message: value.message, stack: value.stack };
+        }
+        // Date has no own enumerable keys, so the walk below would collapse it to {}.
+        if (value instanceof Date) {
+            return value.toISOString();
+        }
+        if (seen.has(value)) {
+            return '[Circular]';
+        }
+        seen.add(value);
+        if (Array.isArray(value)) {
+            return value.map((item) => toSafeValue(item, seen));
+        }
+        const plain = {};
+        for (const key of Object.keys(value)) {
+            if (key === 'toJSON') continue;
+            try {
+                plain[key] = toSafeValue(value[key], seen);
+            } catch (e) {
+                plain[key] = '[Unreadable]';
+            }
+        }
+        return plain;
+    }
+
+    // Helper to safely stringify values
+    function safeStringify(obj) {
+        return JSON.stringify(toSafeValue(obj, new WeakSet()));
+    }
+
+    // Normalize log type for consistency (e.g., 'warn' to 'warning')
+    function normalizeType(type) {
+        return type === 'warn' ? 'warning' : type;
+    }
+
+    // Determine if a log type should be captured based on configured levels
+    function shouldCapture(type) {
+        return captureTypes.includes(normalizeType(type));
+    }
+
+    // Batch and send logs
+    function flushLogs() {
+        if (logQueue.length === 0) return;
+
+        const batch = logQueue.splice(0, logQueue.length);
+
+        fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ logs: batch })
+        }).catch(err => {
+            // Silently fail to avoid infinite loops
+            originalConsole.error('Failed to send logs:', err);
+        });
+    }
+
+    // Debounced flush (100ms)
+    function scheduleFlush() {
+        if (flushTimeout) clearTimeout(flushTimeout);
+        flushTimeout = setTimeout(flushLogs, 100);
+    }
+
+    // Intercept console methods
+    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
+        console[method] = function(...args) {
+            // Call original method
+            originalConsole[method].apply(console, args);
+
+            // Capture log data
+            try {
+                if (!shouldCapture(method)) {
+                    return;
+                }
+
+                logQueue.push({
+                    type: method,
+                    timestamp: new Date().toISOString(),
+                    data: args.map(arg => {
+                        try {
+                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
+                        } catch (e) {
+                            return String(arg);
+                        }
+                    }),
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            } catch (e) {
+                // Fail silently
+            }
+        };
+    });
+
+    // Global error handlers for uncaught errors
+    const originalOnError = window.onerror;
+    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
+        try {
+            if (shouldCapture('error')) {
+                logQueue.push({
+                    type: 'uncaught_error',
+                    timestamp: new Date().toISOString(),
+                    data: [{
+                        message: errorMsg,
+                        filename: url,
+                        lineno: lineNumber,
+                        colno: colNumber,
+                        error: error ? {
+                            name: error.name,
+                            message: error.message,
+                            stack: error.stack
+                        } : null
+                    }],
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            }
+
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Call original handler if it exists
+        if (originalOnError && typeof originalOnError === 'function') {
+            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
+        }
+
+        // Let the error continue to propagate
+        return false;
+    }
+    window.addEventListener('error', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'window_error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: event.message,
+                    filename: event.filename,
+                    lineno: event.lineno,
+                    colno: event.colno,
+                    error: event.error ? {
+                        name: event.error.name,
+                        message: event.error.message,
+                        stack: event.error.stack
+                    } : null
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the error continue to propagate
+        return false;
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: 'Unhandled Promise Rejection',
+                    reason: toSafeValue(event.reason, new WeakSet())
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the rejection continue to propagate
+        return false;
+    });
+
+    // Flush on page unload
+    window.addEventListener('beforeunload', () => {
+        if (logQueue.length > 0) {
+            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
+        }
+    });
+})();
+</script>
+</head><body class="sa-gate-screen" data-marka="diet"><main class="sa-gate" role="main">
+<div class="sa-gate-top"><span class="sg-mark"><svg class="diet-word-mark" viewBox="948.855 2787.547 1374.988 290.422" role="img" aria-label="Dada Diet" xmlns="http://www.w3.org/2000/svg"><title>Dada Diet</title><path fill-rule="nonzero" fill="currentColor" d="M 1054.648438 2935.273438 C 1076.578125 2935.273438 1091.199219 2952.199219 1091.199219 2972.203125 C 1091.199219 2992.59375 1076.578125 3009.136719 1054.648438 3009.136719 C 1032.722656 3009.136719 1018.101562 2992.59375 1018.101562 2972.203125 C 1018.101562 2952.199219 1032.722656 2935.273438 1054.648438 2935.273438 M 1054.648438 3074.152344 C 1116.203125 3074.152344 1160.445312 3031.449219 1160.445312 2972.585938 L 1160.445312 2787.546875 L 1091.199219 2787.546875 L 1091.199219 2881.03125 C 1079.265625 2874.488281 1065.039062 2870.257812 1050.800781 2870.257812 C 989.636719 2870.257812 948.855469 2911.035156 948.855469 2972.585938 C 948.855469 3028.367188 994.636719 3074.152344 1054.648438 3074.152344  M 1268.167969 2934.886719 C 1290.101562 2934.886719 1304.722656 2951.816406 1304.722656 2972.203125 C 1304.722656 2992.207031 1290.101562 3009.136719 1268.167969 3009.136719 C 1246.242188 3009.136719 1231.625 2992.207031 1231.625 2972.203125 C 1231.625 2951.816406 1246.242188 2934.886719 1268.167969 2934.886719 M 1256.628906 3074.152344 C 1278.945312 3074.152344 1296.257812 3066.839844 1308.566406 3054.148438 L 1308.566406 3068.378906 L 1373.96875 3068.378906 L 1373.96875 2971.820312 C 1373.96875 2912.960938 1329.726562 2869.871094 1268.167969 2869.871094 C 1208.160156 2869.871094 1162.378906 2916.035156 1162.378906 2971.820312 C 1162.378906 3027.984375 1200.464844 3074.152344 1256.628906 3074.152344  M 1481.691406 2935.273438 C 1503.625 2935.273438 1518.242188 2952.199219 1518.242188 2972.203125 C 1518.242188 2992.59375 1503.625 3009.136719 1481.691406 3009.136719 C 1459.765625 3009.136719 1445.148438 2992.59375 1445.148438 2972.203125 C 1445.148438 2952.199219 1459.765625 2935.273438 1481.691406 2935.273438 M 1481.691406 3074.152344 C 1543.246094 3074.152344 1587.492188 3031.449219 1587.492188 2972.585938 L 1587.492188 2787.546875 L 1518.242188 2787.546875 L 1518.242188 2881.03125 C 1506.316406 2874.488281 1492.085938 2870.257812 1477.847656 2870.257812 C 1416.679688 2870.257812 1375.902344 2911.035156 1375.902344 2972.585938 C 1375.902344 3028.367188 1421.683594 3074.152344 1481.691406 3074.152344  M 1695.214844 2934.886719 C 1717.148438 2934.886719 1731.769531 2951.816406 1731.769531 2972.203125 C 1731.769531 2992.207031 1717.148438 3009.136719 1695.214844 3009.136719 C 1673.292969 3009.136719 1658.667969 2992.207031 1658.667969 2972.203125 C 1658.667969 2951.816406 1673.292969 2934.886719 1695.214844 2934.886719 M 1683.675781 3074.152344 C 1705.988281 3074.152344 1723.304688 3066.839844 1735.613281 3054.148438 L 1735.613281 3068.378906 L 1801.011719 3068.378906 L 1801.011719 2971.820312 C 1801.011719 2912.960938 1756.769531 2869.871094 1695.214844 2869.871094 C 1635.207031 2869.871094 1589.425781 2916.035156 1589.425781 2971.820312 C 1589.425781 3027.984375 1627.507812 3074.152344 1683.675781 3074.152344  M 1920.765625 3054.945312 C 1938.113281 3054.945312 1952.9375 3048.953125 1964.921875 3036.96875 C 1976.90625 3024.667969 1982.898438 3009.84375 1982.898438 2992.496094 C 1982.898438 2975.152344 1976.90625 2960.328125 1964.921875 2948.34375 C 1952.9375 2936.042969 1938.113281 2930.050781 1920.765625 2930.050781 C 1903.421875 2930.050781 1888.597656 2936.042969 1876.613281 2948.34375 C 1864.628906 2960.328125 1858.636719 2975.152344 1858.636719 2992.496094 C 1858.636719 3009.84375 1864.628906 3024.667969 1876.613281 3036.96875 C 1888.597656 3048.953125 1903.421875 3054.945312 1920.765625 3054.945312 M 1982.898438 2850.574219 L 2003.714844 2850.574219 L 2003.714844 3071.34375 L 1982.898438 3071.34375 L 1982.898438 3040.4375 C 1968.390625 3063.460938 1947.261719 3075.128906 1919.191406 3075.128906 C 1896.796875 3075.128906 1877.558594 3067.246094 1861.476562 3051.160156 C 1845.703125 3035.074219 1837.820312 3015.523438 1837.820312 2992.496094 C 1837.820312 2969.476562 1845.703125 2949.921875 1861.476562 2933.835938 C 1877.558594 2917.75 1896.796875 2909.867188 1919.191406 2909.867188 C 1947.261719 2909.867188 1968.390625 2921.535156 1982.898438 2944.558594 Z M 1982.898438 2850.574219  M 2030.527344 2913.652344 L 2051.34375 2913.652344 L 2051.34375 3071.34375 L 2030.527344 3071.34375 Z M 2028.632812 2886.527344 C 2022.011719 2879.902344 2022.011719 2868.550781 2028.632812 2861.925781 C 2035.257812 2855.304688 2046.609375 2855.304688 2053.234375 2861.925781 C 2059.855469 2868.550781 2059.855469 2879.902344 2053.234375 2886.527344 C 2046.609375 2893.148438 2035.257812 2893.148438 2028.632812 2886.527344  M 2090.136719 2982.71875 L 2207.773438 2982.71875 C 2205.566406 2966.003906 2199.257812 2953.074219 2188.535156 2943.929688 C 2177.8125 2934.78125 2165.195312 2930.050781 2151.003906 2930.050781 C 2118.203125 2930.050781 2094.234375 2951.496094 2090.136719 2982.71875 M 2207.457031 2934.78125 C 2221.964844 2951.183594 2229.222656 2970.734375 2229.222656 2993.128906 C 2229.222656 2995.335938 2228.90625 2998.804688 2228.589844 3002.90625 L 2090.136719 3002.90625 C 2094.234375 3034.761719 2119.148438 3054.945312 2152.898438 3054.945312 C 2176.867188 3054.945312 2194.84375 3044.222656 2203.675781 3028.136719 L 2221.964844 3038.859375 C 2208.089844 3061.253906 2183.175781 3075.128906 2152.582031 3075.128906 C 2127.664062 3075.128906 2107.480469 3067.246094 2092.027344 3051.792969 C 2076.574219 3036.335938 2068.6875 3016.46875 2068.6875 2992.5 C 2068.6875 2968.84375 2076.257812 2949.289062 2091.710938 2933.519531 C 2107.164062 2917.75 2126.71875 2909.867188 2151.003906 2909.867188 C 2174.34375 2909.867188 2193.265625 2918.066406 2207.457031 2934.78125  M 2323.84375 2933.835938 L 2278.429688 2933.835938 L 2278.429688 3029.398438 C 2278.429688 3056.519531 2293.566406 3054.3125 2323.84375 3053.050781 L 2323.84375 3071.34375 C 2279.6875 3077.96875 2257.613281 3065.984375 2257.613281 3029.398438 L 2257.613281 2933.835938 L 2224.496094 2933.835938 L 2224.496094 2913.652344 L 2257.613281 2913.652344 L 2257.613281 2875.804688 L 2278.429688 2869.496094 L 2278.429688 2913.652344 L 2323.84375 2913.652344 Z M 2323.84375 2933.835938 "></path></svg>
+</span><span class="sg-pill"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Yönetim</span></div>
+<header class="sa-gate-head"><div class="eyebrow">Dada Diet Paneli</div><h1>Yönetim paneli</h1><p>Dada Diet yönetim paneline Dada hesabınla gir.</p></header>
+<form method="POST" action="./" class="fk-form"><input type="hidden" name="_token" value="HiYEO8UvepxCD5uYQMUK4tJRMWkk3jFZeYbuiJZX" autocomplete="off"><div class="fk-field"><label class="fk-label" for="email">E-posta<span class="req" aria-hidden="true">*</span></label><input class="fk-input" id="email" name="email" type="email" value="" required="" autocomplete="email" autofocus=""></div>
+<div class="fk-field"><label class="fk-label" for="password">Şifre<span class="req" aria-hidden="true">*</span></label><div class="fk-pass"><input class="fk-input" id="password" name="password" type="password" required="" autocomplete="current-password"><button class="fk-eye" type="button" data-pass-toggle="" aria-pressed="false" aria-label="Şifreyi göster/gizle" data-bound="1"><i class="fa-solid fa-eye" aria-hidden="true"></i></button></div></div>
+<label class="fk-cbx" for="remember"><input name="remember" id="remember" type="checkbox" value="1"><span>Beni hatırla</span></label><div><button class="btn btn--primary" type="submit"><i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i> Giriş Yap</button></div></form>
+<div class="sa-gate-foot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Panel girişi aynı Dada hesabıyla yapılır; yetki her markada ayrı yaşar.</span><a href="../../../public/">Dada Diet'e dön</a></div>
+</main><script src="../../panel/panel-giris.js?v=23b74a29a628" defer=""></script>
+</body></html>

@@ -1,0 +1,27 @@
+/* ==========================================================================
+   KURUMSAL VE YASAL SAYFALAR — uzun gövde paragrafları iki yana yaslı
+   Beyar, 2026-09-14: site geneli sola yaslı gövde kuralının bilinçli istisnası.
+   Yalnız /sayfa/{hakkimizda, editoryal-ve-bilimsel-kurul, kunye, iletisim,
+   cozum-merkezi, reklam-ve-marka-is-birlikleri, sponsorlar-ve-partnerler,
+   uzmanla-calisma-rehberi} ve
+   /yasal, /yasal/{slug} rotalarında bağlanır (layouts/public, cozum-merkezi-uye).
+   Seçiciler prose kapsayıcısına bağlı: kart, not kutusu, başlık, form ve içindekiler
+   metni kapsam dışı. Layout'taki `:root{--tx-body-align:start}` ve kanon kopyaları
+   değişmedi; `:where(#pageMain) p` (0,0,1) bu seçicilerin altında kalır.
+   ========================================================================== */
+
+/* Kurumsal makale gövdesi — hakkımızda, editoryal kurul, reklam, sponsorlar, uzmanla
+   çalışma rehberi (Beyar, 2026-09-14 parti 4). `uzmanla-calisma-rehberi-v1.css` aynı
+   özgüllükte `text-align:start` basıyor; bu dosya zincirde ONDAN SONRA bağlanır.
+   Donör bu sayfalarda justify'ı yalnız ≥641px basıyor (`--tx-body-align` token'ının
+   kırılımı); dar ekranda sola yaslı kalır (ölçüldü: 390'da donör `start`). */
+@media (min-width:641px){
+  .reh-article > p{text-align:justify}
+}
+
+/* Yasal metin gövdesi — paragraflar. Madde listeleri (`.prose__body > ul > li`) HARİÇ:
+   1440'ta maddelerin çoğu tek satır, donör de onları sola yaslı basıyor (ölçüldü). */
+.prose__body > p{text-align:justify}
+
+/* Çözüm Merkezi — SSS cevap gövdeleri ve konuya göre hızlı çözümler */
+.akordeon-govde > p{text-align:justify}

@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="tr" class="kit-ipucu-js"><head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="csrf-token" content="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM">
+    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
+    <meta name="dada-panel-dilleri" content="[{&quot;kod&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Türkçe&quot;,&quot;varsayilan&quot;:true,&quot;yedek&quot;:true},{&quot;kod&quot;:&quot;en&quot;,&quot;ad&quot;:&quot;İngilizce&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;de&quot;,&quot;ad&quot;:&quot;Almanca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;es&quot;,&quot;ad&quot;:&quot;İspanyolca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;ru&quot;,&quot;ad&quot;:&quot;Rusça · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false}]">
+    <title>Sistem Durumu · Dada Diet Yönetim</title>
+    <meta name="description" content="Dada Diet yönetim paneli">
+    <link rel="stylesheet" href="../../assets/diet-admin/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../../kanon/tokenlar.css?v=fb3b665f089b">
+    <link rel="stylesheet" href="../../kanon/markalar/diet.css?v=7db0225b1005">
+    <link rel="stylesheet" href="../../kanon/bilesenler.css?v=e94a751ed66c">
+    <link rel="stylesheet" href="../../vendor/flatpickr/4.6.13/flatpickr.min.css?v=1b34a42552c9">
+    <link rel="stylesheet" href="../../kanon/admin.css?v=2850d2d501e6">
+    <link rel="stylesheet" href="../../panel/diet-ek.css?v=ff4b6f915e30">
+    <link rel="stylesheet" href="../../panel/menu-gruplari.css?v=4aff7e21731e">
+    <meta name="yonetim-bildirim" content="[]">
+<script src="../../f5/yonetim-bildirim.js?v=1816d39efe30" defer=""></script>
+        <script src="../../f5/yonetim-sistem-durumu.js?v=32c1e0fef24b" defer=""></script>
+<script id="browser-logger-active">
+(function() {
+    const ENDPOINT = 'http://127.0.0.1:8812/_boost/browser-logs';
+    const logQueue = [];
+    let flushTimeout = null;
+    const captureTypes = ["error","warning","info","log","debug","table"];
+
+    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
+
+    // Store original console methods
+    const originalConsole = {
+        log: console.log,
+        debug: console.debug,
+        info: console.info,
+        error: console.error,
+        warn: console.warn,
+        table: console.table
+    };
+
+    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
+    function toSafeValue(value, seen) {
+        if (value === null || typeof value !== 'object') {
+            return value;
+        }
+        if (value instanceof Error) {
+            return { name: value.name, message: value.message, stack: value.stack };
+        }
+        // Date has no own enumerable keys, so the walk below would collapse it to {}.
+        if (value instanceof Date) {
+            return value.toISOString();
+        }
+        if (seen.has(value)) {
+            return '[Circular]';
+        }
+        seen.add(value);
+        if (Array.isArray(value)) {
+            return value.map((item) => toSafeValue(item, seen));
+        }
+        const plain = {};
+        for (const key of Object.keys(value)) {
+            if (key === 'toJSON') continue;
+            try {
+                plain[key] = toSafeValue(value[key], seen);
+            } catch (e) {
+                plain[key] = '[Unreadable]';
+            }
+        }
+        return plain;
+    }
+
+    // Helper to safely stringify values
+    function safeStringify(obj) {
+        return JSON.stringify(toSafeValue(obj, new WeakSet()));
+    }
+
+    // Normalize log type for consistency (e.g., 'warn' to 'warning')
+    function normalizeType(type) {
+        return type === 'warn' ? 'warning' : type;
+    }
+
+    // Determine if a log type should be captured based on configured levels
+    function shouldCapture(type) {
+        return captureTypes.includes(normalizeType(type));
+    }
+
+    // Batch and send logs
+    function flushLogs() {
+        if (logQueue.length === 0) return;
+
+        const batch = logQueue.splice(0, logQueue.length);
+
+        fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ logs: batch })
+        }).catch(err => {
+            // Silently fail to avoid infinite loops
+            originalConsole.error('Failed to send logs:', err);
+        });
+    }
+
+    // Debounced flush (100ms)
+    function scheduleFlush() {
+        if (flushTimeout) clearTimeout(flushTimeout);
+        flushTimeout = setTimeout(flushLogs, 100);
+    }
+
+    // Intercept console methods
+    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
+        console[method] = function(...args) {
+            // Call original method
+            originalConsole[method].apply(console, args);
+
+            // Capture log data
+            try {
+                if (!shouldCapture(method)) {
+                    return;
+                }
+
+                logQueue.push({
+                    type: method,
+                    timestamp: new Date().toISOString(),
+                    data: args.map(arg => {
+                        try {
+                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
+                        } catch (e) {
+                            return String(arg);
+                        }
+                    }),
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            } catch (e) {
+                // Fail silently
+            }
+        };
+    });
+
+    // Global error handlers for uncaught errors
+    const originalOnError = window.onerror;
+    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
+        try {
+            if (shouldCapture('error')) {
+                logQueue.push({
+                    type: 'uncaught_error',
+                    timestamp: new Date().toISOString(),
+                    data: [{
+                        message: errorMsg,
+                        filename: url,
+                        lineno: lineNumber,
+                        colno: colNumber,
+                        error: error ? {
+                            name: error.name,
+                            message: error.message,
+                            stack: error.stack
+                        } : null
+                    }],
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            }
+
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Call original handler if it exists
+        if (originalOnError && typeof originalOnError === 'function') {
+            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
+        }
+
+        // Let the error continue to propagate
+        return false;
+    }
+    window.addEventListener('error', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'window_error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: event.message,
+                    filename: event.filename,
+                    lineno: event.lineno,
+                    colno: event.colno,
+                    error: event.error ? {
+                        name: event.error.name,
+                        message: event.error.message,
+                        stack: event.error.stack
+                    } : null
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the error continue to propagate
+        return false;
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: 'Unhandled Promise Rejection',
+                    reason: toSafeValue(event.reason, new WeakSet())
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the rejection continue to propagate
+        return false;
+    });
+
+    // Flush on page unload
+    window.addEventListener('beforeunload', () => {
+        if (logQueue.length > 0) {
+            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
+        }
+    });
+})();
+</script>
+<style>#ana-icerik tr[data-canli-gizli]{display:none!important}</style></head>
+<body class="yetkili" data-marka="diet" data-panel="yonetim">
+    <a class="atlama-baglantisi" href="#ana-icerik">Ana içeriğe geç</a>
+    <aside class="panel-ray" aria-label="Marka rayı">
+  <a class="panel-ray-ikon" data-eko="fit" aria-label="DadaFit, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaFit" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaFit"><i class="fa-solid fa-dumbbell"></i></a>
+  <a class="panel-ray-ikon" data-eko="gastro" aria-label="DadaGastro, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGastro" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGastro"><i class="fa-solid fa-utensils"></i></a>
+  <a class="panel-ray-ikon aktif" href="../" data-eko="diet" aria-label="Dada Diet" data-ipucu="Panele geç · Dada Diet" aria-current="true" data-ipucu-eylem="Panele geç" data-ipucu-nesne="Dada Diet"><i class="fa-solid fa-heart-pulse"></i></a>
+  <a class="panel-ray-ikon" data-eko="gourmet" aria-label="DadaGourmet, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGourmet" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGourmet"><i class="fa-solid fa-map-location-dot"></i></a>
+  <a class="panel-ray-ikon" data-eko="campus" aria-label="DadaCampus, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaCampus" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaCampus"><i class="fa-solid fa-graduation-cap"></i></a>
+  <span class="panel-ray-ikon kilitli" data-eko="store" title="DadaStore — erişimin yok" aria-label="DadaStore, erişim yok" data-ipucu="Panele geç · DadaStore — erişimin yok" data-ipucu-eylem="Panele geç" data-ipucu-nesne="DadaStore — erişimin yok"><i class="fa-solid fa-bag-shopping"></i></span>
+  <div class="panel-ray-alt">
+    <a class="panel-ray-imza" href="https://gaviaworks.com" target="_blank" rel="noopener" aria-label="Gaviaworks — gaviaworks.com" data-ipucu="Yeni sekmede aç · Gaviaworks" data-ipucu-eylem="Yeni sekmede aç" data-ipucu-nesne="Gaviaworks">
+      <span class="yalniz-okuyucu">Gavia Works</span>
+    </a>
+  </div>
+</aside>
+    <nav class="panel-menu" id="panelMenu" aria-label="Modüller">
+  <div class="panel-menu-bas">
+    <a class="panel-marka" href="../" aria-label="Dada Diet yönetim paneli">
+      <span class="yalniz-okuyucu">Dada Diet · Yönetim paneli</span>
+    </a>
+  </div>
+  <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt" data-ipucu-eylem="Daralt" data-ipucu-nesne="Menü" data-ipucu="Daralt · Menü"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <div class="panel-menu-govde">
+
+    <div class="panel-menu-bolum">01 Genel</div>
+    <a class="panel-menu-link" href="../" data-ipucu="Git · Genel Bakış" data-ipucu-eylem="Git" data-ipucu-nesne="Genel Bakış"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
+    <a class="panel-menu-link" href="../sayfalar/" data-ipucu="Git · Sayfalar &amp; SEO" data-ipucu-eylem="Git" data-ipucu-nesne="Sayfalar &amp; SEO"><i class="fa-solid fa-file-lines"></i>Sayfalar &amp; SEO</a>
+    <a class="panel-menu-link" href="../taksonomi/" data-ipucu="Git · Taksonomi" data-ipucu-eylem="Git" data-ipucu-nesne="Taksonomi"><i class="fa-solid fa-tags"></i>Taksonomi</a>
+    <a class="panel-menu-link" href="../arama-yonetimi/" data-ipucu="Git · Arama Yönetimi" data-ipucu-eylem="Git" data-ipucu-nesne="Arama Yönetimi"><i class="fa-solid fa-magnifying-glass"></i>Arama Yönetimi</a>
+
+    <div class="panel-menu-bolum">Marka modülleri</div>
+    <div class="menu-grup" data-menu-grup="saglik-araclari">
+      <button type="button" class="menu-grup-bas" id="menu-grup-saglik-araclari" aria-expanded="false"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i><span class="menu-grup-ad">Sağlık Araçları</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-saglik-araclari" data-baslik="Sağlık Araçları" hidden="">
+    <a class="panel-menu-link" href="../hesaplayicilar/" data-ipucu="Git · Hesaplayıcılar" data-ipucu-eylem="Git" data-ipucu-nesne="Hesaplayıcılar"><i class="fa-solid fa-calculator"></i>Hesaplayıcılar</a>
+    <a class="panel-menu-link" href="../testler/" data-ipucu="Git · Beslenme Testleri" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Testleri"><i class="fa-solid fa-clipboard-check"></i>Beslenme Testleri</a>
+    <a class="panel-menu-link" href="../akilli-tabak/" data-ipucu="Git · Akıllı Tabak" data-ipucu-eylem="Git" data-ipucu-nesne="Akıllı Tabak"><i class="fa-solid fa-chart-pie"></i>Akıllı Tabak</a>
+    <a class="panel-menu-link" href="../durum-onerileri/" data-ipucu="Git · Durum Önerileri" data-ipucu-eylem="Git" data-ipucu-nesne="Durum Önerileri"><i class="fa-solid fa-face-smile"></i>Durum Önerileri</a>
+    <a class="panel-menu-link" href="../tahlil-sozlugu/" data-ipucu="Git · Tahlil Sözlüğü" data-ipucu-eylem="Git" data-ipucu-nesne="Tahlil Sözlüğü"><i class="fa-solid fa-vial"></i>Tahlil Sözlüğü</a>
+    <a class="panel-menu-link" href="../menu-planlayici/" data-ipucu="Git · Menü Planlayıcı" data-ipucu-eylem="Git" data-ipucu-nesne="Menü Planlayıcı"><i class="fa-solid fa-robot"></i>Menü Planlayıcı</a>
+    <a class="panel-menu-link" href="../ogun-sablonlari/" data-ipucu="Git · Öğün Şablonları" data-ipucu-eylem="Git" data-ipucu-nesne="Öğün Şablonları"><i class="fa-solid fa-clock"></i>Öğün Şablonları</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="beslenme">
+      <button type="button" class="menu-grup-bas" id="menu-grup-beslenme" aria-expanded="false"><i class="fa-solid fa-compass" aria-hidden="true"></i><span class="menu-grup-ad">Beslenme</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-beslenme" data-baslik="Beslenme" hidden="">
+    <a class="panel-menu-link" href="../rehberler/" data-ipucu="Git · Beslenme Rehberi" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Rehberi"><i class="fa-solid fa-compass"></i>Beslenme Rehberi</a>
+    <a class="panel-menu-link" href="../besinler/" data-ipucu="Git · Besin Kütüphanesi" data-ipucu-eylem="Git" data-ipucu-nesne="Besin Kütüphanesi"><i class="fa-solid fa-apple-whole"></i>Besin Kütüphanesi</a>
+    <a class="panel-menu-link" href="../kac-kalori/" data-ipucu="Git · Kaç Kalori" data-ipucu-eylem="Git" data-ipucu-nesne="Kaç Kalori"><i class="fa-solid fa-fire"></i>Kaç Kalori</a>
+    <a class="panel-menu-link" href="../ipuclari/" data-ipucu="Git · Beslenme İpuçları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme İpuçları"><i class="fa-solid fa-lightbulb"></i>Beslenme İpuçları</a>
+    <a class="panel-menu-link" href="../gurme/" data-ipucu="Git · Dışarıda Ne Yesem" data-ipucu-eylem="Git" data-ipucu-nesne="Dışarıda Ne Yesem"><i class="fa-solid fa-map-location-dot"></i>Dışarıda Ne Yesem</a>
+    <a class="panel-menu-link" href="../puf-noktalari/" data-ipucu="Git · Beslenmenin Püf Noktaları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenmenin Püf Noktaları"><i class="fa-solid fa-wand-magic-sparkles"></i>Beslenmenin Püf Noktaları</a>
+    <a class="panel-menu-link" href="../besin-karsilastir/" data-ipucu="Git · Besin Karşılaştır" data-ipucu-eylem="Git" data-ipucu-nesne="Besin Karşılaştır"><i class="fa-solid fa-scale-unbalanced"></i>Besin Karşılaştır</a>
+    <a class="panel-menu-link" href="../disarida-konseptleri/" data-ipucu="Git · Dışarıda Konseptleri" data-ipucu-eylem="Git" data-ipucu-nesne="Dışarıda Konseptleri"><i class="fa-solid fa-tags"></i>Dışarıda Konseptleri</a>
+    <a class="panel-menu-link" href="../makro/" data-ipucu="Git · Makro Rehberi" data-ipucu-eylem="Git" data-ipucu-nesne="Makro Rehberi"><i class="fa-solid fa-chart-pie"></i>Makro Rehberi</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="programlar">
+      <button type="button" class="menu-grup-bas" id="menu-grup-programlar" aria-expanded="false"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span class="menu-grup-ad">Programlar</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-programlar" data-baslik="Programlar" hidden="">
+    <a class="panel-menu-link" href="../programlar/" data-ipucu="Git · Beslenme Programları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Programları"><i class="fa-solid fa-clipboard-list"></i>Beslenme Programları</a>
+    <a class="panel-menu-link" href="../program-bul/" data-ipucu="Git · Programını Bul" data-ipucu-eylem="Git" data-ipucu-nesne="Programını Bul"><i class="fa-solid fa-signs-post"></i>Programını Bul</a>
+    <a class="panel-menu-link" href="../meydan-okumalar/" data-ipucu="Git · Meydan Okumalar" data-ipucu-eylem="Git" data-ipucu-nesne="Meydan Okumalar"><i class="fa-solid fa-trophy"></i>Meydan Okumalar</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="diyetisyenler">
+      <button type="button" class="menu-grup-bas" id="menu-grup-diyetisyenler" aria-expanded="false"><i class="fa-solid fa-user-check" aria-hidden="true"></i><span class="menu-grup-ad">Diyetisyenler</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-diyetisyenler" data-baslik="Diyetisyenler" hidden="">
+    <a class="panel-menu-link" href="../diyetisyenler/" data-ipucu="Git · Diyetisyenler" data-ipucu-eylem="Git" data-ipucu-nesne="Diyetisyenler"><i class="fa-solid fa-user-check"></i>Diyetisyenler</a>
+    <a class="panel-menu-link" href="../hizmet-paketleri/" data-ipucu="Git · Hizmet Paketleri" data-ipucu-eylem="Git" data-ipucu-nesne="Hizmet Paketleri"><i class="fa-solid fa-basket-shopping"></i>Hizmet Paketleri</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="topluluk">
+      <button type="button" class="menu-grup-bas" id="menu-grup-topluluk" aria-expanded="false"><i class="fa-solid fa-people-group" aria-hidden="true"></i><span class="menu-grup-ad">Topluluk</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-topluluk" data-baslik="Topluluk" hidden="">
+    <a class="panel-menu-link" href="../destek-gruplari/" data-ipucu="Git · Destek Grupları" data-ipucu-eylem="Git" data-ipucu-nesne="Destek Grupları"><i class="fa-solid fa-people-group"></i>Destek Grupları</a>
+      </div>
+    </div>
+
+    <div class="panel-menu-bolum">02 Operasyon</div>
+    <a class="panel-menu-link" href="../uyeler/" data-ipucu="Git · Üyeler" data-ipucu-eylem="Git" data-ipucu-nesne="Üyeler"><i class="fa-solid fa-users"></i>Üyeler</a>
+    <a class="panel-menu-link" href="../randevular/" data-ipucu="Git · Randevular" data-ipucu-eylem="Git" data-ipucu-nesne="Randevular"><i class="fa-solid fa-calendar-check"></i>Randevular</a>
+    <div class="menu-grup" data-menu-grup="satis-odemeler">
+      <button type="button" class="menu-grup-bas" id="menu-grup-satis-odemeler" aria-expanded="false"><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span class="menu-grup-ad">Satış &amp; Ödemeler</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-satis-odemeler" data-baslik="Satış &amp; Ödemeler" hidden="">
+    <a class="panel-menu-link" href="../siparisler/" data-ipucu="Git · Paket Alımları" data-ipucu-eylem="Git" data-ipucu-nesne="Paket Alımları"><i class="fa-solid fa-credit-card"></i>Paket Alımları</a>
+    <a class="panel-menu-link" href="../odemeler/" data-ipucu="Git · Ödemeler" data-ipucu-eylem="Git" data-ipucu-nesne="Ödemeler"><i class="fa-solid fa-money-bill-wave"></i>Ödemeler</a>
+    <a class="panel-menu-link" href="../faturalar/" data-ipucu="Git · Faturalar" data-ipucu-eylem="Git" data-ipucu-nesne="Faturalar"><i class="fa-solid fa-file-invoice"></i>Faturalar</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="destek">
+      <button type="button" class="menu-grup-bas" id="menu-grup-destek" aria-expanded="false"><i class="fa-solid fa-headset" aria-hidden="true"></i><span class="menu-grup-ad">Destek</span><span class="menu-grup-toplam">6</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-destek" data-baslik="Destek" hidden="">
+    <a class="panel-menu-link" href="../destek/" data-ipucu="Git · Destek Talepleri" data-ipucu-eylem="Git" data-ipucu-nesne="Destek Talepleri"><i class="fa-solid fa-life-ring"></i>Destek Talepleri<span class="sayac">5</span></a>
+    <a class="panel-menu-link" href="../geri-bildirimler/" data-ipucu="Git · Geri Bildirimler" data-ipucu-eylem="Git" data-ipucu-nesne="Geri Bildirimler"><i class="fa-solid fa-comment-dots"></i>Geri Bildirimler<span class="sayac">1</span></a>
+    <a class="panel-menu-link" href="../reklam-teklifleri/" data-ipucu="Git · Reklam Teklifleri" data-ipucu-eylem="Git" data-ipucu-nesne="Reklam Teklifleri"><i class="fa-solid fa-bullhorn"></i>Reklam Teklifleri</a>
+    <a class="panel-menu-link" href="../sss/" data-ipucu="Git · Sıkça Sorulan Sorular" data-ipucu-eylem="Git" data-ipucu-nesne="Sıkça Sorulan Sorular"><i class="fa-solid fa-circle-question"></i>Sıkça Sorulan Sorular</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="icerik-denetimi">
+      <button type="button" class="menu-grup-bas" id="menu-grup-icerik-denetimi" aria-expanded="false"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span class="menu-grup-ad">İçerik Denetimi</span><span class="menu-grup-toplam">9</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-icerik-denetimi" data-baslik="İçerik Denetimi" hidden="">
+    <a class="panel-menu-link" href="../icerik-onaylari/" data-ipucu="Git · İçerik Onayları" data-ipucu-eylem="Git" data-ipucu-nesne="İçerik Onayları"><i class="fa-solid fa-circle-check"></i>İçerik Onayları<span class="sayac">6</span></a>
+    <a class="panel-menu-link" href="../moderasyon/" data-ipucu="Git · Moderasyon" data-ipucu-eylem="Git" data-ipucu-nesne="Moderasyon"><i class="fa-solid fa-shield-halved"></i>Moderasyon<span class="sayac">3</span></a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../ceviri-eksikleri/" data-ipucu="Git · Çeviri Eksikleri" data-ipucu-eylem="Git" data-ipucu-nesne="Çeviri Eksikleri"><i class="fa-solid fa-language"></i>Çeviri Eksikleri</a>
+    <a class="panel-menu-link" href="../rozetler/" data-ipucu="Git · Rozetler &amp; Kademeler" data-ipucu-eylem="Git" data-ipucu-nesne="Rozetler &amp; Kademeler"><i class="fa-solid fa-medal"></i>Rozetler &amp; Kademeler</a>
+    <div class="menu-grup" data-menu-grup="mobil-uygulama">
+      <button type="button" class="menu-grup-bas" id="menu-grup-mobil-uygulama" aria-expanded="false"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span class="menu-grup-ad">Mobil Uygulama</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-mobil-uygulama" data-baslik="Mobil Uygulama" hidden="">
+    <a class="panel-menu-link" href="../barkod-urunleri/" data-ipucu="Git · Barkod Kataloğu" data-ipucu-eylem="Git" data-ipucu-nesne="Barkod Kataloğu"><i class="fa-solid fa-barcode"></i>Barkod Kataloğu</a>
+    <a class="panel-menu-link" href="../katki-sozlugu/" data-ipucu="Git · Katkı &amp; Etiket Sözlüğü" data-ipucu-eylem="Git" data-ipucu-nesne="Katkı &amp; Etiket Sözlüğü"><i class="fa-solid fa-flask"></i>Katkı &amp; Etiket Sözlüğü</a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../log/" data-ipucu="Git · Log Kayıtları" data-ipucu-eylem="Git" data-ipucu-nesne="Log Kayıtları"><i class="fa-solid fa-list-check"></i>Log Kayıtları</a>
+    <a class="panel-menu-link" href="../iletisim-kayitlari/" data-ipucu="Git · E-posta &amp; İletişim Kayıtları" data-ipucu-eylem="Git" data-ipucu-nesne="E-posta &amp; İletişim Kayıtları"><i class="fa-solid fa-envelope"></i>E-posta &amp; İletişim Kayıtları</a>
+
+    <div class="panel-menu-bolum">03 Yapılandırma</div>
+    <a class="panel-menu-link" href="../menu/" data-ipucu="Git · Menü &amp; Navigasyon" data-ipucu-eylem="Git" data-ipucu-nesne="Menü &amp; Navigasyon"><i class="fa-solid fa-bars"></i>Menü &amp; Navigasyon</a>
+    <a class="panel-menu-link" href="../yasal/" data-ipucu="Git · Yasal Metinler" data-ipucu-eylem="Git" data-ipucu-nesne="Yasal Metinler"><i class="fa-solid fa-scale-balanced"></i>Yasal Metinler</a>
+    <div class="menu-grup" data-menu-grup="satis-ayarlari">
+      <button type="button" class="menu-grup-bas" id="menu-grup-satis-ayarlari" aria-expanded="false"><i class="fa-solid fa-store" aria-hidden="true"></i><span class="menu-grup-ad">Satış Ayarları</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-satis-ayarlari" data-baslik="Satış Ayarları" hidden="">
+    <a class="panel-menu-link" href="../paketler/" data-ipucu="Git · Paketler &amp; Özellikler" data-ipucu-eylem="Git" data-ipucu-nesne="Paketler &amp; Özellikler"><i class="fa-solid fa-layer-group"></i>Paketler &amp; Özellikler</a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../bildirim-sablonlari/" data-ipucu="Git · Bildirim Şablonları" data-ipucu-eylem="Git" data-ipucu-nesne="Bildirim Şablonları"><i class="fa-solid fa-bell"></i>Bildirim Şablonları</a>
+    <a class="panel-menu-link" href="../reklam/" data-ipucu="Git · Reklam &amp; Sponsorluk" data-ipucu-eylem="Git" data-ipucu-nesne="Reklam &amp; Sponsorluk"><i class="fa-solid fa-bullhorn"></i>Reklam &amp; Sponsorluk</a>
+    <a class="panel-menu-link" href="../raporlar/" data-ipucu="Git · Raporlar" data-ipucu-eylem="Git" data-ipucu-nesne="Raporlar"><i class="fa-solid fa-chart-line"></i>Raporlar</a>
+    <a class="panel-menu-link" href="../ayarlar/" data-ipucu="Git · Ayarlar" data-ipucu-eylem="Git" data-ipucu-nesne="Ayarlar"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
+    <div class="menu-grup" data-menu-grup="sistem" data-aktif="">
+      <button type="button" class="menu-grup-bas" id="menu-grup-sistem" aria-expanded="true"><i class="fa-solid fa-server" aria-hidden="true"></i><span class="menu-grup-ad">Sistem</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-sistem" data-baslik="Sistem">
+    <a class="panel-menu-link" href="../entegrasyonlar/" data-ipucu="Git · Entegrasyonlar" data-ipucu-eylem="Git" data-ipucu-nesne="Entegrasyonlar"><i class="fa-solid fa-plug"></i>Entegrasyonlar</a>
+    <a class="panel-menu-link aktif" aria-current="page" href="./" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
+    <a class="panel-menu-link" href="../ozellik-bayraklari/" data-ipucu="Git · Özellik Anahtarları" data-ipucu-eylem="Git" data-ipucu-nesne="Özellik Anahtarları"><i class="fa-solid fa-flag"></i>Özellik Anahtarları</a>
+      </div>
+    </div>
+
+  </div>
+  <div class="panel-menu-alt">
+    <a class="panel-menu-link" href="../../../public/" data-ipucu="Gör · Site" data-ipucu-eylem="Gör" data-ipucu-nesne="Site"><i class="fa-solid fa-arrow-up-right-from-square"></i>Siteyi gör</a>
+  </div>
+</nav><script data-menu-konum="">(function () {
+  'use strict';
+
+  var KONUM = 'dm-panel-menu-konum';
+  var GRUPLAR = 'dm-panel-menu-gruplar';
+  var govde = document.querySelector('.panel-menu-govde');
+  if (!govde) return;
+  var kok = document.body;
+  var cekmece = window.matchMedia('(max-width:1100px)');   // kanon §75i; `menu-gruplari.js` ile aynı
+
+  function oku(anahtar) {
+    try { return JSON.parse(sessionStorage.getItem(anahtar) || 'null'); } catch (e) { return null; }
+  }
+  function kip() {
+    if (cekmece.matches) return 'cekmece';
+    return kok.classList.contains('panel-katli') ? 'dar' : 'genis';
+  }
+
+  // 1 · dar kip
+  try { if (localStorage.getItem('dm-admin-menu-katli') === '1') kok.classList.add('panel-katli'); } catch (e) { /* özel pencere */ }
+
+  // 2 · gruplar
+  var gruplar = oku(GRUPLAR);
+  if (gruplar && typeof gruplar === 'object') {
+    govde.querySelectorAll('.menu-grup').forEach(function (grup) {
+      var acik = gruplar[grup.getAttribute('data-menu-grup')];
+      if (typeof acik !== 'boolean' || grup.hasAttribute('data-aktif')) return;
+      var bas = grup.querySelector(':scope > .menu-grup-bas');
+      var g = grup.querySelector(':scope > .menu-grup-govde');
+      if (!bas || !g) return;
+      bas.setAttribute('aria-expanded', String(acik));
+      g.hidden = !acik;
+    });
+  }
+
+  // 3 · konum
+  var konum = oku(KONUM);
+  if (konum && konum.kip === kip() && typeof konum.y === 'number') govde.scrollTop = konum.y;
+  var aktif = govde.querySelector('a.panel-menu-link.aktif');
+  if (aktif && !aktif.getClientRects().length) {
+    var grup = aktif.closest('.menu-grup');
+    aktif = grup ? grup.querySelector(':scope > .menu-grup-bas') : null;
+  }
+  if (aktif) {
+    var k = govde.getBoundingClientRect();
+    var r = aktif.getBoundingClientRect();
+    if (r.top < k.top) govde.scrollTop -= k.top - r.top;
+    else if (r.bottom > k.bottom) govde.scrollTop += Math.min(r.bottom - k.bottom, r.top - k.top);
+  }
+
+  // 4 · çıkarken
+  window.addEventListener('pagehide', function () {
+    try { sessionStorage.setItem(KONUM, JSON.stringify({ kip: kip(), y: govde.scrollTop })); } catch (e) { /* depo kapalı */ }
+  });
+})();</script>
+    <header class="panel-ust">
+  <button class="panel-ust-dugme panel-ac" type="button" aria-expanded="false" aria-controls="panelMenu" aria-label="Modül menüsünü aç" data-ipucu-eylem="Aç" data-ipucu-nesne="Modül menüsü" data-ipucu="Aç · Modül menüsü">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+  <div class="panel-arama">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" class="panel-arama-girdi" placeholder="Ekran, kayıt ya da kişi ara" role="combobox" autocomplete="off" aria-label="Yönetimde ara" aria-expanded="false" aria-controls="ustAramaAcilir">
+    <div class="acilir-yuzey" id="ustAramaAcilir" role="listbox" aria-label="Arama sonuçları" hidden="">
+      <div class="acilir-bas">Sonuçlar</div>
+      <a class="acilir-kalem" href="../uyeler/" role="option"><i class="fa-solid fa-users"></i>Üyeler<span class="yan">Modül</span></a>
+      <a class="acilir-kalem" href="../odemeler/" role="option"><i class="fa-solid fa-credit-card"></i>Ödemeler<span class="yan">Modül</span></a>
+    </div>
+  </div>
+  <div class="panel-ust-sag">
+    <div class="acilir-kap" data-zil="" data-zil-etiket="Bildirimler, :n okunmamış" data-zil-etiket-sifir="Bildirimler">
+      <button class="panel-ust-dugme" type="button" aria-expanded="false" aria-controls="zilAcilir" aria-label="Bildirimler" data-ipucu="Aç · Bildirimler" data-ipucu-eylem="Aç" data-ipucu-nesne="Bildirimler">
+        <i class="fa-solid fa-bell"></i><span class="benek" aria-hidden="true" hidden=""></span>
+      </button>
+      <div class="acilir-yuzey saga" id="zilAcilir" role="menu" aria-label="Bildirimler" hidden="">
+        <div class="acilir-bas">Bildirimler</div>
+                <div class="acilir-bos" data-zil-bos="">Okunmamış bildirim yok.</div>
+        <button class="acilir-kalem" type="submit" form="zilTumu" role="menuitem" data-zil-tumu="" hidden=""><i class="fa-solid fa-check-double"></i>Tümünü okundu işaretle</button>
+        
+        <a class="acilir-kalem" href="../bildirimlerim/" role="menuitem"><i class="fa-solid fa-list"></i>Tüm bildirimler</a>
+      </div>
+    </div>
+    <a class="panel-ust-dugme" aria-disabled="true" aria-label="Yardım" data-ipucu="Yardım" data-ipucu-eylem="Yardım"><i class="fa-solid fa-circle-question"></i></a>
+    <div class="acilir-kap">
+      <button class="panel-ust-ben" type="button" aria-expanded="false" aria-controls="hesapAcilir">
+        <span class="kisi-avatar" aria-hidden="true">BY</span>
+        <span><span class="ad">Beyar Yönetici</span><span class="rol">Sistem yöneticisi</span></span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="acilir-yuzey saga" id="hesapAcilir" role="menu" aria-label="Hesap" hidden="">
+        <div class="acilir-bas">Beyar Yönetici</div>
+        <a class="acilir-kalem" role="menuitem" aria-disabled="true"><i class="fa-solid fa-user"></i>Profilim</a>
+        <a class="acilir-kalem" role="menuitem" aria-disabled="true"><i class="fa-solid fa-sliders"></i>Panel tercihleri</a>
+        <button class="acilir-kalem" type="submit" form="panelCikis" role="menuitem"><i class="fa-solid fa-right-from-bracket"></i>Çıkış yap</button>
+      </div>
+    </div>
+  </div>
+  <form id="panelCikis" method="POST" action="../giris/cikis/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+  <form id="zilTumu" method="POST" action="../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+</header>
+
+
+    <main id="ana-icerik" class="panel-govde" tabindex="-1">
+            <div class="panel-sayfa">
+      <div class="panel-bas">
+        <div>
+          <h1>Sistem Durumu</h1>
+          <p>Uygulamanın bağlantıları çalışıyor mu, nasıl yapılandırılmış ve disk ne kadar dolu. Bu ekran bir izleme servisinin yerine geçmez; kontroller saatte bir ve istendiğinde yapılır.</p>
+        </div>
+        <div class="eylem-satiri">
+          <button class="dugme birincil" type="submit" form="sdKontrol"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i>Yeniden kontrol et</button>        <div class="eylem-tasma" hidden=""><button type="button" class="ikon-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="tasma-sd" aria-label="Diğer eylemler" data-ipucu-eylem="Aç" data-ipucu-nesne="Diğer eylemler" data-ipucu="Aç · Diğer eylemler"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button><div class="eylem-tasma-yuzey" id="tasma-sd" hidden=""></div></div></div>
+      </div>
+      <div class="bilgi-notu"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p><b>Yeniden kontrol et</b> bütün bağlantıları şimdi sınar: veritabanına bir sorgu atar, önbelleğe yazıp okur, kuyruğa bir sınama işi gönderir, iki yükleme diskine dosya yazıp siler ve posta sunucusu tanımlıysa orada oturum açar (e-posta göndermez). Kontroller saklanır: <b>saatte bir otomatik</b> ve her "Yeniden kontrol et"te; hiç kayıt yokken sayfa ilk açılışta bir kez kendisi kontrol eder. Kayıtlar 30 gün tutulur ve aşağıdaki <b>Kontrol geçmişi</b>nde görünür. Saatler Türkiye saatidir.</p></div>
+            <div class="uyari-kutu hata"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span><b>Son kontrolde 4 bağlantı çalışmıyor.</b> Kuyruk: sorunlu · Üyelik e-postaları: yapılandırılmamış · Bildirim e-postaları: yapılandırılmamış · Zamanlayıcı: yapılandırılmamış. Son kontrol 24.10.2026 11:55 (i̇lk açılış).</span></div>
+            <div class="kart-izgara c4">
+                <div class="kart kpi">
+          <span class="ikon"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
+          <div class="govde">
+            <span class="etiket">Uygulama</span>
+            <span class="sayi">31 ms</span>
+            <span class="kpi-degisim"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Çalışıyor · 24.10 11:55</span>
+          </div>
+        </div>
+                <div class="kart kpi">
+          <span class="ikon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+          <div class="govde">
+            <span class="etiket">API</span>
+            <span class="sayi">4 ms</span>
+            <span class="kpi-degisim"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Çalışıyor · 24.10 11:55</span>
+          </div>
+        </div>
+                <div class="kart kpi">
+          <span class="ikon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+          <div class="govde">
+            <span class="etiket">Veritabanı</span>
+            <span class="sayi">0 ms</span>
+            <span class="kpi-degisim"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Çalışıyor · 24.10 11:55</span>
+          </div>
+        </div>
+                <div class="kart kpi">
+          <span class="ikon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+          <div class="govde">
+            <span class="etiket">Önbellek</span>
+            <span class="sayi">2 ms</span>
+            <span class="kpi-degisim"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Çalışıyor · 24.10 11:55</span>
+          </div>
+        </div>
+                <div class="kart kpi">
+          <span class="ikon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <div class="govde">
+            <span class="etiket">Kuyruk</span>
+            <span class="sayi">6.150 ms</span>
+            <span class="kpi-degisim"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>Sorunlu · 24.10 11:55</span>
+          </div>
+        </div>
+                <div class="kart kpi">
+          <span class="ikon"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i></span>
+          <div class="govde">
+            <span class="etiket">Depolama</span>
+            <span class="sayi">8 ms</span>
+            <span class="kpi-degisim"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Çalışıyor · 24.10 11:55</span>
+          </div>
+        </div>
+                <div class="kart kpi">
+          <span class="ikon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+          <div class="govde">
+            <span class="etiket">Üyelik e-postaları</span>
+            <span class="sayi">—</span>
+            <span class="kpi-degisim"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>Yapılandırılmamış · 24.10 11:55</span>
+          </div>
+        </div>
+                <div class="kart kpi">
+          <span class="ikon"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
+          <div class="govde">
+            <span class="etiket">Bildirim e-postaları</span>
+            <span class="sayi">2 ms</span>
+            <span class="kpi-degisim"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>Yapılandırılmamış · 24.10 11:55</span>
+          </div>
+        </div>
+                <div class="kart kpi">
+          <span class="ikon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
+          <div class="govde">
+            <span class="etiket">Zamanlayıcı</span>
+            <span class="sayi">0 ms</span>
+            <span class="kpi-degisim"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>Yapılandırılmamış · 24.10 11:55</span>
+          </div>
+        </div>
+              </div>
+      <div class="kart panel" data-sekme-karti="">
+        <div class="sekmeler" role="tablist" aria-label="Sistem durumu bölümleri">
+          <button class="sekme aktif" type="button" role="tab" aria-selected="true" tabindex="0" id="sdS-baglanti" aria-controls="sdP-baglanti">Bağlantılar<span class="sekme-sayi">9</span></button>
+          <button class="sekme" type="button" role="tab" aria-selected="false" tabindex="-1" id="sdS-gecmis" aria-controls="sdP-gecmis">Kontrol geçmişi<span class="sekme-sayi">1</span></button>
+          <button class="sekme" type="button" role="tab" aria-selected="false" tabindex="-1" id="sdS-kapasite" aria-controls="sdP-kapasite">Kapasite</button>
+        </div>
+
+      <div id="sdP-baglanti" role="tabpanel" aria-labelledby="sdS-baglanti">
+      <div class="kart panel">
+        <div class="kart-bas">
+          <p>Son kontrolün sonucu, kontrolün neye baktığı ve bağlantının nasıl yapılandırıldığı. Ayarlar sunucudaki .env dosyasındadır; parola ve anahtarlar gösterilmez.</p>
+        </div>
+        <div class="suzgec-cubuk">
+          <div class="panel-arama">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <label class="yalniz-okuyucu" for="sd-ara">Bağlantı ara</label>
+            <input class="panel-arama-girdi" id="sd-ara" type="search" placeholder="Bağlantı ara" autocomplete="off" name="q" value="" data-sd-ara="./" aria-describedby="canliAramaDurumu" aria-controls="canliTabloik8ep8">
+          </div>
+          <div class="coklu-secim">
+            <button class="suzgec-dugme" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sd-f0">
+              <span>Durum</span><span class="sayi" data-sayi="0"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="acilir-yuzey suzgec" id="sd-f0" role="group" aria-label="Durum" hidden="" data-suzgec-disi="">
+              <div class="acilir-bas"><span>Durum</span><button type="button" data-eylem="suzgec-temizle" data-sd-git="./">Temizle</button></div>
+              <button class="cip suzgec aktif" type="button" aria-pressed="true" data-sd-git="./" data-cip-tumu="">Tümü</button>
+                            <button class="cip suzgec" type="button" aria-pressed="false" data-sd-git="./">Çalışıyor</button>
+                            <button class="cip suzgec" type="button" aria-pressed="false" data-sd-git="./">Sorunlu</button>
+                            <button class="cip suzgec" type="button" aria-pressed="false" data-sd-git="./">Yapılandırılmamış</button>
+                            <button class="cip suzgec" type="button" aria-pressed="false" data-sd-git="./">Kontrol edilmedi</button>
+                          </div>
+          <input type="hidden" data-cs="" name="coklu[]"><div class="cipler"></div></div>
+          <div class="suzgec-tasma" hidden=""><button type="button" class="suzgec-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="suztasma-14vd9" aria-label="Daha fazla süzgeç" data-ipucu-eylem="Aç" data-ipucu-nesne="Daha fazla süzgeç" data-ipucu="Aç · Daha fazla süzgeç"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span class="sayi" data-sayi=""></span></button><div class="acilir-yuzey suzgec-tasma-yuzey" id="suztasma-14vd9" role="group" aria-label="Daha fazla süzgeç" hidden=""></div></div><div class="sag">
+            <span class="suzgec-sayac"><b>9</b> / 9 bağlantı</span>
+          <button class="suzgec-temizle" type="button" data-eylem="suzgec-temizle" data-sd-git="./" hidden="">Temizle</button></div>
+        </div>
+        <div class="kart-govde bosluksuz">
+          <div class="tablo-kap gomulu">
+            <table class="tablo panel" id="canliTabloik8ep8" data-kolon-disiplin="1">
+              <caption class="yalniz-okuyucu">Bağlantıların durumu</caption>
+              <thead>
+                <tr>
+              <th data-kolon="1" scope="col">Bağlantı</th>
+              <th data-kolon="2" scope="col">Durum</th>
+              <th data-kolon="3" scope="col">Sonuç</th>
+              <th data-kolon="4" scope="col">Yapılandırma</th>
+              <th class="num sag gizli" data-kolon="5" scope="col">Süre</th>
+                </tr>
+              </thead>
+              <tbody>
+                                <tr data-id="uygulama">
+                  <td data-kolon="1"><b>Uygulama</b><small>Uygulamanın ayarları okunur: ortam, hata ayıklama kipi ve şifreleme anahtarı.</small></td>
+                  <td data-kolon="2"><span class="rozet basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Çalışıyor</span></td>
+                  <td data-kolon="3">Ayarlarda sorun görülmedi.</td>
+                  <td data-kolon="4">APP_ENV=local
+                                        <details class="kademe-kapali sd-ayrinti"><summary>Ayrıntıyı göster</summary>
+                      <ul class="sd-ayrinti-liste"><li>APP_DEBUG=açık</li><li>APP_URL=http://localhost:8000</li><li>PHP 8.5.7</li><li>Laravel 13.31.0</li></ul>
+                    </details>
+                                      </td>
+                  <td class="num gizli" data-kolon="5">31 ms</td>
+                </tr>
+                                                <tr data-id="api">
+                  <td data-kolon="1"><b>API</b><small>API uçlarının tanımlı olduğuna ve giriş jetonlarının okunduğuna bakılır; uçlara istek atılmaz.</small></td>
+                  <td data-kolon="2"><span class="rozet basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Çalışıyor</span></td>
+                  <td data-kolon="3">55 uç tanımlı. Verilmiş giriş jetonu 0: bugün API'yi kullanan bir uygulama yok.</td>
+                  <td data-kolon="4">215 uç · 41 modül. API'ye giriş jetonla yapılır; ayrı ayar gerekmez.
+                                      </td>
+                  <td class="num gizli" data-kolon="5">4 ms</td>
+                </tr>
+                                
+                <tr class="sd-uclar-satir grup-satiri">
+                  <td colspan="5" data-kolon="1">
+                    <details class="kademe-kapali sd-ayrinti"><summary>Uçları göster · 215 uç, 41 modül</summary>
+                      <div class="sd-uclar-ic">
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-0">Genel<small>2 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-0">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/durum</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-1">Kimlik<small>13 uç · aynı uçlar /api/kimlik/* adresinde de açık</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-1">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/kimlik/ben</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/kimlik/cikis</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/kimlik/eposta/dogrula</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/kimlik/eposta/dogrulama-kodu</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/kimlik/giris</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/kimlik/kayit</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/kimlik/saglayicilar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/kimlik/sifre/unuttum</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/kimlik/sifre/yenile</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/kimlik/sosyal/apple</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/kimlik/sosyal/apple/donus</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/kimlik/sosyal/{saglayici}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/kimlik/token/yenile</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-2">Onboarding<small>5 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-2">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/onboarding</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/onboarding/atla</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/onboarding/ilerleme</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/onboarding/kart-kapat</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/onboarding/tamamla</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-3">Tercih profili<small>6 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-3">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/oneriler/kisisel</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet pasif">PATCH</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/tercih-profili</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/tercih-profili/alanlar/{alan}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/tercih-profili/bekleyenler/{bekleyen}/onayla</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/tercih-profili/bekleyenler/{bekleyen}/reddet</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/tercih-profili/gecmis</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-4">Sağlık<small>21 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-4">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/saglik/aktivite</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/saglik/baglantilar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet pasif">PUT</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/saglik/baglantilar/{platform}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/saglik/belgeler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/saglik/belgeler/{belge}/indir</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/saglik/belgeler/{belge}/oku</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/saglik/disa-aktar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/saglik/disa-aktar/{anahtar}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/saglik/olcumler/toplu</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/saglik/paylasimlar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet pasif">PUT</span></span><span role="cell"><code>/api/v1/saglik/paylasimlar/{tur}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/saglik/rizalar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/saglik/rizalar/{kapsam}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/saglik/tahlil/bulgular</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/saglik/tahlil/degerler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet pasif">PATCH</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/saglik/tahlil/degerler/{deger}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/saglik/tahlil/degerler/{deger}/onayla</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/saglik/veri-izni-talepleri</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/saglik/veri-izni-talepleri/{talep}/kabul</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/saglik/veri-izni-talepleri/{talep}/reddet</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/saglik/veriler/sil</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-5">Barkod<small>3 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-5">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/barkod/oneri</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/barkod/{kod}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/barkod/{kod}/alternatifler</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-6">Etiket okuma<small>2 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-6">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/etiket/analiz</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/etiket/{kod}</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-7">Öğün hatırlatıcı<small>2 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-7">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/bugunun-ogunleri</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet pasif">PUT</span></span><span role="cell"><code>/api/v1/ogun-saatleri</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-8">Haftalık menü<small>3 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-8">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/haftalik-menu</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/haftalik-menu/butce-seviyeleri</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/haftalik-menu/uret</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-9">Hesaplayıcılar<small>3 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-9">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesaplayicilar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesaplayicilar/{kod}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesaplayicilar/{kod}/hesapla</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-10">Dışarıda<small>2 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-10">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/disarida</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/disarida/mutfaklar</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-11">Gruplar<small>13 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-11">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/gruplar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet pasif">PUT</span></span><span role="cell"><code>/api/v1/gruplar/bildirim-tercihi</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/gruplar/sikayet-nedenleri</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/gruplar/uyeler/{id}/engelle</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/gruplar/{grup}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/gruplar/{grup}/ayril</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/gruplar/{grup}/gonderiler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/gruplar/{grup}/gonderiler/{gonderi}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet pasif">PUT</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/gruplar/{grup}/gonderiler/{gonderi}/begeni</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/gruplar/{grup}/gonderiler/{gonderi}/sikayet</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/gruplar/{grup}/gonderiler/{gonderi}/yorumlar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/gruplar/{grup}/katil</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/gruplar/{grup}/yorumlar/{yorum}/sikayet</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-12">Meydan okumalar<small>8 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-12">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/liderlik</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet pasif">PUT</span></span><span role="cell"><code>/api/v1/liderlik/gorunurluk</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/meydan-okumalar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/meydan-okumalar/{meydanOkuma}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/meydan-okumalar/{meydanOkuma}/birak</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/meydan-okumalar/{meydanOkuma}/isaretle</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/meydan-okumalar/{meydanOkuma}/katil</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/rozetler</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-13">Ruh hali<small>4 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-13">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/mood/durumlar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/mood/kayitlar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/mood/kayitlar/{kayit}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/mood/oneriler</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-14">Gastro<small>1 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-14">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/gastro/hafif-tarif/{gastroId}</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-15">Ödeme webhook<small>1 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-15">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/webhooks/payment/{siparis}</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-16">Ara<small>1 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-16">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/ara</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-17">Besin karsilastir<small>2 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-17">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/besin-karsilastir</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/besin-karsilastir/hazirlar</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-18">Besinler<small>5 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-18">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/besinler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/besinler/katalog</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/besinler/kategoriler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/besinler/{slug}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/besinler/{slug}/muadiller</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-19">Destek<small>4 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-19">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/destek/talepler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/destek/talepler/{kod}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/destek/talepler/{kod}/kapat</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/destek/talepler/{kod}/mesaj</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-20">Diyetisyen basvurusu<small>2 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-20">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/diyetisyen-basvurusu</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/diyetisyen-basvurusu/belgeler</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-21">Diyetisyen bul<small>1 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-21">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/diyetisyen-bul</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-22">Diyetisyenler<small>7 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-22">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/diyetisyenler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/diyetisyenler/{slug}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/diyetisyenler/{slug}/musaitlik</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/diyetisyenler/{slug}/on-gorusme</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/diyetisyenler/{slug}/randevu-talebi</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/diyetisyenler/{slug}/sohbet</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/diyetisyenler/{slug}/uygunluk</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-23">Faturalar<small>1 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-23">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/faturalar/belge/{anahtar}</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-24">Gorus<small>1 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-24">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/gorus</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-25">Gunluk<small>8 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-25">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/gunluk/kayitlar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/gunluk/ozet</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/gunluk/{tarih}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/gunluk/{tarih}/kalemler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet pasif">PATCH</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/gunluk/{tarih}/kalemler/{uuid}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/gunluk/{tarih}/ogunler/{planOgunu}/alternatifler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/gunluk/{tarih}/ogunler/{planOgunu}/durum</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/gunluk/{tarih}/su</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-26">Hesabim<small>57 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-26">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet pasif">PUT</span></span><span role="cell"><code>/api/v1/hesabim/ayarlar/bildirim-tercihleri</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet pasif">PUT</span></span><span role="cell"><code>/api/v1/hesabim/ayarlar/dil-bolge</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/ayarlar/dondur</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet pasif">PUT</span></span><span role="cell"><code>/api/v1/hesabim/ayarlar/gorunurluk</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/ayarlar/hesap-sil</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/ayarlar/hesap-sil/geri-al</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/ayarlar/sifre</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/ayarlar/takip-verisi-sil</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/ayarlar/takip-verisi-sil/geri-al</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/besinler/son</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/bildirimler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/bildirimler/okunmamis</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/bildirimler/tumunu-okundu</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/hesabim/bildirimler/{id}/okundu</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet pasif">PUT</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/hesabim/cihazlar/{kurulum_kimligi}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/diyetisyenim</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/diyetisyenim/{iliski}/bitir</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/engellenenler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/faturalar/{numara}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/hedefler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/kaydedilenler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet pasif">PUT</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/hesabim/kaydedilenler/{tur}/{slug}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/olcumler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/hesabim/olcumler/{uuid}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/oneriler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/oturumlar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/oturumlar/digerleri</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/hesabim/oturumlar/{id}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/ozet</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/paketler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/plan</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet pasif">PATCH</span></span><span role="cell"><code>/api/v1/hesabim/profil</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/hesabim/profil/eposta</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/profil/eposta/dogrulama</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/profil/eposta/yeniden-gonder</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet bekleme">POST</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/hesabim/profil/foto</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/profil/kapak</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/programlarim</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/randevu-talepleri</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/hesabim/randevu-talepleri/{talep}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/randevular/{uuid}/iptal</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/siparisler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/siparisler/{uuid}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/sohbetler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/sohbetler/{konusma}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/sohbetler/{konusma}/mesajlar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet pasif">PATCH</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/hesabim/sohbetler/{konusma}/mesajlar/{mesaj}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/sohbetler/{konusma}/mesajlar/{mesaj}/bildir</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/sohbetler/{konusma}/okundu/{mesaj}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/sosyal-baglar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/hesabim/sosyal-baglar/{saglayici}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/veli-onayi</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/veli-onayi/yeniden</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/veri-arsivi</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/veri-arsivi/{talep}/indir</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/hesabim/yasal-kabul</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/hesabim/yasal/bekleyenler</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-27">Icerikler<small>2 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-27">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/icerikler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/icerikler/{slug}</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-28">Oruc<small>4 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-28">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet pasif">PATCH</span></span><span role="cell"><code>/api/v1/oruc</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/oruc/baslat</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/oruc/bitir</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/oruc/gecmis</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-29">Planlar<small>7 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-29">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/planlar/{plan}/birak</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet pasif">PUT</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/planlar/{plan}/degisiklik</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/planlar/{plan}/degisiklikler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/planlar/{plan}/devam</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/planlar/{plan}/duraklat</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet pasif">PUT</span><span class="rozet durdu">DELETE</span></span><span role="cell"><code>/api/v1/planlar/{plan}/kalemler/{kalem}/degisiklik</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/planlar/{plan}/kalemler/{kalem}/esdegerler</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-30">Pro<small>1 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-30">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/pro</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-31">Program bul<small>1 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-31">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/program-bul</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-32">Programlar<small>4 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-32">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/programlar</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/programlar/{slug}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/programlar/{slug}/kalemler/{id}/esdegerler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/programlar/{surum}/baslat</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-33">Reklam<small>2 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-33">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/reklam/sayim</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/reklam/yerlesim</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-34">Sayfalar<small>1 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-34">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/sayfalar/{slug}</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-35">Tabak<small>4 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-35">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/tabak</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/tabak/hesapla</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/tabak/kayit</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/tabak/ozet</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-36">Testler<small>3 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-36">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/testler</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/testler/{slug}</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/testler/{slug}/sonuc</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-37">Uygulama<small>1 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-37">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/uygulama/durum</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-38">Yasal<small>2 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-38">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/yasal</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/yasal/{slug}</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-39">Yemekler<small>1 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-39">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/yemekler/{slug}</code></span></div>
+                                                  </div>
+                      </div>
+                                            <div class="sd-uc-grup">
+                        <p class="sd-uc-bas" id="sdApi-40">Yz<small>4 uç</small></p>
+                        <div class="sd-uc-tablo" role="table" aria-labelledby="sdApi-40">
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet olumlu">GET</span></span><span role="cell"><code>/api/v1/yz/kota</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/yz/menu</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/yz/metin</code></span></div>
+                                                    <div role="row"><span role="cell" class="sd-uc-yontem"><span class="rozet bekleme">POST</span></span><span role="cell"><code>/api/v1/yz/tabak</code></span></div>
+                                                  </div>
+                      </div>
+                                            </div>
+                    </details>
+                  </td>
+                </tr>
+                                                <tr data-id="veritabani">
+                  <td data-kolon="1"><b>Veritabanı</b><small>Veritabanına bağlanılıp bir okuma sorgusu çalıştırılır.</small></td>
+                  <td data-kolon="2"><span class="rozet basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Çalışıyor</span></td>
+                  <td data-kolon="3">Sorgu yanıtlandı.</td>
+                  <td data-kolon="4">DB_CONNECTION=mysql · 127.0.0.1:3308 · veritabanı dadadiet_v2
+                                      </td>
+                  <td class="num gizli" data-kolon="5">0 ms</td>
+                </tr>
+                                                <tr data-id="onbellek">
+                  <td data-kolon="1"><b>Önbellek</b><small>Önbelleğe bir değer yazılır, geri okunur ve silinir.</small></td>
+                  <td data-kolon="2"><span class="rozet basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Çalışıyor</span></td>
+                  <td data-kolon="3">Yazılan değer geri okundu.</td>
+                  <td data-kolon="4">CACHE_STORE=database · tablo cache
+                                      </td>
+                  <td class="num gizli" data-kolon="5">2 ms</td>
+                </tr>
+                                                <tr data-id="kuyruk">
+                  <td data-kolon="1"><b>Kuyruk</b><small>Kuyruğa bir sınama işi gönderilir ve 6 saniye içinde işlendiğine bakılır; son 24 saatte başarısız olan işler ve 15 dakikadan uzun bekleyen işler sayılır (daha eski başarısız kayıtlar yalnız bilgi).</small></td>
+                  <td data-kolon="2"><span class="rozet durdu"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>Sorunlu</span></td>
+                  <td data-kolon="3">İşçi sınama işini 6 saniyede almadı: sunucuda kuyruk işçisi (queue:work) kapalı ya da meşgul olabilir. Bekleyen iş 5.</td>
+                  <td data-kolon="4">QUEUE_CONNECTION=database
+                                        <details class="kademe-kapali sd-ayrinti"><summary>Ayrıntıyı göster</summary>
+                      <ul class="sd-ayrinti-liste"><li>Tablo jobs.</li><li>İşçi sunucuda sürekli koşmalı: php artisan queue:work (servis olarak).</li></ul>
+                    </details>
+                                      </td>
+                  <td class="num gizli" data-kolon="5">6.150 ms</td>
+                </tr>
+                                                <tr data-id="depolama">
+                  <td data-kolon="1"><b>Depolama</b><small>İki yükleme diskine (herkese açık ve özel) küçük bir dosya yazılır, okunur ve silinir; diskin doluluğu ölçülür.</small></td>
+                  <td data-kolon="2"><span class="rozet basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Çalışıyor</span></td>
+                  <td data-kolon="3">Dosya yazıldı, okundu ve silindi. Disk %72 dolu.</td>
+                  <td data-kolon="4">FILESYSTEM_DISK=local
+                                        <details class="kademe-kapali sd-ayrinti"><summary>Ayrıntıyı göster</summary>
+                      <ul class="sd-ayrinti-liste"><li>Yüklemeler /Users/gaviaworks/Developer/Revenge Projects/DadaMentor/DadaDiet-r1/storage/app/public ve /Users/gaviaworks/Developer/Revenge Projects/DadaMentor/DadaDiet-r1/storage/app/private.</li><li>CDN tanımlı değil (ASSET_URL boş): dosyalar sitenin kendi adresinden sunulur.</li></ul>
+                    </details>
+                                      </td>
+                  <td class="num gizli" data-kolon="5">8 ms</td>
+                </tr>
+                                                <tr data-id="uyelik_epostasi">
+                  <td data-kolon="1"><b>Üyelik e-postaları</b><small>Doğrulama ve şifre sıfırlama e-postalarının gittiği posta sunucusuna bağlanılıp oturum açılır; e-posta gönderilmez.</small></td>
+                  <td data-kolon="2"><span class="rozet bekleme"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>Yapılandırılmamış</span></td>
+                  <td data-kolon="3">Üyelik e-postaları (doğrulama, şifre sıfırlama) gönderilmiyor, günlüğe yazılıyor (sunucudaki storage/logs dosyası).</td>
+                  <td data-kolon="4">MAIL_MAILER=log
+                                        <details class="kademe-kapali sd-ayrinti"><summary>Ayrıntıyı göster</summary>
+                      <ul class="sd-ayrinti-liste"><li>E-posta gönderilmez, günlüğe (storage/logs) yazılır.</li><li>Göndermek için MAIL_MAILER=smtp ile MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD yazılır</li><li>Gönderen hello@example.com.</li></ul>
+                    </details>
+                                      </td>
+                  <td class="num gizli" data-kolon="5">—</td>
+                </tr>
+                                                <tr data-id="bildirim_epostasi">
+                  <td data-kolon="1"><b>Bildirim e-postaları</b><small>Bildirim e-postaları (randevu, mesaj, başvuru, paket) kuyruk işçisiyle aynı posta sunucusundan gider. Sorunlu: son 24 saatte sunucu, oturum ya da bağlantı hatasıyla gönderilemeyen ya da 30 dakikadan uzun kuyrukta bekleyen e-posta. Alıcı adresi reddedilenler (posta kutusu yok) ayrı sayılır, kartı sorunlu yapmaz.</small></td>
+                  <td data-kolon="2"><span class="rozet bekleme"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>Yapılandırılmamış</span></td>
+                  <td data-kolon="3">Bildirim e-postaları gönderilmiyor, günlüğe yazılıyor. Son 30 günde gönderilemeyen bildirim e-postası yok.</td>
+                  <td data-kolon="4">Üyelik e-postalarıyla aynı posta sürücüsü (MAIL_MAILER=log)
+                                        <details class="kademe-kapali sd-ayrinti"><summary>Ayrıntıyı göster</summary>
+                      <ul class="sd-ayrinti-liste"><li>Gönderimi kuyruk işçisi yapar (QUEUE_CONNECTION=database).</li><li>Şablonlar veritabanında (bildirim_sablonlari).</li></ul>
+                    </details>
+                                      </td>
+                  <td class="num gizli" data-kolon="5">2 ms</td>
+                </tr>
+                                                <tr data-id="zamanlayici">
+                  <td data-kolon="1"><b>Zamanlayıcı</b><small>Zamanlanmış işlerin en son ne zaman koştuğuna bakılır (dakikalık nabız).</small></td>
+                  <td data-kolon="2"><span class="rozet bekleme"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>Yapılandırılmamış</span></td>
+                  <td data-kolon="3">Zamanlanmış işler koşmuyor: sunucuda her dakika php artisan schedule:run koşturan bir cron satırı gerekir ve koştuğuna dair kayıt yok. Cron kurulmadan randevu hatırlatmaları, yedek, ilişki zaman aşımı ve saatlik kontrol çalışmaz.</td>
+                  <td data-kolon="4">Sunucuda her dakika php artisan schedule:run koşturan cron satırı gerekir (* * * * * php artisan schedule:run)
+                                        <details class="kademe-kapali sd-ayrinti"><summary>Ayrıntıyı göster</summary>
+                      <ul class="sd-ayrinti-liste"><li>Randevu hatırlatmaları, yedek, slot üretimi ve saatlik kontrol buna bağlıdır.</li></ul>
+                    </details>
+                                      </td>
+                  <td class="num gizli" data-kolon="5">0 ms</td>
+                </tr>
+                                              </tbody>
+            </table>
+          </div>
+        <div class="bos-durum kart-ici" hidden="" data-durum="bos-suzgec">
+          <span class="bos-ikon"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i></span>
+          <h3>Bu süzgeçle sonuç yok</h3>
+          <p>Süzgeci genişlet ya da aramayı değiştir.</p>
+          <button class="dugme hayalet" type="button" data-eylem="suzgec-temizle" data-sd-git="./">Süzgeci temizle</button>
+        </div>
+        </div>
+      </div>
+      </div>
+
+      <div id="sdP-gecmis" role="tabpanel" aria-labelledby="sdS-gecmis" hidden="">
+        <div class="kart panel">
+          <div class="kart-bas">
+            <p>Saatlik otomatik kontroller ve "Yeniden kontrol et" kayıtları, en yenisi üstte. 30 günden eski kayıt silinir.</p>
+          </div>
+          <div class="kart-govde bosluksuz">
+            <div class="tablo-kap gomulu">
+              <table class="tablo panel">
+                <caption class="yalniz-okuyucu">Kontrol geçmişi</caption>
+                <thead><tr><th data-kolon="0" scope="col">Zaman</th><th data-kolon="1" scope="col">Başlatan</th><th data-kolon="2" scope="col">Sonuç</th><th class="num sag" data-kolon="3" scope="col">Disk</th></tr></thead>
+                <tbody>
+                                                      <tr>
+                    <td data-kolon="0">24.10.2026 11:55</td>
+                    <td data-kolon="1">İlk açılış</td>
+                    <td data-kolon="2"><span class="rozet durdu"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>5 / 9 çalışıyor</span><small>Kuyruk: sorunlu · Zamanlayıcı: yapılandırılmamış · Üyelik e-postaları: yapılandırılmamış · Bildirim e-postaları: yapılandırılmamış</small></td>
+                    <td class="num" data-kolon="3">%72</td>
+                  </tr>
+                                  </tbody>
+              </table>
+            </div>
+          </div>
+                  </div>
+      </div>
+
+      <div id="sdP-kapasite" role="tabpanel" aria-labelledby="sdS-kapasite" hidden="">
+          <div class="kart panel">
+            <div class="kart-govde">
+                            <p class="kart-metin">Disk <b>%82</b> · 764 GB / 926 GB</p>
+              <p class="alan-yardim"><i class="fa-solid fa-server" aria-hidden="true"></i><span>Bu ölçüm <b>Gaviaworks-MacBook-Pro.local</b> sunucusunun, <b>/Users/gaviaworks/Developer/Backend Projects/dadadiet-v2/storage/app</b> klasörünün bulunduğu diskidir. Sayfa açılırken ölçüldü.</span></p>
+                                          <p class="kart-metin">Veritabanı <b>213 MB</b></p>
+                            <p class="alan-yardim"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Uygulama diske sınır koymaz: disk dolarsa görsel yüklemeleri ve kayıtlar hata verir. %90'ı geçince Depolama "Sorunlu" olur; yer açılmalı.</span></p>
+            </div>
+          </div>
+      </div>
+      </div>
+
+      <form id="sdKontrol" method="post" action="./kontrol/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>    </div>
+    </main>
+    <script src="../../panel/panel.js?v=b5d8ffd9517a"></script>
+    <script src="../../vendor/tinymce/7.3.0/tinymce.min.js?v=19433a7fb75b"></script>
+    <script src="../../vendor/flatpickr/4.6.13/flatpickr.min.js?v=1eeab1cb7794"></script>
+    <script src="../../vendor/flatpickr/4.6.13/l10n/tr.js?v=d14f62d02aa4"></script>
+    <script src="../../kanon/admin-editor-tr.js?v=df29684849a3"></script>
+    <script src="../../kanon/admin-ikon-kutuphane.js?v=891e48f93dc0"></script>
+    <script src="../../kanon/admin-veri.js?v=b2a9b3ced3e4"></script>
+    <script>window.DM_DILLER = [{"kod":"tr","ad":"T\u00fcrk\u00e7e","varsayilan":true,"yedek":true},{"kod":"en","ad":"\u0130ngilizce","varsayilan":false,"yedek":false},{"kod":"de","ad":"Almanca \u00b7 Taslak","varsayilan":false,"yedek":false},{"kod":"es","ad":"\u0130spanyolca \u00b7 Taslak","varsayilan":false,"yedek":false},{"kod":"ru","ad":"Rus\u00e7a \u00b7 Taslak","varsayilan":false,"yedek":false}];</script>
+    <script src="../../kanon/admin-kit.js?v=1672eb532e45"></script>
+    <script src="../../kanon/admin-editor.js?v=4412b802f8ee"></script>
+    <script src="../../kanon/admin-tarih.js?v=d26ba373b033"></script>
+    <script src="../../panel/diet-ek.js?v=3c9f42d50f2d"></script>
+    <script src="../../panel/menu-gruplari.js?v=38da23fad450"></script>
+    
+    <script src="../../f5/yonetim-canli-arama.js?v=28c7c3fce77f"></script><div class="yalniz-okuyucu" id="canliAramaDurumu" role="status" aria-live="polite" aria-atomic="true"></div>
+        <link rel="stylesheet" href="../../f5/yonetim-zil.css?v=57fa5b080b59">
+    <script src="../../f5/diyetisyen-zil.js?v=7cb6896662de" defer=""></script>
+
+
+</body></html>

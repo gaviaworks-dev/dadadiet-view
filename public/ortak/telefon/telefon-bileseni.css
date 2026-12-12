@@ -1,0 +1,43 @@
+/* DADA ORTAK TELEFON BİLEŞENİ — Hesap Ayarları standardı §2 (21 Kas 2026). Gastro, Diet, Gourmet'te BİREBİR aynı dosya:
+   public/ortak/telefon/telefon-bileseni.css. Renk ve ölçüler değişkenle gelir; site kendi kabuğunda değişkenleri verir
+   (örn. `.dt-tel{--dt-tel-vurgu:var(--aksan)}`), bu dosya değişmez. Girdinin kendisi sitenin alan sınıfını da taşıyabilir. */
+.dt-tel{
+  --dt-tel-zemin:#fff; --dt-tel-cizgi:rgba(0,0,0,.16); --dt-tel-yazi:inherit; --dt-tel-soluk:rgba(0,0,0,.56);
+  --dt-tel-vurgu:#2563eb; --dt-tel-hata:#c62828; --dt-tel-yuvarlak:10px; --dt-tel-yukseklik:44px; --dt-tel-golge:0 12px 32px rgba(0,0,0,.14);
+  position:relative; display:flex; align-items:stretch; flex-wrap:wrap; gap:8px; width:100%;
+}
+.dt-tel-ulke{
+  display:inline-flex; align-items:center; gap:6px; flex:none; min-height:var(--dt-tel-yukseklik); padding:0 12px;
+  border:1px solid var(--dt-tel-cizgi); border-radius:var(--dt-tel-yuvarlak); background:var(--dt-tel-zemin); color:var(--dt-tel-yazi);
+  font:inherit; cursor:pointer;
+}
+.dt-tel-ulke::after{content:""; width:7px; height:7px; margin-left:2px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:translateY(-2px) rotate(45deg); opacity:.6}
+.dt-tel-ulke[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+.dt-tel-ulke:focus-visible,.dt-tel-katman [role=option]:focus-visible{outline:2px solid var(--dt-tel-vurgu); outline-offset:2px}
+.dt-tel-bayrak{font-size:1.15em; line-height:1}
+.dt-tel-kod{font-variant-numeric:tabular-nums}
+.dt-tel-girdi{flex:1 1 160px; min-width:0}
+.dt-tel--hata .dt-tel-girdi{border-color:var(--dt-tel-hata)}
+.dt-tel-ipucu{flex-basis:100%; margin:0; font-size:12px; color:var(--dt-tel-soluk)}
+.dt-tel-ipucu:empty{display:none}
+.dt-tel-hata{flex-basis:100%; margin:0; font-size:13px; color:var(--dt-tel-hata)}
+.dt-tel-hata[hidden]{display:none}
+.dt-tel-katman{
+  position:absolute; z-index:40; top:calc(var(--dt-tel-yukseklik) + 6px); left:0; width:min(360px,100%); min-width:260px;
+  background:var(--dt-tel-zemin); border:1px solid var(--dt-tel-cizgi); border-radius:var(--dt-tel-yuvarlak); box-shadow:var(--dt-tel-golge); overflow:hidden;
+}
+.dt-tel-katman[hidden]{display:none}
+.dt-tel-arama{padding:8px; border-bottom:1px solid var(--dt-tel-cizgi)}
+.dt-tel-arama input{width:100%; box-sizing:border-box; min-height:40px; padding:0 12px; border:1px solid var(--dt-tel-cizgi); border-radius:8px; font:inherit; background:transparent; color:inherit}
+.dt-tel-liste{list-style:none; margin:0; padding:4px 0; max-height:300px; overflow-y:auto; overscroll-behavior:contain}
+.dt-tel-liste [role=option]{display:grid; grid-template-columns:24px 1fr auto; align-items:center; gap:10px; min-height:40px; padding:0 12px; cursor:pointer}
+.dt-tel-liste [role=option]:hover,.dt-tel-liste [role=option]:focus{background:rgba(0,0,0,.05); outline:none}
+.dt-tel-liste .dt-tel-secili{font-weight:700}
+.dt-tel-liste [hidden]{display:none}
+.dt-tel-ad{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.dt-tel-satir-kod{color:var(--dt-tel-soluk); font-variant-numeric:tabular-nums}
+.dt-tel-ayirici{margin:4px 12px; padding-top:8px; border-top:1px solid var(--dt-tel-cizgi); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--dt-tel-soluk)}
+.dt-tel-bos{margin:0; padding:12px; color:var(--dt-tel-soluk)}
+.dt-tel-bos[hidden]{display:none}
+.dt-tel-gizli{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+@media (max-width:480px){ .dt-tel-katman{width:100%} }

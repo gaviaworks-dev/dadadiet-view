@@ -1,0 +1,11 @@
+/* eklendi: PROGRAM KURGUSU (panel M09b) — `turetilmis/admin/programlar/kurgu.blade.php`.
+   Donörde öğünün kalemi yok (öğün içeriği tek metin kutusu); kalem satırı öğün satırının kalıbıyla üçüncü iç içe
+   düzeyde durur. Her düzey numara + düğme sütunu ve iç boşlukla 176 px yer (ölçüldü, 1440: gün 658 · öğün 482 ·
+   kalem 306, kalemin gövdesi 130 px; seçiciler kesiliyordu). Kalem satırı bu yüzden her genişlikte ortak tekrarlı
+   grubun dar ekran düzenini alır (`/f5/yonetim-tekrarli-grup.css` §4): numara ve düğmeler ilk satırda, gövde
+   alttaki satırı tam genişlikte; gövdenin seçicileri ve girdileri alanın genişliğini alır. Renk ve ölçü kanondan,
+   yeni değer açılmadı. */
+.yetkili [data-kurgu-kalem]{ flex-wrap:wrap; }
+.yetkili [data-kurgu-kalem] > .adim-yan{ margin-left:auto; }
+.yetkili [data-kurgu-kalem] > .adim-govde{ order:1; flex:1 1 100%; }
+.yetkili [data-kurgu-kalem] .alan > :is(.alan-secim, .alan-girdi){ width:100%; }

@@ -1,0 +1,15 @@
+/* Canlı revize 2 · madde 5 (Beyar, 2026-10-25; bayrak `hizalama.r2.diyetisyen_avatar_harf`).
+   `/diyetisyenler` ve `/diyetisyen-bul` kartlarının `.dz-ava`sı ana sayfanın diyetisyen kartıyla aynı desende
+   (`anasayfa-gastro.css` madde 3 ← Gastro "Tarifin ustaları" `.chef-av` + `parcalar/topluluk/avatar-ic`): profil görseli
+   varsa daireyi `object-fit:cover` ile doldurur, yoksa (ya da kırılırsa, `resources/js/public.js` `data-avatar-gorsel`)
+   baş harf daireyi doldurur. Gastro `portal.css` `.chef-av span{position:absolute;inset:0;…;background:var(--cream);
+   color:var(--tomato-deep)}`, kalınlık 700; harf boyu Gastro oranında (38 / 96 → 72 px dairede 28). Donörün 72 px
+   halkası, beyaz çizgisi ve gölgesi (`diyetisyenler-v1.css`) yerinde kalır. Önceki hâl görselsiz profilde boş beyaz
+   halka basıyordu (canlıda yedi kartın yedisi). */
+.dz-ava.dz-ava-harfli { overflow: hidden; background: var(--cream); }
+.dz-ava.dz-ava-harfli > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.dz-ava.dz-ava-harfli > span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: inherit;
+  background: var(--cream); color: var(--tomato-deep); font-size: 28px; font-weight: 700; line-height: 1;
+}
+.dz-ava.dz-ava-harfli > span[hidden] { display: none; }

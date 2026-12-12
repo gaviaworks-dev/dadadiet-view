@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="tr" class="kit-ipucu-js"><head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="csrf-token" content="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM">
+    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
+    <meta name="dada-panel-dilleri" content="[{&quot;kod&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Türkçe&quot;,&quot;varsayilan&quot;:true,&quot;yedek&quot;:true},{&quot;kod&quot;:&quot;en&quot;,&quot;ad&quot;:&quot;İngilizce&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;de&quot;,&quot;ad&quot;:&quot;Almanca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;es&quot;,&quot;ad&quot;:&quot;İspanyolca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;ru&quot;,&quot;ad&quot;:&quot;Rusça · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false}]">
+    <title>Sıkça Sorulan Sorular · Dada Diet Yönetim</title>
+    <meta name="description" content="Dada Diet yönetim paneli">
+    <link rel="stylesheet" href="../../assets/diet-admin/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../../kanon/tokenlar.css?v=fb3b665f089b">
+    <link rel="stylesheet" href="../../kanon/markalar/diet.css?v=7db0225b1005">
+    <link rel="stylesheet" href="../../kanon/bilesenler.css?v=e94a751ed66c">
+    <link rel="stylesheet" href="../../vendor/flatpickr/4.6.13/flatpickr.min.css?v=1b34a42552c9">
+    <link rel="stylesheet" href="../../kanon/admin.css?v=2850d2d501e6">
+    <link rel="stylesheet" href="../../panel/diet-ek.css?v=ff4b6f915e30">
+    <link rel="stylesheet" href="../../panel/menu-gruplari.css?v=4aff7e21731e">
+    <meta name="yonetim-bildirim" content="[]">
+<script src="../../f5/yonetim-bildirim.js?v=1816d39efe30" defer=""></script>
+        <link rel="stylesheet" href="../../f5/yonetim-sunucu-liste.css?v=75e73b51f4cc">
+    <script src="../../f5/yonetim-sunucu-liste.js?v=e957344caa2d" defer=""></script>
+    <script src="../../f5/yonetim-disa-aktar.js?v=d6c2e2843c20" defer=""></script>
+    <script src="../../f5/yonetim-kalici-silme.js?v=ae34ae0696e5" defer=""></script>
+<script id="browser-logger-active">
+(function() {
+    const ENDPOINT = 'http://127.0.0.1:8812/_boost/browser-logs';
+    const logQueue = [];
+    let flushTimeout = null;
+    const captureTypes = ["error","warning","info","log","debug","table"];
+
+    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
+
+    // Store original console methods
+    const originalConsole = {
+        log: console.log,
+        debug: console.debug,
+        info: console.info,
+        error: console.error,
+        warn: console.warn,
+        table: console.table
+    };
+
+    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
+    function toSafeValue(value, seen) {
+        if (value === null || typeof value !== 'object') {
+            return value;
+        }
+        if (value instanceof Error) {
+            return { name: value.name, message: value.message, stack: value.stack };
+        }
+        // Date has no own enumerable keys, so the walk below would collapse it to {}.
+        if (value instanceof Date) {
+            return value.toISOString();
+        }
+        if (seen.has(value)) {
+            return '[Circular]';
+        }
+        seen.add(value);
+        if (Array.isArray(value)) {
+            return value.map((item) => toSafeValue(item, seen));
+        }
+        const plain = {};
+        for (const key of Object.keys(value)) {
+            if (key === 'toJSON') continue;
+            try {
+                plain[key] = toSafeValue(value[key], seen);
+            } catch (e) {
+                plain[key] = '[Unreadable]';
+            }
+        }
+        return plain;
+    }
+
+    // Helper to safely stringify values
+    function safeStringify(obj) {
+        return JSON.stringify(toSafeValue(obj, new WeakSet()));
+    }
+
+    // Normalize log type for consistency (e.g., 'warn' to 'warning')
+    function normalizeType(type) {
+        return type === 'warn' ? 'warning' : type;
+    }
+
+    // Determine if a log type should be captured based on configured levels
+    function shouldCapture(type) {
+        return captureTypes.includes(normalizeType(type));
+    }
+
+    // Batch and send logs
+    function flushLogs() {
+        if (logQueue.length === 0) return;
+
+        const batch = logQueue.splice(0, logQueue.length);
+
+        fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ logs: batch })
+        }).catch(err => {
+            // Silently fail to avoid infinite loops
+            originalConsole.error('Failed to send logs:', err);
+        });
+    }
+
+    // Debounced flush (100ms)
+    function scheduleFlush() {
+        if (flushTimeout) clearTimeout(flushTimeout);
+        flushTimeout = setTimeout(flushLogs, 100);
+    }
+
+    // Intercept console methods
+    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
+        console[method] = function(...args) {
+            // Call original method
+            originalConsole[method].apply(console, args);
+
+            // Capture log data
+            try {
+                if (!shouldCapture(method)) {
+                    return;
+                }
+
+                logQueue.push({
+                    type: method,
+                    timestamp: new Date().toISOString(),
+                    data: args.map(arg => {
+                        try {
+                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
+                        } catch (e) {
+                            return String(arg);
+                        }
+                    }),
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            } catch (e) {
+                // Fail silently
+            }
+        };
+    });
+
+    // Global error handlers for uncaught errors
+    const originalOnError = window.onerror;
+    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
+        try {
+            if (shouldCapture('error')) {
+                logQueue.push({
+                    type: 'uncaught_error',
+                    timestamp: new Date().toISOString(),
+                    data: [{
+                        message: errorMsg,
+                        filename: url,
+                        lineno: lineNumber,
+                        colno: colNumber,
+                        error: error ? {
+                            name: error.name,
+                            message: error.message,
+                            stack: error.stack
+                        } : null
+                    }],
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            }
+
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Call original handler if it exists
+        if (originalOnError && typeof originalOnError === 'function') {
+            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
+        }
+
+        // Let the error continue to propagate
+        return false;
+    }
+    window.addEventListener('error', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'window_error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: event.message,
+                    filename: event.filename,
+                    lineno: event.lineno,
+                    colno: event.colno,
+                    error: event.error ? {
+                        name: event.error.name,
+                        message: event.error.message,
+                        stack: event.error.stack
+                    } : null
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the error continue to propagate
+        return false;
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: 'Unhandled Promise Rejection',
+                    reason: toSafeValue(event.reason, new WeakSet())
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the rejection continue to propagate
+        return false;
+    });
+
+    // Flush on page unload
+    window.addEventListener('beforeunload', () => {
+        if (logQueue.length > 0) {
+            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
+        }
+    });
+})();
+</script>
+<style>#ana-icerik tr[data-canli-gizli]{display:none!important}</style></head>
+<body class="yetkili" data-marka="diet" data-panel="yonetim" style="--kit-cubuk-h: 101px;">
+    <a class="atlama-baglantisi" href="#ana-icerik">Ana içeriğe geç</a>
+    <aside class="panel-ray" aria-label="Marka rayı">
+  <a class="panel-ray-ikon" data-eko="fit" aria-label="DadaFit, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaFit" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaFit"><i class="fa-solid fa-dumbbell"></i></a>
+  <a class="panel-ray-ikon" data-eko="gastro" aria-label="DadaGastro, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGastro" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGastro"><i class="fa-solid fa-utensils"></i></a>
+  <a class="panel-ray-ikon aktif" href="../" data-eko="diet" aria-label="Dada Diet" data-ipucu="Panele geç · Dada Diet" aria-current="true" data-ipucu-eylem="Panele geç" data-ipucu-nesne="Dada Diet"><i class="fa-solid fa-heart-pulse"></i></a>
+  <a class="panel-ray-ikon" data-eko="gourmet" aria-label="DadaGourmet, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGourmet" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGourmet"><i class="fa-solid fa-map-location-dot"></i></a>
+  <a class="panel-ray-ikon" data-eko="campus" aria-label="DadaCampus, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaCampus" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaCampus"><i class="fa-solid fa-graduation-cap"></i></a>
+  <span class="panel-ray-ikon kilitli" data-eko="store" title="DadaStore — erişimin yok" aria-label="DadaStore, erişim yok" data-ipucu="Panele geç · DadaStore — erişimin yok" data-ipucu-eylem="Panele geç" data-ipucu-nesne="DadaStore — erişimin yok"><i class="fa-solid fa-bag-shopping"></i></span>
+  <div class="panel-ray-alt">
+    <a class="panel-ray-imza" href="https://gaviaworks.com" target="_blank" rel="noopener" aria-label="Gaviaworks — gaviaworks.com" data-ipucu="Yeni sekmede aç · Gaviaworks" data-ipucu-eylem="Yeni sekmede aç" data-ipucu-nesne="Gaviaworks">
+      <span class="yalniz-okuyucu">Gavia Works</span>
+    </a>
+  </div>
+</aside>
+    <nav class="panel-menu" id="panelMenu" aria-label="Modüller">
+  <div class="panel-menu-bas">
+    <a class="panel-marka" href="../" aria-label="Dada Diet yönetim paneli">
+      <span class="yalniz-okuyucu">Dada Diet · Yönetim paneli</span>
+    </a>
+  </div>
+  <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt" data-ipucu-eylem="Daralt" data-ipucu-nesne="Menü" data-ipucu="Daralt · Menü"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <div class="panel-menu-govde">
+
+    <div class="panel-menu-bolum">01 Genel</div>
+    <a class="panel-menu-link" href="../" data-ipucu="Git · Genel Bakış" data-ipucu-eylem="Git" data-ipucu-nesne="Genel Bakış"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
+    <a class="panel-menu-link" href="../sayfalar/" data-ipucu="Git · Sayfalar &amp; SEO" data-ipucu-eylem="Git" data-ipucu-nesne="Sayfalar &amp; SEO"><i class="fa-solid fa-file-lines"></i>Sayfalar &amp; SEO</a>
+    <a class="panel-menu-link" href="../taksonomi/" data-ipucu="Git · Taksonomi" data-ipucu-eylem="Git" data-ipucu-nesne="Taksonomi"><i class="fa-solid fa-tags"></i>Taksonomi</a>
+    <a class="panel-menu-link" href="../arama-yonetimi/" data-ipucu="Git · Arama Yönetimi" data-ipucu-eylem="Git" data-ipucu-nesne="Arama Yönetimi"><i class="fa-solid fa-magnifying-glass"></i>Arama Yönetimi</a>
+
+    <div class="panel-menu-bolum">Marka modülleri</div>
+    <div class="menu-grup" data-menu-grup="saglik-araclari">
+      <button type="button" class="menu-grup-bas" id="menu-grup-saglik-araclari" aria-expanded="false"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i><span class="menu-grup-ad">Sağlık Araçları</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-saglik-araclari" data-baslik="Sağlık Araçları" hidden="">
+    <a class="panel-menu-link" href="../hesaplayicilar/" data-ipucu="Git · Hesaplayıcılar" data-ipucu-eylem="Git" data-ipucu-nesne="Hesaplayıcılar"><i class="fa-solid fa-calculator"></i>Hesaplayıcılar</a>
+    <a class="panel-menu-link" href="../testler/" data-ipucu="Git · Beslenme Testleri" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Testleri"><i class="fa-solid fa-clipboard-check"></i>Beslenme Testleri</a>
+    <a class="panel-menu-link" href="../akilli-tabak/" data-ipucu="Git · Akıllı Tabak" data-ipucu-eylem="Git" data-ipucu-nesne="Akıllı Tabak"><i class="fa-solid fa-chart-pie"></i>Akıllı Tabak</a>
+    <a class="panel-menu-link" href="../durum-onerileri/" data-ipucu="Git · Durum Önerileri" data-ipucu-eylem="Git" data-ipucu-nesne="Durum Önerileri"><i class="fa-solid fa-face-smile"></i>Durum Önerileri</a>
+    <a class="panel-menu-link" href="../tahlil-sozlugu/" data-ipucu="Git · Tahlil Sözlüğü" data-ipucu-eylem="Git" data-ipucu-nesne="Tahlil Sözlüğü"><i class="fa-solid fa-vial"></i>Tahlil Sözlüğü</a>
+    <a class="panel-menu-link" href="../menu-planlayici/" data-ipucu="Git · Menü Planlayıcı" data-ipucu-eylem="Git" data-ipucu-nesne="Menü Planlayıcı"><i class="fa-solid fa-robot"></i>Menü Planlayıcı</a>
+    <a class="panel-menu-link" href="../ogun-sablonlari/" data-ipucu="Git · Öğün Şablonları" data-ipucu-eylem="Git" data-ipucu-nesne="Öğün Şablonları"><i class="fa-solid fa-clock"></i>Öğün Şablonları</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="beslenme">
+      <button type="button" class="menu-grup-bas" id="menu-grup-beslenme" aria-expanded="false"><i class="fa-solid fa-compass" aria-hidden="true"></i><span class="menu-grup-ad">Beslenme</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-beslenme" data-baslik="Beslenme" hidden="">
+    <a class="panel-menu-link" href="../rehberler/" data-ipucu="Git · Beslenme Rehberi" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Rehberi"><i class="fa-solid fa-compass"></i>Beslenme Rehberi</a>
+    <a class="panel-menu-link" href="../besinler/" data-ipucu="Git · Besin Kütüphanesi" data-ipucu-eylem="Git" data-ipucu-nesne="Besin Kütüphanesi"><i class="fa-solid fa-apple-whole"></i>Besin Kütüphanesi</a>
+    <a class="panel-menu-link" href="../kac-kalori/" data-ipucu="Git · Kaç Kalori" data-ipucu-eylem="Git" data-ipucu-nesne="Kaç Kalori"><i class="fa-solid fa-fire"></i>Kaç Kalori</a>
+    <a class="panel-menu-link" href="../ipuclari/" data-ipucu="Git · Beslenme İpuçları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme İpuçları"><i class="fa-solid fa-lightbulb"></i>Beslenme İpuçları</a>
+    <a class="panel-menu-link" href="../gurme/" data-ipucu="Git · Dışarıda Ne Yesem" data-ipucu-eylem="Git" data-ipucu-nesne="Dışarıda Ne Yesem"><i class="fa-solid fa-map-location-dot"></i>Dışarıda Ne Yesem</a>
+    <a class="panel-menu-link" href="../puf-noktalari/" data-ipucu="Git · Beslenmenin Püf Noktaları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenmenin Püf Noktaları"><i class="fa-solid fa-wand-magic-sparkles"></i>Beslenmenin Püf Noktaları</a>
+    <a class="panel-menu-link" href="../besin-karsilastir/" data-ipucu="Git · Besin Karşılaştır" data-ipucu-eylem="Git" data-ipucu-nesne="Besin Karşılaştır"><i class="fa-solid fa-scale-unbalanced"></i>Besin Karşılaştır</a>
+    <a class="panel-menu-link" href="../disarida-konseptleri/" data-ipucu="Git · Dışarıda Konseptleri" data-ipucu-eylem="Git" data-ipucu-nesne="Dışarıda Konseptleri"><i class="fa-solid fa-tags"></i>Dışarıda Konseptleri</a>
+    <a class="panel-menu-link" href="../makro/" data-ipucu="Git · Makro Rehberi" data-ipucu-eylem="Git" data-ipucu-nesne="Makro Rehberi"><i class="fa-solid fa-chart-pie"></i>Makro Rehberi</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="programlar">
+      <button type="button" class="menu-grup-bas" id="menu-grup-programlar" aria-expanded="false"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span class="menu-grup-ad">Programlar</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-programlar" data-baslik="Programlar" hidden="">
+    <a class="panel-menu-link" href="../programlar/" data-ipucu="Git · Beslenme Programları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Programları"><i class="fa-solid fa-clipboard-list"></i>Beslenme Programları</a>
+    <a class="panel-menu-link" href="../program-bul/" data-ipucu="Git · Programını Bul" data-ipucu-eylem="Git" data-ipucu-nesne="Programını Bul"><i class="fa-solid fa-signs-post"></i>Programını Bul</a>
+    <a class="panel-menu-link" href="../meydan-okumalar/" data-ipucu="Git · Meydan Okumalar" data-ipucu-eylem="Git" data-ipucu-nesne="Meydan Okumalar"><i class="fa-solid fa-trophy"></i>Meydan Okumalar</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="diyetisyenler">
+      <button type="button" class="menu-grup-bas" id="menu-grup-diyetisyenler" aria-expanded="false"><i class="fa-solid fa-user-check" aria-hidden="true"></i><span class="menu-grup-ad">Diyetisyenler</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-diyetisyenler" data-baslik="Diyetisyenler" hidden="">
+    <a class="panel-menu-link" href="../diyetisyenler/" data-ipucu="Git · Diyetisyenler" data-ipucu-eylem="Git" data-ipucu-nesne="Diyetisyenler"><i class="fa-solid fa-user-check"></i>Diyetisyenler</a>
+    <a class="panel-menu-link" href="../hizmet-paketleri/" data-ipucu="Git · Hizmet Paketleri" data-ipucu-eylem="Git" data-ipucu-nesne="Hizmet Paketleri"><i class="fa-solid fa-basket-shopping"></i>Hizmet Paketleri</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="topluluk">
+      <button type="button" class="menu-grup-bas" id="menu-grup-topluluk" aria-expanded="false"><i class="fa-solid fa-people-group" aria-hidden="true"></i><span class="menu-grup-ad">Topluluk</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-topluluk" data-baslik="Topluluk" hidden="">
+    <a class="panel-menu-link" href="../destek-gruplari/" data-ipucu="Git · Destek Grupları" data-ipucu-eylem="Git" data-ipucu-nesne="Destek Grupları"><i class="fa-solid fa-people-group"></i>Destek Grupları</a>
+      </div>
+    </div>
+
+    <div class="panel-menu-bolum">02 Operasyon</div>
+    <a class="panel-menu-link" href="../uyeler/" data-ipucu="Git · Üyeler" data-ipucu-eylem="Git" data-ipucu-nesne="Üyeler"><i class="fa-solid fa-users"></i>Üyeler</a>
+    <a class="panel-menu-link" href="../randevular/" data-ipucu="Git · Randevular" data-ipucu-eylem="Git" data-ipucu-nesne="Randevular"><i class="fa-solid fa-calendar-check"></i>Randevular</a>
+    <div class="menu-grup" data-menu-grup="satis-odemeler">
+      <button type="button" class="menu-grup-bas" id="menu-grup-satis-odemeler" aria-expanded="false"><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span class="menu-grup-ad">Satış &amp; Ödemeler</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-satis-odemeler" data-baslik="Satış &amp; Ödemeler" hidden="">
+    <a class="panel-menu-link" href="../siparisler/" data-ipucu="Git · Paket Alımları" data-ipucu-eylem="Git" data-ipucu-nesne="Paket Alımları"><i class="fa-solid fa-credit-card"></i>Paket Alımları</a>
+    <a class="panel-menu-link" href="../odemeler/" data-ipucu="Git · Ödemeler" data-ipucu-eylem="Git" data-ipucu-nesne="Ödemeler"><i class="fa-solid fa-money-bill-wave"></i>Ödemeler</a>
+    <a class="panel-menu-link" href="../faturalar/" data-ipucu="Git · Faturalar" data-ipucu-eylem="Git" data-ipucu-nesne="Faturalar"><i class="fa-solid fa-file-invoice"></i>Faturalar</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="destek" data-aktif="">
+      <button type="button" class="menu-grup-bas" id="menu-grup-destek" aria-expanded="true"><i class="fa-solid fa-headset" aria-hidden="true"></i><span class="menu-grup-ad">Destek</span><span class="menu-grup-toplam">6</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-destek" data-baslik="Destek">
+    <a class="panel-menu-link" href="../destek/" data-ipucu="Git · Destek Talepleri" data-ipucu-eylem="Git" data-ipucu-nesne="Destek Talepleri"><i class="fa-solid fa-life-ring"></i>Destek Talepleri<span class="sayac">5</span></a>
+    <a class="panel-menu-link" href="../geri-bildirimler/" data-ipucu="Git · Geri Bildirimler" data-ipucu-eylem="Git" data-ipucu-nesne="Geri Bildirimler"><i class="fa-solid fa-comment-dots"></i>Geri Bildirimler<span class="sayac">1</span></a>
+    <a class="panel-menu-link" href="../reklam-teklifleri/" data-ipucu="Git · Reklam Teklifleri" data-ipucu-eylem="Git" data-ipucu-nesne="Reklam Teklifleri"><i class="fa-solid fa-bullhorn"></i>Reklam Teklifleri</a>
+    <a class="panel-menu-link aktif" aria-current="page" href="./" data-ipucu="Git · Sıkça Sorulan Sorular" data-ipucu-eylem="Git" data-ipucu-nesne="Sıkça Sorulan Sorular"><i class="fa-solid fa-circle-question"></i>Sıkça Sorulan Sorular</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="icerik-denetimi">
+      <button type="button" class="menu-grup-bas" id="menu-grup-icerik-denetimi" aria-expanded="false"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span class="menu-grup-ad">İçerik Denetimi</span><span class="menu-grup-toplam">9</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-icerik-denetimi" data-baslik="İçerik Denetimi" hidden="">
+    <a class="panel-menu-link" href="../icerik-onaylari/" data-ipucu="Git · İçerik Onayları" data-ipucu-eylem="Git" data-ipucu-nesne="İçerik Onayları"><i class="fa-solid fa-circle-check"></i>İçerik Onayları<span class="sayac">6</span></a>
+    <a class="panel-menu-link" href="../moderasyon/" data-ipucu="Git · Moderasyon" data-ipucu-eylem="Git" data-ipucu-nesne="Moderasyon"><i class="fa-solid fa-shield-halved"></i>Moderasyon<span class="sayac">3</span></a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../ceviri-eksikleri/" data-ipucu="Git · Çeviri Eksikleri" data-ipucu-eylem="Git" data-ipucu-nesne="Çeviri Eksikleri"><i class="fa-solid fa-language"></i>Çeviri Eksikleri</a>
+    <a class="panel-menu-link" href="../rozetler/" data-ipucu="Git · Rozetler &amp; Kademeler" data-ipucu-eylem="Git" data-ipucu-nesne="Rozetler &amp; Kademeler"><i class="fa-solid fa-medal"></i>Rozetler &amp; Kademeler</a>
+    <div class="menu-grup" data-menu-grup="mobil-uygulama">
+      <button type="button" class="menu-grup-bas" id="menu-grup-mobil-uygulama" aria-expanded="false"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span class="menu-grup-ad">Mobil Uygulama</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-mobil-uygulama" data-baslik="Mobil Uygulama" hidden="">
+    <a class="panel-menu-link" href="../barkod-urunleri/" data-ipucu="Git · Barkod Kataloğu" data-ipucu-eylem="Git" data-ipucu-nesne="Barkod Kataloğu"><i class="fa-solid fa-barcode"></i>Barkod Kataloğu</a>
+    <a class="panel-menu-link" href="../katki-sozlugu/" data-ipucu="Git · Katkı &amp; Etiket Sözlüğü" data-ipucu-eylem="Git" data-ipucu-nesne="Katkı &amp; Etiket Sözlüğü"><i class="fa-solid fa-flask"></i>Katkı &amp; Etiket Sözlüğü</a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../log/" data-ipucu="Git · Log Kayıtları" data-ipucu-eylem="Git" data-ipucu-nesne="Log Kayıtları"><i class="fa-solid fa-list-check"></i>Log Kayıtları</a>
+    <a class="panel-menu-link" href="../iletisim-kayitlari/" data-ipucu="Git · E-posta &amp; İletişim Kayıtları" data-ipucu-eylem="Git" data-ipucu-nesne="E-posta &amp; İletişim Kayıtları"><i class="fa-solid fa-envelope"></i>E-posta &amp; İletişim Kayıtları</a>
+
+    <div class="panel-menu-bolum">03 Yapılandırma</div>
+    <a class="panel-menu-link" href="../menu/" data-ipucu="Git · Menü &amp; Navigasyon" data-ipucu-eylem="Git" data-ipucu-nesne="Menü &amp; Navigasyon"><i class="fa-solid fa-bars"></i>Menü &amp; Navigasyon</a>
+    <a class="panel-menu-link" href="../yasal/" data-ipucu="Git · Yasal Metinler" data-ipucu-eylem="Git" data-ipucu-nesne="Yasal Metinler"><i class="fa-solid fa-scale-balanced"></i>Yasal Metinler</a>
+    <div class="menu-grup" data-menu-grup="satis-ayarlari">
+      <button type="button" class="menu-grup-bas" id="menu-grup-satis-ayarlari" aria-expanded="false"><i class="fa-solid fa-store" aria-hidden="true"></i><span class="menu-grup-ad">Satış Ayarları</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-satis-ayarlari" data-baslik="Satış Ayarları" hidden="">
+    <a class="panel-menu-link" href="../paketler/" data-ipucu="Git · Paketler &amp; Özellikler" data-ipucu-eylem="Git" data-ipucu-nesne="Paketler &amp; Özellikler"><i class="fa-solid fa-layer-group"></i>Paketler &amp; Özellikler</a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../bildirim-sablonlari/" data-ipucu="Git · Bildirim Şablonları" data-ipucu-eylem="Git" data-ipucu-nesne="Bildirim Şablonları"><i class="fa-solid fa-bell"></i>Bildirim Şablonları</a>
+    <a class="panel-menu-link" href="../reklam/" data-ipucu="Git · Reklam &amp; Sponsorluk" data-ipucu-eylem="Git" data-ipucu-nesne="Reklam &amp; Sponsorluk"><i class="fa-solid fa-bullhorn"></i>Reklam &amp; Sponsorluk</a>
+    <a class="panel-menu-link" href="../raporlar/" data-ipucu="Git · Raporlar" data-ipucu-eylem="Git" data-ipucu-nesne="Raporlar"><i class="fa-solid fa-chart-line"></i>Raporlar</a>
+    <a class="panel-menu-link" href="../ayarlar/" data-ipucu="Git · Ayarlar" data-ipucu-eylem="Git" data-ipucu-nesne="Ayarlar"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
+    <div class="menu-grup" data-menu-grup="sistem">
+      <button type="button" class="menu-grup-bas" id="menu-grup-sistem" aria-expanded="false"><i class="fa-solid fa-server" aria-hidden="true"></i><span class="menu-grup-ad">Sistem</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-sistem" data-baslik="Sistem" hidden="">
+    <a class="panel-menu-link" href="../entegrasyonlar/" data-ipucu="Git · Entegrasyonlar" data-ipucu-eylem="Git" data-ipucu-nesne="Entegrasyonlar"><i class="fa-solid fa-plug"></i>Entegrasyonlar</a>
+    <a class="panel-menu-link" href="../sistem-durumu/" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
+    <a class="panel-menu-link" href="../ozellik-bayraklari/" data-ipucu="Git · Özellik Anahtarları" data-ipucu-eylem="Git" data-ipucu-nesne="Özellik Anahtarları"><i class="fa-solid fa-flag"></i>Özellik Anahtarları</a>
+      </div>
+    </div>
+
+  </div>
+  <div class="panel-menu-alt">
+    <a class="panel-menu-link" href="../../../public/" data-ipucu="Gör · Site" data-ipucu-eylem="Gör" data-ipucu-nesne="Site"><i class="fa-solid fa-arrow-up-right-from-square"></i>Siteyi gör</a>
+  </div>
+</nav><script data-menu-konum="">(function () {
+  'use strict';
+
+  var KONUM = 'dm-panel-menu-konum';
+  var GRUPLAR = 'dm-panel-menu-gruplar';
+  var govde = document.querySelector('.panel-menu-govde');
+  if (!govde) return;
+  var kok = document.body;
+  var cekmece = window.matchMedia('(max-width:1100px)');   // kanon §75i; `menu-gruplari.js` ile aynı
+
+  function oku(anahtar) {
+    try { return JSON.parse(sessionStorage.getItem(anahtar) || 'null'); } catch (e) { return null; }
+  }
+  function kip() {
+    if (cekmece.matches) return 'cekmece';
+    return kok.classList.contains('panel-katli') ? 'dar' : 'genis';
+  }
+
+  // 1 · dar kip
+  try { if (localStorage.getItem('dm-admin-menu-katli') === '1') kok.classList.add('panel-katli'); } catch (e) { /* özel pencere */ }
+
+  // 2 · gruplar
+  var gruplar = oku(GRUPLAR);
+  if (gruplar && typeof gruplar === 'object') {
+    govde.querySelectorAll('.menu-grup').forEach(function (grup) {
+      var acik = gruplar[grup.getAttribute('data-menu-grup')];
+      if (typeof acik !== 'boolean' || grup.hasAttribute('data-aktif')) return;
+      var bas = grup.querySelector(':scope > .menu-grup-bas');
+      var g = grup.querySelector(':scope > .menu-grup-govde');
+      if (!bas || !g) return;
+      bas.setAttribute('aria-expanded', String(acik));
+      g.hidden = !acik;
+    });
+  }
+
+  // 3 · konum
+  var konum = oku(KONUM);
+  if (konum && konum.kip === kip() && typeof konum.y === 'number') govde.scrollTop = konum.y;
+  var aktif = govde.querySelector('a.panel-menu-link.aktif');
+  if (aktif && !aktif.getClientRects().length) {
+    var grup = aktif.closest('.menu-grup');
+    aktif = grup ? grup.querySelector(':scope > .menu-grup-bas') : null;
+  }
+  if (aktif) {
+    var k = govde.getBoundingClientRect();
+    var r = aktif.getBoundingClientRect();
+    if (r.top < k.top) govde.scrollTop -= k.top - r.top;
+    else if (r.bottom > k.bottom) govde.scrollTop += Math.min(r.bottom - k.bottom, r.top - k.top);
+  }
+
+  // 4 · çıkarken
+  window.addEventListener('pagehide', function () {
+    try { sessionStorage.setItem(KONUM, JSON.stringify({ kip: kip(), y: govde.scrollTop })); } catch (e) { /* depo kapalı */ }
+  });
+})();</script>
+    <header class="panel-ust">
+  <button class="panel-ust-dugme panel-ac" type="button" aria-expanded="false" aria-controls="panelMenu" aria-label="Modül menüsünü aç" data-ipucu-eylem="Aç" data-ipucu-nesne="Modül menüsü" data-ipucu="Aç · Modül menüsü">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+  <div class="panel-arama">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" class="panel-arama-girdi" placeholder="Ekran, kayıt ya da kişi ara" role="combobox" autocomplete="off" aria-label="Yönetimde ara" aria-expanded="false" aria-controls="ustAramaAcilir">
+    <div class="acilir-yuzey" id="ustAramaAcilir" role="listbox" aria-label="Arama sonuçları" hidden="">
+      <div class="acilir-bas">Sonuçlar</div>
+      <a class="acilir-kalem" href="../uyeler/" role="option"><i class="fa-solid fa-users"></i>Üyeler<span class="yan">Modül</span></a>
+      <a class="acilir-kalem" href="../odemeler/" role="option"><i class="fa-solid fa-credit-card"></i>Ödemeler<span class="yan">Modül</span></a>
+    </div>
+  </div>
+  <div class="panel-ust-sag">
+    <div class="acilir-kap" data-zil="" data-zil-etiket="Bildirimler, :n okunmamış" data-zil-etiket-sifir="Bildirimler">
+      <button class="panel-ust-dugme" type="button" aria-expanded="false" aria-controls="zilAcilir" aria-label="Bildirimler" data-ipucu="Aç · Bildirimler" data-ipucu-eylem="Aç" data-ipucu-nesne="Bildirimler">
+        <i class="fa-solid fa-bell"></i><span class="benek" aria-hidden="true" hidden=""></span>
+      </button>
+      <div class="acilir-yuzey saga" id="zilAcilir" role="menu" aria-label="Bildirimler" hidden="">
+        <div class="acilir-bas">Bildirimler</div>
+                <div class="acilir-bos" data-zil-bos="">Okunmamış bildirim yok.</div>
+        <button class="acilir-kalem" type="submit" form="zilTumu" role="menuitem" data-zil-tumu="" hidden=""><i class="fa-solid fa-check-double"></i>Tümünü okundu işaretle</button>
+        
+        <a class="acilir-kalem" href="../bildirimlerim/" role="menuitem"><i class="fa-solid fa-list"></i>Tüm bildirimler</a>
+      </div>
+    </div>
+    <a class="panel-ust-dugme" aria-disabled="true" aria-label="Yardım" data-ipucu="Yardım" data-ipucu-eylem="Yardım"><i class="fa-solid fa-circle-question"></i></a>
+    <div class="acilir-kap">
+      <button class="panel-ust-ben" type="button" aria-expanded="false" aria-controls="hesapAcilir">
+        <span class="kisi-avatar" aria-hidden="true">BY</span>
+        <span><span class="ad">Beyar Yönetici</span><span class="rol">Sistem yöneticisi</span></span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="acilir-yuzey saga" id="hesapAcilir" role="menu" aria-label="Hesap" hidden="">
+        <div class="acilir-bas">Beyar Yönetici</div>
+        <a class="acilir-kalem" role="menuitem" aria-disabled="true"><i class="fa-solid fa-user"></i>Profilim</a>
+        <a class="acilir-kalem" role="menuitem" aria-disabled="true"><i class="fa-solid fa-sliders"></i>Panel tercihleri</a>
+        <button class="acilir-kalem" type="submit" form="panelCikis" role="menuitem"><i class="fa-solid fa-right-from-bracket"></i>Çıkış yap</button>
+      </div>
+    </div>
+  </div>
+  <form id="panelCikis" method="POST" action="../giris/cikis/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+  <form id="zilTumu" method="POST" action="../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+</header>
+
+
+    <main id="ana-icerik" class="panel-govde" tabindex="-1">
+        <form id="ssToplu" method="post" action="./toplu/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form><div class="panel-sayfa">
+            <div class="panel-bas">
+        <div>
+          <h1>Sıkça Sorulan Sorular</h1>
+          <p>Çözüm Merkezi'nin soru-cevap listesi ve konuları. Destek Talepleri ekranı gelen talebi
+             yönetiyor; <b>burada talebin hiç gelmemesi için yazılan cevaplar</b> duruyor.</p>
+        </div>
+        <div class="eylem-satiri">
+          <a class="dugme hayalet" href="./disa-aktar/"><i class="fa-solid fa-file-export" aria-hidden="true"></i> Toplu aktar</a>                    <a class="dugme hayalet" href="./konular/yeni/"><i class="fa-solid fa-tags" aria-hidden="true"></i> Yeni konu</a>
+          <a class="dugme birincil" href="./yeni/"><i class="fa-solid fa-plus" aria-hidden="true"></i> Yeni soru</a>
+                  <div class="eylem-tasma" hidden=""><button type="button" class="ikon-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="tasma-ss" aria-label="Diğer eylemler" data-ipucu-eylem="Aç" data-ipucu-nesne="Diğer eylemler" data-ipucu="Aç · Diğer eylemler"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button><div class="eylem-tasma-yuzey" id="tasma-ss" hidden=""></div></div></div>
+      </div>
+
+      <div class="kart-izgara c4">
+        <div class="kart kpi">
+          <span class="ikon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
+          <div class="govde"><span class="etiket">S.S.S. kaydı</span><span class="sayi">27</span>
+            </div>
+        </div>
+        <div class="kart kpi">
+          <span class="ikon"><i class="fa-solid fa-tags" aria-hidden="true"></i></span>
+          <div class="govde"><span class="etiket">Konu</span><span class="sayi">7</span>
+            <span class="kpi-degisim"><i class="fa-solid fa-minus" aria-hidden="true"></i> Çözüm Merkezi'nde her konu bir sekme</span></div>
+        </div>
+        <div class="kart kpi">
+          <span class="ikon"><i class="fa-solid fa-link" aria-hidden="true"></i></span>
+          <div class="govde"><span class="etiket">Cevap içi bağlantı</span><span class="sayi">3</span></div>
+        </div>
+        <div class="kart kpi">
+          <span class="ikon"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
+          <div class="govde"><span class="etiket">Çözüm Merkezi'nde</span><span class="sayi">24</span>
+            <span class="kpi-degisim"><i class="fa-solid fa-minus" aria-hidden="true"></i> Yayında ve şeritte gösterilen soru</span></div>
+        </div>
+      </div>
+
+      
+      <div class="kart panel" data-sekme-karti="">
+        <div class="sekmeler" role="tablist" aria-label="S.S.S. görünümü">
+          <button class="sekme aktif" type="button" role="tab" aria-selected="true" data-sekme="ss-tumu" tabindex="0" data-ss-git="./">Tüm sorular <span class="sekme-sayi">27</span></button>
+          <button class="sekme" type="button" role="tab" aria-selected="false" data-sekme="ss-kategori" tabindex="-1" data-ss-git="./?sekme=ss-kategori">Konular <span class="sekme-sayi">7</span></button>
+        </div>
+
+      <div role="tabpanel" aria-label="Tüm sorular">
+      <div class="kart panel" data-pano="ss-tumu" id="ssListe" data-sunucu-liste="">
+        <div class="cipler tek-satir" role="tablist" aria-label="Soru durumu">
+                              <button class="cip aktif" type="button" role="tab" aria-selected="true" tabindex="0" data-ss-git="./">Tümü <span class="cip-sayi">27</span></button>
+                              <button class="cip" type="button" role="tab" aria-selected="false" tabindex="-1" data-ss-git="./?suz%5Bdurum%5D=taslak">Taslak <span class="cip-sayi">0</span></button>
+                              <button class="cip" type="button" role="tab" aria-selected="false" tabindex="-1" data-ss-git="./?suz%5Bdurum%5D=yayinda">Yayında <span class="cip-sayi">27</span></button>
+                              <button class="cip" type="button" role="tab" aria-selected="false" tabindex="-1" data-ss-git="./?suz%5Bdurum%5D=pasif">Pasif <span class="cip-sayi">0</span></button>
+                  </div>
+        <div class="suzgec-cubuk">
+          <span hidden="" data-suzgec="sekme"></span>
+          <label class="yalniz-okuyucu" for="ssAra">Soru ara</label>
+          <div class="panel-arama"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="ssAra" class="panel-arama-girdi" name="q" value="" placeholder="Soru ya da cevap ara" aria-label="Soru ara" enterkeyhint="search" autocomplete="off" data-suzgec="q" aria-describedby="canliAramaDurumu" aria-controls="ssTablo"></div>
+                    <div class="coklu-secim"><button class="suzgec-dugme" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ssSuz-konu" data-suzgec="suz[konu]"><span data-rol="etiket">Konu</span><span class="sayi" data-sayi="0"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="acilir-yuzey suzgec" id="ssSuz-konu" role="group" aria-label="Konu" hidden="" data-suzgec-disi=""><div class="acilir-bas">Konu <button type="button" data-eylem="suzgec-temizle">Temizle</button></div><button class="cip suzgec aktif" type="button" role="option" aria-selected="true" data-cip-tumu="">Tümü</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="uyelik-hesap">Üyelik ve hesap</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="programlar">Programlar</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="kisisel-takip">Kişisel takip</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="araclar-testler">Hesaplayıcılar ve testler</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="besin-kutuphanesi">Besin kütüphanesi</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="beslenme-kavramlari">Beslenme kavramları</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="pro">Pro ve ödeme</button>
+                      </div><input type="hidden" data-cs="" name="coklu[]"><div class="cipler"></div></div>
+                    <div class="coklu-secim"><button class="suzgec-dugme" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ssSuz-durum" data-suzgec="suz[durum]"><span data-rol="etiket">Durum</span><span class="sayi" data-sayi="0"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="acilir-yuzey suzgec" id="ssSuz-durum" role="group" aria-label="Durum" hidden="" data-suzgec-disi=""><div class="acilir-bas">Durum <button type="button" data-eylem="suzgec-temizle">Temizle</button></div><button class="cip suzgec aktif" type="button" role="option" aria-selected="true" data-cip-tumu="">Tümü</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="taslak">Taslak</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="incelemede">İncelemede</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="yayinda">Yayında</button>
+                        <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="pasif">Pasif</button>
+                      </div><input type="hidden" data-cs="" name="coklu[]"><div class="cipler"></div></div>
+                    <div class="suzgec-tasma" hidden=""><button type="button" class="suzgec-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="suztasma-vj38b" aria-label="Daha fazla süzgeç" data-ipucu-eylem="Aç" data-ipucu-nesne="Daha fazla süzgeç" data-ipucu="Aç · Daha fazla süzgeç"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span class="sayi" data-sayi=""></span></button><div class="acilir-yuzey suzgec-tasma-yuzey" id="suztasma-vj38b" role="group" aria-label="Daha fazla süzgeç" hidden=""></div></div><div class="sag">
+            <div class="coklu-secim"><button class="suzgec-dugme" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ssKolon" aria-label="Kolon seçimi" data-eylem="kolonlar"><i class="fa-solid fa-table-columns" aria-hidden="true"></i> Kolonlar</button><div class="acilir-yuzey saga kolon-secim" id="ssKolon" role="group" aria-label="Görünecek kolonlar" hidden=""><div class="acilir-bas">Kolonlar <button type="button">Sıfırla</button></div><div class="kolon-secim"><label class="acilir-kalem kilitli yalniz-okuyucu" data-etiketlendi="1"><input type="checkbox" checked="" disabled="" data-kolon-anahtar="1" aria-label="Soru zorunlu"> Soru <span class="yan">zorunlu</span></label><label class="acilir-kalem yalniz-okuyucu" data-etiketlendi="1"><input type="checkbox" checked="" data-kolon-anahtar="2" aria-label="Konu"> Konu</label><label class="acilir-kalem yalniz-okuyucu" data-etiketlendi="1"><input type="checkbox" checked="" data-kolon-anahtar="3" aria-label="Konudaki sırası"> Konudaki sırası</label><label class="acilir-kalem yalniz-okuyucu" data-etiketlendi="1"><input type="checkbox" checked="" data-kolon-anahtar="4" aria-label="Durum"> Durum</label><label class="acilir-kalem yalniz-okuyucu" data-etiketlendi="1"><input type="checkbox" checked="" data-kolon-anahtar="5" aria-label="Çözüm Merkezi"> Çözüm Merkezi</label></div></div><input type="hidden" data-cs="" name="coklu[]"><div class="cipler"></div></div>
+            
+            <span class="suzgec-sayac"><strong>27</strong> soru</span><button class="suzgec-temizle" type="button" data-eylem="suzgec-temizle" hidden="">Temizle</button>
+          </div>
+        </div>
+
+                <div class="toplu-islem" hidden="" role="region" aria-label="Toplu işlem"><b><span data-rol="secim-sayisi">0</span> soru seçildi</b><div class="eylem-satiri">
+                    <button class="dugme hayalet kucuk" type="submit" form="ssToplu" name="islem" value="yayinla"><i class="fa-solid fa-upload" aria-hidden="true"></i> Yayınla</button>
+          <button class="dugme hayalet kucuk" type="submit" form="ssToplu" name="islem" value="pasif"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Pasif yap</button>
+          <label class="yalniz-okuyucu" for="ssTopluKat">Taşınacak konu</label><select class="alan-secim" id="ssTopluKat" name="konu_id" form="ssToplu"><option value="1">Üyelik ve hesap</option><option value="2">Programlar</option><option value="3">Kişisel takip</option><option value="4">Hesaplayıcılar ve testler</option><option value="5">Besin kütüphanesi</option><option value="6">Beslenme kavramları</option><option value="7">Pro ve ödeme</option></select>
+          <button class="dugme hayalet kucuk" type="submit" form="ssToplu" name="islem" value="kategori"><i class="fa-solid fa-tags" aria-hidden="true"></i> Konusunu değiştir</button>
+                    <button class="dugme hayalet kucuk" type="submit" form="ssToplu" name="islem" value="kopyala"><i class="fa-solid fa-copy" aria-hidden="true"></i> Kopyala</button>          <button class="dugme hayalet kucuk" type="button" data-disa-aktar="./disa-aktar/"><i class="fa-solid fa-file-export" aria-hidden="true"></i> Toplu aktar</button>        </div></div>
+                <div class="alan-ozet" id="ssTopluHata" role="alert" hidden="">
+          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+          <span></span>
+        </div>
+
+        <div class="bos-durum kart-ici" id="ssBos" data-durum="bos" hidden="">
+          <span class="bos-ikon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
+          <h3>Henüz soru yok</h3>
+          <p>İlk soruyu ekle; Çözüm Merkezi'nin soru listesi buradan doluyor.</p>
+          <a class="dugme birincil" href="./yeni/"><i class="fa-solid fa-plus" aria-hidden="true"></i> Yeni soru</a>        </div>
+        <div class="bos-durum kart-ici yetkisiz" data-durum="yetkisiz" hidden=""><span class="bos-ikon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span><h3>Bu modüle erişimin yok</h3><p>Erişim istemek için yöneticinle görüş.</p></div><div class="bos-durum kart-ici servis-hatasi" data-durum="servis" hidden=""><span class="bos-ikon"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i></span><h3>Liste yüklenemedi</h3><p>Bağlantı kurulamadı. Yeniden dene.</p><a class="dugme birincil" href="./"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Yeniden dene</a></div>
+
+        
+        <div class="kart-govde bosluksuz" id="ssVeri">
+          <div class="tablo-kap gomulu">
+            <table class="tablo panel" id="ssTablo" data-kolon-disiplin="1">
+              <caption class="yalniz-okuyucu">S.S.S. listesi — 27 kayıt, sayfa 1 / 1</caption>
+              <thead>
+                <tr>
+                  <th class="sec" scope="col" data-kolon="0"><label><input type="checkbox" aria-label="Sayfadaki tüm soruları seç"></label></th>                  <th class="sirali" scope="col" aria-sort="none" data-kolon="1" data-sira="soru" data-kolon-tut="" data-siralanabilir="1" data-taban-sira="none"><button type="button" data-ipucu="Sırala · artan, azalan, varsayılan">Soru</button></th>
+                  <th scope="col" data-kolon="2">Konu</th>
+                  <th class="sirali sag num" scope="col" aria-sort="ascending" data-kolon="3" data-sira="sira" data-siralanabilir="1" data-taban-sira="ascending"><button type="button" data-ipucu="Sırala · azalan ile artan (varsayılan) arasında">Konudaki sırası</button></th>
+                  <th class="sirali" scope="col" aria-sort="none" data-kolon="4" data-sira="durum" data-siralanabilir="1" data-taban-sira="none"><button type="button" data-ipucu="Sırala · artan, azalan, varsayılan">Durum</button></th>
+                  <th scope="col" data-kolon="5" class="gizli">Çözüm Merkezi</th>
+                  <th class="eylem" scope="col" data-kolon="6">İşlem</th>
+                </tr>
+              </thead>
+                                                                                                            <tbody><tr class="tablo-grup"><th colspan="7" scope="rowgroup" id="ssGrup-1" data-kolon="0"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Üyelik ve hesap · 4 soru</th></tr></tbody>
+              <tbody data-konu-id="1" aria-labelledby="ssGrup-1" data-ss-sira="">
+                                <tr data-id="1" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="1" aria-label="Dada Diet ücretli mi? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Dada Diet ücretli mi?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Üyelik ve hesap</td>
+                  <td class="num" data-kolon="3">1 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Dada Diet ücretli mi? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Dada Diet ücretli mi? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Dada Diet ücretli mi? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="1"><a class="ikon-dugme" href="./1/duzenle/" aria-label="Dada Diet ücretli mi? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Dada Diet ücretli mi? sorusu" data-ipucu="Düzenle · Dada Diet ücretli mi? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Dada Diet ücretli mi? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="1" data-kalici-sil-adres="./1/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Dada Diet ücretli mi? sorusu" data-ipucu="Sil · Dada Diet ücretli mi? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="2" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="2" aria-label="Hesap açmadan siteyi kullanabilir miyim? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Hesap açmadan siteyi kullanabilir miyim?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Üyelik ve hesap</td>
+                  <td class="num" data-kolon="3">2 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Hesap açmadan siteyi kullanabilir miyim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Hesap açmadan siteyi kullanabilir miyim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Hesap açmadan siteyi kullanabilir miyim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="2"><a class="ikon-dugme" href="./2/duzenle/" aria-label="Hesap açmadan siteyi kullanabilir miyim? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Hesap açmadan siteyi kullanabilir miyim? sorusu" data-ipucu="Düzenle · Hesap açmadan siteyi kullanabilir miyim? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Hesap açmadan siteyi kullanabilir miyim? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="2" data-kalici-sil-adres="./2/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Hesap açmadan siteyi kullanabilir miyim? sorusu" data-ipucu="Sil · Hesap açmadan siteyi kullanabilir miyim? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="3" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="3" aria-label="Nasıl hesap açarım? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Nasıl hesap açarım?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Üyelik ve hesap</td>
+                  <td class="num" data-kolon="3">3 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Nasıl hesap açarım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Nasıl hesap açarım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Nasıl hesap açarım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="3"><a class="ikon-dugme" href="./3/duzenle/" aria-label="Nasıl hesap açarım? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Nasıl hesap açarım? sorusu" data-ipucu="Düzenle · Nasıl hesap açarım? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Nasıl hesap açarım? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="3" data-kalici-sil-adres="./3/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Nasıl hesap açarım? sorusu" data-ipucu="Sil · Nasıl hesap açarım? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="4" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="4" aria-label="Parolamı unuttum, ne yapmalıyım? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Parolamı unuttum, ne yapmalıyım?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Üyelik ve hesap</td>
+                  <td class="num" data-kolon="3">4 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Parolamı unuttum, ne yapmalıyım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Parolamı unuttum, ne yapmalıyım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Parolamı unuttum, ne yapmalıyım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="4"><a class="ikon-dugme" href="./4/duzenle/" aria-label="Parolamı unuttum, ne yapmalıyım? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Parolamı unuttum, ne yapmalıyım? sorusu" data-ipucu="Düzenle · Parolamı unuttum, ne yapmalıyım? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Parolamı unuttum, ne yapmalıyım? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="4" data-kalici-sil-adres="./4/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Parolamı unuttum, ne yapmalıyım? sorusu" data-ipucu="Sil · Parolamı unuttum, ne yapmalıyım? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                              </tbody>
+                                              <tbody><tr class="tablo-grup"><th colspan="7" scope="rowgroup" id="ssGrup-2" data-kolon="0"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Programlar · 5 soru</th></tr></tbody>
+              <tbody data-konu-id="2" aria-labelledby="ssGrup-2" data-ss-sira="">
+                                <tr data-id="5" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="5" aria-label="Programı yarıda bırakırsam ne olur? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Programı yarıda bırakırsam ne olur?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Programlar</td>
+                  <td class="num" data-kolon="3">1 / 5</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Programı yarıda bırakırsam ne olur? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Programı yarıda bırakırsam ne olur? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Programı yarıda bırakırsam ne olur? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="5"><a class="ikon-dugme" href="./5/duzenle/" aria-label="Programı yarıda bırakırsam ne olur? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Programı yarıda bırakırsam ne olur? sorusu" data-ipucu="Düzenle · Programı yarıda bırakırsam ne olur? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Programı yarıda bırakırsam ne olur? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="5" data-kalici-sil-adres="./5/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Programı yarıda bırakırsam ne olur? sorusu" data-ipucu="Sil · Programı yarıda bırakırsam ne olur? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="6" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="6" aria-label="Bir programı nasıl başlatırım? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Bir programı nasıl başlatırım?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Programlar</td>
+                  <td class="num" data-kolon="3">2 / 5</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Bir programı nasıl başlatırım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Bir programı nasıl başlatırım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Bir programı nasıl başlatırım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="6"><a class="ikon-dugme" href="./6/duzenle/" aria-label="Bir programı nasıl başlatırım? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Bir programı nasıl başlatırım? sorusu" data-ipucu="Düzenle · Bir programı nasıl başlatırım? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Bir programı nasıl başlatırım? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="6" data-kalici-sil-adres="./6/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Bir programı nasıl başlatırım? sorusu" data-ipucu="Sil · Bir programı nasıl başlatırım? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="7" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="7" aria-label="Aynı anda iki program yürütebilir miyim? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Aynı anda iki program yürütebilir miyim?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Programlar</td>
+                  <td class="num" data-kolon="3">3 / 5</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Aynı anda iki program yürütebilir miyim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Aynı anda iki program yürütebilir miyim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Aynı anda iki program yürütebilir miyim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="7"><a class="ikon-dugme" href="./7/duzenle/" aria-label="Aynı anda iki program yürütebilir miyim? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Aynı anda iki program yürütebilir miyim? sorusu" data-ipucu="Düzenle · Aynı anda iki program yürütebilir miyim? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Aynı anda iki program yürütebilir miyim? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="7" data-kalici-sil-adres="./7/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Aynı anda iki program yürütebilir miyim? sorusu" data-ipucu="Sil · Aynı anda iki program yürütebilir miyim? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="8" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="8" aria-label="Programlar ne kadar sürüyor? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Programlar ne kadar sürüyor?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Programlar</td>
+                  <td class="num" data-kolon="3">4 / 5</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Programlar ne kadar sürüyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Programlar ne kadar sürüyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Programlar ne kadar sürüyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="8"><a class="ikon-dugme" href="./8/duzenle/" aria-label="Programlar ne kadar sürüyor? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Programlar ne kadar sürüyor? sorusu" data-ipucu="Düzenle · Programlar ne kadar sürüyor? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Programlar ne kadar sürüyor? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="8" data-kalici-sil-adres="./8/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Programlar ne kadar sürüyor? sorusu" data-ipucu="Sil · Programlar ne kadar sürüyor? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="9" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="9" aria-label="Programdaki öğünleri kendime göre değiştirebilir miyim? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Programdaki öğünleri kendime göre değiştirebilir miyim?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Programlar</td>
+                  <td class="num" data-kolon="3">5 / 5</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Programdaki öğünleri kendime göre değiştirebilir miyim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Programdaki öğünleri kendime göre değiştirebilir miyim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Programdaki öğünleri kendime göre değiştirebilir miyim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="9"><a class="ikon-dugme" href="./9/duzenle/" aria-label="Programdaki öğünleri kendime göre değiştirebilir miyim? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Programdaki öğünleri kendime göre değiştirebilir miyim? sorusu" data-ipucu="Düzenle · Programdaki öğünleri kendime göre değiştirebilir miyim? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Programdaki öğünleri kendime göre değiştirebilir miyim? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="9" data-kalici-sil-adres="./9/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Programdaki öğünleri kendime göre değiştirebilir miyim? sorusu" data-ipucu="Sil · Programdaki öğünleri kendime göre değiştirebilir miyim? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                              </tbody>
+                                              <tbody><tr class="tablo-grup"><th colspan="7" scope="rowgroup" id="ssGrup-3" data-kolon="0"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Kişisel takip · 4 soru</th></tr></tbody>
+              <tbody data-konu-id="3" aria-labelledby="ssGrup-3" data-ss-sira="">
+                                <tr data-id="10" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="10" aria-label="Sağlık profilimi doldurmak zorunda mıyım? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Sağlık profilimi doldurmak zorunda mıyım?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Kişisel takip</td>
+                  <td class="num" data-kolon="3">1 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Sağlık profilimi doldurmak zorunda mıyım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Sağlık profilimi doldurmak zorunda mıyım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Sağlık profilimi doldurmak zorunda mıyım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="10"><a class="ikon-dugme" href="./10/duzenle/" aria-label="Sağlık profilimi doldurmak zorunda mıyım? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Sağlık profilimi doldurmak zorunda mıyım? sorusu" data-ipucu="Düzenle · Sağlık profilimi doldurmak zorunda mıyım? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Sağlık profilimi doldurmak zorunda mıyım? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="10" data-kalici-sil-adres="./10/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Sağlık profilimi doldurmak zorunda mıyım? sorusu" data-ipucu="Sil · Sağlık profilimi doldurmak zorunda mıyım? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="11" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="11" aria-label="Planım bölümü ne işe yarıyor? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Planım bölümü ne işe yarıyor?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Kişisel takip</td>
+                  <td class="num" data-kolon="3">2 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Planım bölümü ne işe yarıyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Planım bölümü ne işe yarıyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Planım bölümü ne işe yarıyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="11"><a class="ikon-dugme" href="./11/duzenle/" aria-label="Planım bölümü ne işe yarıyor? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Planım bölümü ne işe yarıyor? sorusu" data-ipucu="Düzenle · Planım bölümü ne işe yarıyor? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Planım bölümü ne işe yarıyor? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="11" data-kalici-sil-adres="./11/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Planım bölümü ne işe yarıyor? sorusu" data-ipucu="Sil · Planım bölümü ne işe yarıyor? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="12" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="12" aria-label="Günlük Takip sayfasında neleri kaydediyorum? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Günlük Takip sayfasında neleri kaydediyorum?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Kişisel takip</td>
+                  <td class="num" data-kolon="3">3 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Günlük Takip sayfasında neleri kaydediyorum? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Günlük Takip sayfasında neleri kaydediyorum? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Günlük Takip sayfasında neleri kaydediyorum? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="12"><a class="ikon-dugme" href="./12/duzenle/" aria-label="Günlük Takip sayfasında neleri kaydediyorum? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Günlük Takip sayfasında neleri kaydediyorum? sorusu" data-ipucu="Düzenle · Günlük Takip sayfasında neleri kaydediyorum? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Günlük Takip sayfasında neleri kaydediyorum? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="12" data-kalici-sil-adres="./12/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Günlük Takip sayfasında neleri kaydediyorum? sorusu" data-ipucu="Sil · Günlük Takip sayfasında neleri kaydediyorum? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="13" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="13" aria-label="Günlük takibime öğün nasıl eklerim? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Günlük takibime öğün nasıl eklerim?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Kişisel takip</td>
+                  <td class="num" data-kolon="3">4 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Günlük takibime öğün nasıl eklerim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Günlük takibime öğün nasıl eklerim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Günlük takibime öğün nasıl eklerim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="13"><a class="ikon-dugme" href="./13/duzenle/" aria-label="Günlük takibime öğün nasıl eklerim? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Günlük takibime öğün nasıl eklerim? sorusu" data-ipucu="Düzenle · Günlük takibime öğün nasıl eklerim? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Günlük takibime öğün nasıl eklerim? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="13" data-kalici-sil-adres="./13/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Günlük takibime öğün nasıl eklerim? sorusu" data-ipucu="Sil · Günlük takibime öğün nasıl eklerim? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                              </tbody>
+                                              <tbody><tr class="tablo-grup"><th colspan="7" scope="rowgroup" id="ssGrup-4" data-kolon="0"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Hesaplayıcılar ve testler · 4 soru</th></tr></tbody>
+              <tbody data-konu-id="4" aria-labelledby="ssGrup-4" data-ss-sira="">
+                                <tr data-id="14" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="14" aria-label="Hesaplayıcı sonuçları ne kadar güvenilir? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Hesaplayıcı sonuçları ne kadar güvenilir?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Hesaplayıcılar ve testler</td>
+                  <td class="num" data-kolon="3">1 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Hesaplayıcı sonuçları ne kadar güvenilir? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Hesaplayıcı sonuçları ne kadar güvenilir? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Hesaplayıcı sonuçları ne kadar güvenilir? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="14"><a class="ikon-dugme" href="./14/duzenle/" aria-label="Hesaplayıcı sonuçları ne kadar güvenilir? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Hesaplayıcı sonuçları ne kadar güvenilir? sorusu" data-ipucu="Düzenle · Hesaplayıcı sonuçları ne kadar güvenilir? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Hesaplayıcı sonuçları ne kadar güvenilir? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="14" data-kalici-sil-adres="./14/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Hesaplayıcı sonuçları ne kadar güvenilir? sorusu" data-ipucu="Sil · Hesaplayıcı sonuçları ne kadar güvenilir? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="15" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="15" aria-label="Hesaplayıcılar hangi formülleri kullanıyor? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Hesaplayıcılar hangi formülleri kullanıyor?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Hesaplayıcılar ve testler</td>
+                  <td class="num" data-kolon="3">2 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Hesaplayıcılar hangi formülleri kullanıyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Hesaplayıcılar hangi formülleri kullanıyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Hesaplayıcılar hangi formülleri kullanıyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="15"><a class="ikon-dugme" href="./15/duzenle/" aria-label="Hesaplayıcılar hangi formülleri kullanıyor? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Hesaplayıcılar hangi formülleri kullanıyor? sorusu" data-ipucu="Düzenle · Hesaplayıcılar hangi formülleri kullanıyor? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Hesaplayıcılar hangi formülleri kullanıyor? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="15" data-kalici-sil-adres="./15/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Hesaplayıcılar hangi formülleri kullanıyor? sorusu" data-ipucu="Sil · Hesaplayıcılar hangi formülleri kullanıyor? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="16" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="16" aria-label="Beden kütle indeksi ne anlama geliyor? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Beden kütle indeksi ne anlama geliyor?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Hesaplayıcılar ve testler</td>
+                  <td class="num" data-kolon="3">3 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Beden kütle indeksi ne anlama geliyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Beden kütle indeksi ne anlama geliyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Beden kütle indeksi ne anlama geliyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="16"><a class="ikon-dugme" href="./16/duzenle/" aria-label="Beden kütle indeksi ne anlama geliyor? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Beden kütle indeksi ne anlama geliyor? sorusu" data-ipucu="Düzenle · Beden kütle indeksi ne anlama geliyor? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Beden kütle indeksi ne anlama geliyor? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="16" data-kalici-sil-adres="./16/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Beden kütle indeksi ne anlama geliyor? sorusu" data-ipucu="Sil · Beden kütle indeksi ne anlama geliyor? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="17" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="17" aria-label="BKİ'm normal aralıkta çıktı, her şey yolunda mı demek? sorusunu seç"></label></td>                  <td data-kolon="1"><b>BKİ'm normal aralıkta çıktı, her şey yolunda mı demek?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Hesaplayıcılar ve testler</td>
+                  <td class="num" data-kolon="3">4 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="BKİ'm normal aralıkta çıktı, her şey yolunda mı demek? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="BKİ'm normal aralıkta çıktı, her şey yolunda mı demek? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="BKİ'm normal aralıkta çıktı, her şey yolunda mı demek? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="17"><a class="ikon-dugme" href="./17/duzenle/" aria-label="BKİ'm normal aralıkta çıktı, her şey yolunda mı demek? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="BKİ'm normal aralıkta çıktı, her şey yolunda mı demek? sorusu" data-ipucu="Düzenle · BKİ'm normal aralıkta çıktı, her şey yolunda mı demek? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="BKİ'm normal aralıkta çıktı, her şey yolunda mı demek? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="17" data-kalici-sil-adres="./17/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="BKİ'm normal aralıkta çıktı, her şey yolunda mı demek? sorusu" data-ipucu="Sil · BKİ'm normal aralıkta çıktı, her şey yolunda mı demek? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                              </tbody>
+                                              <tbody><tr class="tablo-grup"><th colspan="7" scope="rowgroup" id="ssGrup-5" data-kolon="0"><i class="fa-solid fa-carrot" aria-hidden="true"></i> Besin kütüphanesi · 3 soru</th></tr></tbody>
+              <tbody data-konu-id="5" aria-labelledby="ssGrup-5" data-ss-sira="">
+                                <tr data-id="18" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="18" aria-label="Besin Kütüphanesi'nde ne var? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Besin Kütüphanesi'nde ne var?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-carrot" aria-hidden="true"></i> Besin kütüphanesi</td>
+                  <td class="num" data-kolon="3">1 / 3</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Besin Kütüphanesi'nde ne var? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Besin Kütüphanesi'nde ne var? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Besin Kütüphanesi'nde ne var? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="18"><a class="ikon-dugme" href="./18/duzenle/" aria-label="Besin Kütüphanesi'nde ne var? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Besin Kütüphanesi'nde ne var? sorusu" data-ipucu="Düzenle · Besin Kütüphanesi'nde ne var? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Besin Kütüphanesi'nde ne var? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="18" data-kalici-sil-adres="./18/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Besin Kütüphanesi'nde ne var? sorusu" data-ipucu="Sil · Besin Kütüphanesi'nde ne var? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="19" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="19" aria-label="Bir besini nasıl bulurum? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Bir besini nasıl bulurum?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-carrot" aria-hidden="true"></i> Besin kütüphanesi</td>
+                  <td class="num" data-kolon="3">2 / 3</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Bir besini nasıl bulurum? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Bir besini nasıl bulurum? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Bir besini nasıl bulurum? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="19"><a class="ikon-dugme" href="./19/duzenle/" aria-label="Bir besini nasıl bulurum? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Bir besini nasıl bulurum? sorusu" data-ipucu="Düzenle · Bir besini nasıl bulurum? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Bir besini nasıl bulurum? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="19" data-kalici-sil-adres="./19/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Bir besini nasıl bulurum? sorusu" data-ipucu="Sil · Bir besini nasıl bulurum? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="20" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="20" aria-label="Besin Değerleri sayfasındaki sekmeler ne işe yarıyor? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Besin Değerleri sayfasındaki sekmeler ne işe yarıyor?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-carrot" aria-hidden="true"></i> Besin kütüphanesi</td>
+                  <td class="num" data-kolon="3">3 / 3</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Besin Değerleri sayfasındaki sekmeler ne işe yarıyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Besin Değerleri sayfasındaki sekmeler ne işe yarıyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Besin Değerleri sayfasındaki sekmeler ne işe yarıyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="20"><a class="ikon-dugme" href="./20/duzenle/" aria-label="Besin Değerleri sayfasındaki sekmeler ne işe yarıyor? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Besin Değerleri sayfasındaki sekmeler ne işe yarıyor? sorusu" data-ipucu="Düzenle · Besin Değerleri sayfasındaki sekmeler ne işe yarıyor? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Besin Değerleri sayfasındaki sekmeler ne işe yarıyor? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="20" data-kalici-sil-adres="./20/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Besin Değerleri sayfasındaki sekmeler ne işe yarıyor? sorusu" data-ipucu="Sil · Besin Değerleri sayfasındaki sekmeler ne işe yarıyor? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                              </tbody>
+                                              <tbody><tr class="tablo-grup"><th colspan="7" scope="rowgroup" id="ssGrup-6" data-kolon="0"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Beslenme kavramları · 4 soru</th></tr></tbody>
+              <tbody data-konu-id="6" aria-labelledby="ssGrup-6" data-ss-sira="">
+                                <tr data-id="21" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="21" aria-label="Kahvaltı yapmazsam kilo alır mıyım? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Kahvaltı yapmazsam kilo alır mıyım?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Beslenme kavramları</td>
+                  <td class="num" data-kolon="3">1 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Kahvaltı yapmazsam kilo alır mıyım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Kahvaltı yapmazsam kilo alır mıyım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Kahvaltı yapmazsam kilo alır mıyım? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="21"><a class="ikon-dugme" href="./21/duzenle/" aria-label="Kahvaltı yapmazsam kilo alır mıyım? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Kahvaltı yapmazsam kilo alır mıyım? sorusu" data-ipucu="Düzenle · Kahvaltı yapmazsam kilo alır mıyım? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Kahvaltı yapmazsam kilo alır mıyım? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="21" data-kalici-sil-adres="./21/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Kahvaltı yapmazsam kilo alır mıyım? sorusu" data-ipucu="Sil · Kahvaltı yapmazsam kilo alır mıyım? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="22" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="22" aria-label="Akşam geç yemek kilo aldırır mı? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Akşam geç yemek kilo aldırır mı?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Beslenme kavramları</td>
+                  <td class="num" data-kolon="3">2 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Akşam geç yemek kilo aldırır mı? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Akşam geç yemek kilo aldırır mı? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Akşam geç yemek kilo aldırır mı? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="22"><a class="ikon-dugme" href="./22/duzenle/" aria-label="Akşam geç yemek kilo aldırır mı? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Akşam geç yemek kilo aldırır mı? sorusu" data-ipucu="Düzenle · Akşam geç yemek kilo aldırır mı? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Akşam geç yemek kilo aldırır mı? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="22" data-kalici-sil-adres="./22/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Akşam geç yemek kilo aldırır mı? sorusu" data-ipucu="Sil · Akşam geç yemek kilo aldırır mı? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="23" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="23" aria-label="Öğün atlamak zararlı mı? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Öğün atlamak zararlı mı?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Beslenme kavramları</td>
+                  <td class="num" data-kolon="3">3 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Öğün atlamak zararlı mı? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Öğün atlamak zararlı mı? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Öğün atlamak zararlı mı? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="23"><a class="ikon-dugme" href="./23/duzenle/" aria-label="Öğün atlamak zararlı mı? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Öğün atlamak zararlı mı? sorusu" data-ipucu="Düzenle · Öğün atlamak zararlı mı? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Öğün atlamak zararlı mı? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="23" data-kalici-sil-adres="./23/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Öğün atlamak zararlı mı? sorusu" data-ipucu="Sil · Öğün atlamak zararlı mı? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="24" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="24" aria-label="Ara öğün yemek şart mı? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Ara öğün yemek şart mı?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Beslenme kavramları</td>
+                  <td class="num" data-kolon="3">4 / 4</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"><span class="durum-hapi ikonlu basari"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Şeritte</span></td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Ara öğün yemek şart mı? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Ara öğün yemek şart mı? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Ara öğün yemek şart mı? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="24"><a class="ikon-dugme" href="./24/duzenle/" aria-label="Ara öğün yemek şart mı? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Ara öğün yemek şart mı? sorusu" data-ipucu="Düzenle · Ara öğün yemek şart mı? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Ara öğün yemek şart mı? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="24" data-kalici-sil-adres="./24/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Ara öğün yemek şart mı? sorusu" data-ipucu="Sil · Ara öğün yemek şart mı? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                              </tbody>
+                                              <tbody><tr class="tablo-grup"><th colspan="7" scope="rowgroup" id="ssGrup-7" data-kolon="0"><i class="fa-solid fa-crown" aria-hidden="true"></i> Pro ve ödeme · 3 soru</th></tr></tbody>
+              <tbody data-konu-id="7" aria-labelledby="ssGrup-7" data-ss-sira="">
+                                <tr data-id="25" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="25" aria-label="Tek üyelikle her şey mi açılıyor? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Tek üyelikle her şey mi açılıyor?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-crown" aria-hidden="true"></i> Pro ve ödeme</td>
+                  <td class="num" data-kolon="3">1 / 3</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"> — </td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Tek üyelikle her şey mi açılıyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Tek üyelikle her şey mi açılıyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Tek üyelikle her şey mi açılıyor? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="25"><a class="ikon-dugme" href="./25/duzenle/" aria-label="Tek üyelikle her şey mi açılıyor? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Tek üyelikle her şey mi açılıyor? sorusu" data-ipucu="Düzenle · Tek üyelikle her şey mi açılıyor? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Tek üyelikle her şey mi açılıyor? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="25" data-kalici-sil-adres="./25/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Tek üyelikle her şey mi açılıyor? sorusu" data-ipucu="Sil · Tek üyelikle her şey mi açılıyor? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="26" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="26" aria-label="Kart bilgilerim güvende mi? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Kart bilgilerim güvende mi?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-crown" aria-hidden="true"></i> Pro ve ödeme</td>
+                  <td class="num" data-kolon="3">2 / 3</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"> — </td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Kart bilgilerim güvende mi? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Kart bilgilerim güvende mi? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Kart bilgilerim güvende mi? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="26"><a class="ikon-dugme" href="./26/duzenle/" aria-label="Kart bilgilerim güvende mi? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Kart bilgilerim güvende mi? sorusu" data-ipucu="Düzenle · Kart bilgilerim güvende mi? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Kart bilgilerim güvende mi? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="26" data-kalici-sil-adres="./26/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Kart bilgilerim güvende mi? sorusu" data-ipucu="Sil · Kart bilgilerim güvende mi? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                                                <tr data-id="27" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td class="sec" data-kolon="0"><label><input type="checkbox" form="ssToplu" name="idler[]" value="27" aria-label="Pro üyeliğimi istediğim zaman iptal edebilir miyim? sorusunu seç"></label></td>                  <td data-kolon="1"><b>Pro üyeliğimi istediğim zaman iptal edebilir miyim?</b></td>
+                  <td data-kolon="2"><i class="fa-solid fa-crown" aria-hidden="true"></i> Pro ve ödeme</td>
+                  <td class="num" data-kolon="3">3 / 3</td>
+                  <td data-kolon="4"><span class="durum-hapi basari">Yayında</span></td>
+                  <td data-kolon="5" class="gizli"> — </td>
+                  <td class="eylem" data-kolon="6"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Pro üyeliğimi istediğim zaman iptal edebilir miyim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Pro üyeliğimi istediğim zaman iptal edebilir miyim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Pro üyeliğimi istediğim zaman iptal edebilir miyim? — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssSiraForm" name="sira[]" value="27"><a class="ikon-dugme" href="./27/duzenle/" aria-label="Pro üyeliğimi istediğim zaman iptal edebilir miyim? sorusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Pro üyeliğimi istediğim zaman iptal edebilir miyim? sorusu" data-ipucu="Düzenle · Pro üyeliğimi istediğim zaman iptal edebilir miyim? sorusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a><button class="ikon-dugme yikici" type="button" aria-label="Pro üyeliğimi istediğim zaman iptal edebilir miyim? sorusunu sil" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="27" data-kalici-sil-adres="./27/sil/" data-kalici-sil-geri="./" data-ipucu-eylem="Sil" data-ipucu-nesne="Pro üyeliğimi istediğim zaman iptal edebilir miyim? sorusu" data-ipucu="Sil · Pro üyeliğimi istediğim zaman iptal edebilir miyim? sorusu"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></div></td>
+                </tr>
+                                            </tbody>
+                          </table>
+          </div>
+        </div>
+
+                <form method="POST" action="./sira/" id="ssSiraForm" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>        <div class="kart-alt form-eylem cubuk-sabit">
+          <span class="not"><b>7 konu</b> · 27 soru. Tutamaktan sürükle ya da ↑/↓ ile taşı; sıra konu içindedir. Kaydedilene kadar Çözüm Merkezi'nde değişmez.</span>
+                    <div class="eylem-satiri">
+            <a class="dugme hayalet" href="./"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Değişiklikleri geri al</a>
+            <button class="dugme birincil" type="submit" form="ssSiraForm"><i class="fa-solid fa-check" aria-hidden="true"></i> Sırayı kaydet</button>
+          </div>
+                  </div>
+              </div>
+      </div>
+
+      
+      <div role="tabpanel" aria-label="Konular" hidden="">
+      <div class="kart panel" data-pano="ss-kategori" id="ssKonular">
+        <div class="kart-bas">
+          <div>
+            <p>Çözüm Merkezi'nde her konu bir sekmedir; sorular konusunun sekmesinde görünür. Buradaki sıra, sekmelerin soldan sağa sırasıdır.</p></div>
+          <div class="eylem-satiri"><a class="dugme hayalet kucuk" href="./konular/yeni/"><i class="fa-solid fa-plus" aria-hidden="true"></i> Yeni konu</a></div>        </div>
+        <div class="kart-govde bosluksuz">
+          <div class="tablo-kap gomulu">
+            <table class="tablo panel" id="ssKonuTablo">
+              <caption class="yalniz-okuyucu">Konular — 7 kayıt</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-kolon="1">Konu</th>
+                  <th scope="col" data-kolon="2">Kullanım</th>
+                  <th scope="col" data-kolon="3">Durum</th>
+                  <th class="eylem" scope="col" data-kolon="4">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="ssKonuGovde" data-ss-konu-sira="">
+                                <tr data-id="1" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td data-kolon="1"><b><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Üyelik ve hesap</b></td>
+                  <td class="num" data-kolon="2"><a href="./?suz%5Bkonu%5D=uyelik-hesap">4 soru</a></td>
+                  <td data-kolon="3"><span class="durum-hapi basari">Aktif</span></td>
+                  <td class="eylem" data-kolon="4"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Üyelik ve hesap — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Üyelik ve hesap — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Üyelik ve hesap — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssKonuSiraForm" name="sira[]" value="1"><a class="ikon-dugme" href="./konular/1/duzenle/" aria-label="Üyelik ve hesap konusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Üyelik ve hesap konusu" data-ipucu="Düzenle · Üyelik ve hesap konusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></div></td>
+                </tr>
+                                <tr data-id="2" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td data-kolon="1"><b><i class="fa-solid fa-list-check" aria-hidden="true"></i> Programlar</b></td>
+                  <td class="num" data-kolon="2"><a href="./?suz%5Bkonu%5D=programlar">5 soru</a></td>
+                  <td data-kolon="3"><span class="durum-hapi basari">Aktif</span></td>
+                  <td class="eylem" data-kolon="4"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Programlar — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Programlar — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Programlar — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssKonuSiraForm" name="sira[]" value="2"><a class="ikon-dugme" href="./konular/2/duzenle/" aria-label="Programlar konusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Programlar konusu" data-ipucu="Düzenle · Programlar konusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></div></td>
+                </tr>
+                                <tr data-id="3" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td data-kolon="1"><b><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Kişisel takip</b></td>
+                  <td class="num" data-kolon="2"><a href="./?suz%5Bkonu%5D=kisisel-takip">4 soru</a></td>
+                  <td data-kolon="3"><span class="durum-hapi basari">Aktif</span></td>
+                  <td class="eylem" data-kolon="4"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Kişisel takip — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Kişisel takip — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Kişisel takip — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssKonuSiraForm" name="sira[]" value="3"><a class="ikon-dugme" href="./konular/3/duzenle/" aria-label="Kişisel takip konusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Kişisel takip konusu" data-ipucu="Düzenle · Kişisel takip konusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></div></td>
+                </tr>
+                                <tr data-id="4" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td data-kolon="1"><b><i class="fa-solid fa-calculator" aria-hidden="true"></i> Hesaplayıcılar ve testler</b></td>
+                  <td class="num" data-kolon="2"><a href="./?suz%5Bkonu%5D=araclar-testler">4 soru</a></td>
+                  <td data-kolon="3"><span class="durum-hapi basari">Aktif</span></td>
+                  <td class="eylem" data-kolon="4"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Hesaplayıcılar ve testler — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Hesaplayıcılar ve testler — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Hesaplayıcılar ve testler — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssKonuSiraForm" name="sira[]" value="4"><a class="ikon-dugme" href="./konular/4/duzenle/" aria-label="Hesaplayıcılar ve testler konusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Hesaplayıcılar ve testler konusu" data-ipucu="Düzenle · Hesaplayıcılar ve testler konusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></div></td>
+                </tr>
+                                <tr data-id="5" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td data-kolon="1"><b><i class="fa-solid fa-carrot" aria-hidden="true"></i> Besin kütüphanesi</b></td>
+                  <td class="num" data-kolon="2"><a href="./?suz%5Bkonu%5D=besin-kutuphanesi">3 soru</a></td>
+                  <td data-kolon="3"><span class="durum-hapi basari">Aktif</span></td>
+                  <td class="eylem" data-kolon="4"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Besin kütüphanesi — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Besin kütüphanesi — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Besin kütüphanesi — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssKonuSiraForm" name="sira[]" value="5"><a class="ikon-dugme" href="./konular/5/duzenle/" aria-label="Besin kütüphanesi konusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Besin kütüphanesi konusu" data-ipucu="Düzenle · Besin kütüphanesi konusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></div></td>
+                </tr>
+                                <tr data-id="6" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td data-kolon="1"><b><i class="fa-solid fa-book-open" aria-hidden="true"></i> Beslenme kavramları</b></td>
+                  <td class="num" data-kolon="2"><a href="./?suz%5Bkonu%5D=beslenme-kavramlari">4 soru</a></td>
+                  <td data-kolon="3"><span class="durum-hapi basari">Aktif</span></td>
+                  <td class="eylem" data-kolon="4"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Beslenme kavramları — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Beslenme kavramları — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Beslenme kavramları — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssKonuSiraForm" name="sira[]" value="6"><a class="ikon-dugme" href="./konular/6/duzenle/" aria-label="Beslenme kavramları konusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Beslenme kavramları konusu" data-ipucu="Düzenle · Beslenme kavramları konusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></div></td>
+                </tr>
+                                <tr data-id="7" data-tekrar-kuruldu="1" class="tekrar-satiri">
+                  <td data-kolon="1"><b><i class="fa-solid fa-crown" aria-hidden="true"></i> Pro ve ödeme</b></td>
+                  <td class="num" data-kolon="2"><a href="./?suz%5Bkonu%5D=pro">3 soru</a></td>
+                  <td data-kolon="3"><span class="durum-hapi basari">Aktif</span></td>
+                  <td class="eylem" data-kolon="4"><div class="satir-eylem"><button class="ikon-dugme tekrar-tutamak" type="button" draggable="true" aria-label="Pro ve ödeme — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu="Pro ve ödeme — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır" data-ipucu-eylem="Pro ve ödeme — bir aşağı taşı; sürüklenebilir, ok tuşlarıyla da sıralanır"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button><input type="hidden" form="ssKonuSiraForm" name="sira[]" value="7"><a class="ikon-dugme" href="./konular/7/duzenle/" aria-label="Pro ve ödeme konusunu düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Pro ve ödeme konusu" data-ipucu="Düzenle · Pro ve ödeme konusu"><i class="fa-solid fa-pen" aria-hidden="true"></i></a></div></td>
+                </tr>
+                              </tbody>
+            </table>
+          </div>
+        </div>
+        <form method="POST" action="./konular/sira/" id="ssKonuSiraForm" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>        <div class="kart-alt form-eylem">
+          <span class="not">Tutamaktan sürükle ya da ↑/↓ ile taşı; sıra kaydedilene kadar Çözüm Merkezi'nde değişmez.  Pasif konu sekmede görünmez.</span>
+                    <div class="eylem-satiri">
+            <a class="dugme hayalet" href="./?sekme=ss-kategori"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Değişiklikleri geri al</a>
+            <button class="dugme birincil" type="submit" form="ssKonuSiraForm"><i class="fa-solid fa-check" aria-hidden="true"></i> Sırayı kaydet</button>
+          </div>
+                  </div>
+      </div>
+      </div>
+      </div>
+
+      
+      </div>
+    </main>
+    <script src="../../panel/panel.js?v=b5d8ffd9517a"></script>
+    <script src="../../vendor/tinymce/7.3.0/tinymce.min.js?v=19433a7fb75b"></script>
+    <script src="../../vendor/flatpickr/4.6.13/flatpickr.min.js?v=1eeab1cb7794"></script>
+    <script src="../../vendor/flatpickr/4.6.13/l10n/tr.js?v=d14f62d02aa4"></script>
+    <script src="../../kanon/admin-editor-tr.js?v=df29684849a3"></script>
+    <script src="../../kanon/admin-ikon-kutuphane.js?v=891e48f93dc0"></script>
+    <script src="../../kanon/admin-veri.js?v=b2a9b3ced3e4"></script>
+    <script>window.DM_DILLER = [{"kod":"tr","ad":"T\u00fcrk\u00e7e","varsayilan":true,"yedek":true},{"kod":"en","ad":"\u0130ngilizce","varsayilan":false,"yedek":false},{"kod":"de","ad":"Almanca \u00b7 Taslak","varsayilan":false,"yedek":false},{"kod":"es","ad":"\u0130spanyolca \u00b7 Taslak","varsayilan":false,"yedek":false},{"kod":"ru","ad":"Rus\u00e7a \u00b7 Taslak","varsayilan":false,"yedek":false}];</script>
+    <script src="../../kanon/admin-kit.js?v=1672eb532e45"></script>
+    <script src="../../kanon/admin-editor.js?v=4412b802f8ee"></script>
+    <script src="../../kanon/admin-tarih.js?v=d26ba373b033"></script>
+    <script src="../../panel/diet-ek.js?v=3c9f42d50f2d"></script>
+    <script src="../../panel/menu-gruplari.js?v=38da23fad450"></script>
+    
+    <script src="../../f5/yonetim-canli-arama.js?v=28c7c3fce77f"></script><div class="yalniz-okuyucu" id="canliAramaDurumu" role="status" aria-live="polite" aria-atomic="true"></div>
+        <link rel="stylesheet" href="../../f5/yonetim-zil.css?v=57fa5b080b59">
+    <script src="../../f5/diyetisyen-zil.js?v=7cb6896662de" defer=""></script>
+    <script src="../../f5/yonetim-sss-index.js?v=646f4f899370"></script>
+
+
+</body></html>

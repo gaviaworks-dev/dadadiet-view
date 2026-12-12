@@ -1,0 +1,75 @@
+/* Ana sayfa Dada Gourmet bölümü (revize 19.11 A, Beyar). Diet'in Dada Gastro bölümünün (`gastro-bolumu.css`) birebir kopyası; yalnız sınıf
+   öneki ve renkler Gourmet'in: birincil #742982, koyu #5F226B / #521D5C (canlı dadagourmet.com `tokens` --tomato / --tomato-deep), zemin
+   Gourmet'in açık tonu #EDE4EF → #F7F2F8 (canlı --tomato-tint). Ölçüler, kırılımlar ve DOM Gastro bölümüyle aynı (donörler:
+   https://dadagourmet.com/ `section.gastro-bolum` / `section.diet-bolum`, https://dadagastro.com/ `section.diet-bolum`).
+   #742982 beyazda 8,6:1; "Keşfet" ve çip yazısı yine koyu tonda (Gastro bölümünün kuralı). */
+.gourmet-bolum { --gmb-marka: #742982; --gmb-koyu: #5F226B; --gmb-murekkep: #521D5C; --gmb-cizgi: #E8E2D8; --gmb-kenar: #ECECEC; --gmb-metin: #211E16;
+  --gmb-soluk: #6F6F6F; --gmb-kart-soluk: #6F655D; --gmb-gecis: cubic-bezier(.22, .61, .36, 1);
+  padding: 74px 0; background: linear-gradient(180deg, #EDE4EF 0%, #F7F2F8 100%); color: var(--gmb-metin); font-family: "Gilroy", system-ui, sans-serif; }
+/* Başlık ızgarası = kanon `.sec-head`: etiket 1. satır, başlık + "Tümünü Gör" 2. satır (ortalı), alt metin 3. satır. */
+.gourmet-bolum__bas { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; margin-bottom: 34px; }
+.gourmet-bolum__bas > div:first-child { display: contents; }
+.gourmet-bolum__etiket { grid-row: 1; grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  color: var(--gmb-marka); line-height: 1; }
+/* P15 (Beyar 21.11): eyebrow solundaki çizgi (::before) kaldırıldı; ikon + etiket metni kalır. Bağlamsal ::before renk kuralları artık etkisiz. */
+.gourmet-bolum__logo { display: block; flex: none; width: auto; height: 18px; color: var(--gmb-marka); }
+.gourmet-bolum__logo path { fill: currentColor; }
+/* Başlık ve kart başlığı Gastro'daki gibi "Gilroy" 700 (Gastro'da yalnız Medium yüzü yüklü, 700 onun kalınlaştırılmışı); "GilroyBd"
+   (ExtraBold) Diet'te daha kalın görünüyordu (Beyar EK 19.11 00:32 m.2). */
+.gourmet-bolum h2 { grid-row: 2; grid-column: 1; margin: 0; font-family: "Gilroy", system-ui, sans-serif; font-size: 34px; line-height: 1.12;
+  font-weight: 700; letter-spacing: -.02em; color: var(--gmb-metin); }
+.gourmet-bolum__aciklama { text-align: left; grid-row: 3; grid-column: 1 / -1; max-width: 520px; margin: 10px 0 0; font-size: 15.5px; line-height: 1.55; font-weight: 500;
+  color: var(--gmb-soluk); }
+.gourmet-bolum__tumu { grid-row: 2; grid-column: 2; align-self: center; display: inline-flex; flex: none; align-items: center; gap: 9px; padding: 11px 18px;
+  border: 1px solid var(--gmb-marka); border-radius: 12px; background: var(--gmb-marka); color: #fff; font-size: 13.5px; font-weight: 700; line-height: 1.55;
+  white-space: nowrap; text-decoration: none; transition: .25s var(--gmb-gecis); }
+.gourmet-bolum__tumu i { font-size: 13px; transition: .25s var(--gmb-gecis); }
+.gourmet-bolum__tumu:hover { background: #fff; border-color: var(--gmb-marka); color: var(--gmb-murekkep); }
+.gourmet-bolum__tumu:hover i { transform: translateX(3px); }
+.gourmet-bolum__tumu:focus-visible, .gourmet-kart__bag:focus-visible { outline: 3px solid var(--gmb-marka); outline-offset: 3px; }
+/* Ray: geniş ekranda dört eşit sütun (1176px kapta Gastro'nun 274px kartlarıyla aynı), 26px aralık; kanonun 6px üst / 10px alt payı. */
+.gourmet-bolum__ray { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; padding: 6px 2px 10px; }
+.gourmet-kart { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--gmb-kenar); border-radius: 16px; background: #fff;
+  box-shadow: 0 1px 2px rgba(33, 30, 22, .04), 0 2px 6px rgba(33, 30, 22, .05); transition: .3s var(--gmb-gecis); }
+.gourmet-kart:hover { transform: translateY(-6px); border-color: #DCDCDC; }
+.gourmet-kart__medya { position: relative; height: 200px; overflow: hidden; background: #EFE8F0; }
+.gourmet-kart__medya img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--gmb-gecis); }
+.gourmet-kart:hover .gourmet-kart__medya img { transform: scale(1.04); }
+.gourmet-kart__cip { position: absolute; top: 13px; left: 13px; z-index: 1; padding: 6px 12px; border-radius: 8px; background: rgba(255, 255, 255, .94);
+  color: var(--gmb-murekkep); font-size: 11.5px; font-weight: 700; line-height: 1.55; letter-spacing: .02em; }
+.gourmet-kart__govde { display: flex; flex: 1; flex-direction: column; padding: 17px 18px 19px; }
+.gourmet-kart h3 { margin: 0; font-family: "Gilroy", system-ui, sans-serif; font-size: 18px; line-height: 1.12; font-weight: 700;
+  letter-spacing: -.01em; color: var(--gmb-metin); transition: color .3s var(--gmb-gecis); }
+.gourmet-kart__bag { color: inherit; text-decoration: none; }
+.gourmet-kart__bag::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.gourmet-kart:hover h3 { color: var(--gmb-marka); }
+/* Gastro bölümünden tek fark: v2 gövdesinin `p` hizası (iki yana yasla) kart metnine sızmasın; iki satıra inen metin boşluklu görünüyordu. */
+.gourmet-kart__metin { text-align: left; margin: 6px 0 0; font-size: 14px; line-height: 1.4; font-weight: 500; color: var(--gmb-kart-soluk); }
+.gourmet-kart__alt { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--gmb-cizgi);
+  font-size: 14px; font-weight: 700; color: var(--gmb-koyu); }
+.gourmet-kart__metin + .gourmet-kart__alt { margin-top: 14px; }
+@media (max-width: 1024px) {
+  .gourmet-bolum h2 { font-size: 30px; }
+  /* Gastro'da bu aralıkta ray 274px kartlarla yatay kayar (`.row-track`). */
+  .gourmet-bolum__ray { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .gourmet-bolum__ray::-webkit-scrollbar { display: none; }
+  .gourmet-kart { flex: none; width: 274px; scroll-snap-align: start; }
+}
+@media (max-width: 640px) {
+  .gourmet-bolum { padding: 44px 0; }
+  .gourmet-bolum__bas { column-gap: 14px; margin-bottom: 24px; }
+  .gourmet-bolum h2 { font-size: 24px; }
+  .gourmet-bolum__aciklama { font-size: 14.5px; }
+  /* Kanon: "Tümünü Gör" alt metnin altına, sola (4. satır, 14px üst boşluk). */
+  .gourmet-bolum__tumu { grid-row: 4; grid-column: 1 / -1; justify-self: start; margin-top: 14px; }
+  .gourmet-bolum__ray { gap: 14px; padding: 6px 2px; }
+  .gourmet-kart { width: 80vw; max-width: 310px; }
+  .gourmet-kart__medya { height: 210px; }
+}
+/* Yüzen düğmeler bandın kutusunun üstüne geldiği sürece gizlenir (Gastro bölümünün kuralı, kendi sınıfıyla; parçadaki betik koyar). */
+html.yuzen-gourmet-bantta :is(.basa-don, #toTop, #msjFab) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+  transition: opacity .2s ease, visibility .2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .gourmet-kart, .gourmet-kart__medya img, .gourmet-bolum__tumu, .gourmet-bolum__tumu i, .gourmet-kart h3 { transition: none; }
+  .gourmet-kart:hover, .gourmet-kart:hover .gourmet-kart__medya img, .gourmet-bolum__tumu:hover i { transform: none; }
+}

@@ -1,0 +1,42 @@
+/* kaynak: DadaGastro@9911d7ed98:public/f5/yonetim-tarif-form.css · uyarlama: Diet malzeme kartında "Besin" alanı ızgaranın üstünde (malzeme ızgarası G ile aynı kural); eklendi: besin aramasının listesi ve satırın hesap durumu (§4) */
+/* ═══════════════════════════════════════════════════════════════════════
+   admin-tarif-form · M06 · TARİF SİHİRBAZI (G Y06) — yalnız kanonda olmayan.
+   ───────────────────────────────────────────────────────────────────────
+   Adım şeridi kanonun `.adim-serit`idir (public "Tarif ekle" sihirbazı,
+   LK-Y27) ve formun iskeleti ortak kalıptan gelir (`form-duzeni`). Şeridin
+   sekme durumları (tıklanabilir, seçili, hatalı, odak), tek satır ve eşit
+   aralık panel form standardındadır (`yonetim-sayfa-form.css` §7 · §8);
+   burada yalnız sihirbaza özgü olan kalır: henüz açılmamış adım ve
+   İleri/Geri'nin şeridi görünür alana getirmesi. Renk, ölçü ve katman kanon
+   tokenlarından; yeni renk ya da yeni ölçü açılmadı. Her kural formun
+   kendi kabına (`[data-tarif-form]`) bağlıdır.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* 1 · `hidden` her zaman gizler. Kanonun `.dugme`si ve alan kapları kendi
+   `display`ını taşıyor ve tarayıcının `[hidden]` kuralını eziyor: İleri/Geri
+   düğmesi ve durumdan bağımsız tarih alanı gizlenemiyordu. */
+.yetkili [data-tarif-form] [hidden]{ display:none !important; }
+
+/* 2 · ADIM ŞERİDİ — sihirbaza özgü durumlar. */
+/* İleri/Geri şeridi görünür alana getirir; üst çubuğun altında kalmasın. */
+.yetkili [data-tarif-form] .adim-serit{ scroll-margin-top:calc(var(--kit-ust-h) + var(--bosluk-16)); }
+/* Yeni tarifte sırası gelmemiş adım. */
+.yetkili [data-tarif-form] .adim-serit li[aria-disabled="true"]{ cursor:not-allowed; opacity:.45; }
+
+/* 3 · MALZEME KARTI (Y06 kalanı, ekip 4, 29 Eyl): malzeme öğesi iki iç içe tekrarlı grubun içinde; grubun ve
+   öğenin numara ve düğme sütunları gövdeye 350 px bırakıyor (1440, ölçüldü). Üç sütunda "Malzeme adı" 106 px'e
+   düşüyor ve etiketler iki satıra kırılıyordu (standart: tek satır etiket). Geniş ekranda: Miktar ve Birim bir
+   satırda yan yana, Malzeme adı altında tam genişlikte; Açıklama ve Alternatif tam genişlikte, alt alta. Sıra
+   belgenin sırası ("2 · su bardağı · un"). 640 px ve altında kitin kuralı zaten her ızgarayı tek sütuna indiriyor. */
+@media (min-width:641px){
+  .yetkili [data-tarif-form] [data-tekrarli-grup][data-ad="malzemeler"] .adim-govde > .alan-izgara.c3{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .yetkili [data-tarif-form] [data-tekrarli-grup][data-ad="malzemeler"] .adim-govde > .alan-izgara.c3 > .alan:nth-child(3){ grid-column:1 / -1; }
+  .yetkili [data-tarif-form] [data-tekrarli-grup][data-ad="malzemeler"] .adim-govde > .alan-izgara.c2{ grid-template-columns:minmax(0,1fr); }
+}
+
+/* 4 · BESİN ARAMASI VE SATIRIN HESAP DURUMU (eklendi, Diet'e özgü içerik). Liste kanonun `.acilir-yuzey`i
+   (`.acilir-kap` içinde, kutunun altında); boş sonuç satırı kanonun `.acilir-bos`u. Hesap durumu kanonun
+   `.alan-yardim`ıdır; yalnız çevrilemeyen satır uyarı renginde. */
+.yetkili [data-tarif-form] [data-tf-besin-liste]{ max-height:280px; }
+.yetkili [data-tarif-form] [data-tf-satir-durumu="cevrilemedi"]{ color:var(--uyari); }
+.yetkili [data-tarif-form] [data-tf-satir-durumu="hesapta"] > i{ color:var(--aksan-koyu); }

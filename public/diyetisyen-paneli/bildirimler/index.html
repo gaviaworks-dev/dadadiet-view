@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr" data-kok="../../" data-bugun="2026-12-12" data-oturum="1" class="kit-ipucu-js"><head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="Shl4zMFSJ9HSjGJ4XjjC2JmI4eDnhSim75UhA8wn">
+<title>Bildirimler · Dada Diet</title>
+
+<link rel="icon" href="../../favicon.ico">
+
+<meta name="panel-bildirim" content="[]">
+<link rel="stylesheet" href="../../assets/diet-public/fontawesome/css/all.min.css?v=c84e8169">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/taban.css?v=52b7d9a5">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/tokenlar.css?v=9e3033b0">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/diet.css?v=663c4c57">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/bilesenler.css?v=8fda7f12">
+<link rel="stylesheet" href="../../kanon/admin.css?v=2850d2d501e6">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/ek-bilesenler.css?v=656ece41">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/canli-ek.css?v=81eb1f90">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/mobil/kabuk.css?v=73fa82f9">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/mobil/sayfa.css?v=2cf583d6">
+<link rel="stylesheet" href="../../assets/diet-public/css/v2/mobil/panel.css?v=f6d6f2b8">
+<script src="../../assets/diet-public/js/v2/panel/panel.js?v=5e5baee4" defer=""></script>
+<script src="../../assets/diet-public/js/v2/panel/kit-adres-eki.js?v=2cd90593" defer=""></script>
+<script src="../../assets/diet-public/js/v2/panel/kit-gorsel-muaf.js?v=ec039f05" defer=""></script>
+<script src="../../kanon/admin-kit.js?v=1672eb532e45" defer=""></script>
+<script src="../../assets/diet-public/js/v2/canli.js?v=0e8a18f7" defer=""></script>
+<script src="../../assets/diet-public/js/v2/ortak.js?v=b382964a" defer=""></script>
+<script src="../../assets/diet-public/js/v2/mobil/katman.js?v=f05b355d" defer=""></script>
+<script src="../../assets/diet-public/js/v2/yatay-kaydir.js?v=fc72437e" defer=""></script>
+<script src="../../assets/diet-public/js/v2/mobil/suzgec.js?v=39cb1f3e" defer=""></script>
+<script src="../../assets/diet-public/js/v2/sayfa/panel-a-ortak-canli.js?v=42a762f1" data-arama-ucu="../arama/" defer=""></script>
+<script id="browser-logger-active">
+(function() {
+    const ENDPOINT = 'http://127.0.0.1:8812/_boost/browser-logs';
+    const logQueue = [];
+    let flushTimeout = null;
+    const captureTypes = ["error","warning","info","log","debug","table"];
+
+    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
+
+    // Store original console methods
+    const originalConsole = {
+        log: console.log,
+        debug: console.debug,
+        info: console.info,
+        error: console.error,
+        warn: console.warn,
+        table: console.table
+    };
+
+    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
+    function toSafeValue(value, seen) {
+        if (value === null || typeof value !== 'object') {
+            return value;
+        }
+        if (value instanceof Error) {
+            return { name: value.name, message: value.message, stack: value.stack };
+        }
+        // Date has no own enumerable keys, so the walk below would collapse it to {}.
+        if (value instanceof Date) {
+            return value.toISOString();
+        }
+        if (seen.has(value)) {
+            return '[Circular]';
+        }
+        seen.add(value);
+        if (Array.isArray(value)) {
+            return value.map((item) => toSafeValue(item, seen));
+        }
+        const plain = {};
+        for (const key of Object.keys(value)) {
+            if (key === 'toJSON') continue;
+            try {
+                plain[key] = toSafeValue(value[key], seen);
+            } catch (e) {
+                plain[key] = '[Unreadable]';
+            }
+        }
+        return plain;
+    }
+
+    // Helper to safely stringify values
+    function safeStringify(obj) {
+        return JSON.stringify(toSafeValue(obj, new WeakSet()));
+    }
+
+    // Normalize log type for consistency (e.g., 'warn' to 'warning')
+    function normalizeType(type) {
+        return type === 'warn' ? 'warning' : type;
+    }
+
+    // Determine if a log type should be captured based on configured levels
+    function shouldCapture(type) {
+        return captureTypes.includes(normalizeType(type));
+    }
+
+    // Batch and send logs
+    function flushLogs() {
+        if (logQueue.length === 0) return;
+
+        const batch = logQueue.splice(0, logQueue.length);
+
+        fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ logs: batch })
+        }).catch(err => {
+            // Silently fail to avoid infinite loops
+            originalConsole.error('Failed to send logs:', err);
+        });
+    }
+
+    // Debounced flush (100ms)
+    function scheduleFlush() {
+        if (flushTimeout) clearTimeout(flushTimeout);
+        flushTimeout = setTimeout(flushLogs, 100);
+    }
+
+    // Intercept console methods
+    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
+        console[method] = function(...args) {
+            // Call original method
+            originalConsole[method].apply(console, args);
+
+            // Capture log data
+            try {
+                if (!shouldCapture(method)) {
+                    return;
+                }
+
+                logQueue.push({
+                    type: method,
+                    timestamp: new Date().toISOString(),
+                    data: args.map(arg => {
+                        try {
+                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
+                        } catch (e) {
+                            return String(arg);
+                        }
+                    }),
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            } catch (e) {
+                // Fail silently
+            }
+        };
+    });
+
+    // Global error handlers for uncaught errors
+    const originalOnError = window.onerror;
+    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
+        try {
+            if (shouldCapture('error')) {
+                logQueue.push({
+                    type: 'uncaught_error',
+                    timestamp: new Date().toISOString(),
+                    data: [{
+                        message: errorMsg,
+                        filename: url,
+                        lineno: lineNumber,
+                        colno: colNumber,
+                        error: error ? {
+                            name: error.name,
+                            message: error.message,
+                            stack: error.stack
+                        } : null
+                    }],
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            }
+
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Call original handler if it exists
+        if (originalOnError && typeof originalOnError === 'function') {
+            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
+        }
+
+        // Let the error continue to propagate
+        return false;
+    }
+    window.addEventListener('error', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'window_error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: event.message,
+                    filename: event.filename,
+                    lineno: event.lineno,
+                    colno: event.colno,
+                    error: event.error ? {
+                        name: event.error.name,
+                        message: event.error.message,
+                        stack: event.error.stack
+                    } : null
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the error continue to propagate
+        return false;
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: 'Unhandled Promise Rejection',
+                    reason: toSafeValue(event.reason, new WeakSet())
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the rejection continue to propagate
+        return false;
+    });
+
+    // Flush on page unload
+    window.addEventListener('beforeunload', () => {
+        if (logQueue.length > 0) {
+            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
+        }
+    });
+})();
+</script>
+</head>
+<body class="yetkili" data-marka="diet">
+<a class="atlama-baglantisi" href="#ana-icerik">Ana içeriğe geç</a>
+<aside class="panel-ray" aria-label="Marka rayı"><a class="panel-ray-ikon" data-eko="fit" aria-label="DadaFit, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaFit" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaFit"><i class="fa-solid fa-dumbbell"></i></a><a class="panel-ray-ikon" data-eko="gastro" aria-label="DadaGastro, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGastro" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGastro"><i class="fa-solid fa-utensils"></i></a><a class="panel-ray-ikon aktif" href="../" data-eko="diet" aria-label="Dada Diet" aria-current="true" data-ipucu="Panele geç · Dada Diet" data-ipucu-eylem="Panele geç" data-ipucu-nesne="Dada Diet"><i class="fa-solid fa-heart-pulse"></i></a><a class="panel-ray-ikon" data-eko="gourmet" aria-label="DadaGourmet, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGourmet" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGourmet"><i class="fa-solid fa-map-location-dot"></i></a><div class="panel-ray-alt"></div></aside>
+<nav class="panel-menu" id="panelMenu" aria-label="Modüller"><div class="panel-menu-bas"><a class="panel-marka" href="../" aria-label="Dada Diet diyetisyen paneli"><span class="yalniz-okuyucu">Dada Diet · Diyetisyen paneli</span></a></div><button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt" data-ipucu-eylem="Daralt" data-ipucu-nesne="Menü" data-ipucu="Daralt · Menü"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><div class="panel-menu-govde"><div class="panel-menu-bolum">Danışan İşleri</div><a class="panel-menu-link" href="../" data-ipucu="Git · Genel Bakış" data-ipucu-eylem="Git" data-ipucu-nesne="Genel Bakış"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a><a class="panel-menu-link" href="../randevular/" data-ipucu="Git · Takvim &amp; Randevular" data-ipucu-eylem="Git" data-ipucu-nesne="Takvim &amp; Randevular"><i class="fa-solid fa-calendar-check"></i>Takvim &amp; Randevular</a><a class="panel-menu-link" href="../danisanlar/" data-ipucu="Git · Danışanlarım" data-ipucu-eylem="Git" data-ipucu-nesne="Danışanlarım"><i class="fa-solid fa-users"></i>Danışanlarım<span class="sayac">1</span></a><a class="panel-menu-link" href="../beslenme-planlari/" data-ipucu="Git · Beslenme Planları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Planları"><i class="fa-solid fa-clipboard-list"></i>Beslenme Planları</a><a class="panel-menu-link" href="../mesajlar/" data-ipucu="Git · Mesajlar" data-ipucu-eylem="Git" data-ipucu-nesne="Mesajlar"><i class="fa-solid fa-comments"></i>Mesajlar</a> <div class="panel-menu-bolum">Profil ve Hizmet</div><a class="panel-menu-link" href="../profilim/" data-ipucu="Git · Profilim" data-ipucu-eylem="Git" data-ipucu-nesne="Profilim"><i class="fa-solid fa-id-badge"></i>Profilim</a><a class="panel-menu-link" href="../hizmet-paketleri/" data-ipucu="Git · Hizmet Paketlerim" data-ipucu-eylem="Git" data-ipucu-nesne="Hizmet Paketlerim"><i class="fa-solid fa-box-open"></i>Hizmet Paketlerim</a><a class="panel-menu-link" href="../musaitlik/" data-ipucu="Git · Müsaitlik" data-ipucu-eylem="Git" data-ipucu-nesne="Müsaitlik"><i class="fa-solid fa-clock"></i>Müsaitlik</a><a class="panel-menu-link" href="../kazanclar/" data-ipucu="Git · Kazançlarım" data-ipucu-eylem="Git" data-ipucu-nesne="Kazançlarım"><i class="fa-solid fa-wallet"></i>Kazançlarım</a> </div><div class="panel-menu-alt"><a class="panel-menu-link" href="../../diyetisyen/dyt-elif-sahin/" data-ipucu="Görüntüle · Profilim" data-ipucu-eylem="Görüntüle" data-ipucu-nesne="Profilim"><i class="fa-solid fa-eye"></i>Profilimi görüntüle</a><a class="panel-menu-link" href="../../" data-ipucu="Gör · Site" data-ipucu-eylem="Gör" data-ipucu-nesne="Site"><i class="fa-solid fa-arrow-up-right-from-square"></i>Siteyi gör</a></div></nav>
+<header class="panel-ust"><button class="panel-ust-dugme panel-ac" type="button" aria-expanded="false" aria-controls="panelMenu" aria-label="Modül menüsünü aç" data-ipucu-eylem="Aç" data-ipucu-nesne="Modül menüsü" data-ipucu="Aç · Modül menüsü"><i class="fa-solid fa-bars" aria-hidden="true"></i></button><div class="panel-arama"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" class="panel-arama-girdi" placeholder="Danışan, randevu veya plan ara" autocomplete="off" aria-label="Panelde ara" data-panel-arama="" data-mesaj-kisa="Aramak için en az iki harf yaz." data-mesaj-bos="Eşleşen kayıt yok" data-mesaj-hata="Arama şu anda yapılamadı. Yeniden dene."><div class="acilir-yuzey" hidden="" role="listbox" aria-label="Arama sonuçları"></div></div><div class="panel-ust-sag"><a class="panel-ust-dugme" href="./" aria-label="Bildirimler, 19 okunmamış" data-panel-zil="" data-ipucu-eylem="Git" data-ipucu-nesne="Bildirimler, 19 okunmamış" data-ipucu="Git · Bildirimler, 19 okunmamış"><i class="fa-solid fa-bell"></i><span class="benek" aria-hidden="true"></span></a>
+<div class="acilir-kap"><button class="panel-ust-ben" type="button" aria-expanded="false" aria-controls="hesapAcilir"><span class="kisi-avatar" aria-hidden="true">EŞ</span><span><span class="ad">Elif Şahin</span><span class="rol">Diyetisyen</span></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="acilir-yuzey saga" id="hesapAcilir" role="menu" aria-label="Hesap" hidden=""><div class="acilir-bas">Elif Şahin</div><a class="acilir-kalem" href="../profilim/" role="menuitem"><i class="fa-solid fa-id-badge"></i>Profilim</a><a class="acilir-kalem" href="../hesap-ayarlari/" role="menuitem"><i class="fa-solid fa-sliders"></i>Hesap ayarları</a><a class="acilir-kalem" href="../../" role="menuitem" data-cikis="" data-cikis-url="../../cikis/"><i class="fa-solid fa-right-from-bracket"></i>Çıkış yap</a></div></div>
+</div></header>
+<main class="panel-govde" id="ana-icerik" tabindex="-1"><div class="panel-sayfa"><div class="panel-bas">
+  <div><h1>Bildirimler</h1><p>Yeni danışan talepleri, randevular, mesajlar ve izin yanıtları.</p></div>
+  <div class="eylem-satiri">
+    <a class="dugme hayalet" href="../hesap-ayarlari/#bildirim"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Bildirim tercihleri</a>
+    <button class="dugme birincil" type="submit" form="bdTumu" id="tumunuOku"><i class="fa-solid fa-check-double" aria-hidden="true"></i> Tümünü okundu işaretle</button>
+  <div class="eylem-tasma" hidden=""><button type="button" class="ikon-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="tasma-2u4xe" aria-label="Diğer eylemler" data-ipucu-eylem="Aç" data-ipucu-nesne="Diğer eylemler" data-ipucu="Aç · Diğer eylemler"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button><div class="eylem-tasma-yuzey" id="tasma-2u4xe" hidden=""></div></div></div>
+</div>
+<div class="sekmeler" role="tablist" aria-label="Bildirim durumu" id="bildirimSekme">
+    <a class="sekme aktif" href="./" role="tab" id="b-tumu" aria-controls="bListe" aria-selected="true" tabindex="0">Tümü <span class="sekme-sayi" data-sayi="tumu">19</span></a>
+    <a class="sekme" href="./?suz%5Bdurum%5D=okunmamis" role="tab" id="b-okunmamis" aria-controls="bListe" aria-selected="false" tabindex="-1">Okunmamış <span class="sekme-sayi" data-sayi="okunmamis">19</span></a>
+    <a class="sekme" href="./?suz%5Bdurum%5D=okundu" role="tab" id="b-okundu" aria-controls="bListe" aria-selected="false" tabindex="-1">Okundu <span class="sekme-sayi" data-sayi="okundu">0</span></a>
+  </div>
+<div class="kart panel" id="bListe" role="tabpanel" aria-labelledby="b-tumu">
+  <div class="kart-govde"><div class="ayar-liste" id="bildirimListe"><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../mesajlar/225110e0-420f-4c04-8323-42dcab2b599a/" data-bildirim-okundu="./210/okundu/">Can Yıldız (örnek) mesaj gönderdi</a></b><span>Merhaba, paketimi aldım. İlk görüşmeden önce neler hazırlamalıyım?</span><span>Mesaj · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./210/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../mesajlar/b7ad837f-a2fa-46ce-a640-559bb4c61b50/" data-bildirim-okundu="./208/okundu/">Zeynep Arslan (örnek) mesaj gönderdi</a></b><span>Bugünkü görüşmeye 10 dakika geç kalabilirim.</span><span>Mesaj · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./208/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../mesajlar/132edf67-f1d9-4c18-85be-32fc48b3947d/" data-bildirim-okundu="./207/okundu/">Ayşe Demir (örnek) mesaj gönderdi</a></b><span>Hafta sonu dışarıda yemek yiyeceğim, nelere dikkat etmeliyim?</span><span>Mesaj · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./207/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../mesajlar/2940dc1e-64a8-46ec-91f3-17cb93224668/" data-bildirim-okundu="./205/okundu/">Dada Üye mesaj gönderdi</a></b><span>Pazartesi yüz yüze görüşmeye ölçüm defterimi getireyim mi?</span><span>Mesaj · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./205/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../mesajlar/2940dc1e-64a8-46ec-91f3-17cb93224668/" data-bildirim-okundu="./204/okundu/">Dada Üye mesaj gönderdi</a></b><span>Pazartesi yüz yüze görüşmeye ölçüm defterimi getireyim mi?</span><span>Mesaj · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./204/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/92057e46-a5ed-4050-b9a9-7b49311d7ade/" data-bildirim-okundu="./199/okundu/">Ayşe Demir (örnek) randevu aldı</a></b><span>30.10.2026 10.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./199/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/a82d72d5-b7bd-41b8-be6d-301a589184f6/" data-bildirim-okundu="./193/okundu/">Can Yıldız (örnek) randevu aldı</a></b><span>28.10.2026 09.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./193/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/7ad0247b-375c-4ead-816c-7a26f9cf2c5d/" data-bildirim-okundu="./187/okundu/">Zeynep Arslan (örnek) randevu aldı</a></b><span>27.10.2026 15.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./187/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/1b2e2759-c8ae-437d-9cfe-9c559c8696c6/" data-bildirim-okundu="./183/okundu/">Ayşe Demir (örnek) randevu aldı</a></b><span>26.10.2026 14.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./183/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/3b274408-cce4-4a79-9f73-33e849eeb7b0/" data-bildirim-okundu="./177/okundu/">Dada Üye randevu aldı</a></b><span>26.10.2026 10.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./177/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/adada8f5-deff-4944-ba22-d462d896b870/" data-bildirim-okundu="./173/okundu/">Can Yıldız (örnek) randevu aldı</a></b><span>25.10.2026 11.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./173/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/95ee5627-7557-406c-8d68-196a63d962bd/" data-bildirim-okundu="./169/okundu/">Zeynep Arslan (örnek) randevu aldı</a></b><span>24.10.2026 14.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./169/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/54a3df7b-f26f-4311-af4b-beb59bae5524/" data-bildirim-okundu="./165/okundu/">Dada Üye randevu aldı</a></b><span>24.10.2026 10.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./165/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/fa52eeb5-688d-4508-a29a-8721b8eaaf7c/" data-bildirim-okundu="./159/okundu/">Ayşe Demir (örnek) randevu aldı</a></b><span>23.10.2026 16.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./159/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/95ef5ccb-ed7d-4b4e-a1b2-76ae0779c801/" data-bildirim-okundu="./153/okundu/">Can Yıldız (örnek) randevu aldı</a></b><span>22.10.2026 15.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./153/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/575ab72e-5087-4253-a8d5-1e0765295d08/" data-bildirim-okundu="./149/okundu/">Dada Üye randevu aldı</a></b><span>21.10.2026 11.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./149/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/dff39514-c5f2-45c3-8d16-918df1412343/" data-bildirim-okundu="./143/okundu/">Zeynep Arslan (örnek) randevu aldı</a></b><span>20.10.2026 14.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./143/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/63190ae3-13fb-4d3f-8da9-24bb19fd121b/" data-bildirim-okundu="./137/okundu/">Ayşe Demir (örnek) randevu aldı</a></b><span>19.10.2026 10.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./137/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div><div class="ayar-satir"><span class="as-ikon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="as-metin"><b><a href="../randevular/1c481e24-24f5-4c58-b257-b117a136de65/" data-bildirim-okundu="./131/okundu/">Mert Kaya (örnek) randevu aldı</a></b><span>19.09.2026 10.00</span><span>Randevu · 24.10.2026 12.20</span></span><span class="as-eylem"><span class="durum-hapi acik">Yeni</span><button class="ikon-dugme" type="submit" form="bdOkundu" formaction="./131/okundu/" aria-label="Okundu işaretle" data-ipucu-eylem="İşaretle" data-ipucu-nesne="Okunt" data-ipucu="İşaretle · Okunt"><i class="fa-solid fa-check" aria-hidden="true"></i></button></span></div></div>
+    <div class="bos-durum kart-ici" id="bildirimBos" hidden="">
+      <span class="bos-ikon"><i class="fa-solid fa-bell-slash" aria-hidden="true"></i></span>
+      <h3>Burada bildirim yok</h3>
+      <p>Yeni bir gelişme olduğunda bu listede görünür.</p>
+    </div>
+  </div>
+  </div>
+</div></main>
+
+<form id="bdTumu" method="POST" action="./tumu-okundu/" hidden=""><input type="hidden" name="_token" value="Shl4zMFSJ9HSjGJ4XjjC2JmI4eDnhSim75UhA8wn" autocomplete="off"></form>
+<form id="bdOkundu" method="POST" action="./" hidden=""><input type="hidden" name="_token" value="Shl4zMFSJ9HSjGJ4XjjC2JmI4eDnhSim75UhA8wn" autocomplete="off"></form>
+
+
+</body></html>

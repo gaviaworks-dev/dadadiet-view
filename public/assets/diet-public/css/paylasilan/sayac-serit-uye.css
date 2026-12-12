@@ -1,0 +1,20 @@
+/* Eski nesil üye düzeni (`layouts.uye`): v2 `css/v2/ek-bilesenler.css` Görev 32 bloğunun aynısı (kanon/bilesenler.css §25 aynı esnek kutuyu taşır).
+   Eski nesilde `.sayac-serit` 5 kutulu (paketler/ödemeler/rozetler, 3+2; kapsam dışı); kural kutu sayısına bağlı, 4 gelince devreye girer. */
+.sayac-serit:not(.dort-kolon):has(>.sayac:nth-child(4):last-child){display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.sayac-serit:not(.dort-kolon,.kucuk):has(>.sayac:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.sayac-serit.kucuk:has(>.sayac:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:359px){.sayac-serit:not(.dort-kolon):has(>.sayac:nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}}
+.sayac-serit .sayac :is(span,b){overflow-wrap:anywhere;hyphens:auto}
+
+/* P-2 (8-dogrula delta, 13.11): eski nesil kart içi sayaç kabı `.kart-sayac` (`diyetisyen-detay-v1.css` `.zebra .kart-sayac{display:flex;
+   flex-wrap:wrap}`) dört kutuda 641–1180 px'te 3+1 kırılıyordu. Tam 4 kutulu kaplar (Beslenme Planım "Bugün · Tamamlanan öğün · Uyum ·
+   Kalan", Diyetisyenim, Sağlık Dosyam) aynı kuralla eşit ızgara; kap kart içinde olduğu için eşik pencereye değil KARTIN genişliğine
+   bağlı (konteyner sorgusu): ≥600 px tek satır 4 · 300–599 px 2×2 · <300 px tek sütun; 3 sütun yok. Kutu aralıkları kabın bugünkü
+   değeri (sütun 18, satır 4). Dar ekranın tek sütun kuralı (`dm-diet-d.css` ≤420 `flex:1 1 100%`) ızgarada etkisiz; kart dar ekranda
+   300 px'in altına inerse tek sütun buradan gelir. */
+:has(>.kart-sayac>.sayac:nth-child(4):last-child){container:kart-sayac / inline-size}
+.kart-sayac:has(>.sayac:nth-child(4):last-child){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--bosluk-18);row-gap:var(--bosluk-4)}
+@container kart-sayac (max-width:599px){.kart-sayac:has(>.sayac:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container kart-sayac (max-width:299px){.kart-sayac:has(>.sayac:nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}}
+.kart-sayac:has(>.sayac:nth-child(4):last-child) .sayac{min-width:0}
+.kart-sayac:has(>.sayac:nth-child(4):last-child) .sayac :is(span,b){overflow-wrap:anywhere;hyphens:auto}

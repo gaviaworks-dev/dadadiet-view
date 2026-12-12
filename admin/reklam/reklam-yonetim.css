@@ -1,0 +1,27 @@
+/* kaynak: DadaGastro@905288b7b2:public/reklam/reklam-yonetim.css · uyarlama: birebir */
+/* Reklam yönetim ekranlarının kanon kitinde karşılığı olmayan iki kuralı.
+   Kanon dosyaları değişmez; değişkenler kanonun kendi değişkenleridir. */
+
+/* kreatif önizlemesi kartın genişliğine sığar, oranını korur */
+.rk-onizleme {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* dosya girdisi — `.alan-girdi` yüksekliğinde, tarayıcı düğmesi satırı ortalar */
+.alan-girdi[type="file"] {
+  height: auto;
+  padding-block: 10px;
+  line-height: 1.4;
+}
+/* Kanonik betik form-eylem'i sabitler; mobilde 340 px masaüstü menü payı kalamaz. */
+@media (max-width: 768px) {
+ .yetkili .form-eylem.cubuk-sabit { left: 0; right: 0; width: auto; flex-wrap: wrap; gap: var(--bosluk-12); }
+ .yetkili .form-eylem.cubuk-sabit .not { display: none; }
+ .yetkili .form-eylem.cubuk-sabit .eylem-satiri { width: 100%; justify-content: flex-end; }
+}
+/* Metrik kırılımını sunucu uygular; kanonun serbest metin filtresi sayıları ikinci kez süzmez. */
+.rk-metrik-suzgec { flex-wrap:wrap; gap:var(--bosluk-12); }
+.rk-metrik-suzgec .sag { margin-left:auto; display:flex; flex-wrap:wrap; gap:var(--bosluk-8); }

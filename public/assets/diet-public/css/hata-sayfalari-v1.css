@@ -1,0 +1,11 @@
+/* Hata ve durum ekranları (errors/403·404·419·429·500·503, errors/cevrimdisi).
+   Donörler (Diet/d-404, d-cevrimdisi, d-bakim, d-hata-403, d-hata-500, d-oturum-suresi-doldu)
+   `.durum-arama .dugme`yi kanon/bilesenler.css ile çiziyor. Bizde iki katman bunu eziyor
+   (Chromium computed style ile ölçüldü, 2026-09-14):
+   - Vite app.css `:where(body:not(.auth-page)) .dugme` → border 1px saydam, radius 11px, 14px, 10px 18px;
+   - kanon-govde.css `.dugme.hayalet` → mürekkep rengi, gri çizgi (bilesenler.css: aksan-koyu, aksan çizgi).
+   Değerler bilesenler.css'ten aynen. */
+.durum-arama .dugme{border-radius:var(--yuvarlak-md);font-size:var(--yazi-14-5)}
+.durum-arama .dugme.birincil{border:none;padding:var(--bosluk-14) var(--bosluk-26)}
+.durum-arama .dugme.hayalet{color:var(--aksan-koyu);border-color:var(--aksan)}
+.durum-arama .dugme.hayalet:hover{border-color:var(--aksan-koyu);background:var(--aksan-yikama)}

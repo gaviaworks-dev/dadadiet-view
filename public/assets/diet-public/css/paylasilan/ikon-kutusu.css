@@ -1,0 +1,44 @@
+/* Canlı revize 2 · madde 1 (Beyar, 2026-10-25; bayrak `hizalama.r2.ikon_kutusu`) — KART İKONU KURALI.
+   Kaynak: Hakkımızda "Dayanağımız" kartı (Beyar'ın beğendiği), o da Gastro Hakkımızda'nın `.val-card .vi` / `.bridge-card .bi`
+   deseni (Gastro `public/varliklar/reference/hakkimizda/hakkimizda.css:80-84, 159-169`; Diet'te ilk kez
+   `hakkimizda-gastro.css` 4b ile yalnız Hakkımızda'da kurulmuştu).
+
+   KURAL — bir kartın ikonu varsa:
+   1. İkon başlığın İÇİNDE değil, başlığın ÜSTÜNDE kendi kutusunda durur: kutu → başlık → metin, hepsi sola hizalı.
+   2. Kutu yuvarlak köşeli (`--radius-md`, 12 px), zemin marka yıkaması (`--tomato-tint`), ikon marka rengi (`--tomato`;
+      Diet'te ikisi yeşil aile). Siyah ya da gri, zeminsiz "çıplak" ikon yok.
+   3. Ölçü: özellik kartı 50 × 50 · ikon 20 px · başlığa 16 px; köprü (bağlantı) kartı 52 × 52 · 21 px · 13 px.
+      Kart dolgusu 26 / 28 px (ikonun kart köşesine uzaklığı).
+   4. Satır içi liste/ayar satırı ikonu (kutu başlığın YANINDA, `.ayar-satir`, `.kayit-satir`) kendi kanon ölçüsünde kalır
+      ama aynı renk kuralına uyar: yeşil yıkama zemin + koyu yeşil ikon (`.ks-ikon` ile aynı jetonlar).
+   Bu dosya donör kopyalarını (`kurumsal-v1.css`, `beslenme-ipucu-detay-v1.css`, `kanon-govde.css`) düzenlemez, sonra
+   bağlanıp ezer. Kısa sınıf adları (`.vi`, `.bi`) `kurumsal-v1.css`teki gibi ebeveyniyle yazılır. */
+
+/* 1–3 · Özellik ve köprü kartı (Hakkımızda, Editoryal ve Bilimsel Kurul, Sponsorlar ve Partnerler). Önce yalnız
+   Hakkımızda'da 50/52 idi; diğer iki kurumsal sayfa donörün 44 × 44 · 18 px kutusunu basıyordu (ölçüldü). */
+.val-card { padding: 26px; }
+.bridge-card { padding: 28px; }
+.val-card .vi {
+  display: grid; place-items: center; width: 50px; height: 50px; border-radius: var(--radius-md);
+  background: var(--tomato-tint); color: var(--tomato); font-size: 20px; margin-bottom: 16px;
+}
+.bridge-card .bi {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--radius-md);
+  background: var(--tomato-tint); color: var(--tomato); font-size: 21px; margin-bottom: 13px;
+}
+
+/* İçerik kartı (`.hub-card`) ikonlu basıldığında: Hakkımızda "Platformdaki alanlar". Önce ikon `h4`ün içinde, başlık
+   renginde (rgb(33,30,22), 16.5 px) ve başlığa yapışıktı. Kutu kart gövdesinin ilk çocuğu; dolgu özellik kartıyla aynı. */
+.hub-card .hub-body:has(> .vi) { padding: 26px; }
+.hub-card .hub-body > .vi {
+  display: grid; place-items: center; flex: none; width: 50px; height: 50px; border-radius: var(--radius-md);
+  background: var(--tomato-tint); color: var(--tomato); font-size: 20px; margin-bottom: 16px;
+}
+/* Başlık–metin aralığı da özellik kartınınki (9 px): içerik kartı başlığı iki satır yer ayırıyor (ölçüldü: tek satırlık
+   başlıkta kutu 37 px, metne 30 px boşluk; "Dayanağımız"da 16 px). Kart boyları satırda yine eşit (`.hub-foot` dibe iner). */
+.hub-card .hub-body:has(> .vi) h4 { min-height: 0; height: auto; margin-bottom: 9px; }
+
+/* 4 · Hesabım ayar satırı ikonu: kanon `.as-ikon` gri zemin (`--zemin` #f9f9f9) üstünde gri ikon (`--murekkep-yumusak`
+   rgb(86,81,74)) basıyor, aynı sayfalardaki kayıt satırı ikonu (`.ks-ikon`) ise yeşil yıkama + koyu yeşil. Ölçü (40 × 40,
+   kanon) değişmez; renk `.ks-ikon` jetonlarına bağlanır (kanonun kendi hover rengi). */
+.as-ikon { background: var(--aksan-yikama); color: var(--aksan-koyu); }

@@ -1,0 +1,52 @@
+/* kaynak: DadaGastro@abce20980b:public/f5/yonetim-moderasyon-gorsel.css · uyarlama: yalnız karar penceresi bölümü (G9 bulgu 9); görsel kuralı (yorum kapağı, fotoğraflar) D'de yok — moderasyonun hedefi mesaj, profil ve hesap */
+/* ═══════════════════════════════════════════════════════════════════════
+   G9 bulgu 9 · KARAR PENCERESİ (Beyar onayı, 2 Eki) — eklendi.
+   Kutu ve seçenek kalemi kitin seçim kapısından (`admin.css` · `.secim-kapi .secenekler/.secenek`; donör DOM'u
+   `rapor/panel-revize/a/donor/g9-secim-kapi.html`). Burada yalnız kitin seçim kapısında olmayan hâller durur:
+   kutucuk, seçili hâl (kitin `:hover` tonu), ağır grup (tehlike jetonları) ve özet notu (takas cümlesi dahil).
+   ═══════════════════════════════════════════════════════════════════════ */
+.yetkili .karar-kapisi .secenekler{ margin-bottom:var(--kit-grup); }
+/* Kalem `button` değil `label`: satır yüksekliği gövdeden (1.6) gelip kalemi 41 → 47 px yapıyordu; donörün `button`ı
+   `normal`. Kutucukla birlikte 44 px (donör 41; fark kutucuğun 18 px'i). */
+.yetkili .karar-kapisi .secenek{ line-height:normal; }
+.yetkili .karar-kapisi .secenek input{ flex:none; width:18px; height:18px; margin:0; accent-color:var(--aksan); }
+.yetkili .karar-kapisi .secenek small{ text-align:right; }
+/* Dar ekranda kısa not adın altına iner (yan yana adı ikiye bölüyordu): ikon | ad + not | kutucuk. */
+@media (max-width:640px){
+  .yetkili .karar-kapisi .secenek{ display:grid; grid-template-columns:18px minmax(0,1fr) auto; column-gap:var(--kit-satir); row-gap:2px; }
+  .yetkili .karar-kapisi .secenek > i{ grid-row:1 / span 2; }
+  .yetkili .karar-kapisi .secenek > span{ grid-column:2; }
+  .yetkili .karar-kapisi .secenek > small{ grid-column:2; margin-left:0; text-align:left; }
+  .yetkili .karar-kapisi .secenek > input{ grid-column:3; grid-row:1 / span 2; }
+}
+.yetkili .karar-kapisi .secenek:has(input:checked){ border-color:var(--aksan); background:var(--aksan-yikama); }
+.yetkili .karar-kapisi .secenek:has(input:focus-visible){ outline:var(--odak-kalinlik) solid var(--odak-renk); outline-offset:2px; }
+
+/* Pencere uzun: kısa ekranda kendi içinde kayar (kutu kitin `.onay-kapi`sı; ortu `padding:var(--kit-bolum)`). */
+.yetkili .karar-kapisi .onay-kapi{ max-height:calc(100dvh - 2 * var(--kit-bolum)); overflow-y:auto; }
+
+/* Kritik işlemler: tehlike tonlu ayrı kutu (kanonun `tehlike-kart` kenarı ve yıkaması), başlık ve kalemler o tonda.
+   Başlık yazıldığı gibi okunur, "Kritik işlemler" (G9 bileşen iş 4, Beyar): büyük harfe çevirme ve harf aralığı yok. */
+.yetkili .karar-kapisi .karar-agir-grup{
+  margin:0 0 var(--kit-grup); padding:var(--kit-satir);
+  border:var(--cizgi-1) solid var(--tehlike-cizgi); border-radius:var(--yuvarlak-md); background:var(--tehlike-yikama);
+}
+.yetkili .karar-kapisi .karar-agir-grup .secenekler{ margin-bottom:0; }
+.yetkili .karar-kapisi .karar-grup-baslik{
+  display:flex; align-items:center; gap:var(--kit-bagli); margin:0 0 var(--kit-bagli);
+  color:var(--tehlike); font-size:var(--yazi-13); font-weight:var(--agirlik-kalin);
+}
+.yetkili .karar-kapisi .secenekler.agir .secenek{ border-color:var(--tehlike-cizgi); }
+.yetkili .karar-kapisi .secenekler.agir .secenek > i{ color:var(--tehlike); }
+.yetkili .karar-kapisi .secenekler.agir .secenek input{ accent-color:var(--tehlike); }
+.yetkili .karar-kapisi .secenekler.agir .secenek:hover{ border-color:var(--tehlike); background:var(--kagit); }
+.yetkili .karar-kapisi .secenekler.agir .secenek:has(input:checked){ border-color:var(--tehlike); background:var(--tehlike-yikama-2); }
+
+/* Özet: kanonun `.bilgi-notu`su; pencerenin `p` payı (`.onay-kapi p`) notun içinde sıfırlanır. Ağır işlem seçiliyse
+   tehlike tonu. */
+.yetkili .karar-kapisi .karar-ozet{ margin:0 0 var(--kit-bolum); }
+.yetkili .karar-kapisi .karar-ozet p{ margin:0; font-size:var(--yazi-13-5); }
+.yetkili .karar-kapisi .karar-ozet p + p{ margin-top:var(--kit-atom); }
+.yetkili .karar-kapisi .karar-ozet.agir{ background:var(--tehlike-yikama); border-color:var(--tehlike-cizgi); }
+.yetkili .karar-kapisi .karar-ozet.agir > i{ color:var(--tehlike); }
+.yetkili .karar-kapisi .alan-yardim{ margin:0 0 var(--kit-grup); }

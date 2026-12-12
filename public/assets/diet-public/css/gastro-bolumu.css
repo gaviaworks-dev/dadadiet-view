@@ -1,0 +1,82 @@
+/* Ana sayfa Dada Gastro bölümü (Görev 60, Beyar 17.11; birebir revizyonu EK 18.11 18:52). Gastro ana sayfasının Dada Diet bölümünün
+   birebir karşılığı: DadaGastro `public/alan/diet-bolum.css` + kanon `portal.css` (`.sec`, `.sec-head`, `.eyebrow`, `.see-all`,
+   `.grid-4.row-track`, `.r-card`, `.r-chip`). Ölçüler 18.11'de canlı dadagastro.com'daki `section.diet-bolum`dan hesaplanmış stil olarak
+   okundu (1440 ve 390): bölüm 74/44 dolgu · etiket çizgisi 26×2, logo 18, alt boşluk 14 · başlık 34/30/24, 700, satır 1.12, -.02em ·
+   alt metin 15.5/14.5, 500, en çok 520px · "Tümünü Gör" 13.5px 700, 11/18 dolgu, 1px kenar, 12 köşe, başlığın hizasında · kart 274 geniş,
+   26 aralık, 1px #ECECEC kenar, 16 köşe, görsel 200 (dar ekranda 210) yüksek · çip 13/13, 11.5px 700, 6/12 dolgu, 8 köşe · gövde 17/18/19 ·
+   kart başlığı 18px 700 · metin 14px 500 · "Keşfet" 14px 700, üstte 1px çizgi. Üzerine gelince kart 6px kalkar, görsel %4 büyür.
+   Renk Gastro'nun birincil rengi #DC3D17 (kanon `markalar/gastro.css` --marka). "Keşfet" ve çip yazısı koyu tonda (#BA3414 / #9C2B10):
+   #DC3D17 beyazda 4,4:1, 14px kalın yazıda AA'nın altında kalıyor.
+   "Tümünü Gör" iki bantta ve her genişlikte tek ölçü (13.5px, 11/18 dolgu, 1px kenar, ~45px; Beyar EK 19.11 00:32 m.1). Gastro'daki
+   ≤640px dolgusuz hap Gastro'nun kendi bandında düzeltildi (DadaGastro `public/alan/diet-bolum.css`, ayrı yerel commit). Diet'in iki neslinde (TR v2 + eski gövde) aynı DOM; bu dosya iki nesle de bağımsız çalışır. */
+.gastro-bolum { --gb-marka: #DC3D17; --gb-koyu: #BA3414; --gb-murekkep: #9C2B10; --gb-cizgi: #E8E2D8; --gb-kenar: #ECECEC; --gb-metin: #211E16;
+  --gb-soluk: #6F6F6F; --gb-kart-soluk: #6F655D; --gb-gecis: cubic-bezier(.22, .61, .36, 1);
+  padding: 74px 0; background: linear-gradient(180deg, #FBE6E1 0%, #FDF5F3 100%); color: var(--gb-metin); font-family: "Gilroy", system-ui, sans-serif; }
+/* Başlık ızgarası = kanon `.sec-head`: etiket 1. satır, başlık + "Tümünü Gör" 2. satır (ortalı), alt metin 3. satır. */
+.gastro-bolum__bas { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; margin-bottom: 34px; }
+.gastro-bolum__bas > div:first-child { display: contents; }
+.gastro-bolum__etiket { grid-row: 1; grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  color: var(--gb-marka); line-height: 1; }
+/* P15 (Beyar 21.11): eyebrow solundaki çizgi (::before) kaldırıldı; ikon + etiket metni kalır. Bağlamsal ::before renk kuralları artık etkisiz. */
+.gastro-bolum__logo { display: block; flex: none; width: auto; height: 18px; color: var(--gb-marka); }
+.gastro-bolum__logo path { fill: currentColor; }
+/* Başlık ve kart başlığı Gastro'daki gibi "Gilroy" 700 (Gastro'da yalnız Medium yüzü yüklü, 700 onun kalınlaştırılmışı); "GilroyBd"
+   (ExtraBold) Diet'te daha kalın görünüyordu (Beyar EK 19.11 00:32 m.2). */
+.gastro-bolum h2 { grid-row: 2; grid-column: 1; margin: 0; font-family: "Gilroy", system-ui, sans-serif; font-size: 34px; line-height: 1.12;
+  font-weight: 700; letter-spacing: -.02em; color: var(--gb-metin); }
+.gastro-bolum__aciklama { grid-row: 3; grid-column: 1 / -1; max-width: 520px; margin: 10px 0 0; font-size: 15.5px; line-height: 1.55; font-weight: 500;
+  color: var(--gb-soluk); }
+.gastro-bolum__tumu { grid-row: 2; grid-column: 2; align-self: center; display: inline-flex; flex: none; align-items: center; gap: 9px; padding: 11px 18px;
+  border: 1px solid var(--gb-marka); border-radius: 12px; background: var(--gb-marka); color: #fff; font-size: 13.5px; font-weight: 700; line-height: 1.55;
+  white-space: nowrap; text-decoration: none; transition: .25s var(--gb-gecis); }
+.gastro-bolum__tumu i { font-size: 13px; transition: .25s var(--gb-gecis); }
+.gastro-bolum__tumu:hover { background: #fff; border-color: var(--gb-marka); color: var(--gb-murekkep); }
+.gastro-bolum__tumu:hover i { transform: translateX(3px); }
+.gastro-bolum__tumu:focus-visible, .gastro-kart__bag:focus-visible { outline: 3px solid var(--gb-marka); outline-offset: 3px; }
+/* Ray: geniş ekranda dört eşit sütun (1176px kapta Gastro'nun 274px kartlarıyla aynı), 26px aralık; kanonun 6px üst / 10px alt payı. */
+.gastro-bolum__ray { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; padding: 6px 2px 10px; }
+.gastro-kart { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--gb-kenar); border-radius: 16px; background: #fff;
+  box-shadow: 0 1px 2px rgba(33, 30, 22, .04), 0 2px 6px rgba(33, 30, 22, .05); transition: .3s var(--gb-gecis); }
+.gastro-kart:hover { transform: translateY(-6px); border-color: #DCDCDC; }
+.gastro-kart__medya { position: relative; height: 200px; overflow: hidden; background: #F3EEE8; }
+.gastro-kart__medya img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--gb-gecis); }
+.gastro-kart:hover .gastro-kart__medya img { transform: scale(1.04); }
+.gastro-kart__cip { position: absolute; top: 13px; left: 13px; z-index: 1; padding: 6px 12px; border-radius: 8px; background: rgba(255, 255, 255, .94);
+  color: var(--gb-murekkep); font-size: 11.5px; font-weight: 700; line-height: 1.55; letter-spacing: .02em; }
+.gastro-kart__govde { display: flex; flex: 1; flex-direction: column; padding: 17px 18px 19px; }
+.gastro-kart h3 { margin: 0; font-family: "Gilroy", system-ui, sans-serif; font-size: 18px; line-height: 1.12; font-weight: 700;
+  letter-spacing: -.01em; color: var(--gb-metin); transition: color .3s var(--gb-gecis); }
+.gastro-kart__bag { color: inherit; text-decoration: none; }
+.gastro-kart__bag::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.gastro-kart:hover h3 { color: var(--gb-marka); }
+.gastro-kart__metin { margin: 6px 0 0; font-size: 14px; line-height: 1.4; font-weight: 500; color: var(--gb-kart-soluk); }
+.gastro-kart__alt { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--gb-cizgi);
+  font-size: 14px; font-weight: 700; color: var(--gb-koyu); }
+.gastro-kart__metin + .gastro-kart__alt { margin-top: 14px; }
+@media (max-width: 1024px) {
+  .gastro-bolum h2 { font-size: 30px; }
+  /* Gastro'da bu aralıkta ray 274px kartlarla yatay kayar (`.row-track`). */
+  .gastro-bolum__ray { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .gastro-bolum__ray::-webkit-scrollbar { display: none; }
+  .gastro-kart { flex: none; width: 274px; scroll-snap-align: start; }
+}
+@media (max-width: 640px) {
+  .gastro-bolum { padding: 44px 0; }
+  .gastro-bolum__bas { column-gap: 14px; margin-bottom: 24px; }
+  .gastro-bolum h2 { font-size: 24px; }
+  .gastro-bolum__aciklama { font-size: 14.5px; }
+  /* Kanon: "Tümünü Gör" alt metnin altına, sola (4. satır, 14px üst boşluk). */
+  .gastro-bolum__tumu { grid-row: 4; grid-column: 1 / -1; justify-self: start; margin-top: 14px; }
+  .gastro-bolum__ray { gap: 14px; padding: 6px 2px; }
+  .gastro-kart { width: 80vw; max-width: 310px; }
+  .gastro-kart__medya { height: 210px; }
+}
+/* Yüzen düğmeler (yukarı ok `.basa-don`/`#toTop`, sohbet `#msjFab`) bandın kutusunun üstüne geldiği sürece gizlenir
+   (Beyar EK 19.11 00:32 m.3). Sınıfı parçadaki betik koyar (bölüm görünürken düğmenin kutusu bölümün kutusuyla kesişince).
+   !important: düğmelerin kendi görünürlük sınıfları (`.gorunur`, `.show`) daha sonra yüklenir. */
+html.yuzen-bantta :is(.basa-don, #toTop, #msjFab) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+  transition: opacity .2s ease, visibility .2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .gastro-kart, .gastro-kart__medya img, .gastro-bolum__tumu, .gastro-bolum__tumu i, .gastro-kart h3 { transition: none; }
+  .gastro-kart:hover, .gastro-kart:hover .gastro-kart__medya img, .gastro-bolum__tumu:hover i { transform: none; }
+}

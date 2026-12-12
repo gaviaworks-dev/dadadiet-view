@@ -1,0 +1,74 @@
+/* kaynak: DadaGastro@905288b7b2:public/f5/yonetim-reklam-takvim.css · uyarlama: birebir */
+/* Reklam · Yayın takvimi (Faz 4b B4; donörde yok, eklendi). Satır alan, sütun ay; birleşik hücrede markanın rengi
+   (SVG dolgusu, satır içi stil yok) ve gösterim payı. Renk dili haritanınki: boş yeşil, dolu mürekkep ya da marka,
+   opsiyon sarı, satışta değil gri kesik. 640px ve altında tablo listeye döner: her alan bir blok, her hücre bir satır. */
+
+.tk-ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--kit-bagli) var(--kit-grup); padding: var(--kit-satir) var(--kit-grup); border-top: 1px solid var(--cizgi); }
+.tk-lejant { display: flex; flex-wrap: wrap; gap: var(--kit-bagli) var(--kit-grup); margin: 0; padding: 0; list-style: none; font-size: var(--yazi-13); color: var(--metin-ikincil); }
+.tk-lejant li { display: inline-flex; align-items: center; gap: 6px; }
+.tk-sayim { margin: 0; font-size: var(--yazi-13); color: var(--metin-ikincil); }
+.tk-ornek { flex: none; width: 14px; height: 14px; border: 1px solid; border-radius: 3px; }
+.tk-ornek--bos { background: var(--basari-yikama); border-color: var(--basari); }
+.tk-ornek--dolu { background: var(--murekkep); border-color: var(--murekkep); }
+.tk-ornek--opsiyon { background: var(--uyari-yikama); border-color: var(--uyari); border-style: dashed; }
+.tk-ornek--diger { background: var(--zemin-3); border-color: var(--cizgi-vurgu-koyu); }
+.tk-ornek--satista-degil { background: var(--durum-kapali-zemin); border-color: var(--durum-kapali-cizgi); border-style: dashed; }
+
+.yetkili .tablo.tk-tablo { table-layout: fixed; min-width: 940px; }
+.yetkili .tk-tablo .tk-alan { position: sticky; left: 0; z-index: 1; width: 184px; background: var(--kagit); text-align: left; }
+.tk-tablo th.tk-alan b, .tk-tablo th.tk-alan small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-tablo th.tk-alan small { font-weight: 400; color: var(--metin-ikincil); }
+.tk-tablo th.tk-alan .rozet { margin-top: 4px; }
+.yetkili .tk-tablo thead .tk-ay { padding-inline: 2px; text-align: center; font-size: var(--yazi-12); }
+.yetkili .tk-tablo thead .tk-bu-ay { color: var(--murekkep); box-shadow: inset 0 -2px 0 var(--murekkep); }
+
+.yetkili .tk-tablo .tk-hucre { height: 48px; padding: 4px 2px; vertical-align: middle; }
+.tk-hucre--bos { background: var(--basari-yikama); }
+.tk-hucre--satista-degil { background: var(--durum-kapali-zemin); }
+.tk-bos-metin { display: block; overflow: hidden; font-size: var(--yazi-11); text-align: center; text-overflow: ellipsis; white-space: nowrap; color: var(--metin-ikincil); }
+.tk-hucre--satista-degil .tk-bos-metin { color: var(--durum-kapali-metin); }
+
+.tk-ekle { display: flex; align-items: center; justify-content: center; height: 36px; border: 1px dashed transparent; border-radius: 4px; color: var(--basari); text-decoration: none; }
+.tk-ekle:hover, .tk-ekle:focus-visible { border-color: var(--basari); background: var(--kagit); }
+.tk-ekle-metin { display: none; }
+
+.tk-dilimler { display: flex; gap: 2px; height: 36px; }
+.tk-dilim { position: relative; display: flex; align-items: center; gap: 4px; min-width: 0; padding: 0 6px; overflow: hidden; border: 1px solid transparent; border-radius: 4px; background: var(--murekkep); color: var(--kagit); font-size: var(--yazi-12); line-height: 1.2; text-decoration: none; }
+.tk-dilim > :not(.tk-dilim-renk) { position: relative; }
+.tk-dilim > i { flex: none; font-size: 10px; }
+.tk-dilim-renk { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tk-dilim-ad { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-dilim-pay { flex: none; font-variant-numeric: tabular-nums; }
+.tk-ton-acik { color: var(--kagit); }
+.tk-ton-koyu { color: var(--murekkep); }
+.tk-dilim--opsiyon { border-color: var(--uyari); border-style: dashed; background: var(--uyari-yikama); color: var(--uyari); }
+.tk-dilim--diger { border-color: var(--cizgi-vurgu-koyu); background: var(--zemin-3); color: var(--metin-ikincil); }
+.tk-dilim--bos { justify-content: center; border-color: var(--basari); border-style: dashed; background: var(--basari-yikama); color: var(--basari); }
+a.tk-dilim:hover, a.tk-dilim:focus-visible { outline: 2px solid var(--murekkep); outline-offset: -2px; }
+.tk-pay-25 { flex: 25 1 0; }
+.tk-pay-50 { flex: 50 1 0; }
+.tk-pay-75 { flex: 75 1 0; }
+.tk-pay-100 { flex: 100 1 0; }
+
+/* 390: liste. Başlık satırı ekran okuyucuda kalır (ay adı her satırın kendi etiketinde). */
+@media (max-width: 640px) {
+  .yetkili .tablo.tk-tablo { min-width: 0; }
+  .tk-tablo thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tk-tablo, .tk-tablo tbody, .tk-tablo tr, .tk-tablo th, .tk-tablo td { display: block; width: auto; }
+  .tk-tablo tbody tr { padding: var(--kit-satir) var(--kit-grup); border-top: 1px solid var(--cizgi); }
+  .yetkili .tk-tablo .tk-alan { position: static; width: auto; padding: 0 0 var(--kit-bagli); background: none; }
+  .yetkili .tk-tablo .tk-hucre { display: flex; align-items: center; gap: var(--kit-bagli); height: auto; min-height: 44px; margin-top: 4px; padding: 4px 8px; border-radius: 6px; }
+  .tk-hucre::before { content: attr(data-etiket); flex: 0 0 8.5em; font-size: var(--yazi-13); text-align: left; color: var(--metin-ikincil); }
+  .tk-hucre > * { flex: 1 1 auto; min-width: 0; }
+  .yetkili .tk-tablo .tk-hucre.tk-devam { display: none; }
+  .tk-ekle { justify-content: flex-start; gap: 6px; }
+  .tk-ekle-metin { display: inline; font-size: var(--yazi-13); }
+  .tk-bos-metin { text-align: left; font-size: var(--yazi-13); }
+  /* Dar ekranda dilimler alt alta: pay yazıyla okunur (%50), en orantısı yerine ad sığar. */
+  .tk-dilimler { flex-direction: column; height: auto; }
+  .tk-dilim { flex: none; min-height: 32px; }
+}
+
+/* Haritanın "Takvimde aç" bağı (G9 · bulgu 12): satır çapası `#takvim-alan-<id>`; çapalanan satır başlık hücresinde işaretli. */
+.tk-tablo tr[id^="takvim-alan-"] { scroll-margin-top: calc(var(--kit-ust-h) + var(--bosluk-16)); }
+.tk-tablo tr:target > th { box-shadow: inset 4px 0 0 var(--murekkep); }

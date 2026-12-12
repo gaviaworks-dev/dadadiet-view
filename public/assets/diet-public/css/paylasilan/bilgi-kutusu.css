@@ -1,0 +1,39 @@
+/* Klinik koridor revizesi · madde 10 (Beyar, 2026-10-28; bayrak `hizalama.koridor_bilgi.bilgi_kutusu`) — BİLGİ KUTUSU KURALI.
+   Kapsam: sitedeki bütün `.reh-note` bilgi kutuları ("Genel bilgi notu", sağlık şerhi, sihirbazların `.wz-disc` uyarısı).
+   Kutunun kuralları 20+ sayfa CSS'inde ayrı ayrı kopya (`align-items:flex-start` + ikon `margin-top:2px`; `-lg`de düğme metnin
+   ALTINDA); o dosyalar donör kopyasıdır, düzenlenmez — bu dosya public ve üye kabuğunda sayfa CSS'lerinden SONRA bağlanıp ezer.
+   `.reh-note.reh-list` (program detayı kaynak listesi) bilgi kutusu değil, kapsam dışı.
+
+   KURAL
+   1. İkon ve metin kutunun dikey merkezinde.
+   2. Düğmeli büyük kutu (`.reh-note-lg`): ≥641 px ikon · metin · düğme tek satırda, üçü de dikey ortada (hesaplayıcı
+      `.bridge` şeridinin düzeni). ≤640 px düğme metnin altında tam genişlik; ikon metnin dikey ortasında.
+      Panelden birden çok paragraf gelirse satır düzeni kurulmaz (paragraflar yan yana dizilmesin), ikon yine ortada.
+   3. Yalnız bilgi kutusu (ve hesaplayıcının `.bridge` şeridi) taşıyan bölüm üstte ve altta eşit boşluklu: `.sec`in kendi
+      ritmi 74 px (≤640: 44 px). İletişim (`padding-top:0`) ve hesaplayıcı (`padding-top:40px`) satır içi yazdığı için
+      `!important`; içerik bölümünün sonundaki kutuya (ızgaranın ardında) dokunulmaz — o bölümün dolgusu zaten eşit. */
+
+/* 1 · İkon ve metin dikey ortada */
+.reh-note:not(.reh-list) { align-items: center; }
+.reh-note:not(.reh-list) > i { margin-top: 0; }
+
+/* 2 · Düğmeli büyük kutu */
+@media (min-width: 641px) {
+  .reh-note-lg > div:has(> .btn):not(:has(> p ~ p)) { display: flex; align-items: center; gap: 28px; flex: 1; min-width: 0; }
+  .reh-note-lg > div:has(> .btn):not(:has(> p ~ p)) > p { flex: 1; min-width: 0; margin: 0; }
+  .reh-note-lg > div:has(> .btn):not(:has(> p ~ p)) > .btn { flex: none; margin: 0; width: auto; white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  .reh-note-lg:has(> div > .btn) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; }
+  .reh-note-lg:has(> div > .btn) > div { display: contents; }
+  .reh-note-lg:has(> div > .btn) > div > :not(.btn) { grid-column: 2; margin: 0; }
+  .reh-note-lg:has(> div > .btn) > div > .btn { grid-column: 1 / -1; width: 100%; justify-content: center; margin: 16px 0 0; }
+}
+
+/* 3 · Yalnız bilgi kutusu taşıyan bölüm: üst = alt */
+section.sec:has(> .wrap > .reh-note):not(:has(> .wrap > :not(.reh-note, .bridge))) { padding-top: 74px !important; padding-bottom: 74px !important; }
+section.sec:has(> .wrap > .reh-note):not(:has(> .wrap > :not(.reh-note, .bridge))) > .wrap > :first-child { margin-top: 0; }
+section.sec:has(> .wrap > .reh-note):not(:has(> .wrap > :not(.reh-note, .bridge))) > .wrap > :last-child { margin-bottom: 0; }
+@media (max-width: 640px) {
+  section.sec:has(> .wrap > .reh-note):not(:has(> .wrap > :not(.reh-note, .bridge))) { padding-top: 44px !important; padding-bottom: 44px !important; }
+}

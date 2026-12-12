@@ -1,0 +1,59 @@
+/* kaynak: DadaGastro@f38af276fe:public/f5/yonetim-tekrarli-grup.css · uyarlama: yok */
+/* ═══════════════════════════════════════════════════════════════════════
+   TEKRARLI GRUP (Beyar, 28 Eyl) — `parcalar/yonetim/tekrarli-grup.blade.php`.
+   ───────────────────────────────────────────────────────────────────────
+   Kanonun tekrarlayıcı kalıbı (`.adim-liste` · `.adim-karti` · `.adim-yan` ·
+   `.satir-ekle` · `.bos-durum`) olduğu gibi durur; bu dosya yalnız kanonda
+   karşılığı olmayanı ekler. Her kural `[data-tekrarli-grup]`a bağlı; renk,
+   ölçü ve saydamlık kanon tokenlarından ve kanonun kendi değerlerinden, yeni
+   renk ya da ölçü açılmadı.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* 1 · eklendi: SINIRDA PASİF DÜĞME — Ekle ve Sil `disabled` değil `aria-disabled`
+   taşır: düğme odakta kalır, kitin ipucusu üzerine gelince de odakta da sebebi
+   söyler, ekran okuyucu sebebi `aria-describedby`den okur. Görünüş kanonun pasif
+   düğmesinin değerleri (`.ikon-dugme[disabled]` .4 · `.dugme[disabled]` .45);
+   üzerine gelince renk değişmez. */
+.yetkili [data-tekrarli-grup] .ikon-dugme[aria-disabled="true"],
+.yetkili [data-tekrarli-grup] .ikon-dugme[aria-disabled="true"]:hover{
+  opacity:.4; cursor:not-allowed; background:none; color:var(--metin-ikincil);
+}
+.yetkili [data-tekrarli-grup] .satir-ekle[aria-disabled="true"],
+.yetkili [data-tekrarli-grup] .satir-ekle[aria-disabled="true"]:hover{
+  opacity:.45; cursor:not-allowed; border-color:var(--cizgi); background:none; color:var(--metin-ikincil);
+}
+
+/* 2 · eklendi: SÜRÜKLENEN ÖĞE — kitin L10 satırıyla aynı görünüş
+   (`admin.css` `.tekrar-satiri.surukleniyor`): zemin değişir, kesikli çerçeve. */
+.yetkili [data-tekrarli-oge]{ position:relative; }
+.yetkili [data-tekrarli-oge].surukleniyor{
+  background:var(--aksan-yikama);
+  outline:var(--cizgi-1) dashed var(--aksan);
+  outline-offset:2px;
+}
+
+/* 3 · eklendi: BIRAKMA ÇİZGİSİ — öğe sürüklenirken DOM'da yer değiştirmez (içindeki
+   editör iframe'i taşınınca yeniden yüklenir); nereye düşeceğini listenin boşluğunun ortasında
+   duran çizgi söyler, bırakınca bir kez taşınır. Boşluk kitin liste aralığı
+   (`.adim-liste` `gap:var(--kit-grup)`). */
+.yetkili [data-tekrarli-oge][data-birak]::before{
+  content:""; position:absolute; left:0; right:0; height:2px;
+  border-radius:var(--yuvarlak-hap); background:var(--aksan);
+  pointer-events:none;
+}
+.yetkili [data-tekrarli-oge][data-birak="once"]::before{ top:calc(var(--kit-grup) / -2 - 1px); }
+.yetkili [data-tekrarli-oge][data-birak="sonra"]::before{ bottom:calc(var(--kit-grup) / -2 - 1px); }
+/* Sürükleme boyunca editör iframe'leri olay almaz: iframe sürükleme olaylarını kendi
+   belgesinde tutar ve imleç bir editörün üstündeyken çizgi kıpırdamazdı. */
+.yetkili [data-tekrarli-grup].surukleme-var iframe{ pointer-events:none; }
+
+/* 4 · eklendi: DAR EKRANDA ÖĞE SARAR (form düzeni ekibi 4, 29 Eyl; lead bileşeni bu iş için verdi). Öğe satırı
+   numara · gövde · düğmeler yan yana; 390'da gövde 132 px kalıyor, iç içe grupta (tarifin malzemesi, grup öğesinin
+   içinde) iki kat numara ve düğme sütunu gövdeyi 0 px'e düşürüyor ve alanlar kartın dışına taşıyordu (ölçüldü:
+   tarif 494'te 10 öğe, 30 girdi). 640 px ve altında numara ile düğmeler ilk satırda kalır, gövde alttaki satırı
+   tam genişlikte alır. Geniş ekran değişmez. */
+@media (max-width:640px){
+  .yetkili [data-tekrarli-oge]{ flex-wrap:wrap; }
+  .yetkili [data-tekrarli-oge] > .adim-yan{ margin-left:auto; }
+  .yetkili [data-tekrarli-oge] > .adim-govde{ order:1; flex:1 1 100%; }
+}

@@ -1,0 +1,2 @@
+/* eklendi: yonetim-program-bul.css — Programını Bul listesinin "Eşleştirme ağırlıkları" tablosu (M09c). Donörde satırın koşulu kısa bir cümleydi; burada seçeneğin kapsamı (katalog anahtarları) da yazıldığı için tablo puan sütununu daraltıyor ve girdi değeri görünmüyordu. Puan girdisi donördeki gibi okunur genişlikte kalır. */
+#pb-p1 td.num .alan-girdi{min-width:7rem}

@@ -1,0 +1,96 @@
+/* Revize 25 Eki (Beyar, madde 6) — üye/public tarih seçicisinin teması. Kaynak: kanon `public/kanon/admin.css` "K15 · TARİH
+   SEÇİCİ" (Gastro'nun panel teması, bayt aynı kanon); orada `.yetkili` kapsamında, burada seçicinin kendi kutusunda
+   (`.flatpickr-calendar.tarih-kit`, `public/assets/diet-public/js/tarih-secici.js` ekler). Değerler ve jetonlar kitinkiyle
+   aynı; kitin iki boşluk jetonu (`--kit-bagli`, `--kit-satir`) panelin `:root`unda olduğu için burada aynı değerle tanımlı.
+   Yıl ızgarası (`.yil-kip`, doğum yılı) takvimin gün hücresi ölçüsünü kullanır. */
+.flatpickr-calendar.tarih-kit {
+  --kit-bagli: var(--bosluk-8); --kit-satir: var(--bosluk-12);
+  border: var(--cizgi-1) solid var(--cizgi);
+  border-radius: var(--yuvarlak-md);
+  box-shadow: var(--golge-lg);
+  background: var(--kagit);
+  font-family: inherit;
+  padding-bottom: 0;
+}
+.flatpickr-calendar.tarih-kit::before,
+.flatpickr-calendar.tarih-kit::after { display: none; }
+.tarih-kit .flatpickr-months { padding: var(--kit-satir) var(--kit-satir) 0; }
+.tarih-kit .flatpickr-months .flatpickr-month { color: var(--murekkep); height: 34px; }
+.tarih-kit .flatpickr-current-month {
+  font-size: var(--yazi-14); font-weight: var(--agirlik-kalin); padding: 0;
+  height: 34px; display: flex; align-items: center; justify-content: center;
+  gap: var(--kit-bagli);
+}
+.tarih-kit .flatpickr-months .flatpickr-prev-month,
+.tarih-kit .flatpickr-months .flatpickr-next-month {
+  width: 32px; height: 32px; padding: 0; top: var(--kit-bagli);
+  display: grid; place-items: center; border-radius: var(--yuvarlak-sm);
+  color: var(--metin-ikincil); fill: currentColor;
+}
+.tarih-kit .flatpickr-months .flatpickr-prev-month:hover,
+.tarih-kit .flatpickr-months .flatpickr-next-month:hover { background: var(--zemin); color: var(--murekkep); }
+.tarih-kit .flatpickr-weekdays { background: transparent; margin-top: var(--kit-bagli); }
+.tarih-kit span.flatpickr-weekday {
+  color: var(--metin-ikincil); font-size: var(--yazi-11);
+  font-weight: var(--agirlik-kalin); text-transform: uppercase;
+  letter-spacing: var(--aralik-etiket); background: transparent;
+}
+.tarih-kit .flatpickr-days { padding: 0 var(--kit-satir) var(--kit-bagli); width: auto; }
+.tarih-kit .dayContainer { padding: 0; width: auto; min-width: 0; }
+.tarih-kit .flatpickr-day {
+  border-radius: var(--yuvarlak-sm); border: 0;
+  font-size: var(--yazi-13); font-weight: var(--agirlik-orta); color: var(--murekkep);
+  max-width: 38px; height: 36px; line-height: 36px;
+}
+.tarih-kit .flatpickr-day:hover { background: var(--zemin); }
+.tarih-kit .flatpickr-day.today { box-shadow: inset 0 0 0 1px var(--aksan); }
+.tarih-kit .flatpickr-day.selected,
+.tarih-kit .flatpickr-day.startRange,
+.tarih-kit .flatpickr-day.endRange { background: var(--aksan-koyu); color: var(--kagit); border: 0; }
+.tarih-kit .flatpickr-day.inRange { background: var(--aksan-yikama); color: var(--aksan-koyu); box-shadow: none; }
+.tarih-kit .flatpickr-day.flatpickr-disabled,
+.tarih-kit .flatpickr-day.prevMonthDay,
+.tarih-kit .flatpickr-day.nextMonthDay { color: var(--metin-pasif, var(--metin-ikincil)); opacity: .45; }
+/* Saat (kitin `noCalendar` kutusu; kanon K15'in iki satırı). */
+.tarih-kit .flatpickr-time input { font-size: var(--yazi-14); color: var(--murekkep); }
+.tarih-kit .flatpickr-time { border-top: var(--cizgi-1) solid var(--cizgi); }
+.flatpickr-calendar.tarih-kit.noCalendar .flatpickr-time { border-top: 0; }
+.tarih-kit .fp-kit-ayak {
+  display: flex; gap: var(--kit-bagli); justify-content: flex-end;
+  padding: var(--kit-satir); border-top: var(--cizgi-1) solid var(--cizgi);
+}
+.tarih-kit .fp-kit-ayak .dugme { min-height: 32px; padding: 0 var(--kit-satir); font-size: var(--yazi-13); }
+
+/* Doğum yılı — flatpickr'ın yıl kipi yok; aynı kutuda 3 × 4 yıl ızgarası. */
+.flatpickr-calendar.tarih-kit.yil-kip { position: absolute; z-index: 99999; width: 307px; }
+.flatpickr-calendar.tarih-kit.yil-kip[hidden] { display: none; }
+.tarih-kit.yil-kip .flatpickr-months { position: relative; display: flex; }
+.tarih-kit.yil-kip .flatpickr-months .flatpickr-month { flex: 1; }
+.tarih-kit.yil-kip .flatpickr-months .flatpickr-prev-month,
+.tarih-kit.yil-kip .flatpickr-months .flatpickr-next-month { position: static; cursor: pointer; }
+.tarih-kit.yil-kip .flatpickr-prev-month.flatpickr-disabled,
+.tarih-kit.yil-kip .flatpickr-next-month.flatpickr-disabled { opacity: .35; pointer-events: none; }
+.tarih-kit.yil-kip .yil-izgara { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: var(--kit-bagli) var(--kit-satir); }
+.tarih-kit.yil-kip .flatpickr-day { max-width: none; width: 100%; background: none; cursor: pointer; font-family: inherit; }
+.tarih-kit.yil-kip .flatpickr-day.selected { background: var(--aksan-koyu); color: var(--kagit); }
+/* 15-karar C-YENİ-04 (K230): pencere içinde takvim alanın altında (`static`, sürücü); sarmalayıcı alanı tam genişlikte tutar. */
+.modal-kutu .flatpickr-wrapper{display:block;width:100%}
+
+/* Fable 19:04 (Gourmet + Diet ortak kit): görünen kutunun sağında takvim (tarih, tarih+saat) / saat simgesi. Arka plan görseli —
+   kutunun içinde, tıklama kutuya düşer ve seçiciyi açar; yerleşim değişmez. Alanın kendi kuralları `background` kısaltmasını
+   odakta yeniden yazabildiği için simge özellikleri `!important`. Renk kitin ikincil metin tonu (veri URI'si jeton okuyamaz). */
+input.ts-gorunen.ts-tarih,
+input.ts-gorunen.ts-saatli,
+input.ts-gorunen.ts-saat {
+  background-repeat: no-repeat !important;
+  background-position: right .8em center !important;
+  background-size: 1.05em 1.05em !important;
+  padding-right: 2.5em !important;
+}
+input.ts-gorunen.ts-tarih,
+input.ts-gorunen.ts-saatli {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23857e78' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='16.5' rx='2'/%3E%3Cpath d='M16 2.5v4M8 2.5v4M3 10h18'/%3E%3C/svg%3E") !important;
+}
+input.ts-gorunen.ts-saat {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23857e78' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.2 2'/%3E%3C/svg%3E") !important;
+}

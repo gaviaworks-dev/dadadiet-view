@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="tr" class="kit-ipucu-js"><head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="csrf-token" content="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM">
+    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
+    <meta name="dada-panel-dilleri" content="[{&quot;kod&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Türkçe&quot;,&quot;varsayilan&quot;:true,&quot;yedek&quot;:true},{&quot;kod&quot;:&quot;en&quot;,&quot;ad&quot;:&quot;İngilizce&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;de&quot;,&quot;ad&quot;:&quot;Almanca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;es&quot;,&quot;ad&quot;:&quot;İspanyolca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;ru&quot;,&quot;ad&quot;:&quot;Rusça · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false}]">
+    <title>Ayarlar · Dada Diet Yönetim</title>
+    <meta name="description" content="Dada Diet yönetim paneli">
+    <link rel="stylesheet" href="../../assets/diet-admin/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../../kanon/tokenlar.css?v=fb3b665f089b">
+    <link rel="stylesheet" href="../../kanon/markalar/diet.css?v=7db0225b1005">
+    <link rel="stylesheet" href="../../kanon/bilesenler.css?v=e94a751ed66c">
+    <link rel="stylesheet" href="../../vendor/flatpickr/4.6.13/flatpickr.min.css?v=1b34a42552c9">
+    <link rel="stylesheet" href="../../kanon/admin.css?v=2850d2d501e6">
+    <link rel="stylesheet" href="../../panel/diet-ek.css?v=ff4b6f915e30">
+    <link rel="stylesheet" href="../../panel/menu-gruplari.css?v=4aff7e21731e">
+    <meta name="yonetim-bildirim" content="[]">
+<script src="../../f5/yonetim-bildirim.js?v=1816d39efe30" defer=""></script>
+        <script src="../../f5/yonetim-diller-index.js?v=63ebd60fbfe8" defer=""></script>
+    <script src="../../f5/yonetim-ayar-ezmesi.js?v=3e466aaf5244" defer=""></script>
+    <link rel="stylesheet" href="../../f5/yonetim-tekrarli-grup.css?v=1997245c4cba">
+<script src="../../f5/yonetim-tekrarli-grup.js?v=9a800e70058c" defer=""></script>
+<script id="browser-logger-active">
+(function() {
+    const ENDPOINT = 'http://127.0.0.1:8812/_boost/browser-logs';
+    const logQueue = [];
+    let flushTimeout = null;
+    const captureTypes = ["error","warning","info","log","debug","table"];
+
+    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
+
+    // Store original console methods
+    const originalConsole = {
+        log: console.log,
+        debug: console.debug,
+        info: console.info,
+        error: console.error,
+        warn: console.warn,
+        table: console.table
+    };
+
+    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
+    function toSafeValue(value, seen) {
+        if (value === null || typeof value !== 'object') {
+            return value;
+        }
+        if (value instanceof Error) {
+            return { name: value.name, message: value.message, stack: value.stack };
+        }
+        // Date has no own enumerable keys, so the walk below would collapse it to {}.
+        if (value instanceof Date) {
+            return value.toISOString();
+        }
+        if (seen.has(value)) {
+            return '[Circular]';
+        }
+        seen.add(value);
+        if (Array.isArray(value)) {
+            return value.map((item) => toSafeValue(item, seen));
+        }
+        const plain = {};
+        for (const key of Object.keys(value)) {
+            if (key === 'toJSON') continue;
+            try {
+                plain[key] = toSafeValue(value[key], seen);
+            } catch (e) {
+                plain[key] = '[Unreadable]';
+            }
+        }
+        return plain;
+    }
+
+    // Helper to safely stringify values
+    function safeStringify(obj) {
+        return JSON.stringify(toSafeValue(obj, new WeakSet()));
+    }
+
+    // Normalize log type for consistency (e.g., 'warn' to 'warning')
+    function normalizeType(type) {
+        return type === 'warn' ? 'warning' : type;
+    }
+
+    // Determine if a log type should be captured based on configured levels
+    function shouldCapture(type) {
+        return captureTypes.includes(normalizeType(type));
+    }
+
+    // Batch and send logs
+    function flushLogs() {
+        if (logQueue.length === 0) return;
+
+        const batch = logQueue.splice(0, logQueue.length);
+
+        fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ logs: batch })
+        }).catch(err => {
+            // Silently fail to avoid infinite loops
+            originalConsole.error('Failed to send logs:', err);
+        });
+    }
+
+    // Debounced flush (100ms)
+    function scheduleFlush() {
+        if (flushTimeout) clearTimeout(flushTimeout);
+        flushTimeout = setTimeout(flushLogs, 100);
+    }
+
+    // Intercept console methods
+    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
+        console[method] = function(...args) {
+            // Call original method
+            originalConsole[method].apply(console, args);
+
+            // Capture log data
+            try {
+                if (!shouldCapture(method)) {
+                    return;
+                }
+
+                logQueue.push({
+                    type: method,
+                    timestamp: new Date().toISOString(),
+                    data: args.map(arg => {
+                        try {
+                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
+                        } catch (e) {
+                            return String(arg);
+                        }
+                    }),
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            } catch (e) {
+                // Fail silently
+            }
+        };
+    });
+
+    // Global error handlers for uncaught errors
+    const originalOnError = window.onerror;
+    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
+        try {
+            if (shouldCapture('error')) {
+                logQueue.push({
+                    type: 'uncaught_error',
+                    timestamp: new Date().toISOString(),
+                    data: [{
+                        message: errorMsg,
+                        filename: url,
+                        lineno: lineNumber,
+                        colno: colNumber,
+                        error: error ? {
+                            name: error.name,
+                            message: error.message,
+                            stack: error.stack
+                        } : null
+                    }],
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            }
+
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Call original handler if it exists
+        if (originalOnError && typeof originalOnError === 'function') {
+            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
+        }
+
+        // Let the error continue to propagate
+        return false;
+    }
+    window.addEventListener('error', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'window_error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: event.message,
+                    filename: event.filename,
+                    lineno: event.lineno,
+                    colno: event.colno,
+                    error: event.error ? {
+                        name: event.error.name,
+                        message: event.error.message,
+                        stack: event.error.stack
+                    } : null
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the error continue to propagate
+        return false;
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: 'Unhandled Promise Rejection',
+                    reason: toSafeValue(event.reason, new WeakSet())
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the rejection continue to propagate
+        return false;
+    });
+
+    // Flush on page unload
+    window.addEventListener('beforeunload', () => {
+        if (logQueue.length > 0) {
+            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
+        }
+    });
+})();
+</script>
+<style>#ana-icerik tr[data-canli-gizli]{display:none!important}</style></head>
+<body class="yetkili" data-marka="diet" data-panel="yonetim" style="--kit-cubuk-h: 69px;">
+    <a class="atlama-baglantisi" href="#ana-icerik">Ana içeriğe geç</a>
+    <aside class="panel-ray" aria-label="Marka rayı">
+  <a class="panel-ray-ikon" data-eko="fit" aria-label="DadaFit, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaFit" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaFit"><i class="fa-solid fa-dumbbell"></i></a>
+  <a class="panel-ray-ikon" data-eko="gastro" aria-label="DadaGastro, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGastro" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGastro"><i class="fa-solid fa-utensils"></i></a>
+  <a class="panel-ray-ikon aktif" href="../" data-eko="diet" aria-label="Dada Diet" data-ipucu="Panele geç · Dada Diet" aria-current="true" data-ipucu-eylem="Panele geç" data-ipucu-nesne="Dada Diet"><i class="fa-solid fa-heart-pulse"></i></a>
+  <a class="panel-ray-ikon" data-eko="gourmet" aria-label="DadaGourmet, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGourmet" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGourmet"><i class="fa-solid fa-map-location-dot"></i></a>
+  <a class="panel-ray-ikon" data-eko="campus" aria-label="DadaCampus, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaCampus" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaCampus"><i class="fa-solid fa-graduation-cap"></i></a>
+  <span class="panel-ray-ikon kilitli" data-eko="store" title="DadaStore — erişimin yok" aria-label="DadaStore, erişim yok" data-ipucu="Panele geç · DadaStore — erişimin yok" data-ipucu-eylem="Panele geç" data-ipucu-nesne="DadaStore — erişimin yok"><i class="fa-solid fa-bag-shopping"></i></span>
+  <div class="panel-ray-alt">
+    <a class="panel-ray-imza" href="https://gaviaworks.com" target="_blank" rel="noopener" aria-label="Gaviaworks — gaviaworks.com" data-ipucu="Yeni sekmede aç · Gaviaworks" data-ipucu-eylem="Yeni sekmede aç" data-ipucu-nesne="Gaviaworks">
+      <span class="yalniz-okuyucu">Gavia Works</span>
+    </a>
+  </div>
+</aside>
+    <nav class="panel-menu" id="panelMenu" aria-label="Modüller">
+  <div class="panel-menu-bas">
+    <a class="panel-marka" href="../" aria-label="Dada Diet yönetim paneli">
+      <span class="yalniz-okuyucu">Dada Diet · Yönetim paneli</span>
+    </a>
+  </div>
+  <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt" data-ipucu-eylem="Daralt" data-ipucu-nesne="Menü" data-ipucu="Daralt · Menü"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <div class="panel-menu-govde">
+
+    <div class="panel-menu-bolum">01 Genel</div>
+    <a class="panel-menu-link" href="../" data-ipucu="Git · Genel Bakış" data-ipucu-eylem="Git" data-ipucu-nesne="Genel Bakış"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
+    <a class="panel-menu-link" href="../sayfalar/" data-ipucu="Git · Sayfalar &amp; SEO" data-ipucu-eylem="Git" data-ipucu-nesne="Sayfalar &amp; SEO"><i class="fa-solid fa-file-lines"></i>Sayfalar &amp; SEO</a>
+    <a class="panel-menu-link" href="../taksonomi/" data-ipucu="Git · Taksonomi" data-ipucu-eylem="Git" data-ipucu-nesne="Taksonomi"><i class="fa-solid fa-tags"></i>Taksonomi</a>
+    <a class="panel-menu-link" href="../arama-yonetimi/" data-ipucu="Git · Arama Yönetimi" data-ipucu-eylem="Git" data-ipucu-nesne="Arama Yönetimi"><i class="fa-solid fa-magnifying-glass"></i>Arama Yönetimi</a>
+
+    <div class="panel-menu-bolum">Marka modülleri</div>
+    <div class="menu-grup" data-menu-grup="saglik-araclari">
+      <button type="button" class="menu-grup-bas" id="menu-grup-saglik-araclari" aria-expanded="false"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i><span class="menu-grup-ad">Sağlık Araçları</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-saglik-araclari" data-baslik="Sağlık Araçları" hidden="">
+    <a class="panel-menu-link" href="../hesaplayicilar/" data-ipucu="Git · Hesaplayıcılar" data-ipucu-eylem="Git" data-ipucu-nesne="Hesaplayıcılar"><i class="fa-solid fa-calculator"></i>Hesaplayıcılar</a>
+    <a class="panel-menu-link" href="../testler/" data-ipucu="Git · Beslenme Testleri" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Testleri"><i class="fa-solid fa-clipboard-check"></i>Beslenme Testleri</a>
+    <a class="panel-menu-link" href="../akilli-tabak/" data-ipucu="Git · Akıllı Tabak" data-ipucu-eylem="Git" data-ipucu-nesne="Akıllı Tabak"><i class="fa-solid fa-chart-pie"></i>Akıllı Tabak</a>
+    <a class="panel-menu-link" href="../durum-onerileri/" data-ipucu="Git · Durum Önerileri" data-ipucu-eylem="Git" data-ipucu-nesne="Durum Önerileri"><i class="fa-solid fa-face-smile"></i>Durum Önerileri</a>
+    <a class="panel-menu-link" href="../tahlil-sozlugu/" data-ipucu="Git · Tahlil Sözlüğü" data-ipucu-eylem="Git" data-ipucu-nesne="Tahlil Sözlüğü"><i class="fa-solid fa-vial"></i>Tahlil Sözlüğü</a>
+    <a class="panel-menu-link" href="../menu-planlayici/" data-ipucu="Git · Menü Planlayıcı" data-ipucu-eylem="Git" data-ipucu-nesne="Menü Planlayıcı"><i class="fa-solid fa-robot"></i>Menü Planlayıcı</a>
+    <a class="panel-menu-link" href="../ogun-sablonlari/" data-ipucu="Git · Öğün Şablonları" data-ipucu-eylem="Git" data-ipucu-nesne="Öğün Şablonları"><i class="fa-solid fa-clock"></i>Öğün Şablonları</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="beslenme">
+      <button type="button" class="menu-grup-bas" id="menu-grup-beslenme" aria-expanded="false"><i class="fa-solid fa-compass" aria-hidden="true"></i><span class="menu-grup-ad">Beslenme</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-beslenme" data-baslik="Beslenme" hidden="">
+    <a class="panel-menu-link" href="../rehberler/" data-ipucu="Git · Beslenme Rehberi" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Rehberi"><i class="fa-solid fa-compass"></i>Beslenme Rehberi</a>
+    <a class="panel-menu-link" href="../besinler/" data-ipucu="Git · Besin Kütüphanesi" data-ipucu-eylem="Git" data-ipucu-nesne="Besin Kütüphanesi"><i class="fa-solid fa-apple-whole"></i>Besin Kütüphanesi</a>
+    <a class="panel-menu-link" href="../kac-kalori/" data-ipucu="Git · Kaç Kalori" data-ipucu-eylem="Git" data-ipucu-nesne="Kaç Kalori"><i class="fa-solid fa-fire"></i>Kaç Kalori</a>
+    <a class="panel-menu-link" href="../ipuclari/" data-ipucu="Git · Beslenme İpuçları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme İpuçları"><i class="fa-solid fa-lightbulb"></i>Beslenme İpuçları</a>
+    <a class="panel-menu-link" href="../gurme/" data-ipucu="Git · Dışarıda Ne Yesem" data-ipucu-eylem="Git" data-ipucu-nesne="Dışarıda Ne Yesem"><i class="fa-solid fa-map-location-dot"></i>Dışarıda Ne Yesem</a>
+    <a class="panel-menu-link" href="../puf-noktalari/" data-ipucu="Git · Beslenmenin Püf Noktaları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenmenin Püf Noktaları"><i class="fa-solid fa-wand-magic-sparkles"></i>Beslenmenin Püf Noktaları</a>
+    <a class="panel-menu-link" href="../besin-karsilastir/" data-ipucu="Git · Besin Karşılaştır" data-ipucu-eylem="Git" data-ipucu-nesne="Besin Karşılaştır"><i class="fa-solid fa-scale-unbalanced"></i>Besin Karşılaştır</a>
+    <a class="panel-menu-link" href="../disarida-konseptleri/" data-ipucu="Git · Dışarıda Konseptleri" data-ipucu-eylem="Git" data-ipucu-nesne="Dışarıda Konseptleri"><i class="fa-solid fa-tags"></i>Dışarıda Konseptleri</a>
+    <a class="panel-menu-link" href="../makro/" data-ipucu="Git · Makro Rehberi" data-ipucu-eylem="Git" data-ipucu-nesne="Makro Rehberi"><i class="fa-solid fa-chart-pie"></i>Makro Rehberi</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="programlar">
+      <button type="button" class="menu-grup-bas" id="menu-grup-programlar" aria-expanded="false"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span class="menu-grup-ad">Programlar</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-programlar" data-baslik="Programlar" hidden="">
+    <a class="panel-menu-link" href="../programlar/" data-ipucu="Git · Beslenme Programları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Programları"><i class="fa-solid fa-clipboard-list"></i>Beslenme Programları</a>
+    <a class="panel-menu-link" href="../program-bul/" data-ipucu="Git · Programını Bul" data-ipucu-eylem="Git" data-ipucu-nesne="Programını Bul"><i class="fa-solid fa-signs-post"></i>Programını Bul</a>
+    <a class="panel-menu-link" href="../meydan-okumalar/" data-ipucu="Git · Meydan Okumalar" data-ipucu-eylem="Git" data-ipucu-nesne="Meydan Okumalar"><i class="fa-solid fa-trophy"></i>Meydan Okumalar</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="diyetisyenler">
+      <button type="button" class="menu-grup-bas" id="menu-grup-diyetisyenler" aria-expanded="false"><i class="fa-solid fa-user-check" aria-hidden="true"></i><span class="menu-grup-ad">Diyetisyenler</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-diyetisyenler" data-baslik="Diyetisyenler" hidden="">
+    <a class="panel-menu-link" href="../diyetisyenler/" data-ipucu="Git · Diyetisyenler" data-ipucu-eylem="Git" data-ipucu-nesne="Diyetisyenler"><i class="fa-solid fa-user-check"></i>Diyetisyenler</a>
+    <a class="panel-menu-link" href="../hizmet-paketleri/" data-ipucu="Git · Hizmet Paketleri" data-ipucu-eylem="Git" data-ipucu-nesne="Hizmet Paketleri"><i class="fa-solid fa-basket-shopping"></i>Hizmet Paketleri</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="topluluk">
+      <button type="button" class="menu-grup-bas" id="menu-grup-topluluk" aria-expanded="false"><i class="fa-solid fa-people-group" aria-hidden="true"></i><span class="menu-grup-ad">Topluluk</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-topluluk" data-baslik="Topluluk" hidden="">
+    <a class="panel-menu-link" href="../destek-gruplari/" data-ipucu="Git · Destek Grupları" data-ipucu-eylem="Git" data-ipucu-nesne="Destek Grupları"><i class="fa-solid fa-people-group"></i>Destek Grupları</a>
+      </div>
+    </div>
+
+    <div class="panel-menu-bolum">02 Operasyon</div>
+    <a class="panel-menu-link" href="../uyeler/" data-ipucu="Git · Üyeler" data-ipucu-eylem="Git" data-ipucu-nesne="Üyeler"><i class="fa-solid fa-users"></i>Üyeler</a>
+    <a class="panel-menu-link" href="../randevular/" data-ipucu="Git · Randevular" data-ipucu-eylem="Git" data-ipucu-nesne="Randevular"><i class="fa-solid fa-calendar-check"></i>Randevular</a>
+    <div class="menu-grup" data-menu-grup="satis-odemeler">
+      <button type="button" class="menu-grup-bas" id="menu-grup-satis-odemeler" aria-expanded="false"><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span class="menu-grup-ad">Satış &amp; Ödemeler</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-satis-odemeler" data-baslik="Satış &amp; Ödemeler" hidden="">
+    <a class="panel-menu-link" href="../siparisler/" data-ipucu="Git · Paket Alımları" data-ipucu-eylem="Git" data-ipucu-nesne="Paket Alımları"><i class="fa-solid fa-credit-card"></i>Paket Alımları</a>
+    <a class="panel-menu-link" href="../odemeler/" data-ipucu="Git · Ödemeler" data-ipucu-eylem="Git" data-ipucu-nesne="Ödemeler"><i class="fa-solid fa-money-bill-wave"></i>Ödemeler</a>
+    <a class="panel-menu-link" href="../faturalar/" data-ipucu="Git · Faturalar" data-ipucu-eylem="Git" data-ipucu-nesne="Faturalar"><i class="fa-solid fa-file-invoice"></i>Faturalar</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="destek">
+      <button type="button" class="menu-grup-bas" id="menu-grup-destek" aria-expanded="false"><i class="fa-solid fa-headset" aria-hidden="true"></i><span class="menu-grup-ad">Destek</span><span class="menu-grup-toplam">6</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-destek" data-baslik="Destek" hidden="">
+    <a class="panel-menu-link" href="../destek/" data-ipucu="Git · Destek Talepleri" data-ipucu-eylem="Git" data-ipucu-nesne="Destek Talepleri"><i class="fa-solid fa-life-ring"></i>Destek Talepleri<span class="sayac">5</span></a>
+    <a class="panel-menu-link" href="../geri-bildirimler/" data-ipucu="Git · Geri Bildirimler" data-ipucu-eylem="Git" data-ipucu-nesne="Geri Bildirimler"><i class="fa-solid fa-comment-dots"></i>Geri Bildirimler<span class="sayac">1</span></a>
+    <a class="panel-menu-link" href="../reklam-teklifleri/" data-ipucu="Git · Reklam Teklifleri" data-ipucu-eylem="Git" data-ipucu-nesne="Reklam Teklifleri"><i class="fa-solid fa-bullhorn"></i>Reklam Teklifleri</a>
+    <a class="panel-menu-link" href="../sss/" data-ipucu="Git · Sıkça Sorulan Sorular" data-ipucu-eylem="Git" data-ipucu-nesne="Sıkça Sorulan Sorular"><i class="fa-solid fa-circle-question"></i>Sıkça Sorulan Sorular</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="icerik-denetimi">
+      <button type="button" class="menu-grup-bas" id="menu-grup-icerik-denetimi" aria-expanded="false"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span class="menu-grup-ad">İçerik Denetimi</span><span class="menu-grup-toplam">9</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-icerik-denetimi" data-baslik="İçerik Denetimi" hidden="">
+    <a class="panel-menu-link" href="../icerik-onaylari/" data-ipucu="Git · İçerik Onayları" data-ipucu-eylem="Git" data-ipucu-nesne="İçerik Onayları"><i class="fa-solid fa-circle-check"></i>İçerik Onayları<span class="sayac">6</span></a>
+    <a class="panel-menu-link" href="../moderasyon/" data-ipucu="Git · Moderasyon" data-ipucu-eylem="Git" data-ipucu-nesne="Moderasyon"><i class="fa-solid fa-shield-halved"></i>Moderasyon<span class="sayac">3</span></a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../ceviri-eksikleri/" data-ipucu="Git · Çeviri Eksikleri" data-ipucu-eylem="Git" data-ipucu-nesne="Çeviri Eksikleri"><i class="fa-solid fa-language"></i>Çeviri Eksikleri</a>
+    <a class="panel-menu-link" href="../rozetler/" data-ipucu="Git · Rozetler &amp; Kademeler" data-ipucu-eylem="Git" data-ipucu-nesne="Rozetler &amp; Kademeler"><i class="fa-solid fa-medal"></i>Rozetler &amp; Kademeler</a>
+    <div class="menu-grup" data-menu-grup="mobil-uygulama">
+      <button type="button" class="menu-grup-bas" id="menu-grup-mobil-uygulama" aria-expanded="false"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span class="menu-grup-ad">Mobil Uygulama</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-mobil-uygulama" data-baslik="Mobil Uygulama" hidden="">
+    <a class="panel-menu-link" href="../barkod-urunleri/" data-ipucu="Git · Barkod Kataloğu" data-ipucu-eylem="Git" data-ipucu-nesne="Barkod Kataloğu"><i class="fa-solid fa-barcode"></i>Barkod Kataloğu</a>
+    <a class="panel-menu-link" href="../katki-sozlugu/" data-ipucu="Git · Katkı &amp; Etiket Sözlüğü" data-ipucu-eylem="Git" data-ipucu-nesne="Katkı &amp; Etiket Sözlüğü"><i class="fa-solid fa-flask"></i>Katkı &amp; Etiket Sözlüğü</a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../log/" data-ipucu="Git · Log Kayıtları" data-ipucu-eylem="Git" data-ipucu-nesne="Log Kayıtları"><i class="fa-solid fa-list-check"></i>Log Kayıtları</a>
+    <a class="panel-menu-link" href="../iletisim-kayitlari/" data-ipucu="Git · E-posta &amp; İletişim Kayıtları" data-ipucu-eylem="Git" data-ipucu-nesne="E-posta &amp; İletişim Kayıtları"><i class="fa-solid fa-envelope"></i>E-posta &amp; İletişim Kayıtları</a>
+
+    <div class="panel-menu-bolum">03 Yapılandırma</div>
+    <a class="panel-menu-link" href="../menu/" data-ipucu="Git · Menü &amp; Navigasyon" data-ipucu-eylem="Git" data-ipucu-nesne="Menü &amp; Navigasyon"><i class="fa-solid fa-bars"></i>Menü &amp; Navigasyon</a>
+    <a class="panel-menu-link" href="../yasal/" data-ipucu="Git · Yasal Metinler" data-ipucu-eylem="Git" data-ipucu-nesne="Yasal Metinler"><i class="fa-solid fa-scale-balanced"></i>Yasal Metinler</a>
+    <div class="menu-grup" data-menu-grup="satis-ayarlari">
+      <button type="button" class="menu-grup-bas" id="menu-grup-satis-ayarlari" aria-expanded="false"><i class="fa-solid fa-store" aria-hidden="true"></i><span class="menu-grup-ad">Satış Ayarları</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-satis-ayarlari" data-baslik="Satış Ayarları" hidden="">
+    <a class="panel-menu-link" href="../paketler/" data-ipucu="Git · Paketler &amp; Özellikler" data-ipucu-eylem="Git" data-ipucu-nesne="Paketler &amp; Özellikler"><i class="fa-solid fa-layer-group"></i>Paketler &amp; Özellikler</a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../bildirim-sablonlari/" data-ipucu="Git · Bildirim Şablonları" data-ipucu-eylem="Git" data-ipucu-nesne="Bildirim Şablonları"><i class="fa-solid fa-bell"></i>Bildirim Şablonları</a>
+    <a class="panel-menu-link" href="../reklam/" data-ipucu="Git · Reklam &amp; Sponsorluk" data-ipucu-eylem="Git" data-ipucu-nesne="Reklam &amp; Sponsorluk"><i class="fa-solid fa-bullhorn"></i>Reklam &amp; Sponsorluk</a>
+    <a class="panel-menu-link" href="../raporlar/" data-ipucu="Git · Raporlar" data-ipucu-eylem="Git" data-ipucu-nesne="Raporlar"><i class="fa-solid fa-chart-line"></i>Raporlar</a>
+    <a class="panel-menu-link aktif" aria-current="page" href="./" data-ipucu="Git · Ayarlar" data-ipucu-eylem="Git" data-ipucu-nesne="Ayarlar"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
+    <div class="menu-grup" data-menu-grup="sistem">
+      <button type="button" class="menu-grup-bas" id="menu-grup-sistem" aria-expanded="false"><i class="fa-solid fa-server" aria-hidden="true"></i><span class="menu-grup-ad">Sistem</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-sistem" data-baslik="Sistem" hidden="">
+    <a class="panel-menu-link" href="../entegrasyonlar/" data-ipucu="Git · Entegrasyonlar" data-ipucu-eylem="Git" data-ipucu-nesne="Entegrasyonlar"><i class="fa-solid fa-plug"></i>Entegrasyonlar</a>
+    <a class="panel-menu-link" href="../sistem-durumu/" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
+    <a class="panel-menu-link" href="../ozellik-bayraklari/" data-ipucu="Git · Özellik Anahtarları" data-ipucu-eylem="Git" data-ipucu-nesne="Özellik Anahtarları"><i class="fa-solid fa-flag"></i>Özellik Anahtarları</a>
+      </div>
+    </div>
+
+  </div>
+  <div class="panel-menu-alt">
+    <a class="panel-menu-link" href="../../../public/" data-ipucu="Gör · Site" data-ipucu-eylem="Gör" data-ipucu-nesne="Site"><i class="fa-solid fa-arrow-up-right-from-square"></i>Siteyi gör</a>
+  </div>
+</nav><script data-menu-konum="">(function () {
+  'use strict';
+
+  var KONUM = 'dm-panel-menu-konum';
+  var GRUPLAR = 'dm-panel-menu-gruplar';
+  var govde = document.querySelector('.panel-menu-govde');
+  if (!govde) return;
+  var kok = document.body;
+  var cekmece = window.matchMedia('(max-width:1100px)');   // kanon §75i; `menu-gruplari.js` ile aynı
+
+  function oku(anahtar) {
+    try { return JSON.parse(sessionStorage.getItem(anahtar) || 'null'); } catch (e) { return null; }
+  }
+  function kip() {
+    if (cekmece.matches) return 'cekmece';
+    return kok.classList.contains('panel-katli') ? 'dar' : 'genis';
+  }
+
+  // 1 · dar kip
+  try { if (localStorage.getItem('dm-admin-menu-katli') === '1') kok.classList.add('panel-katli'); } catch (e) { /* özel pencere */ }
+
+  // 2 · gruplar
+  var gruplar = oku(GRUPLAR);
+  if (gruplar && typeof gruplar === 'object') {
+    govde.querySelectorAll('.menu-grup').forEach(function (grup) {
+      var acik = gruplar[grup.getAttribute('data-menu-grup')];
+      if (typeof acik !== 'boolean' || grup.hasAttribute('data-aktif')) return;
+      var bas = grup.querySelector(':scope > .menu-grup-bas');
+      var g = grup.querySelector(':scope > .menu-grup-govde');
+      if (!bas || !g) return;
+      bas.setAttribute('aria-expanded', String(acik));
+      g.hidden = !acik;
+    });
+  }
+
+  // 3 · konum
+  var konum = oku(KONUM);
+  if (konum && konum.kip === kip() && typeof konum.y === 'number') govde.scrollTop = konum.y;
+  var aktif = govde.querySelector('a.panel-menu-link.aktif');
+  if (aktif && !aktif.getClientRects().length) {
+    var grup = aktif.closest('.menu-grup');
+    aktif = grup ? grup.querySelector(':scope > .menu-grup-bas') : null;
+  }
+  if (aktif) {
+    var k = govde.getBoundingClientRect();
+    var r = aktif.getBoundingClientRect();
+    if (r.top < k.top) govde.scrollTop -= k.top - r.top;
+    else if (r.bottom > k.bottom) govde.scrollTop += Math.min(r.bottom - k.bottom, r.top - k.top);
+  }
+
+  // 4 · çıkarken
+  window.addEventListener('pagehide', function () {
+    try { sessionStorage.setItem(KONUM, JSON.stringify({ kip: kip(), y: govde.scrollTop })); } catch (e) { /* depo kapalı */ }
+  });
+})();</script>
+    <header class="panel-ust">
+  <button class="panel-ust-dugme panel-ac" type="button" aria-expanded="false" aria-controls="panelMenu" aria-label="Modül menüsünü aç" data-ipucu-eylem="Aç" data-ipucu-nesne="Modül menüsü" data-ipucu="Aç · Modül menüsü">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+  <div class="panel-arama">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" class="panel-arama-girdi" placeholder="Ekran, kayıt ya da kişi ara" role="combobox" autocomplete="off" aria-label="Yönetimde ara" aria-expanded="false" aria-controls="ustAramaAcilir">
+    <div class="acilir-yuzey" id="ustAramaAcilir" role="listbox" aria-label="Arama sonuçları" hidden="">
+      <div class="acilir-bas">Sonuçlar</div>
+      <a class="acilir-kalem" href="../uyeler/" role="option"><i class="fa-solid fa-users"></i>Üyeler<span class="yan">Modül</span></a>
+      <a class="acilir-kalem" href="../odemeler/" role="option"><i class="fa-solid fa-credit-card"></i>Ödemeler<span class="yan">Modül</span></a>
+    </div>
+  </div>
+  <div class="panel-ust-sag">
+    <div class="acilir-kap" data-zil="" data-zil-etiket="Bildirimler, :n okunmamış" data-zil-etiket-sifir="Bildirimler">
+      <button class="panel-ust-dugme" type="button" aria-expanded="false" aria-controls="zilAcilir" aria-label="Bildirimler" data-ipucu="Aç · Bildirimler" data-ipucu-eylem="Aç" data-ipucu-nesne="Bildirimler">
+        <i class="fa-solid fa-bell"></i><span class="benek" aria-hidden="true" hidden=""></span>
+      </button>
+      <div class="acilir-yuzey saga" id="zilAcilir" role="menu" aria-label="Bildirimler" hidden="">
+        <div class="acilir-bas">Bildirimler</div>
+                <div class="acilir-bos" data-zil-bos="">Okunmamış bildirim yok.</div>
+        <button class="acilir-kalem" type="submit" form="zilTumu" role="menuitem" data-zil-tumu="" hidden=""><i class="fa-solid fa-check-double"></i>Tümünü okundu işaretle</button>
+        
+        <a class="acilir-kalem" href="../bildirimlerim/" role="menuitem"><i class="fa-solid fa-list"></i>Tüm bildirimler</a>
+      </div>
+    </div>
+    <a class="panel-ust-dugme" aria-disabled="true" aria-label="Yardım" data-ipucu="Yardım" data-ipucu-eylem="Yardım"><i class="fa-solid fa-circle-question"></i></a>
+    <div class="acilir-kap">
+      <button class="panel-ust-ben" type="button" aria-expanded="false" aria-controls="hesapAcilir">
+        <span class="kisi-avatar" aria-hidden="true">BY</span>
+        <span><span class="ad">Beyar Yönetici</span><span class="rol">Sistem yöneticisi</span></span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="acilir-yuzey saga" id="hesapAcilir" role="menu" aria-label="Hesap" hidden="">
+        <div class="acilir-bas">Beyar Yönetici</div>
+        <a class="acilir-kalem" role="menuitem" aria-disabled="true"><i class="fa-solid fa-user"></i>Profilim</a>
+        <a class="acilir-kalem" role="menuitem" aria-disabled="true"><i class="fa-solid fa-sliders"></i>Panel tercihleri</a>
+        <button class="acilir-kalem" type="submit" form="panelCikis" role="menuitem"><i class="fa-solid fa-right-from-bracket"></i>Çıkış yap</button>
+      </div>
+    </div>
+  </div>
+  <form id="panelCikis" method="POST" action="../giris/cikis/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+  <form id="zilTumu" method="POST" action="../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+</header>
+
+
+    <main id="ana-icerik" class="panel-govde" tabindex="-1">
+        <div class="panel-sayfa">
+    <a class="geri-bag" href="../"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Genel Bakış</a>
+
+      <div class="panel-bas">
+        <div>
+          <h1 id="ayBaslik">Ayarlar</h1>
+                    <p>Projenin ortak kimlik, iletişim, yerelleştirme ve çalışma ayarları. Üyelik, satış ve e-posta gönderenini sistem yöneticisi buradan değiştirir; değer sunucu ayarını (.env) ezer ve hemen geçerli olur. Kilitli değerler sunucuya bağlıdır. Harici servis bağlantıları Entegrasyonlar modülünde, diller Diller sekmesinde yönetilir.</p>
+                  </div>
+        <div class="eylem-satiri">
+          <a class="dugme hayalet" href="../entegrasyonlar/"><i class="fa-solid fa-plug" aria-hidden="true"></i>Entegrasyonlar</a>
+                              <a class="dugme hayalet" href="../log/?q=ayar"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>Değişiklik geçmişi</a>
+        <div class="eylem-tasma" hidden=""><button type="button" class="ikon-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="tasma-ayForm" aria-label="Diğer eylemler" data-ipucu-eylem="Aç" data-ipucu-nesne="Diğer eylemler" data-ipucu="Aç · Diğer eylemler"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button><div class="eylem-tasma-yuzey" id="tasma-ayForm" hidden=""></div></div></div>
+      </div>
+
+            
+
+      <form class="form-duzen" novalidate="" method="POST" data-form-standart="" data-salt-okunur="" id="ayForm">
+        
+                <script src="../../f5/yonetim-izin-salt-okunur.js?v=5532b09ad830" defer=""></script>
+        
+        <div class="kart panel">
+                    <div class="form-bolum">
+                        <div class="form-sekmeler" role="tablist" aria-label="Ayar bölümleri">
+                            <button class="form-sekme aktif" type="button" role="tab" aria-selected="true" tabindex="0" id="ayS-genel" aria-controls="ayP-genel" data-ay-sekme="genel">Genel</button>
+                            <button class="form-sekme" type="button" role="tab" aria-selected="false" tabindex="-1" id="ayS-marka" aria-controls="ayP-marka" data-ay-sekme="marka">Marka</button>
+                            <button class="form-sekme" type="button" role="tab" aria-selected="false" tabindex="-1" id="ayS-sosyal" aria-controls="ayP-sosyal" data-ay-sekme="sosyal">Sosyal medya</button>
+                            <button class="form-sekme" type="button" role="tab" aria-selected="false" tabindex="-1" id="ayS-uyelik" aria-controls="ayP-uyelik" data-ay-sekme="uyelik">Üyelik</button>
+                            <button class="form-sekme" type="button" role="tab" aria-selected="false" tabindex="-1" id="ayS-yonetici" aria-controls="ayP-yonetici" data-ay-sekme="yonetici">Yönetici girişi</button>
+                            <button class="form-sekme" type="button" role="tab" aria-selected="false" tabindex="-1" id="ayS-finans" aria-controls="ayP-finans" data-ay-sekme="finans">Finans</button>
+                            <button class="form-sekme" type="button" role="tab" aria-selected="false" tabindex="-1" id="ayS-bildirim" aria-controls="ayP-bildirim" data-ay-sekme="bildirim">Bildirim</button>
+                            <button class="form-sekme" type="button" role="tab" aria-selected="false" tabindex="-1" id="ayS-saklama" aria-controls="ayP-saklama" data-ay-sekme="saklama">Kayıt saklama</button>
+                            <button class="form-sekme" type="button" role="tab" aria-selected="false" tabindex="-1" id="ayS-diller" aria-controls="ayP-diller" data-ay-sekme="diller">Diller</button>
+                          </div>
+                      </div>
+          <div data-form-panel="genel" id="ayP-genel" role="tabpanel" aria-labelledby="ayS-genel">
+                        <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Site bilgileri</h3>
+              <div class="alan-izgara c2">
+                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="ayProjeAdi">Proje adı</label>
+                  <input class="alan-girdi" id="ayProjeAdi" type="text" value="Dada Diet" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="ayProjeAdiNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="ayProjeAdiNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>E-postaların başında ve sonunda görünen ad. Sunucuya bağlı: sunucu ayarından gelir, panelde değiştirilmez.</span></p>
+                </div>
+                                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="ayAlanAdi">Alan adı</label>
+                  <input class="alan-girdi" id="ayAlanAdi" type="text" value="127.0.0.1:8812" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="ayAlanAdiNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="ayAlanAdiNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>E-postalardaki bağlantılar bu adresle kurulur. Sunucuya bağlı: sunucu ayarından gelir, panelde değiştirilmez.</span></p>
+                </div>
+                                              </div>
+            </div>
+                        <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-envelope" aria-hidden="true"></i> E-posta ve iletişim</h3>
+              <div class="alan-izgara c2">
+                                                                
+                <div class="alan" data-ezme-alan="mail.from.address">
+                  <label class="alan-etiket" for="ayGonderenAdres">Sistem e-postası</label>
+                                    <div class="eylem-satiri"><input class="alan-girdi" id="ayGonderenAdres" name="deger" form="ayEz-ayGonderenAdres" data-ezme-deger-girdi="" required="" type="email" maxlength="190" value="noreply@dadadiet.com" aria-describedby="ayGonderenAdresNot">                    <button class="dugme hayalet" type="submit" form="ayEz-ayGonderenAdres"><i class="fa-solid fa-check" aria-hidden="true"></i> Kaydet</button></div>
+                                                      <p class="alan-yardim" id="ayGonderenAdresNot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Üyelere giden e-postalar bu adresten gönderilir. Adresin alan adı e-posta sağlayıcısında doğrulanmış olmalı; yoksa postalar spam'e düşer. Kaynak: <b>.env</b>.</span></p>
+                                  </div>
+                                                                                
+                <div class="alan" data-ezme-alan="mail.destek">
+                  <label class="alan-etiket" for="ayDestekEposta">Destek e-postası</label>
+                                    <div class="eylem-satiri"><input class="alan-girdi" id="ayDestekEposta" name="deger" form="ayEz-ayDestekEposta" data-ezme-deger-girdi="" type="text" inputmode="email" maxlength="2000" placeholder="destek@dadadiet.com" value="support@dadadiet.com" aria-describedby="ayDestekEpostaNot">                    <button class="dugme hayalet" type="submit" form="ayEz-ayDestekEposta"><i class="fa-solid fa-check" aria-hidden="true"></i> Kaydet</button></div>
+                                                      <p class="alan-yardim" id="ayDestekEpostaNot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Yönetime giden bildirim e-postaları (yeni diyetisyen başvurusu, geri bildirim) yalnız bu adrese gider; boşsa e-posta gitmez, bildirim panelde (zil) kalır (DadaGastro'daki gibi). Kaynak: <b>.env</b>.</span></p>
+                                  </div>
+                                              </div>
+            </div>
+                        <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-globe" aria-hidden="true"></i> Yerelleştirme</h3>
+              <div class="alan-izgara c2">
+                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="aySaatDilimi">Saat dilimi</label>
+                  <input class="alan-girdi" id="aySaatDilimi" type="text" value="UTC" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="aySaatDilimiNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="aySaatDilimiNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Kayıtlar bu dilimde tutulur; panel saatleri Türkiye saatiyle basılır. Sunucuya bağlı: sunucu ayarından gelir, panelde değiştirilmez.</span></p>
+                </div>
+                                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="ayDil">Varsayılan dil</label>
+                  <input class="alan-girdi" id="ayDil" type="text" value="tr" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="ayDilNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="ayDilNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Site bu dilde açılır; öteki diller "Diller" sekmesinde açılıp kapanır. Sunucuya bağlı: sunucu ayarından gelir, panelde değiştirilmez.</span></p>
+                </div>
+                                              </div>
+            </div>
+                                                          </div>
+                <div data-form-panel="marka" id="ayP-marka" role="tabpanel" aria-labelledby="ayS-marka" hidden="">
+                        <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-palette" aria-hidden="true"></i> Renkler</h3>
+              <div class="alan-izgara c2">
+                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="ayRenkMarka">Marka rengi</label>
+                  <input class="alan-girdi" id="ayRenkMarka" type="text" value="#009A44" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="ayRenkMarkaNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="ayRenkMarkaNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Bağ, simge ve vurgu rengi; site ve panel aynı rengi kullanır. Tasarım dosyasından gelir; panelden değiştirilmez.</span></p>
+                </div>
+                                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="ayRenkKoyu">Koyu ton</label>
+                  <input class="alan-girdi" id="ayRenkKoyu" type="text" value="#1C7A4E" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="ayRenkKoyuNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="ayRenkKoyuNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Birincil düğme zemini. Tasarım dosyasından gelir; panelden değiştirilmez.</span></p>
+                </div>
+                                              </div>
+            </div>
+                                                          </div>
+                <div data-form-panel="sosyal" id="ayP-sosyal" role="tabpanel" aria-labelledby="ayS-sosyal" hidden="">
+                                                <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Sosyal medya hesapları</h3>
+              <p class="alan-yardim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Üst banttaki ve footer'daki sosyal medya ikonları bu listeden gelir. Kapalı hesap sitede görünmez.</span></p>
+              <div class="tekrarli-grup" id="ay-sosyal" data-tekrarli-grup="" data-ad="sosyal" data-en-az="0" data-en-cok="11" data-oge-adi="Hesap" data-birim="hesap" data-sil-neden="En az 0 hesap kalmalı" data-ekle-neden="En çok 11 hesap olabilir">
+  <span class="alan-etiket" id="ay-sosyal-etiket">Hesaplar <span class="rozet pasif" data-tekrarli-sayac="">3 hesap</span></span>
+  <div class="adim-liste" role="list" aria-labelledby="ay-sosyal-etiket" data-tekrarli-liste="">
+<div class="adim-karti" role="listitem" data-tekrarli-oge="" data-tekrar-kuruldu="1">
+      <span class="adim-no" aria-hidden="true" data-tekrarli-no="">1</span>
+      <div class="adim-govde">
+<div class="alan-izgara c2">
+          <div class="alan acilir-kap">
+            <label class="alan-etiket" for="ay-sosyal-0-platform">Platform</label>
+            <select class="alan-secim" id="ay-sosyal-0-platform" name="sosyal[0][platform]" form="aySosyal" required="" aria-haspopup="listbox" aria-expanded="false" data-aranabilir-kuruldu=""><option value="">Seç…</option><option value="instagram" selected="">Instagram</option><option value="youtube">YouTube</option><option value="pinterest">Pinterest</option><option value="facebook">Facebook</option><option value="x">X</option><option value="tiktok">TikTok</option><option value="linkedin">LinkedIn</option><option value="threads">Threads</option><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="spotify">Spotify</option></select><div class="acilir-yuzey" id="ars-ay-sosyal-0-platform" hidden="" data-aranabilir-yuzey=""><input type="search" class="acilir-arama" placeholder="Ara…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ars-ay-sosyal-0-platform-liste" aria-label="Platform — seçeneklerde ara" disabled=""><div id="ars-ay-sosyal-0-platform-liste" role="listbox" aria-label="Platform"></div><p class="acilir-bos" hidden="">Eşleşen seçenek yok.</p></div>
+          </div>
+          <div class="alan">
+            <label class="alan-etiket" for="ay-sosyal-0-adres">Hesap adresi</label>
+            <input class="alan-girdi" id="ay-sosyal-0-adres" name="sosyal[0][adres]" form="aySosyal" type="url" inputmode="url" maxlength="500" value="" placeholder="https://">
+          </div>
+        </div>
+        <div class="alan">
+          <label class="anahtar" for="ay-sosyal-0-aktif"><input type="hidden" name="sosyal[0][aktif]" value="0" form="aySosyal"><input type="checkbox" id="ay-sosyal-0-aktif" name="sosyal[0][aktif]" value="1" form="aySosyal" checked=""><span class="anahtar-ray"></span><span class="yalniz-okuyucu">Sitede göster</span></label>
+          <div class="alan-yardim"><span><b>Sitede göster</b> açıkken ikon üst bantta ve footer'da görünür; adres boşsa ikon bağsız basılır.</span></div>
+        </div>
+        <div class="alan-hata" hidden=""><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span></span></div>
+      </div>
+      <div class="adim-yan">
+        <button class="ikon-dugme tutamak" type="button" draggable="true" data-tekrarli-tutamak="" aria-label="Sırala · Hesap 1 · yukarı ve aşağı ok tuşlarıyla taşınır" data-ipucu-eylem="Sırala" data-ipucu-nesne="Hesap 1 · tıkla bir aşağı, sürükle ya da ok tuşlarıyla serbest" data-ipucu="Sırala · Hesap 1 · tıkla bir aşağı, sürükle ya da ok tuşlarıyla serbest"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button>
+        <button class="ikon-dugme yikici" type="button" data-tekrarli-sil="" aria-label="Sil · Hesap 1" data-ipucu-eylem="Sil" data-ipucu-nesne="Hesap 1" data-ipucu="Sil · Hesap 1"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+      </div>
+    </div>
+<div class="adim-karti" role="listitem" data-tekrarli-oge="" data-tekrar-kuruldu="1">
+      <span class="adim-no" aria-hidden="true" data-tekrarli-no="">2</span>
+      <div class="adim-govde">
+<div class="alan-izgara c2">
+          <div class="alan acilir-kap">
+            <label class="alan-etiket" for="ay-sosyal-1-platform">Platform</label>
+            <select class="alan-secim" id="ay-sosyal-1-platform" name="sosyal[1][platform]" form="aySosyal" required="" aria-haspopup="listbox" aria-expanded="false" data-aranabilir-kuruldu=""><option value="">Seç…</option><option value="instagram">Instagram</option><option value="youtube" selected="">YouTube</option><option value="pinterest">Pinterest</option><option value="facebook">Facebook</option><option value="x">X</option><option value="tiktok">TikTok</option><option value="linkedin">LinkedIn</option><option value="threads">Threads</option><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="spotify">Spotify</option></select><div class="acilir-yuzey" id="ars-ay-sosyal-1-platform" hidden="" data-aranabilir-yuzey=""><input type="search" class="acilir-arama" placeholder="Ara…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ars-ay-sosyal-1-platform-liste" aria-label="Platform — seçeneklerde ara" disabled=""><div id="ars-ay-sosyal-1-platform-liste" role="listbox" aria-label="Platform"></div><p class="acilir-bos" hidden="">Eşleşen seçenek yok.</p></div>
+          </div>
+          <div class="alan">
+            <label class="alan-etiket" for="ay-sosyal-1-adres">Hesap adresi</label>
+            <input class="alan-girdi" id="ay-sosyal-1-adres" name="sosyal[1][adres]" form="aySosyal" type="url" inputmode="url" maxlength="500" value="" placeholder="https://">
+          </div>
+        </div>
+        <div class="alan">
+          <label class="anahtar" for="ay-sosyal-1-aktif"><input type="hidden" name="sosyal[1][aktif]" value="0" form="aySosyal"><input type="checkbox" id="ay-sosyal-1-aktif" name="sosyal[1][aktif]" value="1" form="aySosyal" checked=""><span class="anahtar-ray"></span><span class="yalniz-okuyucu">Sitede göster</span></label>
+          <div class="alan-yardim"><span><b>Sitede göster</b> açıkken ikon üst bantta ve footer'da görünür; adres boşsa ikon bağsız basılır.</span></div>
+        </div>
+        <div class="alan-hata" hidden=""><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span></span></div>
+      </div>
+      <div class="adim-yan">
+        <button class="ikon-dugme tutamak" type="button" draggable="true" data-tekrarli-tutamak="" aria-label="Sırala · Hesap 2 · yukarı ve aşağı ok tuşlarıyla taşınır" data-ipucu-eylem="Sırala" data-ipucu-nesne="Hesap 2 · tıkla bir aşağı, sürükle ya da ok tuşlarıyla serbest" data-ipucu="Sırala · Hesap 2 · tıkla bir aşağı, sürükle ya da ok tuşlarıyla serbest"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button>
+        <button class="ikon-dugme yikici" type="button" data-tekrarli-sil="" aria-label="Sil · Hesap 2" data-ipucu-eylem="Sil" data-ipucu-nesne="Hesap 2" data-ipucu="Sil · Hesap 2"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+      </div>
+    </div>
+<div class="adim-karti" role="listitem" data-tekrarli-oge="" data-tekrar-kuruldu="1">
+      <span class="adim-no" aria-hidden="true" data-tekrarli-no="">3</span>
+      <div class="adim-govde">
+<div class="alan-izgara c2">
+          <div class="alan acilir-kap">
+            <label class="alan-etiket" for="ay-sosyal-2-platform">Platform</label>
+            <select class="alan-secim" id="ay-sosyal-2-platform" name="sosyal[2][platform]" form="aySosyal" required="" aria-haspopup="listbox" aria-expanded="false" data-aranabilir-kuruldu=""><option value="">Seç…</option><option value="instagram">Instagram</option><option value="youtube">YouTube</option><option value="pinterest" selected="">Pinterest</option><option value="facebook">Facebook</option><option value="x">X</option><option value="tiktok">TikTok</option><option value="linkedin">LinkedIn</option><option value="threads">Threads</option><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="spotify">Spotify</option></select><div class="acilir-yuzey" id="ars-ay-sosyal-2-platform" hidden="" data-aranabilir-yuzey=""><input type="search" class="acilir-arama" placeholder="Ara…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ars-ay-sosyal-2-platform-liste" aria-label="Platform — seçeneklerde ara" disabled=""><div id="ars-ay-sosyal-2-platform-liste" role="listbox" aria-label="Platform"></div><p class="acilir-bos" hidden="">Eşleşen seçenek yok.</p></div>
+          </div>
+          <div class="alan">
+            <label class="alan-etiket" for="ay-sosyal-2-adres">Hesap adresi</label>
+            <input class="alan-girdi" id="ay-sosyal-2-adres" name="sosyal[2][adres]" form="aySosyal" type="url" inputmode="url" maxlength="500" value="" placeholder="https://">
+          </div>
+        </div>
+        <div class="alan">
+          <label class="anahtar" for="ay-sosyal-2-aktif"><input type="hidden" name="sosyal[2][aktif]" value="0" form="aySosyal"><input type="checkbox" id="ay-sosyal-2-aktif" name="sosyal[2][aktif]" value="1" form="aySosyal" checked=""><span class="anahtar-ray"></span><span class="yalniz-okuyucu">Sitede göster</span></label>
+          <div class="alan-yardim"><span><b>Sitede göster</b> açıkken ikon üst bantta ve footer'da görünür; adres boşsa ikon bağsız basılır.</span></div>
+        </div>
+        <div class="alan-hata" hidden=""><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span></span></div>
+      </div>
+      <div class="adim-yan">
+        <button class="ikon-dugme tutamak" type="button" draggable="true" data-tekrarli-tutamak="" aria-label="Sırala · Hesap 3 · yukarı ve aşağı ok tuşlarıyla taşınır" data-ipucu-eylem="Sırala" data-ipucu-nesne="Hesap 3 · tıkla bir aşağı, sürükle ya da ok tuşlarıyla serbest" data-ipucu="Sırala · Hesap 3 · tıkla bir aşağı, sürükle ya da ok tuşlarıyla serbest"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button>
+        <button class="ikon-dugme yikici" type="button" data-tekrarli-sil="" aria-label="Sil · Hesap 3" data-ipucu-eylem="Sil" data-ipucu-nesne="Hesap 3" data-ipucu="Sil · Hesap 3"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="bos-durum kart-ici" data-tekrarli-bos="" hidden="">
+    <span class="bos-ikon"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></span>
+    <h3>Henüz hesap yok</h3>
+        <p>Liste boşken üst bantta ve footer'da sosyal medya ikonu basılmaz.</p>
+            <button class="dugme hayalet" type="button" data-tekrarli-ekle="">Hesap ekle</button>
+      </div>
+    <div class="eylem-satiri ust" data-tekrarli-ekle-satiri="">
+    <button class="satir-ekle" type="button" data-tekrarli-ekle=""><i class="fa-solid fa-plus" aria-hidden="true"></i> Hesap ekle</button>
+  </div>
+      <div class="alan-yardim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>İkonlar üst bantta ve footer'ın marka sütununda bu sırayla görünür. Tutamağı sürükleyerek ya da odaktayken ↑ / ↓ ile taşı.</span></div>
+    <p class="alan-hata" data-tekrarli-hata="" hidden=""><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i></p>
+    <span class="yalniz-okuyucu" id="ay-sosyal-ekle-neden">En çok 11 hesap olabilir</span>  <span class="yalniz-okuyucu" role="status" data-tekrarli-duyuru=""></span>
+    <template data-tekrarli-sablon="">
+<div class="adim-karti" role="listitem" data-tekrarli-oge="" data-tekrar-kuruldu="1">
+      <span class="adim-no" aria-hidden="true" data-tekrarli-no=""></span>
+      <div class="adim-govde">
+<div class="alan-izgara c2">
+          <div class="alan">
+            <label class="alan-etiket" for="ay-sosyal-__OGE__-platform">Platform</label>
+            <select class="alan-secim" id="ay-sosyal-__OGE__-platform" name="sosyal[__OGE__][platform]" form="aySosyal" required=""><option value="">Seç…</option><option value="instagram">Instagram</option><option value="youtube">YouTube</option><option value="pinterest">Pinterest</option><option value="facebook">Facebook</option><option value="x">X</option><option value="tiktok">TikTok</option><option value="linkedin">LinkedIn</option><option value="threads">Threads</option><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="spotify">Spotify</option></select>
+          </div>
+          <div class="alan">
+            <label class="alan-etiket" for="ay-sosyal-__OGE__-adres">Hesap adresi</label>
+            <input class="alan-girdi" id="ay-sosyal-__OGE__-adres" name="sosyal[__OGE__][adres]" form="aySosyal" type="url" inputmode="url" maxlength="500" value="" placeholder="https://">
+          </div>
+        </div>
+        <div class="alan">
+          <label class="anahtar" for="ay-sosyal-__OGE__-aktif"><input type="hidden" name="sosyal[__OGE__][aktif]" value="0" form="aySosyal"><input type="checkbox" id="ay-sosyal-__OGE__-aktif" name="sosyal[__OGE__][aktif]" value="1" form="aySosyal" checked=""><span class="anahtar-ray"></span><span class="yalniz-okuyucu">Sitede göster</span></label>
+          <div class="alan-yardim"><span><b>Sitede göster</b> açıkken ikon üst bantta ve footer'da görünür; adres boşsa ikon bağsız basılır.</span></div>
+        </div>
+        <div class="alan-hata" hidden=""><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span></span></div>
+      </div>
+      <div class="adim-yan">
+        <button class="ikon-dugme tutamak" type="button" draggable="true" data-tekrarli-tutamak="" aria-label="Sırala · Hesap · yukarı ve aşağı ok tuşlarıyla taşınır" data-ipucu-eylem="Sırala" data-ipucu-nesne="Hesap · tıkla bir aşağı, sürükle ya da ok tuşlarıyla serbest" data-ipucu="Sırala · Hesap · tıkla bir aşağı, sürükle ya da ok tuşlarıyla serbest"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button>
+        <button class="ikon-dugme yikici" type="button" data-tekrarli-sil="" aria-label="Sil · Hesap" data-ipucu-eylem="Sil" data-ipucu-nesne="Hesap" data-ipucu="Sil · Hesap"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </template>
+  </div>
+                            <div class="kart-alt form-eylem">
+                <div class="eylem-satiri">
+                  <a class="dugme hayalet" href="./?sekme=sosyal"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Değişiklikleri geri al</a>
+                  <button class="dugme birincil" type="submit" form="aySosyal"><i class="fa-solid fa-check" aria-hidden="true"></i>Hesapları kaydet</button>
+                </div>
+              </div>
+                          </div>
+                                  </div>
+                <div data-form-panel="uyelik" id="ayP-uyelik" role="tabpanel" aria-labelledby="ayS-uyelik" hidden="">
+                        <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Kayıt ve doğrulama</h3>
+              <div class="alan-izgara c2">
+                                                                
+                <div class="alan" data-ezme-alan="kimlik.kayit_acik">
+                  <label class="alan-etiket" for="ayKayit">Yeni üye kaydı</label>
+                                    <span class="anahtar"><input type="checkbox" id="ayKayit" form="ayEz-ayKayit" data-ezme-anahtar-girdi="" checked="" aria-describedby="ayKayitNot"><span class="anahtar-ray"></span></span>
+                                                      <p class="alan-yardim" id="ayKayitNot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Kapalıyken /kayit beş dilde "Yeni üye kaydı şu an kapalı" yazar; e-postayla, Google/Facebook'la ve uygulamadan yeni hesap açılmaz. Var olan üyeler girer. Kaynak: <b>.env</b>.</span></p>
+                                  </div>
+                                                                                
+                <div class="alan" data-ezme-alan="kimlik.eposta_dogrulama_zorunlu">
+                  <label class="alan-etiket" for="ayEpostaDogrulama">E-posta doğrulaması zorunlu</label>
+                                    <span class="anahtar"><input type="checkbox" id="ayEpostaDogrulama" form="ayEz-ayEpostaDogrulama" data-ezme-anahtar-girdi="" checked="" aria-describedby="ayEpostaDogrulamaNot"><span class="anahtar-ray"></span></span>
+                                                      <p class="alan-yardim" id="ayEpostaDogrulamaNot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Açıkken doğrulanmamış hesap üye alanını kullanamaz. Kapalıyken doğrulama e-postası yine gider ama beklenmez. Kaynak: <b>.env</b>.</span></p>
+                                  </div>
+                                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="ayTelefonDogrulama">Telefon doğrulaması</label>
+                  <input class="alan-girdi" id="ayTelefonDogrulama" type="text" value="Yok" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="ayTelefonDogrulamaNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="ayTelefonDogrulamaNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Sunucuya bağlı: SMS gönderimi bağlı değil; telefon numarası doğrulanmaz.</span></p>
+                </div>
+                                              </div>
+            </div>
+                        <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-key" aria-hidden="true"></i> Şifre ve oturum</h3>
+              <div class="alan-izgara c2">
+                                                                
+                <div class="alan" data-ezme-alan="kimlik.sifre.en_az">
+                  <label class="alan-etiket" for="aySifreUzunluk">En az şifre uzunluğu</label>
+                                    <div class="eylem-satiri"><input class="alan-girdi" id="aySifreUzunluk" name="deger" form="ayEz-aySifreUzunluk" data-ezme-deger-girdi="" required="" type="number" inputmode="numeric" min="8" max="64" step="1" value="8" aria-describedby="aySifreUzunlukNot"><span class="alan-ek">karakter</span>                    <button class="dugme hayalet" type="submit" form="ayEz-aySifreUzunluk"><i class="fa-solid fa-check" aria-hidden="true"></i> Kaydet</button></div>
+                                                      <p class="alan-yardim" id="aySifreUzunlukNot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Kayıtta, şifre sıfırlamada ve şifre değiştirmede. Yeni kural yalnız yeni şifreye uygulanır; var olan şifreler geçerli kalır. Kaynak: <b>.env</b>.</span></p>
+                                  </div>
+                                                                                
+                <div class="alan" data-ezme-alan="kimlik.sifre.buyuk_kucuk">
+                  <label class="alan-etiket" for="aySifreBuyukKucuk">Şifrede büyük ve küçük harf</label>
+                                    <span class="anahtar"><input type="checkbox" id="aySifreBuyukKucuk" form="ayEz-aySifreBuyukKucuk" data-ezme-anahtar-girdi="" checked="" aria-describedby="aySifreBuyukKucukNot"><span class="anahtar-ray"></span></span>
+                                                      <p class="alan-yardim" id="aySifreBuyukKucukNot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Şifre en az bir büyük ve bir küçük harf içerir. Kaynak: <b>.env</b>.</span></p>
+                                  </div>
+                                                                                
+                <div class="alan" data-ezme-alan="kimlik.sifre.rakam">
+                  <label class="alan-etiket" for="aySifreRakam">Şifrede rakam</label>
+                                    <span class="anahtar"><input type="checkbox" id="aySifreRakam" form="ayEz-aySifreRakam" data-ezme-anahtar-girdi="" checked="" aria-describedby="aySifreRakamNot"><span class="anahtar-ray"></span></span>
+                                                      <p class="alan-yardim" id="aySifreRakamNot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Şifre en az bir rakam içerir. Kaynak: <b>.env</b>.</span></p>
+                                  </div>
+                                                                                
+                <div class="alan" data-ezme-alan="kimlik.sifre.sembol">
+                  <label class="alan-etiket" for="aySifreSembol">Şifrede sembol</label>
+                                    <span class="anahtar"><input type="checkbox" id="aySifreSembol" form="ayEz-aySifreSembol" data-ezme-anahtar-girdi="" checked="" aria-describedby="aySifreSembolNot"><span class="anahtar-ray"></span></span>
+                                                      <p class="alan-yardim" id="aySifreSembolNot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Şifre en az bir sembol (! ? # …) içerir. Kaynak: <b>.env</b>.</span></p>
+                                  </div>
+                                                                                
+                <div class="alan" data-ezme-alan="session.lifetime">
+                  <label class="alan-etiket" for="ayOturum">Oturum süresi</label>
+                                    <div class="eylem-satiri"><input class="alan-girdi" id="ayOturum" name="deger" form="ayEz-ayOturum" data-ezme-deger-girdi="" required="" type="number" inputmode="numeric" min="15" max="43200" step="1" value="120" aria-describedby="ayOturumNot"><span class="alan-ek">dakika</span>                    <button class="dugme hayalet" type="submit" form="ayEz-ayOturum"><i class="fa-solid fa-check" aria-hidden="true"></i> Kaydet</button></div>
+                                                      <p class="alan-yardim" id="ayOturumNot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Hareketsiz geçen bu sürenin sonunda oturum kapanır (15 dakika – 30 gün). Yeni süre açılan oturumlara ve açık oturumların bir sonraki isteğine uygulanır. Kaynak: <b>.env</b>.</span></p>
+                                  </div>
+                                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="ayHatirla">Beni hatırla</label>
+                  <input class="alan-girdi" id="ayHatirla" type="text" value="400 gün" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="ayHatirlaNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="ayHatirlaNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Sunucuya bağlı: girişte "Beni hatırla" seçilirse oturum bu süre açık kalır.</span></p>
+                </div>
+                                              </div>
+            </div>
+                        <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-user-slash" aria-hidden="true"></i> Hesap silme</h3>
+              <div class="alan-izgara c2">
+                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="aySilmeKalan">Silindikten sonra kalan</label>
+                  <input class="alan-girdi" id="aySilmeKalan" type="text" value="Sipariş ve faturalar" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="aySilmeKalanNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="aySilmeKalanNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Hesap silinince kişisel bilgiler ve sağlık verisi silinir; yasal saklama süresi olan sipariş ve fatura kayıtları kalır (Kayıt saklama sekmesi).</span></p>
+                </div>
+                                              </div>
+            </div>
+                                                          </div>
+                <div data-form-panel="yonetici" id="ayP-yonetici" role="tabpanel" aria-labelledby="ayS-yonetici" hidden="">
+                        <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Yönetici girişi</h3>
+              <div class="alan-izgara c2">
+                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="ayYoneticiGiris">Giriş</label>
+                  <input class="alan-girdi" id="ayYoneticiGiris" type="text" value="E-posta ve şifre" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="ayYoneticiGirisNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="ayYoneticiGirisNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Panele /yonetim/giris adresinden site hesabıyla girilir; şifre kuralı ve oturum süresi sitedekiyle aynı.</span></p>
+                </div>
+                                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="ayYoneticiIkiAdim">İki adımlı doğrulama</label>
+                  <input class="alan-girdi" id="ayYoneticiIkiAdim" type="text" value="Yok" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="ayYoneticiIkiAdimNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="ayYoneticiIkiAdimNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Panel girişinde ikinci adım istenmez.</span></p>
+                </div>
+                                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="ayYoneticiRol">Panele girebilen</label>
+                  <input class="alan-girdi" id="ayYoneticiRol" type="text" value="Yönetici ve editör hesapları" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="ayYoneticiRolNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="ayYoneticiRolNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Diyetisyen hesabı yönetim paneline giremez; kendi paneline girer (karar K6).</span></p>
+                </div>
+                                              </div>
+            </div>
+                                                          </div>
+                <div data-form-panel="finans" id="ayP-finans" role="tabpanel" aria-labelledby="ayS-finans" hidden="">
+                        <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i> Satış</h3>
+              <div class="alan-izgara c2">
+                                                                
+                <div class="alan" data-ezme-alan="ticaret.satis_acik">
+                  <label class="alan-etiket" for="aySatis">Satış</label>
+                                    <span class="anahtar"><input type="checkbox" id="aySatis" form="ayEz-aySatis" data-ezme-anahtar-girdi="" aria-describedby="aySatisNot"><span class="anahtar-ray"></span></span>
+                                                      <p class="alan-yardim" id="aySatisNot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Paket ve hizmet paketi satın alma. Ödeme sağlayıcısı hazır değilse açılmaz; nedeni yazar. Kaynak: <b>.env</b>.</span></p>
+                                  </div>
+                                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="aySaglayici">Ödeme sağlayıcısı</label>
+                  <input class="alan-girdi" id="aySaglayici" type="text" value="Tanımlı değil" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="aySaglayiciNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="aySaglayiciNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Sağlayıcı ve anahtarları gizli sunucu ayarıdır; bağlantı durumu Entegrasyonlar'da. Sunucuya bağlı: sunucu ayarından gelir, panelde değiştirilmez.</span></p>
+                </div>
+                                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="ayParaBirimi">Para birimi</label>
+                  <input class="alan-girdi" id="ayParaBirimi" type="text" value="TRY" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="ayParaBirimiNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="ayParaBirimiNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Sunucuya bağlı: fiyatlar ve faturalar Türk lirasıyla (kodda sabit).</span></p>
+                </div>
+                                              </div>
+            </div>
+                                                          </div>
+                <div data-form-panel="bildirim" id="ayP-bildirim" role="tabpanel" aria-labelledby="ayS-bildirim" hidden="">
+                        <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-bell" aria-hidden="true"></i> E-posta bildirimleri</h3>
+              <div class="alan-izgara c2">
+                                                                
+                <div class="alan" data-ezme-alan="mail.from.name">
+                  <label class="alan-etiket" for="ayGonderenAd">Gönderen adı</label>
+                                    <div class="eylem-satiri"><input class="alan-girdi" id="ayGonderenAd" name="deger" form="ayEz-ayGonderenAd" data-ezme-deger-girdi="" required="" type="text" minlength="1" maxlength="100" value="Dada Diet" aria-describedby="ayGonderenAdNot">                    <button class="dugme hayalet" type="submit" form="ayEz-ayGonderenAd"><i class="fa-solid fa-check" aria-hidden="true"></i> Kaydet</button></div>
+                                                      <p class="alan-yardim" id="ayGonderenAdNot"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Üyeye giden e-postalarda gönderen olarak görünen ad. Kaynak: <b>marka adı</b>.</span></p>
+                                  </div>
+                                                                                <div class="alan alan-hesaplanan">
+                  <label class="alan-etiket" for="ayGidenEposta">Giden e-postalar</label>
+                  <input class="alan-girdi" id="ayGidenEposta" type="text" value="111 şablon" readonly="" aria-readonly="true" data-hesaplanan="" aria-describedby="ayGidenEpostaNot" disabled="" data-hesaplanan-kuruldu="1">
+                  <p class="alan-yardim" id="ayGidenEpostaNot" data-rol="hesaplanan-not"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>E-posta kanalı açık bildirim şablonu sayısı; üye kapatılabilen bildirimleri hesap ayarlarından kapatabilir.</span></p>
+                </div>
+                                              </div>
+            </div>
+                                                          </div>
+                <div data-form-panel="saklama" id="ayP-saklama" role="tabpanel" aria-labelledby="ayS-saklama" hidden="">
+                                    <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Saklama politikası</h3>
+              <p class="alan-yardim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Süresi dolan kayıtlar her gece <code>yasal:retention-uygula</code> ile işlenir. Süreler hukuki saklama yükümlülüğüne göre kodda tanımlıdır (config/retention.php); panelden değiştirilmez.</span></p>
+              <div class="tablo-kap gomulu">
+                <table class="tablo panel" aria-label="Saklama politikası">
+                  <thead><tr><th scope="col" data-kolon="0">Kayıt</th><th scope="col" data-kolon="1">Saklama süresi</th><th scope="col" data-kolon="2">Süre dolunca</th></tr></thead>
+                  <tbody>
+                                        <tr><td data-kolon="0"><b>Geri bildirim gönderen IP ve tarayıcı</b></td><td data-kolon="1">180 gün</td><td data-kolon="2">kolon_bosalt</td></tr>
+                                        <tr><td data-kolon="0"><b>Sohbet mesajları</b></td><td data-kolon="1">730 gün</td><td data-kolon="2">Silinir</td></tr>
+                                        <tr><td data-kolon="0"><b>Sağlık ölçüm kayıtları</b></td><td data-kolon="1">Süresiz (yasal saklama)</td><td data-kolon="2">Dokunulmaz</td></tr>
+                                        <tr><td data-kolon="0"><b>Sipariş/ödeme kayıtları</b></td><td data-kolon="1">Süresiz (yasal saklama)</td><td data-kolon="2">Dokunulmaz</td></tr>
+                                        <tr><td data-kolon="0"><b>Sistem denetim kayıtları</b></td><td data-kolon="1">Süresiz (yasal saklama)</td><td data-kolon="2">Dokunulmaz</td></tr>
+                                      </tbody>
+                </table>
+              </div>
+            </div>
+                                              </div>
+                <div data-form-panel="diller" id="ayP-diller" role="tabpanel" aria-labelledby="ayS-diller" hidden="">
+                                                            <div class="form-bolum">
+              <h3 class="form-bolum-bas"><i class="fa-solid fa-globe" aria-hidden="true"></i> Dil ayarları</h3>
+              <p class="alan-yardim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Varsayılan dil sitenin konuştuğu dildir; açık olan öteki diller dil seçicide görünür. Bir dil kapatılınca o dildeki sayfalar açılmaz.</span></p>
+                            <div class="alan-izgara c2">
+                                <div class="alan">
+                  <label class="alan-etiket" for="dlAcik1">Türkçe arayüz açık</label>
+                                    <span class="anahtar"><input type="checkbox" id="dlAcik1" checked="" disabled="" aria-describedby="dlNeden1"><span class="anahtar-ray"></span></span>
+                  <p class="alan-yardim" id="dlNeden1"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Varsayılan dil kapatılamaz.</span></p>
+                                  </div>
+                                <div class="alan">
+                  <label class="alan-etiket" for="dlAcik2">İngilizce arayüz açık</label>
+                                    <span class="anahtar"><input type="checkbox" id="dlAcik2" name="aktif" value="1" form="dlDurum2" data-dil-durum="" checked=""><span class="anahtar-ray"></span></span>
+                  <p class="alan-yardim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Kapalıyken dil seçici üye yüzünde görünmez, bu dildeki sayfalar açılmaz.</span></p>
+                                  </div>
+                                <div class="alan">
+                  <label class="alan-etiket" for="dlAcik3">Almanca arayüz açık</label>
+                                    <span class="anahtar"><input type="checkbox" id="dlAcik3" name="aktif" value="1" form="dlDurum3" data-dil-durum=""><span class="anahtar-ray"></span></span>
+                  <p class="alan-yardim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Kapalıyken dil seçici üye yüzünde görünmez, bu dildeki sayfalar açılmaz.</span></p>
+                                  </div>
+                                <div class="alan">
+                  <label class="alan-etiket" for="dlAcik4">İspanyolca arayüz açık</label>
+                                    <span class="anahtar"><input type="checkbox" id="dlAcik4" name="aktif" value="1" form="dlDurum4" data-dil-durum=""><span class="anahtar-ray"></span></span>
+                  <p class="alan-yardim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Kapalıyken dil seçici üye yüzünde görünmez, bu dildeki sayfalar açılmaz.</span></p>
+                                  </div>
+                                <div class="alan">
+                  <label class="alan-etiket" for="dlAcik5">Rusça arayüz açık</label>
+                                    <span class="anahtar"><input type="checkbox" id="dlAcik5" name="aktif" value="1" form="dlDurum5" data-dil-durum=""><span class="anahtar-ray"></span></span>
+                  <p class="alan-yardim"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Kapalıyken dil seçici üye yüzünde görünmez, bu dildeki sayfalar açılmaz.</span></p>
+                                  </div>
+                              </div>
+              <div class="tablo-kap gomulu">
+                <table class="tablo panel">
+                  <caption class="yalniz-okuyucu">Tanımlı diller</caption>
+                  <thead><tr><th data-kolon="0" scope="col">Dil</th><th data-kolon="1" scope="col">Kod</th><th data-kolon="2" scope="col">Durum</th></tr></thead>
+                  <tbody>
+                                        <tr><td data-kolon="0"><b>Türkçe</b><small>varsayılan</small></td><td data-kolon="1"><code>tr</code></td><td data-kolon="2"><span class="rozet olumlu"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Yayında</span></td></tr>
+                                        <tr><td data-kolon="0"><b>İngilizce</b></td><td data-kolon="1"><code>en</code></td><td data-kolon="2"><span class="rozet olumlu"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Yayında</span></td></tr>
+                                        <tr><td data-kolon="0"><b>Almanca</b></td><td data-kolon="1"><code>de</code></td><td data-kolon="2"><span class="rozet bekleme"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>Taslak</span></td></tr>
+                                        <tr><td data-kolon="0"><b>İspanyolca</b></td><td data-kolon="1"><code>es</code></td><td data-kolon="2"><span class="rozet bekleme"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>Taslak</span></td></tr>
+                                        <tr><td data-kolon="0"><b>Rusça</b></td><td data-kolon="1"><code>ru</code></td><td data-kolon="2"><span class="rozet bekleme"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>Taslak</span></td></tr>
+                                      </tbody>
+                </table>
+              </div>
+                          </div>
+                      </div>
+          
+          <div class="kart-alt form-eylem cubuk-sabit">
+            <a class="dugme hayalet" href="../">Genel Bakış’a dön</a>
+            
+          </div>
+        </div>
+
+              </form>
+        
+                                            <form id="ayEz-ayGonderenAdres" method="POST" action="./sistem/" hidden="" data-ezme="" data-ezme-ad="Sistem e-postası" data-ezme-anahtar="mail.from.address" data-ezme-once="noreply@dadadiet.com" data-ezme-sunucu="noreply@dadadiet.com" data-ezme-aciklama="Üyelere giden e-postalar bu adresten gönderilir. Adresin alan adı e-posta sağlayıcısında doğrulanmış olmalı; yoksa postalar spam'e düşer."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="mail.from.address"><input type="hidden" name="surum" value="0"><input type="hidden" name="sekme" value="genel"><input type="hidden" name="eylem" value="yaz"></form>
+                    <form id="ayEz-ayDestekEposta" method="POST" action="./sistem/" hidden="" data-ezme="" data-ezme-ad="Destek e-postası" data-ezme-anahtar="mail.destek" data-ezme-once="support@dadadiet.com" data-ezme-sunucu="support@dadadiet.com" data-ezme-aciklama="Yönetime giden bildirim e-postaları (yeni diyetisyen başvurusu, geri bildirim) yalnız bu adrese gider; boşsa e-posta gitmez, bildirim panelde (zil) kalır (DadaGastro'daki gibi)."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="mail.destek"><input type="hidden" name="surum" value="0"><input type="hidden" name="sekme" value="genel"><input type="hidden" name="eylem" value="yaz"></form>
+                                                                            <form id="ayEz-ayKayit" method="POST" action="./sistem/" hidden="" data-ezme="" data-ezme-ad="Yeni üye kaydı" data-ezme-anahtar="kimlik.kayit_acik" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Kapalıyken /kayit beş dilde &quot;Yeni üye kaydı şu an kapalı&quot; yazar; e-postayla, Google/Facebook'la ve uygulamadan yeni hesap açılmaz. Var olan üyeler girer."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="kimlik.kayit_acik"><input type="hidden" name="surum" value="0"><input type="hidden" name="sekme" value="genel"><input type="hidden" name="eylem" value="yaz"><input type="hidden" name="deger" value="0"></form>
+                    <form id="ayEz-ayEpostaDogrulama" method="POST" action="./sistem/" hidden="" data-ezme="" data-ezme-ad="E-posta doğrulaması zorunlu" data-ezme-anahtar="kimlik.eposta_dogrulama_zorunlu" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Açıkken doğrulanmamış hesap üye alanını kullanamaz. Kapalıyken doğrulama e-postası yine gider ama beklenmez."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="kimlik.eposta_dogrulama_zorunlu"><input type="hidden" name="surum" value="0"><input type="hidden" name="sekme" value="genel"><input type="hidden" name="eylem" value="yaz"><input type="hidden" name="deger" value="0"></form>
+                                    <form id="ayEz-aySifreUzunluk" method="POST" action="./sistem/" hidden="" data-ezme="" data-ezme-ad="En az şifre uzunluğu" data-ezme-anahtar="kimlik.sifre.en_az" data-ezme-once="8 karakter" data-ezme-sunucu="8 karakter" data-ezme-aciklama="Kayıtta, şifre sıfırlamada ve şifre değiştirmede. Yeni kural yalnız yeni şifreye uygulanır; var olan şifreler geçerli kalır." data-ezme-birim="karakter"><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="kimlik.sifre.en_az"><input type="hidden" name="surum" value="0"><input type="hidden" name="sekme" value="genel"><input type="hidden" name="eylem" value="yaz"></form>
+                    <form id="ayEz-aySifreBuyukKucuk" method="POST" action="./sistem/" hidden="" data-ezme="" data-ezme-ad="Şifrede büyük ve küçük harf" data-ezme-anahtar="kimlik.sifre.buyuk_kucuk" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Şifre en az bir büyük ve bir küçük harf içerir."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="kimlik.sifre.buyuk_kucuk"><input type="hidden" name="surum" value="0"><input type="hidden" name="sekme" value="genel"><input type="hidden" name="eylem" value="yaz"><input type="hidden" name="deger" value="0"></form>
+                    <form id="ayEz-aySifreRakam" method="POST" action="./sistem/" hidden="" data-ezme="" data-ezme-ad="Şifrede rakam" data-ezme-anahtar="kimlik.sifre.rakam" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Şifre en az bir rakam içerir."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="kimlik.sifre.rakam"><input type="hidden" name="surum" value="0"><input type="hidden" name="sekme" value="genel"><input type="hidden" name="eylem" value="yaz"><input type="hidden" name="deger" value="0"></form>
+                    <form id="ayEz-aySifreSembol" method="POST" action="./sistem/" hidden="" data-ezme="" data-ezme-ad="Şifrede sembol" data-ezme-anahtar="kimlik.sifre.sembol" data-ezme-once="Açık" data-ezme-sunucu="Açık" data-ezme-aciklama="Şifre en az bir sembol (! ? # …) içerir."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="kimlik.sifre.sembol"><input type="hidden" name="surum" value="0"><input type="hidden" name="sekme" value="genel"><input type="hidden" name="eylem" value="yaz"><input type="hidden" name="deger" value="0"></form>
+                    <form id="ayEz-ayOturum" method="POST" action="./sistem/" hidden="" data-ezme="" data-ezme-ad="Oturum süresi" data-ezme-anahtar="session.lifetime" data-ezme-once="120 dakika" data-ezme-sunucu="120 dakika" data-ezme-aciklama="Hareketsiz geçen bu sürenin sonunda oturum kapanır (15 dakika – 30 gün). Yeni süre açılan oturumlara ve açık oturumların bir sonraki isteğine uygulanır." data-ezme-birim="dakika"><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="session.lifetime"><input type="hidden" name="surum" value="0"><input type="hidden" name="sekme" value="genel"><input type="hidden" name="eylem" value="yaz"></form>
+                                                                                    <form id="ayEz-aySatis" method="POST" action="./sistem/" hidden="" data-ezme="" data-ezme-ad="Satış" data-ezme-anahtar="ticaret.satis_acik" data-ezme-once="Kapalı" data-ezme-sunucu="Kapalı" data-ezme-aciklama="Paket ve hizmet paketi satın alma. Ödeme sağlayıcısı hazır değilse açılmaz; nedeni yazar."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="ticaret.satis_acik"><input type="hidden" name="surum" value="0"><input type="hidden" name="sekme" value="genel"><input type="hidden" name="eylem" value="yaz"><input type="hidden" name="deger" value="1"></form>
+                                            <form id="ayEz-ayGonderenAd" method="POST" action="./sistem/" hidden="" data-ezme="" data-ezme-ad="Gönderen adı" data-ezme-anahtar="mail.from.name" data-ezme-once="Dada Diet" data-ezme-sunucu="Dada Diet" data-ezme-aciklama="Üyeye giden e-postalarda gönderen olarak görünen ad."><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"><input type="hidden" name="anahtar" value="mail.from.name"><input type="hidden" name="surum" value="0"><input type="hidden" name="sekme" value="genel"><input type="hidden" name="eylem" value="yaz"></form>
+                            <form id="aySosyal" method="POST" action="./sosyal-medya/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>                <form id="dlDurum2" method="POST" action="../diller/2/durum/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+                <form id="dlDurum3" method="POST" action="../diller/3/durum/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+                <form id="dlDurum4" method="POST" action="../diller/4/durum/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+                <form id="dlDurum5" method="POST" action="../diller/5/durum/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+            </div>
+    </main>
+    <script src="../../panel/panel.js?v=b5d8ffd9517a"></script>
+    <script src="../../vendor/tinymce/7.3.0/tinymce.min.js?v=19433a7fb75b"></script>
+    <script src="../../vendor/flatpickr/4.6.13/flatpickr.min.js?v=1eeab1cb7794"></script>
+    <script src="../../vendor/flatpickr/4.6.13/l10n/tr.js?v=d14f62d02aa4"></script>
+    <script src="../../kanon/admin-editor-tr.js?v=df29684849a3"></script>
+    <script src="../../kanon/admin-ikon-kutuphane.js?v=891e48f93dc0"></script>
+    <script src="../../kanon/admin-veri.js?v=b2a9b3ced3e4"></script>
+    <script>window.DM_DILLER = [{"kod":"tr","ad":"T\u00fcrk\u00e7e","varsayilan":true,"yedek":true},{"kod":"en","ad":"\u0130ngilizce","varsayilan":false,"yedek":false},{"kod":"de","ad":"Almanca \u00b7 Taslak","varsayilan":false,"yedek":false},{"kod":"es","ad":"\u0130spanyolca \u00b7 Taslak","varsayilan":false,"yedek":false},{"kod":"ru","ad":"Rus\u00e7a \u00b7 Taslak","varsayilan":false,"yedek":false}];</script>
+    <script src="../../kanon/admin-kit.js?v=1672eb532e45"></script>
+    <script src="../../kanon/admin-editor.js?v=4412b802f8ee"></script>
+    <script src="../../kanon/admin-tarih.js?v=d26ba373b033"></script>
+    <script src="../../panel/diet-ek.js?v=3c9f42d50f2d"></script>
+    <script src="../../panel/menu-gruplari.js?v=38da23fad450"></script>
+    
+    <script src="../../f5/yonetim-canli-arama.js?v=28c7c3fce77f"></script><div class="yalniz-okuyucu" id="canliAramaDurumu" role="status" aria-live="polite" aria-atomic="true"></div>
+        <link rel="stylesheet" href="../../f5/yonetim-zil.css?v=57fa5b080b59">
+    <script src="../../f5/diyetisyen-zil.js?v=7cb6896662de" defer=""></script>
+
+
+</body></html>

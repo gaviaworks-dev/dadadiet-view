@@ -1,0 +1,8 @@
+/* Dada ORTAK telefon bileşeninin Diet renkleri (bileşen dosyası `public/ortak/telefon/telefon-bileseni.css` üç sitede aynı;
+   site yalnız değişkenleri verir). Girdi Diet'in `.alan-girdi`sini taşır; ülke düğmesi aynı yükseklik ve kenar. */
+.dt-tel{
+  --dt-tel-vurgu:var(--aksan,#009A44); --dt-tel-hata:var(--hata,#c62828); --dt-tel-cizgi:var(--cizgi-vurgu,rgba(0,0,0,.16));
+  --dt-tel-yuvarlak:var(--yuvarlak-md,10px); --dt-tel-yukseklik:46px; --dt-tel-soluk:var(--metin-ikincil,rgba(0,0,0,.56));
+}
+.dt-tel .dt-tel-girdi.alan-girdi{ padding-left:14px; }
+.dt-tel-ulke:hover{ border-color:var(--dt-tel-vurgu); }

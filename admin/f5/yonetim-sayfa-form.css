@@ -1,0 +1,186 @@
+/* kaynak: DadaGastro@f38af276fe:public/f5/yonetim-sayfa-form.css · uyarlama: Gastro'ya özgü §6 ve reklam istisnaları çıktı; şerit taşması diet-ek'ten (T1); adım şeridi kuralları yalnız numaralı kipte */
+/* ═══════════════════════════════════════════════════════════════════════
+   admin-sayfa-form · REVİZE Y02 — şemalı sayfa formu (önce Hakkımızda).
+   ───────────────────────────────────────────────────────────────────────
+   Yalnız şeması olan kayıtta yüklenir (Blade `@if ($icerikFormu)`) ve her
+   kural `[data-sayfa-icerik]` formuna bağlıdır: genel sayfa formu bu
+   dosyayı hiç görmez. Renk, ölçü ve katman kanon tokenlarından; yeni renk
+   ya da yeni ölçü açılmadı.
+
+   PANEL FORM STANDARDI (Beyar, 28 Eyl): Hakkımızda formu bütün yönetim
+   formlarının kalıbıdır. Aynı dil rayını, dil işaretini, bölüm açıklamasını
+   ve 390 eylem çubuğunu isteyen form bu dosyayı yükler ve kabına
+   `data-form-standart` yazar. Her kural iki seçiciyle yazılır; Hakkımızda'nın
+   seçicisi, özgüllüğü ve sırası değişmedi. Formun iskeleti (başlık, ana kart,
+   sekme şeridi, yan kartlar, işlem çubuğu) ortak kalıptan gelir: §8.
+
+   1 · DİL RAYI BELİRGİN VE HER AN GÖRÜNÜR (Beyar, Y02 madde 3).
+   Kanon K12 rayı bölüm içi küçük bir kip anahtarı olarak çizilir (34px ·
+   13px, yalnız alt çizgi) ve uzun bir panoda ekrandan çıkar. Bu formda
+   ray panonun başında YAPIŞKAN durur (üst çubuğun hemen altında), seçili
+   dil dolu zeminle yazılır. Rayda etiket yok, yalnız dil sekmeleri; satır
+   dikeyde ortalı (Beyar, 5 Eki: "Düzenlenen dil" etiketi kalktı).
+   Rayı kit kurar; burada yalnız görünümü değişir.
+   Y02-b (Beyar): dil düğmesinin köşesi kitin düğme yarıçapıdır
+   (`--yuvarlak-md`, `.dugme` ile aynı token) — hap biçimi kalktı.
+   ═══════════════════════════════════════════════════════════════════════ */
+.yetkili [data-sayfa-icerik] .dil-sekmeler,
+.yetkili [data-form-standart] .dil-sekmeler{
+  position:sticky; top:var(--kit-ust-h); z-index:var(--kat-yapiskan-2);
+  align-items:center; gap:var(--kit-satir);
+  margin:0; padding:var(--kit-satir) var(--kit-bolum);
+  background:var(--kagit);
+  border-bottom:var(--cizgi-1) solid var(--cizgi);
+}
+.yetkili [data-sayfa-icerik] .dil-sekmeler .sekme,
+.yetkili [data-form-standart] .dil-sekmeler .sekme{
+  min-height:40px; padding:0 var(--kit-grup);
+  border:var(--cizgi-1) solid var(--cizgi-vurgu-koyu); border-radius:var(--yuvarlak-md);
+  background:var(--kagit);
+  font-size:var(--yazi-14); font-weight:var(--agirlik-kalin);
+  color:var(--murekkep);
+}
+/* Kanonun alt çizgisi kalkar: seçili dil çizgiyle değil zeminle söylenir. */
+.yetkili [data-sayfa-icerik] .dil-sekmeler .sekme::after,
+.yetkili [data-sayfa-icerik] .dil-sekmeler .sekme:not(.aktif):hover::after,
+.yetkili [data-form-standart] .dil-sekmeler .sekme::after,
+.yetkili [data-form-standart] .dil-sekmeler .sekme:not(.aktif):hover::after{ display:none; }
+.yetkili [data-sayfa-icerik] .dil-sekmeler .sekme:not(.aktif):hover,
+.yetkili [data-form-standart] .dil-sekmeler .sekme:not(.aktif):hover{
+  border-color:var(--aksan-koyu); color:var(--aksan-koyu);
+}
+.yetkili [data-sayfa-icerik] .dil-sekmeler .sekme.aktif,
+.yetkili [data-form-standart] .dil-sekmeler .sekme.aktif{
+  background:var(--aksan-koyu); border-color:var(--aksan-koyu);
+  color:var(--kagit);
+}
+
+/* 2 · ALANIN KENDİ DİL İŞARETİ — kit etikete dil kodunu yazar (`TR` · `EN`).
+   Kaynak dil dışındaki kod UYARI tonunda: İngilizce yazarken her alanın
+   etiketinde farklı renkte bir `EN` durur ve uzun formun ortasında da
+   hangi dilin doldurulduğu kaybolmaz. */
+.yetkili [data-sayfa-icerik] .alan-cevrilebilir .alan-etiket[data-dil-isaret]:not([data-dil-isaret="tr"])::after,
+.yetkili [data-form-standart] .alan-cevrilebilir .alan-etiket[data-dil-isaret]:not([data-dil-isaret="tr"])::after{
+  background:var(--uyari-yikama);
+  color:var(--uyari);
+}
+
+/* 3 · GÖRSEL ALANI — Y02-b'de ortak bileşene taşındı: önizleme, "Değiştir"
+   katmanı, çarpı ve kırpma tutamaçları `yonetim-gorsel-alani.css`te. */
+
+/* 4 · BÖLÜMÜN AÇIKLAMASI — panonun başlığı altındaki tek satır "bu bölüm
+   sayfanın neresi" der; ilk alanın etiketine yapışmasın diye bir grup
+   boşluğu. (Kanonda `.alan-yardim` alanın içinde durur; burada bölümün.) */
+.yetkili [data-sayfa-icerik] .form-bolum > .form-bolum-bas + .alan-yardim,
+.yetkili [data-form-standart] .form-bolum > .form-bolum-bas + .alan-yardim{
+  margin-bottom:var(--kit-grup);
+}
+
+/* 5 · 390'DA EYLEM ÇUBUĞU — ölçüldü (Y02, 390×844): kanonun masaüstü sabit
+   çubuğunun üç sınıflı `left` kuralı mobildeki iki sınıflı `left:0` kuralını
+   eziyor; çubuk sağda daralıyor ve üç düğme üst üste binip son alanın
+   üstüne taşıyordu. G'nin ders formundaki çözümü burada da yalnız bu forma uygulanır. */
+@media (max-width: 1100px){
+  .yetkili [data-sayfa-icerik] .form-eylem.cubuk-sabit,
+  .yetkili [data-form-standart] .form-eylem.cubuk-sabit{
+    left:0; right:0; margin-inline:0;
+  }
+}
+
+/* 6 · (G'de Çözüm Merkezi yönlendirme kutusunun Gastro'ya özgü kuralıydı; D'ye alınmadı.) */
+
+/* 7 · SİHİRBAZ ADIMLARI — tek satır, eşit aralık (Beyar revizesi, 28 Eyl). Kanonun
+   `.adim-serit`i adımları `flex:1` ile eşit GENİŞLİĞE böler: dar kolonda uzun ad kutusundan
+   taşıp sonraki adımın numarasına biniyor ya da iki satıra kırılıyordu (ölçüldü, tarif formu,
+   1440: "Sınıflandırma" 18 px taşıyordu). Burada her adım yazısı kadar yer alır ve kalan boşluk
+   adımlara eşit dağılır; bir adımın yazısıyla sonrakinin numarası arasındaki uzaklık her yerde
+   aynıdır. Numara kendi yazısına kanonun boşluğuyla bağlı kalır; sonraki adımdan alt çizgisinin
+   aralığıyla ayrılır. Sığmayınca şerit yatay kayar; yazı kırılmaz, kesilmez, gizlenmez.
+   Kaydırma çubuğu ince ve hep görünür, çünkü macOS'un kendiliğinden gizlenen çubuğu şeridin
+   kaydığını saklardı. Odak halkası içeride durur ki kaydırma kabı onu kesmesin. */
+.yetkili [data-form-standart] .adim-serit{
+  flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+}
+.yetkili [data-form-standart] .adim-serit li{
+  flex:1 0 auto; min-width:max-content; white-space:nowrap; padding-right:var(--bosluk-4);
+}
+.yetkili [data-form-standart] .adim-serit li:focus-visible{ outline-offset:calc(-1 * var(--cizgi-2)); }
+.yetkili [data-form-standart] .adim-serit::-webkit-scrollbar{ height:var(--bosluk-4); }
+.yetkili [data-form-standart] .adim-serit::-webkit-scrollbar-thumb{ background:var(--cizgi); border-radius:var(--yuvarlak-daire); }
+@supports not selector(::-webkit-scrollbar){
+  .yetkili [data-form-standart] .adim-serit{ scrollbar-width:thin; }
+}
+/* 7b · K2 (panel revizesi, 1 Eki; Beyar: "aynı işi yapıyorlarsa tek tip olsun"): form şeridi sayfa ve kart
+   sekmeleriyle tek görünüm (G `public/panel/gastro-ek.css`; D `public/panel/diet-ek.css`). Her adımın kendi alt çizgisi ve
+   satıra yayılması kalkar: şeritte tek taban çizgisi (içe gölge — kaydırma kabı alt kenarı kırpar, gölge
+   kabın içinde durur ve şerit kayarken yerinde kalır), seçili adımın 2 px çizgisi onun üstüne biner.
+   Adımlar yazıları kadar yer alır, aralarında 12 px durur: tarif sihirbazında yazıdan yazıya bugünkü
+   uzaklık (8 aralık + 4 sağ dolgu) aynı kalır ve yedi adım 1440'ta yine sığar. Kaydırma çubuğu gizli,
+   devamı kenar solmasıyla görünür (D: `public/panel/diet-ek.js` · `data-serit-tasma`, T1).
+   D: §7 ve §8'in adım şeridi kuralları yalnız NUMARALI sihirbaz kipine uygulanır (`x-yonetim.form-duzeni`
+   `numarali`); numarasız form şeridi Diet donörünün `.form-sekmeler`idir ve kitin kendi görünümünü taşır. */
+.yetkili [data-form-standart] .adim-serit{
+  gap:var(--kit-satir); box-shadow:inset 0 calc(-1 * var(--cizgi-1)) 0 var(--cizgi); scrollbar-width:none;
+}
+.yetkili [data-form-standart] .adim-serit li{ flex:0 0 auto; padding-right:0; border-bottom-color:transparent; }
+.yetkili [data-form-standart] .adim-serit li.acik{ border-bottom-color:var(--aksan); }
+.yetkili [data-form-standart] .adim-serit::-webkit-scrollbar{ display:none; }
+
+/* 8 · FORM DÜZENİ — her formda tek düzen (Beyar revizesi, 28 Eyl 22:3x). Kalıp
+   `resources/views/components/yonetim/form-duzeni.blade.php`: sayfa başlığı ve kısa açıklama,
+   beyaz ana kart; kartın EN ÜSTÜNDE sekme şeridi (donörün form sekme yeri `.kart > .form-bolum`),
+   hemen altında dil rayı (kit kurar, panonun başına), sonra içerik; kartın dibinde işlem çubuğu;
+   sağda ikonlu başlıklı yan kartlar. Sekme görünümü her formda kanonun adım şeridi (tarif
+   sihirbazının modeli); numara rozeti yalnız sıralı sihirbazda. Ölçü:
+   `scripts/olcum/yonetim/form-duzeni.mjs`. */
+/* 8a · Şerit kabının dolgusuyla durur: kanonun şerit altı payı (20) ve tarif formunun eski payı
+   burada sıfırlanır. Dil rayına uzaklık her formda kabın alt dolgusudur.
+   Beyar revizesi (29 Eyl 00:1x): "dil rayı sekmelerin hemen altında, standart kısa bir boşlukla". Kabın
+   alt dolgusu kanonun grup boşluğundan (`--kit-grup`, 16) bağlı öğe boşluğuna (`--kit-bagli`, 8) iner:
+   ray şeridin 8 px altında, TR/EN düğmeleri rayın kendi dolgusuyla (12) sekme çizgisinin 20 px altında
+   (önce 28). Tek yer; her formda aynı. */
+.yetkili [data-form-standart] .adim-serit[data-form-serit]{ margin:0; }
+.yetkili [data-form-standart] .form-bolum:has(> .adim-serit[data-form-serit]){ padding-bottom:var(--kit-bagli); }
+/* 8a2 · Dil rayı panonun görünen ilk öğesi. Kanonun `:has(> .form-bolum + .form-bolum)` kuralı panoyu esnek sütuna
+   çevirip görsel bölümünü (`.form-gorsel`, sıra 0) öne alır, rayı (sıra 2) onun ardına iterdi: genel sayfa formunda ray
+   şeridin 297 px altında, kapak görselinin arkasındaydı (ölçüldü, 1440). Ray her panoda en üstte. */
+.yetkili [data-form-standart] .kart.panel [role="tabpanel"] > .sekmeler.dil-sekmeler{ order:-1; }
+/* 8a3 · K5 (panel revizesi, 1 Eki; Beyar: "iç içe kartlarda içi yuvarlak, dışı keskin olmasın"): şeritsiz formda
+   ray kartın ilk öğesidir ve köşesiz beyaz zemini kartın 16 px yuvarlak üst köşelerini örter (ölçüldü: 12 adres, 1440
+   ve 390). Standart gereği her forma tek sekmelik şerit konur (SSS'nin "Soru ve cevap" emsali); bu kural şeridi
+   olmayan formda kalan güvenliktir: kartın ilk panosunun rayı kartın üst köşe yarıçapını alır (kenar çizgisinin içinde
+   kalsın diye çizgi kalınlığı kadar küçük). D: G'nin reklam ekranı istisnaları (Gastro form kimlikleri) alınmadı. */
+.yetkili [data-form-standart] .kart.panel > [role="tabpanel"]:first-child > .sekmeler.dil-sekmeler{
+  border-top-left-radius:calc(var(--yuvarlak-lg) - var(--cizgi-1));
+  border-top-right-radius:calc(var(--yuvarlak-lg) - var(--cizgi-1));
+}
+/* 8b · Numarasız sekme numaralı sekmeyle aynı boyda: rozetin yüksekliği (22) + kanonun alt
+   dolgusu + alt çizgi. Şerit ve altındaki ray her formda aynı yerde başlar. */
+.yetkili [data-form-standart] .adim-serit li{ min-height:calc(var(--bosluk-22) + var(--bosluk-10) + var(--cizgi-2)); }
+/* 8c · Seçili sekme `aria-selected`tan: panel.js onu ve `.aktif`i çevirir, kanonun `.acik`ini
+   değil (sihirbaz sürücüsü `.acik`i ayrıca tutar). Renkler kanonun `.adim-serit li.acik`i. */
+.yetkili [data-form-standart] .adim-serit li[aria-selected="true"]{ color:var(--aksan-koyu); border-bottom-color:var(--aksan); }
+/* 8d · Sekme olarak kullanılan adım şeridinin durumları (tarif formundan standarda taşındı):
+   tıklanabilir sekme, üzerine gelme, odak halkası, hatalı sekme. */
+.yetkili [data-form-standart] .adim-serit li[role="tab"]{ cursor:pointer; }
+/* Açılmayan sekme (`aria-disabled`: tarifin kilitli adımı, genel sayfa formunun "Gövde blokları"): tarif formunun
+   kilitli adım görünümü standarda taşındı. */
+.yetkili [data-form-standart] .adim-serit li[role="tab"][aria-disabled="true"]{ cursor:not-allowed; opacity:.45; }
+.yetkili [data-form-standart] .adim-serit li[role="tab"]:not([aria-selected="true"]):not([aria-disabled="true"]):hover{ color:var(--murekkep); }
+.yetkili [data-form-standart] .adim-serit li[role="tab"]:focus-visible{ outline:var(--cizgi-2) solid var(--aksan); outline-offset:calc(-1 * var(--cizgi-2)); }
+.yetkili [data-form-standart] .adim-serit li span{ flex:none; }
+.yetkili [data-form-standart] .adim-serit li.hatali{ color:var(--tehlike); border-bottom-color:var(--tehlike); }
+.yetkili [data-form-standart] .adim-serit li.hatali span{ background:var(--tehlike); color:var(--kagit); }
+/* 8e · Kalıbın hata özeti (formun üstünde, kartın dışında): hangi alanın düzeltileceği adıyla okunur. */
+.yetkili .alan-ozet[data-form-ozet] ul{ margin:var(--bosluk-4) 0 0; padding-left:var(--bosluk-18); }
+/* 8f · Ülke kodlu telefon (G9 bulgu 5, Beyar: "+90 seçicisi yazı alanının başını örtüyor"). Kanon §52 girdiye
+   `.alan-telefon .alan-girdi{padding-left:104px}` (96 düğme + 8) yazar; kanonun form kuralı
+   `.kart.panel .alan-girdi, .form-duzen .alan-girdi{padding:0 14px}` (bilesenler.css, eşit ya da yüksek özgüllük,
+   sonra gelir) onu 14px'e indiriyordu ve ilk rakamlar ile imleç düğmenin altında kalıyordu. Kanon değişmez; panelde
+   kanonun kendi değeri geri konur. Kitin `.alan-telefon` kalıbını basan her form için. */
+.yetkili .alan-telefon .alan-girdi{ padding-left:104px; }
+
+/* F1 (prototip birleştirmesi): yeni nesil Türkçe gövdenin basmadığı şema alanı (`data-eski-dil`) Türkçe sekmede gizli; öbür dillerde
+   görünür. Yalnız görünüm: depolar formda kalır, kayıtlı değer silinmez. */
+[data-dil-aktif="tr"] [data-eski-dil]{display:none!important}
+

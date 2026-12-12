@@ -1,0 +1,13 @@
+/* kaynak: DadaGastro@abce20980b:public/f5/yonetim-uyeler.css · uyarlama: yok */
+/* ═══════════════════════════════════════════════════════════════════════
+   Üyeler (`/yonetim/uyeler`) — sayfanın ekleri.
+   Kanon dosyaları değişmez; ölçüler kanonun jetonlarından.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Ana sekme panoları ──────────────────────────────────────────────────
+   Üyeler ile panel kullanıcıları ayrı sekmelerde; her sekmenin içeriği bir
+   panoda durur. Kanonun sayfa ritmi `.panel-sayfa > …` çocuk seçicileriyle
+   yazılı: pano araya girince durum şeridi ile liste kartı arasındaki pay
+   düşerdi. Aynı ritim panonun içinde de sürer. */
+.yetkili .panel-sayfa > .uy-pano > * + *{ margin-top:var(--kit-bolum); }
+.yetkili .panel-sayfa > .uy-pano > .sekmeler{ margin-bottom:var(--kit-bolum); }

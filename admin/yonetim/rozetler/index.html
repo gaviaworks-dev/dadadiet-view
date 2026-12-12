@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="tr" class="kit-ipucu-js"><head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="csrf-token" content="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM">
+    <meta name="dada-kimlik" content="{&quot;auth&quot;:true,&quot;roles&quot;:[&quot;kullanici&quot;,&quot;yonetici&quot;],&quot;csrf&quot;:&quot;AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM&quot;,&quot;dil&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Beyar Yönetici&quot;,&quot;panel&quot;:&quot;yonetim&quot;}">
+    <meta name="dada-panel-dilleri" content="[{&quot;kod&quot;:&quot;tr&quot;,&quot;ad&quot;:&quot;Türkçe&quot;,&quot;varsayilan&quot;:true,&quot;yedek&quot;:true},{&quot;kod&quot;:&quot;en&quot;,&quot;ad&quot;:&quot;İngilizce&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;de&quot;,&quot;ad&quot;:&quot;Almanca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;es&quot;,&quot;ad&quot;:&quot;İspanyolca · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false},{&quot;kod&quot;:&quot;ru&quot;,&quot;ad&quot;:&quot;Rusça · Taslak&quot;,&quot;varsayilan&quot;:false,&quot;yedek&quot;:false}]">
+    <title>Rozetler &amp; Kademeler · Dada Diet Yönetim</title>
+    <meta name="description" content="Dada Diet yönetim paneli">
+    <link rel="stylesheet" href="../../assets/diet-admin/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../../kanon/tokenlar.css?v=fb3b665f089b">
+    <link rel="stylesheet" href="../../kanon/markalar/diet.css?v=7db0225b1005">
+    <link rel="stylesheet" href="../../kanon/bilesenler.css?v=e94a751ed66c">
+    <link rel="stylesheet" href="../../vendor/flatpickr/4.6.13/flatpickr.min.css?v=1b34a42552c9">
+    <link rel="stylesheet" href="../../kanon/admin.css?v=2850d2d501e6">
+    <link rel="stylesheet" href="../../panel/diet-ek.css?v=ff4b6f915e30">
+    <link rel="stylesheet" href="../../panel/menu-gruplari.css?v=4aff7e21731e">
+    <meta name="yonetim-bildirim" content="[]">
+<script src="../../f5/yonetim-bildirim.js?v=1816d39efe30" defer=""></script>
+        <script src="../../f5/yonetim-kalici-silme.js?v=ae34ae0696e5" defer=""></script>
+    <link rel="stylesheet" href="../../f5/yonetim-sunucu-liste.css?v=75e73b51f4cc">
+    <script src="../../f5/yonetim-sunucu-liste.js?v=e957344caa2d" defer=""></script>
+<script id="browser-logger-active">
+(function() {
+    const ENDPOINT = 'http://127.0.0.1:8812/_boost/browser-logs';
+    const logQueue = [];
+    let flushTimeout = null;
+    const captureTypes = ["error","warning","info","log","debug","table"];
+
+    console.log('🔍 Browser logger active (MCP server detected). Posting to: ' + ENDPOINT);
+
+    // Store original console methods
+    const originalConsole = {
+        log: console.log,
+        debug: console.debug,
+        info: console.info,
+        error: console.error,
+        warn: console.warn,
+        table: console.table
+    };
+
+    // Walk own enumerable keys so JSON.stringify cannot auto-invoke a proxy fake toJSON (e.g. Livewire's `$wire`) and fire a real request.
+    function toSafeValue(value, seen) {
+        if (value === null || typeof value !== 'object') {
+            return value;
+        }
+        if (value instanceof Error) {
+            return { name: value.name, message: value.message, stack: value.stack };
+        }
+        // Date has no own enumerable keys, so the walk below would collapse it to {}.
+        if (value instanceof Date) {
+            return value.toISOString();
+        }
+        if (seen.has(value)) {
+            return '[Circular]';
+        }
+        seen.add(value);
+        if (Array.isArray(value)) {
+            return value.map((item) => toSafeValue(item, seen));
+        }
+        const plain = {};
+        for (const key of Object.keys(value)) {
+            if (key === 'toJSON') continue;
+            try {
+                plain[key] = toSafeValue(value[key], seen);
+            } catch (e) {
+                plain[key] = '[Unreadable]';
+            }
+        }
+        return plain;
+    }
+
+    // Helper to safely stringify values
+    function safeStringify(obj) {
+        return JSON.stringify(toSafeValue(obj, new WeakSet()));
+    }
+
+    // Normalize log type for consistency (e.g., 'warn' to 'warning')
+    function normalizeType(type) {
+        return type === 'warn' ? 'warning' : type;
+    }
+
+    // Determine if a log type should be captured based on configured levels
+    function shouldCapture(type) {
+        return captureTypes.includes(normalizeType(type));
+    }
+
+    // Batch and send logs
+    function flushLogs() {
+        if (logQueue.length === 0) return;
+
+        const batch = logQueue.splice(0, logQueue.length);
+
+        fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ logs: batch })
+        }).catch(err => {
+            // Silently fail to avoid infinite loops
+            originalConsole.error('Failed to send logs:', err);
+        });
+    }
+
+    // Debounced flush (100ms)
+    function scheduleFlush() {
+        if (flushTimeout) clearTimeout(flushTimeout);
+        flushTimeout = setTimeout(flushLogs, 100);
+    }
+
+    // Intercept console methods
+    ['log', 'debug', 'info', 'error', 'warn', 'table'].forEach(method => {
+        console[method] = function(...args) {
+            // Call original method
+            originalConsole[method].apply(console, args);
+
+            // Capture log data
+            try {
+                if (!shouldCapture(method)) {
+                    return;
+                }
+
+                logQueue.push({
+                    type: method,
+                    timestamp: new Date().toISOString(),
+                    data: args.map(arg => {
+                        try {
+                            return typeof arg === 'object' ? JSON.parse(safeStringify(arg)) : arg;
+                        } catch (e) {
+                            return String(arg);
+                        }
+                    }),
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            } catch (e) {
+                // Fail silently
+            }
+        };
+    });
+
+    // Global error handlers for uncaught errors
+    const originalOnError = window.onerror;
+    window.onerror = function boostErrorHandler(errorMsg, url, lineNumber, colNumber, error) {
+        try {
+            if (shouldCapture('error')) {
+                logQueue.push({
+                    type: 'uncaught_error',
+                    timestamp: new Date().toISOString(),
+                    data: [{
+                        message: errorMsg,
+                        filename: url,
+                        lineno: lineNumber,
+                        colno: colNumber,
+                        error: error ? {
+                            name: error.name,
+                            message: error.message,
+                            stack: error.stack
+                        } : null
+                    }],
+                    url: window.location.href,
+                    userAgent: navigator.userAgent
+                });
+
+                scheduleFlush();
+            }
+
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Call original handler if it exists
+        if (originalOnError && typeof originalOnError === 'function') {
+            return originalOnError(errorMsg, url, lineNumber, colNumber, error);
+        }
+
+        // Let the error continue to propagate
+        return false;
+    }
+    window.addEventListener('error', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'window_error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: event.message,
+                    filename: event.filename,
+                    lineno: event.lineno,
+                    colno: event.colno,
+                    error: event.error ? {
+                        name: event.error.name,
+                        message: event.error.message,
+                        stack: event.error.stack
+                    } : null
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the error continue to propagate
+        return false;
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+        try {
+            if (!shouldCapture('error')) {
+                return false;
+            }
+
+            logQueue.push({
+                type: 'error',
+                timestamp: new Date().toISOString(),
+                data: [{
+                    message: 'Unhandled Promise Rejection',
+                    reason: toSafeValue(event.reason, new WeakSet())
+                }],
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            });
+
+            scheduleFlush();
+        } catch (e) {
+            // Fail silently
+        }
+
+        // Let the rejection continue to propagate
+        return false;
+    });
+
+    // Flush on page unload
+    window.addEventListener('beforeunload', () => {
+        if (logQueue.length > 0) {
+            navigator.sendBeacon(ENDPOINT, JSON.stringify({ logs: logQueue }));
+        }
+    });
+})();
+</script>
+<style>#ana-icerik tr[data-canli-gizli]{display:none!important}</style></head>
+<body class="yetkili" data-marka="diet" data-panel="yonetim" style="--kit-cubuk-h: 69px;">
+    <a class="atlama-baglantisi" href="#ana-icerik">Ana içeriğe geç</a>
+    <aside class="panel-ray" aria-label="Marka rayı">
+  <a class="panel-ray-ikon" data-eko="fit" aria-label="DadaFit, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaFit" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaFit"><i class="fa-solid fa-dumbbell"></i></a>
+  <a class="panel-ray-ikon" data-eko="gastro" aria-label="DadaGastro, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGastro" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGastro"><i class="fa-solid fa-utensils"></i></a>
+  <a class="panel-ray-ikon aktif" href="../" data-eko="diet" aria-label="Dada Diet" data-ipucu="Panele geç · Dada Diet" aria-current="true" data-ipucu-eylem="Panele geç" data-ipucu-nesne="Dada Diet"><i class="fa-solid fa-heart-pulse"></i></a>
+  <a class="panel-ray-ikon" data-eko="gourmet" aria-label="DadaGourmet, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaGourmet" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaGourmet"><i class="fa-solid fa-map-location-dot"></i></a>
+  <a class="panel-ray-ikon" data-eko="campus" aria-label="DadaCampus, Yakında" aria-disabled="true" data-yakinda="" data-ipucu="Yakında · DadaCampus" data-ipucu-eylem="Yakında" data-ipucu-nesne="DadaCampus"><i class="fa-solid fa-graduation-cap"></i></a>
+  <span class="panel-ray-ikon kilitli" data-eko="store" title="DadaStore — erişimin yok" aria-label="DadaStore, erişim yok" data-ipucu="Panele geç · DadaStore — erişimin yok" data-ipucu-eylem="Panele geç" data-ipucu-nesne="DadaStore — erişimin yok"><i class="fa-solid fa-bag-shopping"></i></span>
+  <div class="panel-ray-alt">
+    <a class="panel-ray-imza" href="https://gaviaworks.com" target="_blank" rel="noopener" aria-label="Gaviaworks — gaviaworks.com" data-ipucu="Yeni sekmede aç · Gaviaworks" data-ipucu-eylem="Yeni sekmede aç" data-ipucu-nesne="Gaviaworks">
+      <span class="yalniz-okuyucu">Gavia Works</span>
+    </a>
+  </div>
+</aside>
+    <nav class="panel-menu" id="panelMenu" aria-label="Modüller">
+  <div class="panel-menu-bas">
+    <a class="panel-marka" href="../" aria-label="Dada Diet yönetim paneli">
+      <span class="yalniz-okuyucu">Dada Diet · Yönetim paneli</span>
+    </a>
+  </div>
+  <button type="button" class="panel-katla" aria-pressed="false" aria-label="Menüyü daralt" data-ipucu-eylem="Daralt" data-ipucu-nesne="Menü" data-ipucu="Daralt · Menü"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <div class="panel-menu-govde">
+
+    <div class="panel-menu-bolum">01 Genel</div>
+    <a class="panel-menu-link" href="../" data-ipucu="Git · Genel Bakış" data-ipucu-eylem="Git" data-ipucu-nesne="Genel Bakış"><i class="fa-solid fa-gauge-high"></i>Genel Bakış</a>
+    <a class="panel-menu-link" href="../sayfalar/" data-ipucu="Git · Sayfalar &amp; SEO" data-ipucu-eylem="Git" data-ipucu-nesne="Sayfalar &amp; SEO"><i class="fa-solid fa-file-lines"></i>Sayfalar &amp; SEO</a>
+    <a class="panel-menu-link" href="../taksonomi/" data-ipucu="Git · Taksonomi" data-ipucu-eylem="Git" data-ipucu-nesne="Taksonomi"><i class="fa-solid fa-tags"></i>Taksonomi</a>
+    <a class="panel-menu-link" href="../arama-yonetimi/" data-ipucu="Git · Arama Yönetimi" data-ipucu-eylem="Git" data-ipucu-nesne="Arama Yönetimi"><i class="fa-solid fa-magnifying-glass"></i>Arama Yönetimi</a>
+
+    <div class="panel-menu-bolum">Marka modülleri</div>
+    <div class="menu-grup" data-menu-grup="saglik-araclari">
+      <button type="button" class="menu-grup-bas" id="menu-grup-saglik-araclari" aria-expanded="false"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i><span class="menu-grup-ad">Sağlık Araçları</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-saglik-araclari" data-baslik="Sağlık Araçları" hidden="">
+    <a class="panel-menu-link" href="../hesaplayicilar/" data-ipucu="Git · Hesaplayıcılar" data-ipucu-eylem="Git" data-ipucu-nesne="Hesaplayıcılar"><i class="fa-solid fa-calculator"></i>Hesaplayıcılar</a>
+    <a class="panel-menu-link" href="../testler/" data-ipucu="Git · Beslenme Testleri" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Testleri"><i class="fa-solid fa-clipboard-check"></i>Beslenme Testleri</a>
+    <a class="panel-menu-link" href="../akilli-tabak/" data-ipucu="Git · Akıllı Tabak" data-ipucu-eylem="Git" data-ipucu-nesne="Akıllı Tabak"><i class="fa-solid fa-chart-pie"></i>Akıllı Tabak</a>
+    <a class="panel-menu-link" href="../durum-onerileri/" data-ipucu="Git · Durum Önerileri" data-ipucu-eylem="Git" data-ipucu-nesne="Durum Önerileri"><i class="fa-solid fa-face-smile"></i>Durum Önerileri</a>
+    <a class="panel-menu-link" href="../tahlil-sozlugu/" data-ipucu="Git · Tahlil Sözlüğü" data-ipucu-eylem="Git" data-ipucu-nesne="Tahlil Sözlüğü"><i class="fa-solid fa-vial"></i>Tahlil Sözlüğü</a>
+    <a class="panel-menu-link" href="../menu-planlayici/" data-ipucu="Git · Menü Planlayıcı" data-ipucu-eylem="Git" data-ipucu-nesne="Menü Planlayıcı"><i class="fa-solid fa-robot"></i>Menü Planlayıcı</a>
+    <a class="panel-menu-link" href="../ogun-sablonlari/" data-ipucu="Git · Öğün Şablonları" data-ipucu-eylem="Git" data-ipucu-nesne="Öğün Şablonları"><i class="fa-solid fa-clock"></i>Öğün Şablonları</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="beslenme">
+      <button type="button" class="menu-grup-bas" id="menu-grup-beslenme" aria-expanded="false"><i class="fa-solid fa-compass" aria-hidden="true"></i><span class="menu-grup-ad">Beslenme</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-beslenme" data-baslik="Beslenme" hidden="">
+    <a class="panel-menu-link" href="../rehberler/" data-ipucu="Git · Beslenme Rehberi" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Rehberi"><i class="fa-solid fa-compass"></i>Beslenme Rehberi</a>
+    <a class="panel-menu-link" href="../besinler/" data-ipucu="Git · Besin Kütüphanesi" data-ipucu-eylem="Git" data-ipucu-nesne="Besin Kütüphanesi"><i class="fa-solid fa-apple-whole"></i>Besin Kütüphanesi</a>
+    <a class="panel-menu-link" href="../kac-kalori/" data-ipucu="Git · Kaç Kalori" data-ipucu-eylem="Git" data-ipucu-nesne="Kaç Kalori"><i class="fa-solid fa-fire"></i>Kaç Kalori</a>
+    <a class="panel-menu-link" href="../ipuclari/" data-ipucu="Git · Beslenme İpuçları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme İpuçları"><i class="fa-solid fa-lightbulb"></i>Beslenme İpuçları</a>
+    <a class="panel-menu-link" href="../gurme/" data-ipucu="Git · Dışarıda Ne Yesem" data-ipucu-eylem="Git" data-ipucu-nesne="Dışarıda Ne Yesem"><i class="fa-solid fa-map-location-dot"></i>Dışarıda Ne Yesem</a>
+    <a class="panel-menu-link" href="../puf-noktalari/" data-ipucu="Git · Beslenmenin Püf Noktaları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenmenin Püf Noktaları"><i class="fa-solid fa-wand-magic-sparkles"></i>Beslenmenin Püf Noktaları</a>
+    <a class="panel-menu-link" href="../besin-karsilastir/" data-ipucu="Git · Besin Karşılaştır" data-ipucu-eylem="Git" data-ipucu-nesne="Besin Karşılaştır"><i class="fa-solid fa-scale-unbalanced"></i>Besin Karşılaştır</a>
+    <a class="panel-menu-link" href="../disarida-konseptleri/" data-ipucu="Git · Dışarıda Konseptleri" data-ipucu-eylem="Git" data-ipucu-nesne="Dışarıda Konseptleri"><i class="fa-solid fa-tags"></i>Dışarıda Konseptleri</a>
+    <a class="panel-menu-link" href="../makro/" data-ipucu="Git · Makro Rehberi" data-ipucu-eylem="Git" data-ipucu-nesne="Makro Rehberi"><i class="fa-solid fa-chart-pie"></i>Makro Rehberi</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="programlar">
+      <button type="button" class="menu-grup-bas" id="menu-grup-programlar" aria-expanded="false"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span class="menu-grup-ad">Programlar</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-programlar" data-baslik="Programlar" hidden="">
+    <a class="panel-menu-link" href="../programlar/" data-ipucu="Git · Beslenme Programları" data-ipucu-eylem="Git" data-ipucu-nesne="Beslenme Programları"><i class="fa-solid fa-clipboard-list"></i>Beslenme Programları</a>
+    <a class="panel-menu-link" href="../program-bul/" data-ipucu="Git · Programını Bul" data-ipucu-eylem="Git" data-ipucu-nesne="Programını Bul"><i class="fa-solid fa-signs-post"></i>Programını Bul</a>
+    <a class="panel-menu-link" href="../meydan-okumalar/" data-ipucu="Git · Meydan Okumalar" data-ipucu-eylem="Git" data-ipucu-nesne="Meydan Okumalar"><i class="fa-solid fa-trophy"></i>Meydan Okumalar</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="diyetisyenler">
+      <button type="button" class="menu-grup-bas" id="menu-grup-diyetisyenler" aria-expanded="false"><i class="fa-solid fa-user-check" aria-hidden="true"></i><span class="menu-grup-ad">Diyetisyenler</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-diyetisyenler" data-baslik="Diyetisyenler" hidden="">
+    <a class="panel-menu-link" href="../diyetisyenler/" data-ipucu="Git · Diyetisyenler" data-ipucu-eylem="Git" data-ipucu-nesne="Diyetisyenler"><i class="fa-solid fa-user-check"></i>Diyetisyenler</a>
+    <a class="panel-menu-link" href="../hizmet-paketleri/" data-ipucu="Git · Hizmet Paketleri" data-ipucu-eylem="Git" data-ipucu-nesne="Hizmet Paketleri"><i class="fa-solid fa-basket-shopping"></i>Hizmet Paketleri</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="topluluk">
+      <button type="button" class="menu-grup-bas" id="menu-grup-topluluk" aria-expanded="false"><i class="fa-solid fa-people-group" aria-hidden="true"></i><span class="menu-grup-ad">Topluluk</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-topluluk" data-baslik="Topluluk" hidden="">
+    <a class="panel-menu-link" href="../destek-gruplari/" data-ipucu="Git · Destek Grupları" data-ipucu-eylem="Git" data-ipucu-nesne="Destek Grupları"><i class="fa-solid fa-people-group"></i>Destek Grupları</a>
+      </div>
+    </div>
+
+    <div class="panel-menu-bolum">02 Operasyon</div>
+    <a class="panel-menu-link" href="../uyeler/" data-ipucu="Git · Üyeler" data-ipucu-eylem="Git" data-ipucu-nesne="Üyeler"><i class="fa-solid fa-users"></i>Üyeler</a>
+    <a class="panel-menu-link" href="../randevular/" data-ipucu="Git · Randevular" data-ipucu-eylem="Git" data-ipucu-nesne="Randevular"><i class="fa-solid fa-calendar-check"></i>Randevular</a>
+    <div class="menu-grup" data-menu-grup="satis-odemeler">
+      <button type="button" class="menu-grup-bas" id="menu-grup-satis-odemeler" aria-expanded="false"><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span class="menu-grup-ad">Satış &amp; Ödemeler</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-satis-odemeler" data-baslik="Satış &amp; Ödemeler" hidden="">
+    <a class="panel-menu-link" href="../siparisler/" data-ipucu="Git · Paket Alımları" data-ipucu-eylem="Git" data-ipucu-nesne="Paket Alımları"><i class="fa-solid fa-credit-card"></i>Paket Alımları</a>
+    <a class="panel-menu-link" href="../odemeler/" data-ipucu="Git · Ödemeler" data-ipucu-eylem="Git" data-ipucu-nesne="Ödemeler"><i class="fa-solid fa-money-bill-wave"></i>Ödemeler</a>
+    <a class="panel-menu-link" href="../faturalar/" data-ipucu="Git · Faturalar" data-ipucu-eylem="Git" data-ipucu-nesne="Faturalar"><i class="fa-solid fa-file-invoice"></i>Faturalar</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="destek">
+      <button type="button" class="menu-grup-bas" id="menu-grup-destek" aria-expanded="false"><i class="fa-solid fa-headset" aria-hidden="true"></i><span class="menu-grup-ad">Destek</span><span class="menu-grup-toplam">6</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-destek" data-baslik="Destek" hidden="">
+    <a class="panel-menu-link" href="../destek/" data-ipucu="Git · Destek Talepleri" data-ipucu-eylem="Git" data-ipucu-nesne="Destek Talepleri"><i class="fa-solid fa-life-ring"></i>Destek Talepleri<span class="sayac">5</span></a>
+    <a class="panel-menu-link" href="../geri-bildirimler/" data-ipucu="Git · Geri Bildirimler" data-ipucu-eylem="Git" data-ipucu-nesne="Geri Bildirimler"><i class="fa-solid fa-comment-dots"></i>Geri Bildirimler<span class="sayac">1</span></a>
+    <a class="panel-menu-link" href="../reklam-teklifleri/" data-ipucu="Git · Reklam Teklifleri" data-ipucu-eylem="Git" data-ipucu-nesne="Reklam Teklifleri"><i class="fa-solid fa-bullhorn"></i>Reklam Teklifleri</a>
+    <a class="panel-menu-link" href="../sss/" data-ipucu="Git · Sıkça Sorulan Sorular" data-ipucu-eylem="Git" data-ipucu-nesne="Sıkça Sorulan Sorular"><i class="fa-solid fa-circle-question"></i>Sıkça Sorulan Sorular</a>
+      </div>
+    </div>
+    <div class="menu-grup" data-menu-grup="icerik-denetimi">
+      <button type="button" class="menu-grup-bas" id="menu-grup-icerik-denetimi" aria-expanded="false"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span class="menu-grup-ad">İçerik Denetimi</span><span class="menu-grup-toplam">9</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-icerik-denetimi" data-baslik="İçerik Denetimi" hidden="">
+    <a class="panel-menu-link" href="../icerik-onaylari/" data-ipucu="Git · İçerik Onayları" data-ipucu-eylem="Git" data-ipucu-nesne="İçerik Onayları"><i class="fa-solid fa-circle-check"></i>İçerik Onayları<span class="sayac">6</span></a>
+    <a class="panel-menu-link" href="../moderasyon/" data-ipucu="Git · Moderasyon" data-ipucu-eylem="Git" data-ipucu-nesne="Moderasyon"><i class="fa-solid fa-shield-halved"></i>Moderasyon<span class="sayac">3</span></a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../ceviri-eksikleri/" data-ipucu="Git · Çeviri Eksikleri" data-ipucu-eylem="Git" data-ipucu-nesne="Çeviri Eksikleri"><i class="fa-solid fa-language"></i>Çeviri Eksikleri</a>
+    <a class="panel-menu-link aktif" aria-current="page" href="./" data-ipucu="Git · Rozetler &amp; Kademeler" data-ipucu-eylem="Git" data-ipucu-nesne="Rozetler &amp; Kademeler"><i class="fa-solid fa-medal"></i>Rozetler &amp; Kademeler</a>
+    <div class="menu-grup" data-menu-grup="mobil-uygulama">
+      <button type="button" class="menu-grup-bas" id="menu-grup-mobil-uygulama" aria-expanded="false"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span class="menu-grup-ad">Mobil Uygulama</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-mobil-uygulama" data-baslik="Mobil Uygulama" hidden="">
+    <a class="panel-menu-link" href="../barkod-urunleri/" data-ipucu="Git · Barkod Kataloğu" data-ipucu-eylem="Git" data-ipucu-nesne="Barkod Kataloğu"><i class="fa-solid fa-barcode"></i>Barkod Kataloğu</a>
+    <a class="panel-menu-link" href="../katki-sozlugu/" data-ipucu="Git · Katkı &amp; Etiket Sözlüğü" data-ipucu-eylem="Git" data-ipucu-nesne="Katkı &amp; Etiket Sözlüğü"><i class="fa-solid fa-flask"></i>Katkı &amp; Etiket Sözlüğü</a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../log/" data-ipucu="Git · Log Kayıtları" data-ipucu-eylem="Git" data-ipucu-nesne="Log Kayıtları"><i class="fa-solid fa-list-check"></i>Log Kayıtları</a>
+    <a class="panel-menu-link" href="../iletisim-kayitlari/" data-ipucu="Git · E-posta &amp; İletişim Kayıtları" data-ipucu-eylem="Git" data-ipucu-nesne="E-posta &amp; İletişim Kayıtları"><i class="fa-solid fa-envelope"></i>E-posta &amp; İletişim Kayıtları</a>
+
+    <div class="panel-menu-bolum">03 Yapılandırma</div>
+    <a class="panel-menu-link" href="../menu/" data-ipucu="Git · Menü &amp; Navigasyon" data-ipucu-eylem="Git" data-ipucu-nesne="Menü &amp; Navigasyon"><i class="fa-solid fa-bars"></i>Menü &amp; Navigasyon</a>
+    <a class="panel-menu-link" href="../yasal/" data-ipucu="Git · Yasal Metinler" data-ipucu-eylem="Git" data-ipucu-nesne="Yasal Metinler"><i class="fa-solid fa-scale-balanced"></i>Yasal Metinler</a>
+    <div class="menu-grup" data-menu-grup="satis-ayarlari">
+      <button type="button" class="menu-grup-bas" id="menu-grup-satis-ayarlari" aria-expanded="false"><i class="fa-solid fa-store" aria-hidden="true"></i><span class="menu-grup-ad">Satış Ayarları</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-satis-ayarlari" data-baslik="Satış Ayarları" hidden="">
+    <a class="panel-menu-link" href="../paketler/" data-ipucu="Git · Paketler &amp; Özellikler" data-ipucu-eylem="Git" data-ipucu-nesne="Paketler &amp; Özellikler"><i class="fa-solid fa-layer-group"></i>Paketler &amp; Özellikler</a>
+      </div>
+    </div>
+    <a class="panel-menu-link" href="../bildirim-sablonlari/" data-ipucu="Git · Bildirim Şablonları" data-ipucu-eylem="Git" data-ipucu-nesne="Bildirim Şablonları"><i class="fa-solid fa-bell"></i>Bildirim Şablonları</a>
+    <a class="panel-menu-link" href="../reklam/" data-ipucu="Git · Reklam &amp; Sponsorluk" data-ipucu-eylem="Git" data-ipucu-nesne="Reklam &amp; Sponsorluk"><i class="fa-solid fa-bullhorn"></i>Reklam &amp; Sponsorluk</a>
+    <a class="panel-menu-link" href="../raporlar/" data-ipucu="Git · Raporlar" data-ipucu-eylem="Git" data-ipucu-nesne="Raporlar"><i class="fa-solid fa-chart-line"></i>Raporlar</a>
+    <a class="panel-menu-link" href="../ayarlar/" data-ipucu="Git · Ayarlar" data-ipucu-eylem="Git" data-ipucu-nesne="Ayarlar"><i class="fa-solid fa-sliders"></i>Ayarlar</a>
+    <div class="menu-grup" data-menu-grup="sistem">
+      <button type="button" class="menu-grup-bas" id="menu-grup-sistem" aria-expanded="false"><i class="fa-solid fa-server" aria-hidden="true"></i><span class="menu-grup-ad">Sistem</span><i class="fa-solid fa-chevron-down menu-grup-ok" aria-hidden="true"></i></button>
+      <div class="menu-grup-govde" role="group" aria-labelledby="menu-grup-sistem" data-baslik="Sistem" hidden="">
+    <a class="panel-menu-link" href="../entegrasyonlar/" data-ipucu="Git · Entegrasyonlar" data-ipucu-eylem="Git" data-ipucu-nesne="Entegrasyonlar"><i class="fa-solid fa-plug"></i>Entegrasyonlar</a>
+    <a class="panel-menu-link" href="../sistem-durumu/" data-ipucu="Git · Sistem Durumu" data-ipucu-eylem="Git" data-ipucu-nesne="Sistem Durumu"><i class="fa-solid fa-heart-pulse"></i>Sistem Durumu</a>
+    <a class="panel-menu-link" href="../ozellik-bayraklari/" data-ipucu="Git · Özellik Anahtarları" data-ipucu-eylem="Git" data-ipucu-nesne="Özellik Anahtarları"><i class="fa-solid fa-flag"></i>Özellik Anahtarları</a>
+      </div>
+    </div>
+
+  </div>
+  <div class="panel-menu-alt">
+    <a class="panel-menu-link" href="../../../public/" data-ipucu="Gör · Site" data-ipucu-eylem="Gör" data-ipucu-nesne="Site"><i class="fa-solid fa-arrow-up-right-from-square"></i>Siteyi gör</a>
+  </div>
+</nav><script data-menu-konum="">(function () {
+  'use strict';
+
+  var KONUM = 'dm-panel-menu-konum';
+  var GRUPLAR = 'dm-panel-menu-gruplar';
+  var govde = document.querySelector('.panel-menu-govde');
+  if (!govde) return;
+  var kok = document.body;
+  var cekmece = window.matchMedia('(max-width:1100px)');   // kanon §75i; `menu-gruplari.js` ile aynı
+
+  function oku(anahtar) {
+    try { return JSON.parse(sessionStorage.getItem(anahtar) || 'null'); } catch (e) { return null; }
+  }
+  function kip() {
+    if (cekmece.matches) return 'cekmece';
+    return kok.classList.contains('panel-katli') ? 'dar' : 'genis';
+  }
+
+  // 1 · dar kip
+  try { if (localStorage.getItem('dm-admin-menu-katli') === '1') kok.classList.add('panel-katli'); } catch (e) { /* özel pencere */ }
+
+  // 2 · gruplar
+  var gruplar = oku(GRUPLAR);
+  if (gruplar && typeof gruplar === 'object') {
+    govde.querySelectorAll('.menu-grup').forEach(function (grup) {
+      var acik = gruplar[grup.getAttribute('data-menu-grup')];
+      if (typeof acik !== 'boolean' || grup.hasAttribute('data-aktif')) return;
+      var bas = grup.querySelector(':scope > .menu-grup-bas');
+      var g = grup.querySelector(':scope > .menu-grup-govde');
+      if (!bas || !g) return;
+      bas.setAttribute('aria-expanded', String(acik));
+      g.hidden = !acik;
+    });
+  }
+
+  // 3 · konum
+  var konum = oku(KONUM);
+  if (konum && konum.kip === kip() && typeof konum.y === 'number') govde.scrollTop = konum.y;
+  var aktif = govde.querySelector('a.panel-menu-link.aktif');
+  if (aktif && !aktif.getClientRects().length) {
+    var grup = aktif.closest('.menu-grup');
+    aktif = grup ? grup.querySelector(':scope > .menu-grup-bas') : null;
+  }
+  if (aktif) {
+    var k = govde.getBoundingClientRect();
+    var r = aktif.getBoundingClientRect();
+    if (r.top < k.top) govde.scrollTop -= k.top - r.top;
+    else if (r.bottom > k.bottom) govde.scrollTop += Math.min(r.bottom - k.bottom, r.top - k.top);
+  }
+
+  // 4 · çıkarken
+  window.addEventListener('pagehide', function () {
+    try { sessionStorage.setItem(KONUM, JSON.stringify({ kip: kip(), y: govde.scrollTop })); } catch (e) { /* depo kapalı */ }
+  });
+})();</script>
+    <header class="panel-ust">
+  <button class="panel-ust-dugme panel-ac" type="button" aria-expanded="false" aria-controls="panelMenu" aria-label="Modül menüsünü aç" data-ipucu-eylem="Aç" data-ipucu-nesne="Modül menüsü" data-ipucu="Aç · Modül menüsü">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+  <div class="panel-arama">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" class="panel-arama-girdi" placeholder="Ekran, kayıt ya da kişi ara" role="combobox" autocomplete="off" aria-label="Yönetimde ara" aria-expanded="false" aria-controls="ustAramaAcilir">
+    <div class="acilir-yuzey" id="ustAramaAcilir" role="listbox" aria-label="Arama sonuçları" hidden="">
+      <div class="acilir-bas">Sonuçlar</div>
+      <a class="acilir-kalem" href="../uyeler/" role="option"><i class="fa-solid fa-users"></i>Üyeler<span class="yan">Modül</span></a>
+      <a class="acilir-kalem" href="../odemeler/" role="option"><i class="fa-solid fa-credit-card"></i>Ödemeler<span class="yan">Modül</span></a>
+    </div>
+  </div>
+  <div class="panel-ust-sag">
+    <div class="acilir-kap" data-zil="" data-zil-etiket="Bildirimler, :n okunmamış" data-zil-etiket-sifir="Bildirimler">
+      <button class="panel-ust-dugme" type="button" aria-expanded="false" aria-controls="zilAcilir" aria-label="Bildirimler" data-ipucu="Aç · Bildirimler" data-ipucu-eylem="Aç" data-ipucu-nesne="Bildirimler">
+        <i class="fa-solid fa-bell"></i><span class="benek" aria-hidden="true" hidden=""></span>
+      </button>
+      <div class="acilir-yuzey saga" id="zilAcilir" role="menu" aria-label="Bildirimler" hidden="">
+        <div class="acilir-bas">Bildirimler</div>
+                <div class="acilir-bos" data-zil-bos="">Okunmamış bildirim yok.</div>
+        <button class="acilir-kalem" type="submit" form="zilTumu" role="menuitem" data-zil-tumu="" hidden=""><i class="fa-solid fa-check-double"></i>Tümünü okundu işaretle</button>
+        
+        <a class="acilir-kalem" href="../bildirimlerim/" role="menuitem"><i class="fa-solid fa-list"></i>Tüm bildirimler</a>
+      </div>
+    </div>
+    <a class="panel-ust-dugme" aria-disabled="true" aria-label="Yardım" data-ipucu="Yardım" data-ipucu-eylem="Yardım"><i class="fa-solid fa-circle-question"></i></a>
+    <div class="acilir-kap">
+      <button class="panel-ust-ben" type="button" aria-expanded="false" aria-controls="hesapAcilir">
+        <span class="kisi-avatar" aria-hidden="true">BY</span>
+        <span><span class="ad">Beyar Yönetici</span><span class="rol">Sistem yöneticisi</span></span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="acilir-yuzey saga" id="hesapAcilir" role="menu" aria-label="Hesap" hidden="">
+        <div class="acilir-bas">Beyar Yönetici</div>
+        <a class="acilir-kalem" role="menuitem" aria-disabled="true"><i class="fa-solid fa-user"></i>Profilim</a>
+        <a class="acilir-kalem" role="menuitem" aria-disabled="true"><i class="fa-solid fa-sliders"></i>Panel tercihleri</a>
+        <button class="acilir-kalem" type="submit" form="panelCikis" role="menuitem"><i class="fa-solid fa-right-from-bracket"></i>Çıkış yap</button>
+      </div>
+    </div>
+  </div>
+  <form id="panelCikis" method="POST" action="../giris/cikis/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+  <form id="zilTumu" method="POST" action="../zil/tumu-okundu/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+</header>
+
+
+    <main id="ana-icerik" class="panel-govde" tabindex="-1">
+        <form id="rzSatir" method="post" action="./" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+<form id="rzKademeForm" method="post" action="./kademeler/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+<form id="rzAileForm" method="post" action="./aileler/" hidden=""><input type="hidden" name="_token" value="AsqHNYNsT8n5iF30MKv8LEfLxS5JbXtsNHBnPNcM" autocomplete="off"></form>
+<div class="panel-sayfa">
+    
+    <div class="panel-bas">
+      <div>
+        <h1>Rozetler ve Kademeler</h1>
+        <p>Rozet kataloğu, puan değerleri ve sekiz kademenin eşikleri. Kademe <b>üç eşiklidir</b>: puan, kapatılan gün ve
+           ulaşılan hedef birlikte geçilmeden atlanmaz — puan hızlı toplanır, gün toplanmaz.
+           · <b id="rzBasRozet">32</b> rozet · <b id="rzBasKademe">8</b> kademe</p>
+      </div>
+      <div class="eylem-satiri"><a class="dugme hayalet" href="./disa-aktar/"><i class="fa-solid fa-file-export" aria-hidden="true"></i> Dışa aktar</a>        <a class="dugme hayalet" href="../../../public/hesabim/rozetlerim/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Üye yüzünü gör</a>
+        <a class="dugme birincil" href="./yeni/"><i class="fa-solid fa-plus"></i> Yeni rozet</a>      <div class="eylem-tasma" hidden=""><button type="button" class="ikon-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="tasma-rz" aria-label="Diğer eylemler" data-ipucu-eylem="Aç" data-ipucu-nesne="Diğer eylemler" data-ipucu="Aç · Diğer eylemler"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></button><div class="eylem-tasma-yuzey" id="tasma-rz" hidden=""></div></div></div>
+    </div>
+
+    <div class="kart-izgara c4" id="rzKpi"><div class="kart kpi"><span class="ikon"><i class="fa-solid fa-medal"></i></span><div class="govde"><span class="etiket">Rozet</span><span class="sayi">32</span><span class="kpi-degisim"><i class="fa-solid fa-clock"></i> 8 tanesinin ölçüsü henüz yok; katalogda duruyor, ekranda ayrı işaretleniyor.</span></div></div><div class="kart kpi"><span class="ikon"><i class="fa-solid fa-stairs"></i></span><div class="govde"><span class="etiket">Kademe</span><span class="sayi">8</span><span class="kpi-degisim"><i class="fa-solid fa-check"></i> Her biri üç eşikli: puan, kapatılan gün ve ulaşılan hedef. Üçü birden geçilmeden atlanmaz.</span></div></div><div class="kart kpi"><span class="ikon"><i class="fa-solid fa-layer-group"></i></span><div class="govde"><span class="etiket">Aile</span><span class="sayi">9</span><span class="kpi-degisim"><i class="fa-solid fa-minus"></i> 12 ayrı ölçüt üzerinden değerlendiriliyor.</span></div></div><div class="kart kpi"><span class="ikon"><i class="fa-solid fa-star"></i></span><div class="govde"><span class="etiket">Katalog puan tavanı</span><span class="sayi">1.860</span><span class="kpi-degisim"><i class="fa-solid fa-triangle-exclamation"></i> Bugün ölçülebilen kısmı 1.535 puan. Son kademenin eşiği 3.800 — merdiven bugünkü puanlarla erişilemez.</span></div></div></div>
+
+    <div class="kart panel" id="rzKademe">
+      <div class="kart-bas">
+        <h2 class="kart-baslik"><i class="fa-solid fa-stairs"></i> Kademe merdiveni</h2>
+        <div class="eylem-satiri"><span class="rozet" id="rzKademeSay">8 kademe · üç eşikli</span></div>
+      </div>
+      <div class="kart-govde dipsiz">
+        <p>
+          Üye, <b>puan eşiğini, kapatılan gün barajını VE ulaşılan hedef barajını birlikte</b> geçtiği en yüksek
+          kademeye yerleşir. Tek ölçüt yeterli olsaydı kademe “çok rozet açtım” ile atlanırdı; öteki barajlar onu
+          sürdürmeye bağlar. Sağdaki iki kolon eşik değil <b>sonuç</b>tur: rozetlerin kademe etiketine göre dağılımı.
+          🔴 Eşiği düşürmek o kademedeki herkesin yerini değiştirir.
+        </p>
+      </div>
+      <div class="kart-govde bosluksuz">
+        <div class="tablo-kap gomulu">
+          <table class="tablo panel" id="rzKademeTablo" aria-label="Kademe merdiveni" data-kolon-disiplin="1">
+            <thead>
+              <tr><th class="num sag" data-kolon="1" scope="col">Sıra</th>
+                <th data-kolon="2" scope="col">Kademe</th>
+                <th class="num sag" data-kolon="3" scope="col">Puan eşiği</th>
+                <th class="num sag" data-kolon="4" scope="col">Gün eşiği</th>
+                <th class="num sag" data-kolon="5" scope="col">Hedef eşiği</th>
+                <th class="num sag" data-kolon="6" scope="col">Etiketli rozet</th>
+                <th class="num sag" data-kolon="7" scope="col">Etiketli puan</th>
+              </tr>
+            </thead>
+            <tbody id="rzKademeGovde">
+                            <tr data-kademe="baslangic"><td class="num" data-kolon="1"><b>1</b></td><td data-kolon="2"><b><i class="fa-solid fa-seedling" aria-hidden="true"></i> Başlangıç</b><small>baslangic</small></td><td class="num" data-kolon="3"><label class="yalniz-okuyucu" for="rzP0">Başlangıç puan eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzP0" form="rzKademeForm" name="puan[1]" type="number" min="0" step="10" value="0" inputmode="decimal"></td><td class="num" data-kolon="4"><label class="yalniz-okuyucu" for="rzG0">Başlangıç gün eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzG0" form="rzKademeForm" name="gun[1]" type="number" min="0" step="1" value="0" inputmode="decimal"></td><td class="num" data-kolon="5"><label class="yalniz-okuyucu" for="rzH0">Başlangıç hedef eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzH0" form="rzKademeForm" name="hedef[1]" type="number" min="0" step="1" value="0" inputmode="decimal"></td><td class="num" data-kolon="6">0</td><td class="num" data-kolon="7">0</td></tr>
+                            <tr data-kademe="fidan"><td class="num" data-kolon="1"><b>2</b></td><td data-kolon="2"><b><i class="fa-solid fa-leaf" aria-hidden="true"></i> Fidan</b><small>fidan</small></td><td class="num" data-kolon="3"><label class="yalniz-okuyucu" for="rzP1">Fidan puan eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzP1" form="rzKademeForm" name="puan[2]" type="number" min="0" step="10" value="100" inputmode="decimal"></td><td class="num" data-kolon="4"><label class="yalniz-okuyucu" for="rzG1">Fidan gün eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzG1" form="rzKademeForm" name="gun[2]" type="number" min="0" step="1" value="7" inputmode="decimal"></td><td class="num" data-kolon="5"><label class="yalniz-okuyucu" for="rzH1">Fidan hedef eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzH1" form="rzKademeForm" name="hedef[2]" type="number" min="0" step="1" value="0" inputmode="decimal"></td><td class="num" data-kolon="6">0</td><td class="num" data-kolon="7">0</td></tr>
+                            <tr data-kademe="filiz"><td class="num" data-kolon="1"><b>3</b></td><td data-kolon="2"><b><i class="fa-solid fa-spa" aria-hidden="true"></i> Filiz</b><small>filiz</small></td><td class="num" data-kolon="3"><label class="yalniz-okuyucu" for="rzP2">Filiz puan eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzP2" form="rzKademeForm" name="puan[3]" type="number" min="0" step="10" value="300" inputmode="decimal"></td><td class="num" data-kolon="4"><label class="yalniz-okuyucu" for="rzG2">Filiz gün eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzG2" form="rzKademeForm" name="gun[3]" type="number" min="0" step="1" value="20" inputmode="decimal"></td><td class="num" data-kolon="5"><label class="yalniz-okuyucu" for="rzH2">Filiz hedef eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzH2" form="rzKademeForm" name="hedef[3]" type="number" min="0" step="1" value="1" inputmode="decimal"></td><td class="num" data-kolon="6">0</td><td class="num" data-kolon="7">0</td></tr>
+                            <tr data-kademe="dengeli"><td class="num" data-kolon="1"><b>4</b></td><td data-kolon="2"><b><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Dengeli</b><small>dengeli</small></td><td class="num" data-kolon="3"><label class="yalniz-okuyucu" for="rzP3">Dengeli puan eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzP3" form="rzKademeForm" name="puan[4]" type="number" min="0" step="10" value="650" inputmode="decimal"></td><td class="num" data-kolon="4"><label class="yalniz-okuyucu" for="rzG3">Dengeli gün eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzG3" form="rzKademeForm" name="gun[4]" type="number" min="0" step="1" value="45" inputmode="decimal"></td><td class="num" data-kolon="5"><label class="yalniz-okuyucu" for="rzH3">Dengeli hedef eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzH3" form="rzKademeForm" name="hedef[4]" type="number" min="0" step="1" value="3" inputmode="decimal"></td><td class="num" data-kolon="6">0</td><td class="num" data-kolon="7">0</td></tr>
+                            <tr data-kademe="kararli"><td class="num" data-kolon="1"><b>5</b></td><td data-kolon="2"><b><i class="fa-solid fa-fire" aria-hidden="true"></i> Kararlı</b><small>kararli</small></td><td class="num" data-kolon="3"><label class="yalniz-okuyucu" for="rzP4">Kararlı puan eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzP4" form="rzKademeForm" name="puan[5]" type="number" min="0" step="10" value="1200" inputmode="decimal"></td><td class="num" data-kolon="4"><label class="yalniz-okuyucu" for="rzG4">Kararlı gün eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzG4" form="rzKademeForm" name="gun[5]" type="number" min="0" step="1" value="90" inputmode="decimal"></td><td class="num" data-kolon="5"><label class="yalniz-okuyucu" for="rzH4">Kararlı hedef eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzH4" form="rzKademeForm" name="hedef[5]" type="number" min="0" step="1" value="6" inputmode="decimal"></td><td class="num" data-kolon="6">0</td><td class="num" data-kolon="7">0</td></tr>
+                            <tr data-kademe="usta"><td class="num" data-kolon="1"><b>6</b></td><td data-kolon="2"><b><i class="fa-solid fa-medal" aria-hidden="true"></i> Usta</b><small>usta</small></td><td class="num" data-kolon="3"><label class="yalniz-okuyucu" for="rzP5">Usta puan eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzP5" form="rzKademeForm" name="puan[6]" type="number" min="0" step="10" value="1900" inputmode="decimal"></td><td class="num" data-kolon="4"><label class="yalniz-okuyucu" for="rzG5">Usta gün eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzG5" form="rzKademeForm" name="gun[6]" type="number" min="0" step="1" value="180" inputmode="decimal"></td><td class="num" data-kolon="5"><label class="yalniz-okuyucu" for="rzH5">Usta hedef eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzH5" form="rzKademeForm" name="hedef[6]" type="number" min="0" step="1" value="12" inputmode="decimal"></td><td class="num" data-kolon="6">0</td><td class="num" data-kolon="7">0</td></tr>
+                            <tr data-kademe="rehber"><td class="num" data-kolon="1"><b>7</b></td><td data-kolon="2"><b><i class="fa-solid fa-compass" aria-hidden="true"></i> Rehber</b><small>rehber</small></td><td class="num" data-kolon="3"><label class="yalniz-okuyucu" for="rzP6">Rehber puan eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzP6" form="rzKademeForm" name="puan[7]" type="number" min="0" step="10" value="2800" inputmode="decimal"></td><td class="num" data-kolon="4"><label class="yalniz-okuyucu" for="rzG6">Rehber gün eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzG6" form="rzKademeForm" name="gun[7]" type="number" min="0" step="1" value="365" inputmode="decimal"></td><td class="num" data-kolon="5"><label class="yalniz-okuyucu" for="rzH6">Rehber hedef eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzH6" form="rzKademeForm" name="hedef[7]" type="number" min="0" step="1" value="20" inputmode="decimal"></td><td class="num" data-kolon="6">0</td><td class="num" data-kolon="7">0</td></tr>
+                            <tr data-kademe="oncu"><td class="num" data-kolon="1"><b>8</b></td><td data-kolon="2"><b><i class="fa-solid fa-crown" aria-hidden="true"></i> Öncü</b><small>oncu</small></td><td class="num" data-kolon="3"><label class="yalniz-okuyucu" for="rzP7">Öncü puan eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzP7" form="rzKademeForm" name="puan[8]" type="number" min="0" step="10" value="3800" inputmode="decimal"></td><td class="num" data-kolon="4"><label class="yalniz-okuyucu" for="rzG7">Öncü gün eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzG7" form="rzKademeForm" name="gun[8]" type="number" min="0" step="1" value="500" inputmode="decimal"></td><td class="num" data-kolon="5"><label class="yalniz-okuyucu" for="rzH7">Öncü hedef eşiği</label><input data-girdi="sayi" class="alan-girdi" id="rzH7" form="rzKademeForm" name="hedef[8]" type="number" min="0" step="1" value="30" inputmode="decimal"></td><td class="num" data-kolon="6">0</td><td class="num" data-kolon="7">0</td></tr>
+                          </tbody>
+          </table>
+        </div><div class="alan-ozet" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span><b>Eşikler kaydedilemedi</b> — </span></div>
+      </div>
+            <div class="kart-govde">
+        <div class="form-eylem">
+          <button class="dugme birincil" type="submit" form="rzKademeForm" id="rzKademeKaydet"><i class="fa-solid fa-check"></i> Eşikleri kaydet</button>
+        </div>
+      </div>
+          </div>
+
+    <div class="kart panel" id="rzAile">
+      <div class="kart-bas">
+        <h2 class="kart-baslik"><i class="fa-solid fa-layer-group"></i> Rozet aileleri</h2>
+        <div class="eylem-satiri"><span class="rozet" id="rzAileSay">9 aile · 3 alan</span></div>
+      </div>
+      <div class="kart-govde dipsiz">
+        <p>
+          Her ailenin <b>tek ölçülebilir kaynağı</b> vardır ve ölçü cümlesi üyeye galeride başlık altında gösterilir.
+          Anahtar, rozetin <code>aile</code> alanının baktığı değerdir ve burada değişmez — yeni aile ilk rozetiyle açılır.
+          Adın İngilizce, Almanca, İspanyolca ve Rusça karşılığı dil dosyasındadır (<code>meydan-okuma.aile</code>).
+        </p>
+      </div>
+      <div class="kart-govde">
+        <div class="adim-liste" id="rzAileListe">
+                    <div class="adim-karti tekrar-satiri" data-tekrar-kuruldu="1">
+            <span class="adim-no" data-rol="satir-no">1</span>
+            <div class="adim-govde">
+              <span class="tur-rozeti"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Aile</span>
+              <div>
+                <input type="hidden" form="rzAileForm" name="aile[0]" value="baslangic">
+                <div class="alan kart-izgara c2">
+                  <div class="alan">
+                    <label for="rzAK0" class="alan-etiket">Anahtar <i class="fa-solid fa-lock" aria-hidden="true"></i></label>
+                    <input class="alan-girdi" id="rzAK0" type="text" value="baslangic" readonly="" aria-readonly="true">
+                  </div>
+                  <div class="alan">
+                    <label for="rzAA0" class="alan-etiket">Görünen ad</label>
+                    <input class="alan-girdi" id="rzAA0" type="text" form="rzAileForm" name="aile_ad[0]" maxlength="80" placeholder="Beslenme Takibi" value="Başlangıç">
+                  </div>
+                </div>
+                <div class="alan">
+                  <label for="rzAI0" class="alan-etiket">İkon sınıfı</label>
+                  <input class="alan-girdi" id="rzAI0" type="text" form="rzAileForm" name="aile_ikon[0]" maxlength="64" placeholder="fa-solid fa-apple-whole" value="fa-solid fa-flag">
+                </div>
+                <div class="alan">
+                  <label for="rzAO0" class="alan-etiket">Ölçü cümlesi</label>
+                  <input class="alan-girdi" id="rzAO0" type="text" form="rzAileForm" name="aile_olcu[0]" maxlength="160" placeholder="Bu ailenin rozetleri neyi ölçüyor?" value="İlk kez yapılanlar — kişisel kilometre taşların.">
+                  <div class="alan-yardim" data-field="bagli"><span><b>3</b> rozet bu aileye bağlı, toplam <b>30</b> puan.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+                    <div class="adim-karti tekrar-satiri" data-tekrar-kuruldu="1">
+            <span class="adim-no" data-rol="satir-no">2</span>
+            <div class="adim-govde">
+              <span class="tur-rozeti"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Aile</span>
+              <div>
+                <input type="hidden" form="rzAileForm" name="aile[1]" value="takip">
+                <div class="alan kart-izgara c2">
+                  <div class="alan">
+                    <label for="rzAK1" class="alan-etiket">Anahtar <i class="fa-solid fa-lock" aria-hidden="true"></i></label>
+                    <input class="alan-girdi" id="rzAK1" type="text" value="takip" readonly="" aria-readonly="true">
+                  </div>
+                  <div class="alan">
+                    <label for="rzAA1" class="alan-etiket">Görünen ad</label>
+                    <input class="alan-girdi" id="rzAA1" type="text" form="rzAileForm" name="aile_ad[1]" maxlength="80" placeholder="Beslenme Takibi" value="Beslenme Takibi">
+                  </div>
+                </div>
+                <div class="alan">
+                  <label for="rzAI1" class="alan-etiket">İkon sınıfı</label>
+                  <input class="alan-girdi" id="rzAI1" type="text" form="rzAileForm" name="aile_ikon[1]" maxlength="64" placeholder="fa-solid fa-apple-whole" value="fa-solid fa-utensils">
+                </div>
+                <div class="alan">
+                  <label for="rzAO1" class="alan-etiket">Ölçü cümlesi</label>
+                  <input class="alan-girdi" id="rzAO1" type="text" form="rzAileForm" name="aile_olcu[1]" maxlength="160" placeholder="Bu ailenin rozetleri neyi ölçüyor?" value="Günlük takipte kaydettiğin gün ve öğün kalemi sayısı.">
+                  <div class="alan-yardim" data-field="bagli"><span><b>5</b> rozet bu aileye bağlı, toplam <b>235</b> puan.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+                    <div class="adim-karti tekrar-satiri" data-tekrar-kuruldu="1">
+            <span class="adim-no" data-rol="satir-no">3</span>
+            <div class="adim-govde">
+              <span class="tur-rozeti"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Aile</span>
+              <div>
+                <input type="hidden" form="rzAileForm" name="aile[2]" value="sureklilik">
+                <div class="alan kart-izgara c2">
+                  <div class="alan">
+                    <label for="rzAK2" class="alan-etiket">Anahtar <i class="fa-solid fa-lock" aria-hidden="true"></i></label>
+                    <input class="alan-girdi" id="rzAK2" type="text" value="sureklilik" readonly="" aria-readonly="true">
+                  </div>
+                  <div class="alan">
+                    <label for="rzAA2" class="alan-etiket">Görünen ad</label>
+                    <input class="alan-girdi" id="rzAA2" type="text" form="rzAileForm" name="aile_ad[2]" maxlength="80" placeholder="Beslenme Takibi" value="Süreklilik">
+                  </div>
+                </div>
+                <div class="alan">
+                  <label for="rzAI2" class="alan-etiket">İkon sınıfı</label>
+                  <input class="alan-girdi" id="rzAI2" type="text" form="rzAileForm" name="aile_ikon[2]" maxlength="64" placeholder="fa-solid fa-apple-whole" value="fa-solid fa-fire">
+                </div>
+                <div class="alan">
+                  <label for="rzAO2" class="alan-etiket">Ölçü cümlesi</label>
+                  <input class="alan-girdi" id="rzAO2" type="text" form="rzAileForm" name="aile_olcu[2]" maxlength="160" placeholder="Bu ailenin rozetleri neyi ölçüyor?" value="Kapattığın gün sayısı ve üst üste gelen gün serisi.">
+                  <div class="alan-yardim" data-field="bagli"><span><b>4</b> rozet bu aileye bağlı, toplam <b>425</b> puan.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+                    <div class="adim-karti tekrar-satiri" data-tekrar-kuruldu="1">
+            <span class="adim-no" data-rol="satir-no">4</span>
+            <div class="adim-govde">
+              <span class="tur-rozeti"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Aile</span>
+              <div>
+                <input type="hidden" form="rzAileForm" name="aile[3]" value="program">
+                <div class="alan kart-izgara c2">
+                  <div class="alan">
+                    <label for="rzAK3" class="alan-etiket">Anahtar <i class="fa-solid fa-lock" aria-hidden="true"></i></label>
+                    <input class="alan-girdi" id="rzAK3" type="text" value="program" readonly="" aria-readonly="true">
+                  </div>
+                  <div class="alan">
+                    <label for="rzAA3" class="alan-etiket">Görünen ad</label>
+                    <input class="alan-girdi" id="rzAA3" type="text" form="rzAileForm" name="aile_ad[3]" maxlength="80" placeholder="Beslenme Takibi" value="Program">
+                  </div>
+                </div>
+                <div class="alan">
+                  <label for="rzAI3" class="alan-etiket">İkon sınıfı</label>
+                  <input class="alan-girdi" id="rzAI3" type="text" form="rzAileForm" name="aile_ikon[3]" maxlength="64" placeholder="fa-solid fa-apple-whole" value="fa-solid fa-clipboard-list">
+                </div>
+                <div class="alan">
+                  <label for="rzAO3" class="alan-etiket">Ölçü cümlesi</label>
+                  <input class="alan-girdi" id="rzAO3" type="text" form="rzAileForm" name="aile_olcu[3]" maxlength="160" placeholder="Bu ailenin rozetleri neyi ölçüyor?" value="Başlattığın ve sonuna kadar götürdüğün beslenme programları.">
+                  <div class="alan-yardim" data-field="bagli"><span><b>3</b> rozet bu aileye bağlı, toplam <b>160</b> puan.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+                    <div class="adim-karti tekrar-satiri" data-tekrar-kuruldu="1">
+            <span class="adim-no" data-rol="satir-no">5</span>
+            <div class="adim-govde">
+              <span class="tur-rozeti"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Aile</span>
+              <div>
+                <input type="hidden" form="rzAileForm" name="aile[4]" value="olcum">
+                <div class="alan kart-izgara c2">
+                  <div class="alan">
+                    <label for="rzAK4" class="alan-etiket">Anahtar <i class="fa-solid fa-lock" aria-hidden="true"></i></label>
+                    <input class="alan-girdi" id="rzAK4" type="text" value="olcum" readonly="" aria-readonly="true">
+                  </div>
+                  <div class="alan">
+                    <label for="rzAA4" class="alan-etiket">Görünen ad</label>
+                    <input class="alan-girdi" id="rzAA4" type="text" form="rzAileForm" name="aile_ad[4]" maxlength="80" placeholder="Beslenme Takibi" value="Ölçüm">
+                  </div>
+                </div>
+                <div class="alan">
+                  <label for="rzAI4" class="alan-etiket">İkon sınıfı</label>
+                  <input class="alan-girdi" id="rzAI4" type="text" form="rzAileForm" name="aile_ikon[4]" maxlength="64" placeholder="fa-solid fa-apple-whole" value="fa-solid fa-chart-line">
+                </div>
+                <div class="alan">
+                  <label for="rzAO4" class="alan-etiket">Ölçü cümlesi</label>
+                  <input class="alan-girdi" id="rzAO4" type="text" form="rzAileForm" name="aile_olcu[4]" maxlength="160" placeholder="Bu ailenin rozetleri neyi ölçüyor?" value="İlerlemem ekranına kaydettiğin ölçüm sayısı.">
+                  <div class="alan-yardim" data-field="bagli"><span><b>3</b> rozet bu aileye bağlı, toplam <b>150</b> puan.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+                    <div class="adim-karti tekrar-satiri" data-tekrar-kuruldu="1">
+            <span class="adim-no" data-rol="satir-no">6</span>
+            <div class="adim-govde">
+              <span class="tur-rozeti"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Aile</span>
+              <div>
+                <input type="hidden" form="rzAileForm" name="aile[5]" value="hedef">
+                <div class="alan kart-izgara c2">
+                  <div class="alan">
+                    <label for="rzAK5" class="alan-etiket">Anahtar <i class="fa-solid fa-lock" aria-hidden="true"></i></label>
+                    <input class="alan-girdi" id="rzAK5" type="text" value="hedef" readonly="" aria-readonly="true">
+                  </div>
+                  <div class="alan">
+                    <label for="rzAA5" class="alan-etiket">Görünen ad</label>
+                    <input class="alan-girdi" id="rzAA5" type="text" form="rzAileForm" name="aile_ad[5]" maxlength="80" placeholder="Beslenme Takibi" value="Hedef">
+                  </div>
+                </div>
+                <div class="alan">
+                  <label for="rzAI5" class="alan-etiket">İkon sınıfı</label>
+                  <input class="alan-girdi" id="rzAI5" type="text" form="rzAileForm" name="aile_ikon[5]" maxlength="64" placeholder="fa-solid fa-apple-whole" value="fa-solid fa-bullseye">
+                </div>
+                <div class="alan">
+                  <label for="rzAO5" class="alan-etiket">Ölçü cümlesi</label>
+                  <input class="alan-girdi" id="rzAO5" type="text" form="rzAileForm" name="aile_olcu[5]" maxlength="160" placeholder="Bu ailenin rozetleri neyi ölçüyor?" value="Kendine koyduğun ve ulaştığın hedefler.">
+                  <div class="alan-yardim" data-field="bagli"><span><b>4</b> rozet bu aileye bağlı, toplam <b>425</b> puan.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+                    <div class="adim-karti tekrar-satiri" data-tekrar-kuruldu="1">
+            <span class="adim-no" data-rol="satir-no">7</span>
+            <div class="adim-govde">
+              <span class="tur-rozeti"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Aile</span>
+              <div>
+                <input type="hidden" form="rzAileForm" name="aile[6]" value="kesif">
+                <div class="alan kart-izgara c2">
+                  <div class="alan">
+                    <label for="rzAK6" class="alan-etiket">Anahtar <i class="fa-solid fa-lock" aria-hidden="true"></i></label>
+                    <input class="alan-girdi" id="rzAK6" type="text" value="kesif" readonly="" aria-readonly="true">
+                  </div>
+                  <div class="alan">
+                    <label for="rzAA6" class="alan-etiket">Görünen ad</label>
+                    <input class="alan-girdi" id="rzAA6" type="text" form="rzAileForm" name="aile_ad[6]" maxlength="80" placeholder="Beslenme Takibi" value="Keşif">
+                  </div>
+                </div>
+                <div class="alan">
+                  <label for="rzAI6" class="alan-etiket">İkon sınıfı</label>
+                  <input class="alan-girdi" id="rzAI6" type="text" form="rzAileForm" name="aile_ikon[6]" maxlength="64" placeholder="fa-solid fa-apple-whole" value="fa-solid fa-compass">
+                </div>
+                <div class="alan">
+                  <label for="rzAO6" class="alan-etiket">Ölçü cümlesi</label>
+                  <input class="alan-girdi" id="rzAO6" type="text" form="rzAileForm" name="aile_olcu[6]" maxlength="160" placeholder="Bu ailenin rozetleri neyi ölçüyor?" value="Çözdüğün test, kullandığın hesaplayıcı, kaydettiğin içerik ve besin.">
+                  <div class="alan-yardim" data-field="bagli"><span><b>4</b> rozet bu aileye bağlı, toplam <b>135</b> puan.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+                    <div class="adim-karti tekrar-satiri" data-tekrar-kuruldu="1">
+            <span class="adim-no" data-rol="satir-no">8</span>
+            <div class="adim-govde">
+              <span class="tur-rozeti"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Aile</span>
+              <div>
+                <input type="hidden" form="rzAileForm" name="aile[7]" value="ozel">
+                <div class="alan kart-izgara c2">
+                  <div class="alan">
+                    <label for="rzAK7" class="alan-etiket">Anahtar <i class="fa-solid fa-lock" aria-hidden="true"></i></label>
+                    <input class="alan-girdi" id="rzAK7" type="text" value="ozel" readonly="" aria-readonly="true">
+                  </div>
+                  <div class="alan">
+                    <label for="rzAA7" class="alan-etiket">Görünen ad</label>
+                    <input class="alan-girdi" id="rzAA7" type="text" form="rzAileForm" name="aile_ad[7]" maxlength="80" placeholder="Beslenme Takibi" value="Özel">
+                  </div>
+                </div>
+                <div class="alan">
+                  <label for="rzAI7" class="alan-etiket">İkon sınıfı</label>
+                  <input class="alan-girdi" id="rzAI7" type="text" form="rzAileForm" name="aile_ikon[7]" maxlength="64" placeholder="fa-solid fa-apple-whole" value="fa-solid fa-star">
+                </div>
+                <div class="alan">
+                  <label for="rzAO7" class="alan-etiket">Ölçü cümlesi</label>
+                  <input class="alan-girdi" id="rzAO7" type="text" form="rzAileForm" name="aile_olcu[7]" maxlength="160" placeholder="Bu ailenin rozetleri neyi ölçüyor?" value="Üyelik süresi, toplam puan ve yönetimin verdiği rozetler.">
+                  <div class="alan-yardim" data-field="bagli"><span><b>4</b> rozet bu aileye bağlı, toplam <b>200</b> puan.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+                    <div class="adim-karti tekrar-satiri" data-tekrar-kuruldu="1">
+            <span class="adim-no" data-rol="satir-no">9</span>
+            <div class="adim-govde">
+              <span class="tur-rozeti"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Aile</span>
+              <div>
+                <input type="hidden" form="rzAileForm" name="aile[8]" value="meydan">
+                <div class="alan kart-izgara c2">
+                  <div class="alan">
+                    <label for="rzAK8" class="alan-etiket">Anahtar <i class="fa-solid fa-lock" aria-hidden="true"></i></label>
+                    <input class="alan-girdi" id="rzAK8" type="text" value="meydan" readonly="" aria-readonly="true">
+                  </div>
+                  <div class="alan">
+                    <label for="rzAA8" class="alan-etiket">Görünen ad</label>
+                    <input class="alan-girdi" id="rzAA8" type="text" form="rzAileForm" name="aile_ad[8]" maxlength="80" placeholder="Beslenme Takibi" value="Meydan Okumalar">
+                  </div>
+                </div>
+                <div class="alan">
+                  <label for="rzAI8" class="alan-etiket">İkon sınıfı</label>
+                  <input class="alan-girdi" id="rzAI8" type="text" form="rzAileForm" name="aile_ikon[8]" maxlength="64" placeholder="fa-solid fa-apple-whole" value="fa-solid fa-trophy">
+                </div>
+                <div class="alan">
+                  <label for="rzAO8" class="alan-etiket">Ölçü cümlesi</label>
+                  <input class="alan-girdi" id="rzAO8" type="text" form="rzAileForm" name="aile_olcu[8]" maxlength="160" placeholder="Bu ailenin rozetleri neyi ölçüyor?" value="Sonuna kadar götürdüğün meydan okumalar.">
+                  <div class="alan-yardim" data-field="bagli"><span><b>2</b> rozet bu aileye bağlı, toplam <b>100</b> puan.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+                  </div>
+        <a class="satir-ekle" href="./yeni/?aile=yeni" id="rzAileEkle"><i class="fa-solid fa-plus" aria-hidden="true"></i> Aile ekle</a>        <div class="alan-yardim"><span>Yeni aile ilk rozetiyle açılır: "Aile ekle" rozet formunu yeni aile alanıyla açar.</span></div>
+        <div class="alan-ozet" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span><b>Aileler kaydedilemedi</b> — </span></div>
+      </div>
+            <div class="kart-govde">
+        <div class="form-eylem cubuk-sabit">
+          <button class="dugme birincil" type="submit" form="rzAileForm" id="rzAileKaydet"><i class="fa-solid fa-check"></i> Aileleri kaydet</button>
+        </div>
+      </div>
+          </div>
+
+    <div class="kart panel" id="rzMatris">
+      <div class="kart-bas">
+        <h2 class="kart-baslik"><i class="fa-solid fa-table-cells"></i> Aile ⇄ kademe dağılımı</h2>
+        <div class="eylem-satiri"><span class="rozet" id="rzMxSay">9 × 8 = 72 hücre</span></div>
+      </div>
+      <div class="kart-govde dipsiz">
+        <p>
+          Satır = rozet ailesi, kolon = kademe, hücre = o kesişimdeki aktif rozet sayısı. Boş hücre bir kusur değildir;
+          katalogda bir rozetin kademesini değiştirdiğinde bu tablo da değişir — iki yerde iki sayı tutulmuyor. Kademe
+          etiketi olmayan rozetler "Kademesiz" kolonunda.
+        </p>
+      </div>
+      <div class="kart-govde bosluksuz">
+        <div class="tablo-kap gomulu">
+          <table class="tablo panel" id="rzMxTablo" aria-label="Aile ⇄ kademe dağılımı" data-kolon-disiplin="1">
+            <thead><tr id="rzMxBaslik"><th data-kolon="1" scope="col">Aile</th><th class="num sag" data-kolon="2" scope="col"><span>Başlangıç</span></th><th class="num sag" data-kolon="3" scope="col"><span>Fidan</span></th><th class="num sag" data-kolon="4" scope="col"><span>Filiz</span></th><th class="num sag" data-kolon="5" scope="col"><span>Dengeli</span></th><th class="num sag" data-kolon="6" scope="col"><span>Kararlı</span></th><th class="num sag" data-kolon="7" scope="col"><span>Usta</span></th><th class="num sag" data-kolon="8" scope="col"><span>Rehber</span></th><th class="num sag" data-kolon="9" scope="col"><span>Öncü</span></th><th class="num sag" scope="col">Kademesiz</th><th class="num sag" scope="col">Toplam</th></tr></thead>
+            <tbody id="rzMxGovde">
+                                          <tr><td data-kolon="1"><b><i class="fa-solid fa-flag" aria-hidden="true"></i> Başlangıç</b><small>İlk kez yapılanlar — kişisel kilometre taşların.</small></td><td class="num" data-kolon="2"><span>—</span></td><td class="num" data-kolon="3"><span>—</span></td><td class="num" data-kolon="4"><span>—</span></td><td class="num" data-kolon="5"><span>—</span></td><td class="num" data-kolon="6"><span>—</span></td><td class="num" data-kolon="7"><span>—</span></td><td class="num" data-kolon="8"><span>—</span></td><td class="num" data-kolon="9"><span>—</span></td><td class="num"><b>3</b></td><td class="num"><b>3</b></td></tr>
+                                          <tr><td data-kolon="1"><b><i class="fa-solid fa-utensils" aria-hidden="true"></i> Beslenme Takibi</b><small>Günlük takipte kaydettiğin gün ve öğün kalemi sayısı.</small></td><td class="num" data-kolon="2"><span>—</span></td><td class="num" data-kolon="3"><span>—</span></td><td class="num" data-kolon="4"><span>—</span></td><td class="num" data-kolon="5"><span>—</span></td><td class="num" data-kolon="6"><span>—</span></td><td class="num" data-kolon="7"><span>—</span></td><td class="num" data-kolon="8"><span>—</span></td><td class="num" data-kolon="9"><span>—</span></td><td class="num"><b>5</b></td><td class="num"><b>5</b></td></tr>
+                                          <tr><td data-kolon="1"><b><i class="fa-solid fa-fire" aria-hidden="true"></i> Süreklilik</b><small>Kapattığın gün sayısı ve üst üste gelen gün serisi.</small></td><td class="num" data-kolon="2"><span>—</span></td><td class="num" data-kolon="3"><span>—</span></td><td class="num" data-kolon="4"><span>—</span></td><td class="num" data-kolon="5"><span>—</span></td><td class="num" data-kolon="6"><span>—</span></td><td class="num" data-kolon="7"><span>—</span></td><td class="num" data-kolon="8"><span>—</span></td><td class="num" data-kolon="9"><span>—</span></td><td class="num"><b>4</b></td><td class="num"><b>4</b></td></tr>
+                                          <tr><td data-kolon="1"><b><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Program</b><small>Başlattığın ve sonuna kadar götürdüğün beslenme programları.</small></td><td class="num" data-kolon="2"><span>—</span></td><td class="num" data-kolon="3"><span>—</span></td><td class="num" data-kolon="4"><span>—</span></td><td class="num" data-kolon="5"><span>—</span></td><td class="num" data-kolon="6"><span>—</span></td><td class="num" data-kolon="7"><span>—</span></td><td class="num" data-kolon="8"><span>—</span></td><td class="num" data-kolon="9"><span>—</span></td><td class="num"><b>3</b></td><td class="num"><b>3</b></td></tr>
+                                          <tr><td data-kolon="1"><b><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Ölçüm</b><small>İlerlemem ekranına kaydettiğin ölçüm sayısı.</small></td><td class="num" data-kolon="2"><span>—</span></td><td class="num" data-kolon="3"><span>—</span></td><td class="num" data-kolon="4"><span>—</span></td><td class="num" data-kolon="5"><span>—</span></td><td class="num" data-kolon="6"><span>—</span></td><td class="num" data-kolon="7"><span>—</span></td><td class="num" data-kolon="8"><span>—</span></td><td class="num" data-kolon="9"><span>—</span></td><td class="num"><b>3</b></td><td class="num"><b>3</b></td></tr>
+                                          <tr><td data-kolon="1"><b><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Hedef</b><small>Kendine koyduğun ve ulaştığın hedefler.</small></td><td class="num" data-kolon="2"><span>—</span></td><td class="num" data-kolon="3"><span>—</span></td><td class="num" data-kolon="4"><span>—</span></td><td class="num" data-kolon="5"><span>—</span></td><td class="num" data-kolon="6"><span>—</span></td><td class="num" data-kolon="7"><span>—</span></td><td class="num" data-kolon="8"><span>—</span></td><td class="num" data-kolon="9"><span>—</span></td><td class="num"><b>4</b></td><td class="num"><b>4</b></td></tr>
+                                          <tr><td data-kolon="1"><b><i class="fa-solid fa-compass" aria-hidden="true"></i> Keşif</b><small>Çözdüğün test, kullandığın hesaplayıcı, kaydettiğin içerik ve besin.</small></td><td class="num" data-kolon="2"><span>—</span></td><td class="num" data-kolon="3"><span>—</span></td><td class="num" data-kolon="4"><span>—</span></td><td class="num" data-kolon="5"><span>—</span></td><td class="num" data-kolon="6"><span>—</span></td><td class="num" data-kolon="7"><span>—</span></td><td class="num" data-kolon="8"><span>—</span></td><td class="num" data-kolon="9"><span>—</span></td><td class="num"><b>4</b></td><td class="num"><b>4</b></td></tr>
+                                          <tr><td data-kolon="1"><b><i class="fa-solid fa-star" aria-hidden="true"></i> Özel</b><small>Üyelik süresi, toplam puan ve yönetimin verdiği rozetler.</small></td><td class="num" data-kolon="2"><span>—</span></td><td class="num" data-kolon="3"><span>—</span></td><td class="num" data-kolon="4"><span>—</span></td><td class="num" data-kolon="5"><span>—</span></td><td class="num" data-kolon="6"><span>—</span></td><td class="num" data-kolon="7"><span>—</span></td><td class="num" data-kolon="8"><span>—</span></td><td class="num" data-kolon="9"><span>—</span></td><td class="num"><b>4</b></td><td class="num"><b>4</b></td></tr>
+                                          <tr><td data-kolon="1"><b><i class="fa-solid fa-trophy" aria-hidden="true"></i> Meydan Okumalar</b><small>Sonuna kadar götürdüğün meydan okumalar.</small></td><td class="num" data-kolon="2"><span>—</span></td><td class="num" data-kolon="3"><span>—</span></td><td class="num" data-kolon="4"><span>—</span></td><td class="num" data-kolon="5"><span>—</span></td><td class="num" data-kolon="6"><span>—</span></td><td class="num" data-kolon="7"><span>—</span></td><td class="num" data-kolon="8"><span>—</span></td><td class="num" data-kolon="9"><span>—</span></td><td class="num"><b>2</b></td><td class="num"><b>2</b></td></tr>
+                          </tbody>
+            <tfoot id="rzMxAyak"><tr><td>Kademe toplamı</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">32</td><td class="num">32</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="kart panel" id="rzListe" data-sunucu-liste="">
+      <div class="kart-bas">
+        <h2 class="kart-baslik"><i class="fa-solid fa-medal"></i> Rozet kataloğu</h2>
+      </div>
+
+      <div class="suzgec-cubuk">
+        <label class="yalniz-okuyucu" for="rzAra">Rozet ara</label>
+        <div class="panel-arama"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="rzAra" class="panel-arama-girdi" name="q" value="" placeholder="Rozet adı ya da anahtar ara" aria-label="Rozet ara" enterkeyhint="search" data-suzgec="q" aria-describedby="canliAramaDurumu" aria-controls="rzTablo" autocomplete="off"></div>
+                <div class="coklu-secim"><button class="suzgec-dugme" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="suz-aile" data-suzgec="suz[aile]"><span data-rol="etiket">Aile</span><span class="sayi" data-sayi="0"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="acilir-yuzey suzgec" id="suz-aile" role="group" aria-label="Aile" hidden="" data-suzgec-disi=""><div class="acilir-bas">Aile<button type="button" data-eylem="suzgec-temizle">Temizle</button></div><button class="cip suzgec aktif" type="button" role="option" aria-selected="true" data-cip-tumu="">Tümü</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="baslangic">Başlangıç</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="takip">Beslenme Takibi</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="sureklilik">Süreklilik</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="program">Program</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="olcum">Ölçüm</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="hedef">Hedef</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="kesif">Keşif</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="ozel">Özel</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="meydan">Meydan Okumalar</button>
+                  </div><input type="hidden" data-cs="" name="coklu[]"><div class="cipler"></div></div>
+                <div class="coklu-secim"><button class="suzgec-dugme" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="suz-durum" data-suzgec="suz[durum]"><span data-rol="etiket">Durum</span><span class="sayi" data-sayi="0"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="acilir-yuzey suzgec" id="suz-durum" role="group" aria-label="Durum" hidden="" data-suzgec-disi=""><div class="acilir-bas">Durum<button type="button" data-eylem="suzgec-temizle">Temizle</button></div><button class="cip suzgec aktif" type="button" role="option" aria-selected="true" data-cip-tumu="">Tümü</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="aktif">Aktif</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="pasif">Pasif</button>
+                  </div><input type="hidden" data-cs="" name="coklu[]"><div class="cipler"></div></div>
+                <div class="coklu-secim"><button class="suzgec-dugme" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="suz-olcu" data-suzgec="suz[olcu]"><span data-rol="etiket">Koşul</span><span class="sayi" data-sayi="0"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="acilir-yuzey suzgec" id="suz-olcu" role="group" aria-label="Koşul" hidden="" data-suzgec-disi=""><div class="acilir-bas">Koşul<button type="button" data-eylem="suzgec-temizle">Temizle</button></div><button class="cip suzgec aktif" type="button" role="option" aria-selected="true" data-cip-tumu="">Tümü</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="olculuyor">Ölçülüyor</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="bekliyor">Ölçü bekliyor</button>
+                    <button class="cip suzgec" type="button" role="option" aria-selected="false" data-deger="yonetim">Yönetim verir</button>
+                  </div><input type="hidden" data-cs="" name="coklu[]"><div class="cipler"></div></div>
+                <div class="suzgec-tasma" hidden=""><button type="button" class="suzgec-dugme" aria-haspopup="true" aria-expanded="false" aria-controls="suztasma-mvjzj" aria-label="Daha fazla süzgeç" data-ipucu-eylem="Aç" data-ipucu-nesne="Daha fazla süzgeç" data-ipucu="Aç · Daha fazla süzgeç"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span class="sayi" data-sayi=""></span></button><div class="acilir-yuzey suzgec-tasma-yuzey" id="suztasma-mvjzj" role="group" aria-label="Daha fazla süzgeç" hidden=""></div></div><div class="sag"><span class="suzgec-sayac"><strong>32</strong> rozet</span><button class="suzgec-temizle" type="button" data-eylem="suzgec-temizle" hidden="">Temizle</button></div>
+      </div>
+
+      <div class="kart-govde bosluksuz">
+        <div class="tablo-kap gomulu">
+          <table class="tablo panel" id="rzTablo" aria-label="Rozet kataloğu" data-kolon-disiplin="1">
+            <thead>
+              <tr><th class="sirali" scope="col" aria-sort="ascending" data-kolon="1" data-sira="rozet" data-siralanabilir="1" data-taban-sira="ascending"><button type="button" data-ipucu="Sırala · azalan ile artan (varsayılan) arasında">Rozet</button></th><th scope="col" data-kolon="2">Aile</th><th scope="col" data-kolon="3">Koşul</th><th class="num sag" scope="col" data-kolon="4">Puan</th><th class="num sag" scope="col" data-kolon="5">Kazanan</th><th scope="col" data-kolon="6">Durum</th><th scope="col" data-kolon="7">İşlem</th></tr>
+            </thead>
+            <tbody id="rzGovde" data-liste-govde="">
+                                          <tr data-id="1">
+                <td data-kolon="1"><b><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i> İlk Adım</b><small>ilk-adim</small></td>
+                <td data-kolon="2">Başlangıç</td>
+                <td data-kolon="3">Takip kaydı girilen gün ≥ 1</td>
+                <td class="num" data-kolon="4">10</td>
+                <td class="num" data-kolon="5">1</td>
+                <td data-kolon="6"><span class="rozet basari">Aktif</span></td>
+                <td class="eylem" data-kolon="7"><div class="satir-eylem">
+                  <a class="ikon-dugme" href="./1/duzenle/" aria-label="İlk Adım rozetini düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="İlk Adım rozeti" data-ipucu="Düzenle · İlk Adım rozeti"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>                  <span class="satir-eylem" data-ipucu="Bu rozeti kazanmış üyeler var; kalıcı silinemez (rozetleri ve puanları ona bağlı). Üyelerden gizlemek için Pasif yap." data-ipucu-eylem="Bu rozeti kazanmış üyeler var; kalıcı silinemez (rozetleri ve puanları ona bağlı). Üyelerden gizlemek için Pasif yap."><button class="ikon-dugme yikici" type="button" disabled="" aria-describedby="rzSilNeden1" aria-label="İlk Adım rozetini sil" data-ipucu-eylem="Sil" data-ipucu-nesne="İlk Adım rozeti" data-ipucu="Sil · İlk Adım rozeti"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></span>                 </div><span class="yalniz-okuyucu" id="rzSilNeden1">Bu rozeti kazanmış üyeler var; kalıcı silinemez (rozetleri ve puanları ona bağlı). Üyelerden gizlemek için Pasif yap.</span> </td>
+              </tr>
+                                          <tr data-id="2">
+                <td data-kolon="1"><b><i class="fa-solid fa-weight-scale" aria-hidden="true"></i> İlk Ölçüm</b><small>ilk-olcum</small></td>
+                <td data-kolon="2">Başlangıç</td>
+                <td data-kolon="3">Kaydedilen ölçüm ≥ 1</td>
+                <td class="num" data-kolon="4">10</td>
+                <td class="num" data-kolon="5">1</td>
+                <td data-kolon="6"><span class="rozet basari">Aktif</span></td>
+                <td class="eylem" data-kolon="7"><div class="satir-eylem">
+                  <a class="ikon-dugme" href="./2/duzenle/" aria-label="İlk Ölçüm rozetini düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="İlk Ölçüm rozeti" data-ipucu="Düzenle · İlk Ölçüm rozeti"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>                  <span class="satir-eylem" data-ipucu="Bu rozeti kazanmış üyeler var; kalıcı silinemez (rozetleri ve puanları ona bağlı). Üyelerden gizlemek için Pasif yap." data-ipucu-eylem="Bu rozeti kazanmış üyeler var; kalıcı silinemez (rozetleri ve puanları ona bağlı). Üyelerden gizlemek için Pasif yap."><button class="ikon-dugme yikici" type="button" disabled="" aria-describedby="rzSilNeden2" aria-label="İlk Ölçüm rozetini sil" data-ipucu-eylem="Sil" data-ipucu-nesne="İlk Ölçüm rozeti" data-ipucu="Sil · İlk Ölçüm rozeti"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button></span>                 </div><span class="yalniz-okuyucu" id="rzSilNeden2">Bu rozeti kazanmış üyeler var; kalıcı silinemez (rozetleri ve puanları ona bağlı). Üyelerden gizlemek için Pasif yap.</span> </td>
+              </tr>
+                                          <tr data-id="3">
+                <td data-kolon="1"><b><i class="fa-solid fa-flag" aria-hidden="true"></i> İlk Hedef</b><small>ilk-hedef</small></td>
+                <td data-kolon="2">Başlangıç</td>
+                <td data-kolon="3">Hedef kilo ya da kalori hedefi belirlendi ≥ 1</td>
+                <td class="num" data-kolon="4">10</td>
+                <td class="num" data-kolon="5">0</td>
+                <td data-kolon="6"><span class="rozet basari">Aktif</span></td>
+                <td class="eylem" data-kolon="7"><div class="satir-eylem">
+                  <a class="ikon-dugme" href="./3/duzenle/" aria-label="İlk Hedef rozetini düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="İlk Hedef rozeti" data-ipucu="Düzenle · İlk Hedef rozeti"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>                  <button class="ikon-dugme yikici" type="submit" form="rzSatir" formaction="./3/sil/" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="3" data-kalici-sil-adres="./3/sil/" data-kalici-sil-geri="./" aria-label="İlk Hedef rozetini sil" data-ipucu-eylem="Sil" data-ipucu-nesne="İlk Hedef rozeti" data-ipucu="Sil · İlk Hedef rozeti"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>                 </div> </td>
+              </tr>
+                                          <tr data-id="4">
+                <td data-kolon="1"><b><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Otuz Gün</b><small>otuz-gun</small></td>
+                <td data-kolon="2">Beslenme Takibi</td>
+                <td data-kolon="3">Takip kaydı girilen gün ≥ 30</td>
+                <td class="num" data-kolon="4">50</td>
+                <td class="num" data-kolon="5">0</td>
+                <td data-kolon="6"><span class="rozet basari">Aktif</span></td>
+                <td class="eylem" data-kolon="7"><div class="satir-eylem">
+                  <a class="ikon-dugme" href="./4/duzenle/" aria-label="Otuz Gün rozetini düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Otuz Gün rozeti" data-ipucu="Düzenle · Otuz Gün rozeti"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>                  <button class="ikon-dugme yikici" type="submit" form="rzSatir" formaction="./4/sil/" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="4" data-kalici-sil-adres="./4/sil/" data-kalici-sil-geri="./" aria-label="Otuz Gün rozetini sil" data-ipucu-eylem="Sil" data-ipucu-nesne="Otuz Gün rozeti" data-ipucu="Sil · Otuz Gün rozeti"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>                 </div> </td>
+              </tr>
+                                          <tr data-id="5">
+                <td data-kolon="1"><b><i class="fa-solid fa-utensils" aria-hidden="true"></i> Takipçi I</b><small>takipci-1</small></td>
+                <td data-kolon="2">Beslenme Takibi</td>
+                <td data-kolon="3">Kaydedilen öğün kalemi ≥ 25</td>
+                <td class="num" data-kolon="4">10</td>
+                <td class="num" data-kolon="5">0</td>
+                <td data-kolon="6"><span class="rozet basari">Aktif</span></td>
+                <td class="eylem" data-kolon="7"><div class="satir-eylem">
+                  <a class="ikon-dugme" href="./5/duzenle/" aria-label="Takipçi I rozetini düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Takipçi I rozeti" data-ipucu="Düzenle · Takipçi I rozeti"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>                  <button class="ikon-dugme yikici" type="submit" form="rzSatir" formaction="./5/sil/" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="5" data-kalici-sil-adres="./5/sil/" data-kalici-sil-geri="./" aria-label="Takipçi I rozetini sil" data-ipucu-eylem="Sil" data-ipucu-nesne="Takipçi I rozeti" data-ipucu="Sil · Takipçi I rozeti"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>                 </div> </td>
+              </tr>
+                                          <tr data-id="6">
+                <td data-kolon="1"><b><i class="fa-solid fa-utensils" aria-hidden="true"></i> Takipçi II</b><small>takipci-2</small></td>
+                <td data-kolon="2">Beslenme Takibi</td>
+                <td data-kolon="3">Kaydedilen öğün kalemi ≥ 100</td>
+                <td class="num" data-kolon="4">25</td>
+                <td class="num" data-kolon="5">0</td>
+                <td data-kolon="6"><span class="rozet basari">Aktif</span></td>
+                <td class="eylem" data-kolon="7"><div class="satir-eylem">
+                  <a class="ikon-dugme" href="./6/duzenle/" aria-label="Takipçi II rozetini düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Takipçi II rozeti" data-ipucu="Düzenle · Takipçi II rozeti"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>                  <button class="ikon-dugme yikici" type="submit" form="rzSatir" formaction="./6/sil/" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="6" data-kalici-sil-adres="./6/sil/" data-kalici-sil-geri="./" aria-label="Takipçi II rozetini sil" data-ipucu-eylem="Sil" data-ipucu-nesne="Takipçi II rozeti" data-ipucu="Sil · Takipçi II rozeti"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>                 </div> </td>
+              </tr>
+                                          <tr data-id="7">
+                <td data-kolon="1"><b><i class="fa-solid fa-utensils" aria-hidden="true"></i> Takipçi III</b><small>takipci-3</small></td>
+                <td data-kolon="2">Beslenme Takibi</td>
+                <td data-kolon="3">Kaydedilen öğün kalemi ≥ 500</td>
+                <td class="num" data-kolon="4">50</td>
+                <td class="num" data-kolon="5">0</td>
+                <td data-kolon="6"><span class="rozet basari">Aktif</span></td>
+                <td class="eylem" data-kolon="7"><div class="satir-eylem">
+                  <a class="ikon-dugme" href="./7/duzenle/" aria-label="Takipçi III rozetini düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Takipçi III rozeti" data-ipucu="Düzenle · Takipçi III rozeti"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>                  <button class="ikon-dugme yikici" type="submit" form="rzSatir" formaction="./7/sil/" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="7" data-kalici-sil-adres="./7/sil/" data-kalici-sil-geri="./" aria-label="Takipçi III rozetini sil" data-ipucu-eylem="Sil" data-ipucu-nesne="Takipçi III rozeti" data-ipucu="Sil · Takipçi III rozeti"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>                 </div> </td>
+              </tr>
+                                          <tr data-id="8">
+                <td data-kolon="1"><b><i class="fa-solid fa-utensils" aria-hidden="true"></i> Takipçi IV</b><small>takipci-4</small></td>
+                <td data-kolon="2">Beslenme Takibi</td>
+                <td data-kolon="3">Kaydedilen öğün kalemi ≥ 2.000</td>
+                <td class="num" data-kolon="4">100</td>
+                <td class="num" data-kolon="5">0</td>
+                <td data-kolon="6"><span class="rozet basari">Aktif</span></td>
+                <td class="eylem" data-kolon="7"><div class="satir-eylem">
+                  <a class="ikon-dugme" href="./8/duzenle/" aria-label="Takipçi IV rozetini düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Takipçi IV rozeti" data-ipucu="Düzenle · Takipçi IV rozeti"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>                  <button class="ikon-dugme yikici" type="submit" form="rzSatir" formaction="./8/sil/" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="8" data-kalici-sil-adres="./8/sil/" data-kalici-sil-geri="./" aria-label="Takipçi IV rozetini sil" data-ipucu-eylem="Sil" data-ipucu-nesne="Takipçi IV rozeti" data-ipucu="Sil · Takipçi IV rozeti"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>                 </div> </td>
+              </tr>
+                                          <tr data-id="9">
+                <td data-kolon="1"><b><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Elli Kapalı Gün</b><small>elli-kapali-gun</small></td>
+                <td data-kolon="2">Süreklilik</td>
+                <td data-kolon="3">Takip kaydı girilen gün ≥ 50</td>
+                <td class="num" data-kolon="4">50</td>
+                <td class="num" data-kolon="5">0</td>
+                <td data-kolon="6"><span class="rozet basari">Aktif</span></td>
+                <td class="eylem" data-kolon="7"><div class="satir-eylem">
+                  <a class="ikon-dugme" href="./9/duzenle/" aria-label="Elli Kapalı Gün rozetini düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Elli Kapalı Gün rozeti" data-ipucu="Düzenle · Elli Kapalı Gün rozeti"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>                  <button class="ikon-dugme yikici" type="submit" form="rzSatir" formaction="./9/sil/" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="9" data-kalici-sil-adres="./9/sil/" data-kalici-sil-geri="./" aria-label="Elli Kapalı Gün rozetini sil" data-ipucu-eylem="Sil" data-ipucu-nesne="Elli Kapalı Gün rozeti" data-ipucu="Sil · Elli Kapalı Gün rozeti"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>                 </div> </td>
+              </tr>
+                                          <tr data-id="10">
+                <td data-kolon="1"><b><i class="fa-solid fa-fire" aria-hidden="true"></i> Yedi Günlük Seri</b><small>seri-7</small></td>
+                <td data-kolon="2">Süreklilik</td>
+                <td data-kolon="3">En uzun takip serisi (gün) ≥ 7</td>
+                <td class="num" data-kolon="4">25</td>
+                <td class="num" data-kolon="5">0</td>
+                <td data-kolon="6"><span class="rozet basari">Aktif</span></td>
+                <td class="eylem" data-kolon="7"><div class="satir-eylem">
+                  <a class="ikon-dugme" href="./10/duzenle/" aria-label="Yedi Günlük Seri rozetini düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Yedi Günlük Seri rozeti" data-ipucu="Düzenle · Yedi Günlük Seri rozeti"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>                  <button class="ikon-dugme yikici" type="submit" form="rzSatir" formaction="./10/sil/" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="10" data-kalici-sil-adres="./10/sil/" data-kalici-sil-geri="./" aria-label="Yedi Günlük Seri rozetini sil" data-ipucu-eylem="Sil" data-ipucu-nesne="Yedi Günlük Seri rozeti" data-ipucu="Sil · Yedi Günlük Seri rozeti"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>                 </div> </td>
+              </tr>
+                                          <tr data-id="11">
+                <td data-kolon="1"><b><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i> Otuz Günlük Seri</b><small>seri-30</small></td>
+                <td data-kolon="2">Süreklilik</td>
+                <td data-kolon="3">En uzun takip serisi (gün) ≥ 30</td>
+                <td class="num" data-kolon="4">100</td>
+                <td class="num" data-kolon="5">0</td>
+                <td data-kolon="6"><span class="rozet basari">Aktif</span></td>
+                <td class="eylem" data-kolon="7"><div class="satir-eylem">
+                  <a class="ikon-dugme" href="./11/duzenle/" aria-label="Otuz Günlük Seri rozetini düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Otuz Günlük Seri rozeti" data-ipucu="Düzenle · Otuz Günlük Seri rozeti"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>                  <button class="ikon-dugme yikici" type="submit" form="rzSatir" formaction="./11/sil/" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="11" data-kalici-sil-adres="./11/sil/" data-kalici-sil-geri="./" aria-label="Otuz Günlük Seri rozetini sil" data-ipucu-eylem="Sil" data-ipucu-nesne="Otuz Günlük Seri rozeti" data-ipucu="Sil · Otuz Günlük Seri rozeti"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>                 </div> </td>
+              </tr>
+                                          <tr data-id="12">
+                <td data-kolon="1"><b><i class="fa-solid fa-fire-flame-simple" aria-hidden="true"></i> Yüz Günlük Seri</b><small>seri-100</small></td>
+                <td data-kolon="2">Süreklilik</td>
+                <td data-kolon="3">En uzun takip serisi (gün) ≥ 100</td>
+                <td class="num" data-kolon="4">250</td>
+                <td class="num" data-kolon="5">0</td>
+                <td data-kolon="6"><span class="rozet basari">Aktif</span></td>
+                <td class="eylem" data-kolon="7"><div class="satir-eylem">
+                  <a class="ikon-dugme" href="./12/duzenle/" aria-label="Yüz Günlük Seri rozetini düzenle" data-ipucu-eylem="Düzenle" data-ipucu-nesne="Yüz Günlük Seri rozeti" data-ipucu="Düzenle · Yüz Günlük Seri rozeti"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>                  <button class="ikon-dugme yikici" type="submit" form="rzSatir" formaction="./12/sil/" data-kalici-sil="./silme-ozeti/" data-kalici-sil-id="12" data-kalici-sil-adres="./12/sil/" data-kalici-sil-geri="./" aria-label="Yüz Günlük Seri rozetini sil" data-ipucu-eylem="Sil" data-ipucu-nesne="Yüz Günlük Seri rozeti" data-ipucu="Sil · Yüz Günlük Seri rozeti"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>                 </div> </td>
+              </tr>
+                          </tbody>
+          <tbody hidden="" aria-busy="true" data-durum="yukleniyor"><tr><td data-kolon="1"><span class="iskelet orta"></span></td><td data-kolon="2"><span class="iskelet kisa"></span></td><td data-kolon="3"><span class="iskelet orta"></span></td><td data-kolon="4"><span class="iskelet kisa"></span></td><td data-kolon="5"><span class="iskelet kisa"></span></td><td data-kolon="6"><span class="iskelet kisa"></span></td><td data-kolon="7"><span class="iskelet kisa"></span></td></tr><tr><td data-kolon="1"><span class="iskelet orta"></span></td><td data-kolon="2"><span class="iskelet kisa"></span></td><td data-kolon="3"><span class="iskelet orta"></span></td><td data-kolon="4"><span class="iskelet kisa"></span></td><td data-kolon="5"><span class="iskelet kisa"></span></td><td data-kolon="6"><span class="iskelet kisa"></span></td><td data-kolon="7"><span class="iskelet kisa"></span></td></tr><tr><td data-kolon="1"><span class="iskelet orta"></span></td><td data-kolon="2"><span class="iskelet kisa"></span></td><td data-kolon="3"><span class="iskelet orta"></span></td><td data-kolon="4"><span class="iskelet kisa"></span></td><td data-kolon="5"><span class="iskelet kisa"></span></td><td data-kolon="6"><span class="iskelet kisa"></span></td><td data-kolon="7"><span class="iskelet kisa"></span></td></tr></tbody>
+</table>
+        </div><div class="alan-ozet" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span><b>İşlem yapılamadı</b> — </span></div><div class="bos-durum kart-ici yetkisiz" data-durum="yetkisiz" hidden=""><span class="bos-ikon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span><h3>Bu modüle erişimin yok</h3><p>Erişim istemek için yöneticinle görüş.</p></div><div class="bos-durum kart-ici servis-hatasi" data-durum="servis" hidden=""><span class="bos-ikon"><i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i></span><h3>Liste yüklenemedi</h3><p>Bağlantı kurulamadı. Yeniden dene.</p><a class="dugme birincil" href="./"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Yeniden dene</a></div>
+<div class="bos-durum kart-ici" data-durum="bos" hidden=""><span class="bos-ikon"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i></span><h3>Bu süzgeçle sonuç yok</h3><p>Süzgeci genişlet ya da aramayı değiştir.</p><a class="dugme hayalet" href="./">Süzgeci temizle</a></div><div class="bos-durum kart-ici" data-durum="bos-ilk" hidden=""><span class="bos-ikon"><i class="fa-solid fa-medal" aria-hidden="true"></i></span><h3>Henüz rozet yok</h3><p>İlk rozeti ekleyerek katalogu başlat.</p><a class="dugme birincil" href="./yeni/">Rozet ekle</a></div>
+      </div>
+
+      <div class="sayfalama kart-ayagi">
+        <div class="sayfalama-bilgi"><b>1–12</b> / 32 rozet · sayfa 1 / 3</div>
+        <div class="dugmeler"><button class="sayfa-dugme sade" type="button" disabled="" aria-label="Önceki sayfa" data-sayfa="1" data-ipucu-eylem="Git" data-ipucu-nesne="önceki sayfa" data-ipucu="Git · önceki sayfa"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <button class="sayfa-dugme aktif" type="button" aria-current="page" data-sayfa="1">1</button>
+                    <button class="sayfa-dugme sade" type="button" data-sayfa="2">2</button>
+                    <button class="sayfa-dugme sade" type="button" data-sayfa="3">3</button>
+                    <button class="sayfa-dugme sade" type="button" aria-label="Sonraki sayfa" data-sayfa="2" data-ipucu-eylem="Git" data-ipucu-nesne="sonraki sayfa" data-ipucu="Git · sonraki sayfa"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
+      </div>
+    </div>
+
+</div>
+    </main>
+    <script src="../../panel/panel.js?v=b5d8ffd9517a"></script>
+    <script src="../../vendor/tinymce/7.3.0/tinymce.min.js?v=19433a7fb75b"></script>
+    <script src="../../vendor/flatpickr/4.6.13/flatpickr.min.js?v=1eeab1cb7794"></script>
+    <script src="../../vendor/flatpickr/4.6.13/l10n/tr.js?v=d14f62d02aa4"></script>
+    <script src="../../kanon/admin-editor-tr.js?v=df29684849a3"></script>
+    <script src="../../kanon/admin-ikon-kutuphane.js?v=891e48f93dc0"></script>
+    <script src="../../kanon/admin-veri.js?v=b2a9b3ced3e4"></script>
+    <script>window.DM_DILLER = [{"kod":"tr","ad":"T\u00fcrk\u00e7e","varsayilan":true,"yedek":true},{"kod":"en","ad":"\u0130ngilizce","varsayilan":false,"yedek":false},{"kod":"de","ad":"Almanca \u00b7 Taslak","varsayilan":false,"yedek":false},{"kod":"es","ad":"\u0130spanyolca \u00b7 Taslak","varsayilan":false,"yedek":false},{"kod":"ru","ad":"Rus\u00e7a \u00b7 Taslak","varsayilan":false,"yedek":false}];</script>
+    <script src="../../kanon/admin-kit.js?v=1672eb532e45"></script>
+    <script src="../../kanon/admin-editor.js?v=4412b802f8ee"></script>
+    <script src="../../kanon/admin-tarih.js?v=d26ba373b033"></script>
+    <script src="../../panel/diet-ek.js?v=3c9f42d50f2d"></script>
+    <script src="../../panel/menu-gruplari.js?v=38da23fad450"></script>
+    
+    <script src="../../f5/yonetim-canli-arama.js?v=28c7c3fce77f"></script><div class="yalniz-okuyucu" id="canliAramaDurumu" role="status" aria-live="polite" aria-atomic="true"></div>
+        <link rel="stylesheet" href="../../f5/yonetim-zil.css?v=57fa5b080b59">
+    <script src="../../f5/diyetisyen-zil.js?v=7cb6896662de" defer=""></script>
+
+
+</body></html>

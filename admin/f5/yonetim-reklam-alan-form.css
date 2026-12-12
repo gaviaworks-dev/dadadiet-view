@@ -1,0 +1,9 @@
+/* kaynak: DadaGastro@905288b7b2:public/f5/yonetim-reklam-alan-form.css · uyarlama: birebir */
+/* Reklam alan formu · konum fiyat tablosu (KARARLAR Ek 2 F1). Tablo kanonun `.tablo-kap.gomulu > .tablo`su (donör
+   admin-ayarlar "Bildirim kanalları"); bu tablo donörde yok — eklendi. Dar ekranda fiyat sütunlarının yatay payı
+   daralır: 390'da pay `--kit-grup` (16px) iken girdi 74px'ti ve 7 karakterli tutar ("229.500", 80px) sığmıyordu.
+   Konum sütunu kanonun payında kalır. */
+@media (max-width: 600px) {
+  .yetkili [data-ra-fiyat-tablo] th:not([data-kolon="0"]),
+  .yetkili [data-ra-fiyat-tablo] td:not([data-kolon="0"]) { padding-inline: var(--bosluk-4); }
+}
